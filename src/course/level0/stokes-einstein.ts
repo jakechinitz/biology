@@ -105,7 +105,7 @@ cells moves at about 27 µm²/s, as if the liquid were 3.2 times more viscous th
 only about 6-7 µm²/s, some 12-14 times slower than in water. The slowdown also depends on what is moving: small
 metabolites are slowed about 4-fold, typical proteins about 10-fold, and DNA tens to hundreds of times.
 
-The reason is crowding. An *E. coli* cell holds 200-300 g of macromolecules per litre. Between them is water of
+The reason is crowding. An *E. coli* cell holds roughly 300-400 g of macromolecules per litre (estimates range from about 200 g/L upward). Between them is water of
 nearly ordinary viscosity, which a small molecule slips through. A large object cannot fit through the gaps and has
 to shoulder the crowd aside, so it feels a far thicker medium, the way a cat crosses a packed station faster than
 a person with a suitcase.`,
@@ -251,12 +251,17 @@ direction sooner ($\\tau = m/\\gamma$). In $D \\sim v^2\\tau = (kT/m)(m/\\gamma)
           ],
           correct: 0,
           solution: `The slowdown grows with size (about 4-fold for metabolites, 10-fold for proteins, more for DNA)
-because the cell is packed with 200-300 g/L of macromolecules. The liquid between them is close to ordinary water.`,
+because the cell is packed with roughly 300-400 g/L of macromolecules. The liquid between them is close to ordinary water.`,
         }
       },
     },
   ],
   sources: [
+    {
+      title: 'Wikipedia, "Macromolecular crowding"',
+      url: 'https://en.wikipedia.org/wiki/Macromolecular_crowding',
+      detail: 'E. coli cytoplasm about 300-400 mg/mL of macromolecules (Zimmerman & Trach 1991).',
+    },
     {
       title: 'BioNumbers BNID 104396: Stokes radius of green fluorescent protein',
       url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=104396',
@@ -280,7 +285,7 @@ because the cell is packed with 200-300 g/L of macromolecules. The liquid betwee
     {
       title: 'BioNumbers BNID 112266: diffusion coefficient of GFP',
       url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112266',
-      detail: 'Eukaryotic cytoplasm 24-27 µm²/s, prokaryotic 3-14 µm²/s; macromolecular crowding ~200-300 g/L in E. coli.',
+      detail: 'Eukaryotic cytoplasm 24-27 µm²/s, prokaryotic 3-14 µm²/s; macromolecular crowding ~200-300 g/L in E. coli by this page; other estimates 300-400 g/L.',
     },
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "What are the time scales for diffusion in cells?"',

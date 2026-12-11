@@ -76,7 +76,7 @@ that hides oily surface from water wins. Some sizes:
 | Event | Nonpolar area | Free energy |
 |---|---|---|
 | One O₂ molecule dissolved | about 0.2 nm² | about 1 $k_BT$ |
-| A methyl group (–CH₃) tucked into a protein pocket | about 1 nm² | about 4 $k_BT$, about 50-fold tighter binding |
+| A methyl group (–CH₃) buried in a folded protein | a fraction of 1 nm² | measured about 1.8 $k_BT$ (1.1 kcal/mol), about 6-fold |
 | Two proteins pressing hydrophobic patches together, 4 nm² hidden | 4 nm² | about 16 $k_BT$ |`,
     },
     {
@@ -299,6 +299,11 @@ so the assembled bilayer is overwhelmingly favoured and forms spontaneously.`,
   ],
   sources: [
     {
+      title: 'Pace et al. (2011), "Contribution of hydrophobic interactions to protein stability", Journal of Molecular Biology 408:514-528',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3086625',
+      detail: '138 hydrophobic deletion mutants in 11 proteins: burying a –CH₂– group contributes 1.1 ± 0.5 kcal/mol on average.',
+    },
+    {
       title: 'Privalov 1990, "Cold denaturation of proteins", Critical Reviews in Biochemistry and Molecular Biology 25:281',
       url: 'https://doi.org/10.3109/10409239009090612',
       detail: 'Cold denaturation is general, caused by the strongly temperature-dependent hydration of nonpolar groups (large heat capacity change on unfolding).',
@@ -311,7 +316,7 @@ so the assembled bilayer is overwhelmingly favoured and forms spontaneously.`,
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "What is the energy scale associated with the hydrophobic effect?"',
       url: 'https://book.bionumbers.org/what-is-the-energy-scale-associated-with-the-hydrophobic-effect/',
-      detail: '≈ 4 kT/nm² ≈ 10 kJ/mol/nm² (BNID 101826); ≈ 10 water molecules per nm², each ≈ 0.3 nm; estimate 10 kT ln 2 per nm² (3 of 6 orientations); O2 ≈ 0.2 nm², ≈ 1 kT; methyl group ≈ 1 nm², ≈ 4 kT, ≈ 50-fold; micelle cost linear in tail carbons, CMC exponential.',
+      detail: '≈ 4 kT/nm² ≈ 10 kJ/mol/nm² (BNID 101826); ≈ 10 water molecules per nm², each ≈ 0.3 nm; estimate 10 kT ln 2 per nm² (3 of 6 orientations); O2 ≈ 0.2 nm², ≈ 1 kT; micelle cost linear in tail carbons, CMC exponential.',
     },
     {
       title: 'Baldwin RL (1986), "Temperature dependence of the hydrophobic interaction in protein folding", PNAS 83:8069',

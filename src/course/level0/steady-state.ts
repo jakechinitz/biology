@@ -65,7 +65,7 @@ $$k_{removal} = k_{degradation} + \\mu$$
 
 | Case | Degradation | Dilution | Response time $\\tau$ |
 |---|---|---|---|
-| mRNA in *E. coli* (half-life about 5 min, 30 min cycle) | 0.14 /min | 0.023 /min | about 6 min |
+| mRNA in *E. coli* (mean lifetime about 5 min, 30 min cycle) | 0.2 /min | 0.023 /min | about 4.5 min |
 | Stable protein in *E. coli* (30 min cycle) | about 0 | 0.023 /min | about 43 min |
 | Average protein in a human cell line | overall removal about 0.1 /h | | about 10 h |
 
@@ -220,7 +220,7 @@ directly.`,
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "How fast do RNAs and proteins degrade?"',
       url: 'https://book.bionumbers.org/how-fast-do-rnas-and-proteins-degrade/',
-      detail: 'Removal rate α = α_active + α_dilution and T½ = ln 2/α; E. coli mRNA median half-life ≈ 5 min; cell cycle in fast growth ≈ 30 min (E. coli), ≈ 3000 min (human); in fast-growing bacteria dilution dominates protein loss; H1299 overall removal ≈ 0.1/h.',
+      detail: 'Removal rate α = α_active + α_dilution and T½ = ln 2/α; E. coli mRNA mean lifetime ≈ 5 min (half-life ≈ 3.5 min); cell cycle in fast growth ≈ 30 min (E. coli), ≈ 3000 min (human); in fast-growing bacteria dilution dominates protein loss; H1299 overall removal ≈ 0.1/h.',
     },
     {
       title: 'BioNumbers BNID 112249: half-life of degradation of most intracellular proteins',

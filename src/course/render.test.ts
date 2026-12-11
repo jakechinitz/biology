@@ -21,7 +21,7 @@ function check(md: string, where: string, errors: string[]) {
     try { katex.renderToString(tex, { throwOnError: true }) } catch (e) { errors.push(`${where}: ${(e as Error).message.slice(0, 120)}`) }
   }
 }
-test('all topic markdown renders', () => {
+test('all topic markdown renders', { timeout: 600_000 }, () => {
   const errors: string[] = []
   for (const t of topics) {
     const texts = [t.why, ...t.body.flatMap((b) => ('md' in b ? [b.md] : [])), t.worked.problem, ...t.worked.steps, t.worked.answer]

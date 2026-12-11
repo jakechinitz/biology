@@ -46,7 +46,7 @@ half-life 50% remains, after two 25%, after three 12.5%, after ten about 0.1%.
 | What decays | Half-life |
 |---|---|
 | Noradrenaline (norepinephrine) in the body | about 2 minutes |
-| A typical mRNA in *E. coli* | about 5 minutes (most 3-8 min) |
+| A typical mRNA in *E. coli* | about 3.5 minutes (the measured mean *lifetime* is about 5 min, most 3-8 min; a half-life is 0.69 of a lifetime) |
 | Morphine in the body | 1.5-4.5 hours |
 | Average protein in a human cell line (H1299) | about 7 hours, overall removal |
 | Diazepam in the body | 20-50 hours |
@@ -233,7 +233,7 @@ protein's half-life from its removal rate.`,
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "How fast do RNAs and proteins degrade?"',
       url: 'https://book.bionumbers.org/how-fast-do-rnas-and-proteins-degrade/',
-      detail: 'E. coli mRNA half-lives mostly 3-8 min, median ≈ 5 min; H1299 overall protein removal ≈ 0.1/h, half-life ≈ 7 h; mouse histones ≈ 200 days; T½ = ln 2/α; E. coli cell cycle ≈ 30 min in fast growth.',
+      detail: 'E. coli mRNA lifetimes mostly 3-8 min, mean ≈ 5 min (half-life = ln 2 × lifetime ≈ 3.5 min); H1299 overall protein removal ≈ 0.1/h, half-life ≈ 7 h; mouse histones ≈ 200 days; T½ = ln 2/α; E. coli cell cycle ≈ 30 min in fast growth.',
     },
     {
       title: 'Wikipedia: Biological half-life',
