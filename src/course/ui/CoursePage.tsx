@@ -1,0 +1,111 @@
+import { useState } from 'react'
+import { levels } from '@/course/levels'
+import { topicById, topics } from '@/course/registry'
+import { learner, today } from '@/learning/store'
+import { displayStatus, STATUS_LABEL, type DisplayStatus } from '@/learning/status'
+import { navigate } from '@/shared/router'
+import { Button, Progress, Tabs } from '@/shared/ui'
+import { Page } from '@/shared/ui/Page'
+import { KnowledgeGraph } from './KnowledgeGraph'
+import { StatusDot } from './StatusDot'
+import { TopicPage } from './TopicPage'
+import './course.css'
+
+export default function CoursePage(props: { path: string[] }) {
+  const [topicId] = props.path
+  if (topicId) {
+    const topic = topicById(topicId)
+    if (topic) return <TopicPage topic={topic} />
+  }
+  return <CourseMap />
+}
+
+function CourseMap() {
+  const state = learner.use()
+  const day = today()
+  const [view, setView] = useState<'list' | 'graph'>('list')
+
+  return (
+    <Page
+      title="Course"
+      subtitle="Nine levels from the physics of molecules to brains and medicine. Every topic lists what it builds on."
+      actions={<Tabs value={view} tabs={[{ value: 'list', label: 'List' }, { value: 'graph', label: 'Graph' }]} onChange={setView} />}
+    >
+      <div className="legend" style={{ marginBottom: 18 }}>
+        {(['available', 'learning', 'mastered', 'due', 'locked'] as DisplayStatus[]).map((status) => (
+          <span key={status}>
+            <StatusDot status={status} /> {STATUS_LABEL[status]}
+          </span>
+        ))}
+      </div>
+
+      {view === 'graph' ? (
+        <KnowledgeGraph topics={topics} progress={state.topics} today={day} />
+      ) : (
+        levels.map((level) => {
+          const levelTopics = topics.filter((topic) => topic.level === level.number)
+          const mastered = levelTopics.filter((topic) => state.topics[topic.id]?.status === 'mastered').length
+          return (
+            <section key={level.number} className={levelTopics.length ? 'course-level' : 'course-level course-level--coming'}>
+              <div className="course-level__head">
+                <div>
+                  <div className="course-level__title">
+                    <span className="course-level__num">Level {level.number}</span>
+                    {level.title}
+                  </div>
+                  <p className="muted">{level.summary}</p>
+                </div>
+                {levelTopics.length > 0 ? (
+                  <div style={{ minWidth: 160 }}>
+                    <div className="muted" style={{ fontSize: '0.8rem' }}>
+                      {mastered} of {levelTopics.length} mastered
+                    </div>
+                    <Progress fraction={mastered / levelTopics.length} />
+                  </div>
+                ) : (
+                  <span className="muted">Coming</span>
+                )}
+              </div>
+              {level.units.map((unit) => {
+                const unitTopics = levelTopics.filter((topic) => topic.unit === unit.id)
+                if (unitTopics.length === 0) return null
+                const unknown = unitTopics.filter((topic) => state.topics[topic.id]?.status !== 'mastered')
+                return (
+                  <div key={unit.id}>
+                    <div className="course-unit">
+                      <h3>{unit.title}</h3>
+                      {unknown.length > 0 && (
+                        <Button size="small" variant="ghost" onClick={() => navigate(`study/testout/${unit.id}`)}>
+                          Test out
+                        </Button>
+                      )}
+                    </div>
+                    {unitTopics.map((topic) => {
+                      const status = displayStatus(topic, state.topics, day)
+                      return (
+                        <button
+                          key={topic.id}
+                          type="button"
+                          className={`topic-row topic-row--${status}`}
+                          onClick={() => navigate(`course/${topic.id}`)}
+                        >
+                          <StatusDot status={status} />
+                          <span className="topic-row__text">
+                            <span className="topic-row__title">{topic.title}</span>
+                            <br />
+                            <span className="topic-row__summary">{topic.summary}</span>
+                          </span>
+                          <span className="topic-row__meta">{topic.minutes} min</span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                )
+              })}
+            </section>
+          )
+        })
+      )}
+    </Page>
+  )
+}

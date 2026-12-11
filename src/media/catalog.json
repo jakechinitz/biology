@@ -1,0 +1,1035 @@
+[
+  {
+    "id": "brownian-beads-pritchard",
+    "kind": "youtube",
+    "videoId": "6sltryNEZw0",
+    "title": "Microscopic beads undergoing Brownian motion",
+    "channel": "David Pritchard",
+    "nature": "real",
+    "shows": "Fluorescent microscopic beads undergoing Brownian motion, imaged by William Ryu and used to estimate Avogadro's number.",
+    "timescale": "not stated",
+    "topics": [
+      "l0-thermal-motion",
+      "l0-random-walk"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "brownian-milk-graphite-de-podesta",
+    "kind": "youtube",
+    "videoId": "IS-IL-eoa-w",
+    "title": "Observing Brownian Motion at Home",
+    "channel": "Michael de Podesta",
+    "nature": "real",
+    "shows": "Fat droplets in homogenised milk and graphite particles in water jittering under a home microscope, with a short explanation of how it was filmed.",
+    "timescale": "not stated",
+    "topics": [
+      "l0-thermal-motion",
+      "l0-random-walk"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "taylor-low-re-reversibility-excerpt",
+    "kind": "youtube",
+    "videoId": "rA6T83FKuE8",
+    "title": "Low Reynolds number flows and reversibility (G.I.Taylor, 1967)",
+    "channel": "ENS MAG",
+    "nature": "real",
+    "shows": "Excerpt from G.I. Taylor's 1967 film: dye in a viscous fluid is sheared and then unsheared, returning almost to its starting shape.",
+    "timescale": "not stated",
+    "topics": [
+      "l0-low-reynolds"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "taylor-low-re-full-film",
+    "kind": "youtube",
+    "videoId": "51-6QCJTAjU",
+    "title": "7. Low-Reynolds-Number Flows",
+    "channel": "Barry Belmont",
+    "nature": "real",
+    "shows": "The full 1967 NCFMF film 'Low Reynolds Number Flows' presented by G.I. Taylor, covering slow viscous flows, including the reversibility demonstration.",
+    "timescale": "not stated",
+    "topics": [
+      "l0-low-reynolds"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "unmixing-fluid-new-scientist",
+    "kind": "youtube",
+    "videoId": "UpJ-kGII074",
+    "title": "Mixed fluid returns to its original state",
+    "channel": "New Scientist",
+    "nature": "real",
+    "shows": "Drops of food colouring in a viscous fluid are smeared out by turning the container and then reappear when the rotation is reversed.",
+    "timescale": "not stated",
+    "topics": [
+      "l0-low-reynolds"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "low-re-reversibility-uva",
+    "kind": "youtube",
+    "videoId": "BMwy_9y2TWI",
+    "title": "Time Reversibility In Low Reynolds Number Flows",
+    "channel": "Fluids & Soft Matter UvA",
+    "nature": "real",
+    "shows": "A University of Amsterdam demonstration that slow viscous (Stokes) flow is time reversible.",
+    "timescale": "not stated",
+    "topics": [
+      "l0-low-reynolds"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "ecoli-run-tumble-wilson",
+    "kind": "youtube",
+    "videoId": "kwrgMarAO4k",
+    "title": "E. coli runs and tumbles",
+    "channel": "Laurence Wilson",
+    "nature": "real",
+    "shows": "Colour-coded 3D tracks of swimming E. coli measured by holographic microscopy, showing straight runs broken by tumbles.",
+    "timescale": "not stated; each track covers about 10 to 80 s (description)",
+    "topics": [
+      "l5-chemotaxis"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "flagellar-motor-ecT-jensen-2006",
+    "kind": "youtube",
+    "videoId": "4AoIs7_h34k",
+    "title": "2006 In-Situ Structure of T. primitial Flagellar Motor",
+    "channel": "Jensen Lab",
+    "nature": "real",
+    "shows": "Electron cryotomography of Treponema primitia and the in-situ structure of its complete flagellar motor, from Murphy, Leadbetter and Jensen (2006).",
+    "timescale": "no time axis (3D reconstruction of a frozen sample)",
+    "topics": [
+      "l5-flagellar-motor",
+      "l2-cryo-et"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "bdellovibrio-cryo-et-jensen",
+    "kind": "youtube",
+    "videoId": "YNxjWvTFzOc",
+    "title": "Electron cryotomography of an intact Bdellovibrio bacteriovorus cell",
+    "channel": "Jensen Lab",
+    "nature": "real",
+    "shows": "Electron cryotomogram of an intact Bdellovibrio bacteriovorus cell, reconstructed in 3D and segmented to highlight its internal features.",
+    "timescale": "no time axis (3D reconstruction of a frozen sample)",
+    "topics": [
+      "l2-cryo-et"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "f1-rotation-twin-beads",
+    "kind": "youtube",
+    "videoId": "QOiwpW1sivA",
+    "title": "ATP driven rotation of the central stalk",
+    "channel": "F1ATPase",
+    "nature": "real",
+    "shows": "Single F1-ATPase molecules fixed to glass with a pair of beads on the gamma subunit, rotating once ATP is added.",
+    "timescale": "not stated",
+    "topics": [
+      "l3-atp-synthase"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "f1-hs-afm-uchihashi",
+    "kind": "youtube",
+    "videoId": "AZwO7w_8zP0",
+    "title": "ATPase rotor AFM",
+    "channel": "Chemistry World",
+    "nature": "real",
+    "shows": "High-speed atomic force microscopy movie of an F1-ATPase ring whose subunits change shape one after another, from Uchihashi et al. (Science 2011).",
+    "timescale": "not stated",
+    "topics": [
+      "l3-atp-synthase"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "myosin-v-hs-afm",
+    "kind": "youtube",
+    "videoId": "mx3nlDgD9Yk",
+    "title": "HS-AFM imaging of myosin V-HMM moving on actin filament.",
+    "channel": "ProtocolExchange",
+    "nature": "real",
+    "shows": "High-speed AFM movie of a myosin V molecule walking along an actin filament (Uchihashi, Kodera and Ando).",
+    "timescale": "not stated",
+    "topics": [
+      "l5-kinesin"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "kinesin-gfp-tirf",
+    "kind": "youtube",
+    "videoId": "-6g5icw1Zos",
+    "title": "Kinesin walking on Microtubules",
+    "channel": "Cytopirate Labs",
+    "nature": "real",
+    "shows": "GFP-tagged kinesin molecules moving along labelled microtubules, imaged by epifluorescence and TIRF microscopy.",
+    "timescale": "not stated",
+    "topics": [
+      "l5-kinesin"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "microtubule-gliding-assay",
+    "kind": "youtube",
+    "videoId": "QWrEYfAh4qs",
+    "title": "Motor Protein Driven Transport of Microtubules",
+    "channel": "The Explorer's Guide to Biology",
+    "nature": "real",
+    "shows": "Microtubules pushed across a glass slide by motor proteins attached to the surface (a gliding assay).",
+    "timescale": "not stated",
+    "topics": [
+      "l5-kinesin"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "neutrophil-chasing-bacterium-rogers",
+    "kind": "youtube",
+    "videoId": "I_xh-bkiv_c",
+    "title": "Crawling Neutrophil Chasing a Bacterium",
+    "channel": "Andres Trevino",
+    "nature": "real",
+    "shows": "A crawling neutrophil in a blood smear chases and engulfs a bacterium, from David Rogers' 1950s 16 mm film at Vanderbilt.",
+    "timescale": "not stated",
+    "topics": [
+      "l5-cell-crawling"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "neutrophil-phagocytosis-mrsa-niaid",
+    "kind": "youtube",
+    "videoId": "438EovW4tzs",
+    "title": "Phagocytosis of MRSA by a human neutrophil",
+    "channel": "NIAID",
+    "nature": "real",
+    "shows": "A human neutrophil engulfing MRSA bacteria (silent microscopy clip from NIAID).",
+    "timescale": "not stated",
+    "topics": [
+      "l5-cell-crawling"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "mitosis-3d-garvan",
+    "kind": "youtube",
+    "videoId": "-YrZLqnS1B8",
+    "title": "Mitosis in 3D - With Chromosome Bridge",
+    "channel": "Garvan Institute of Medical Research",
+    "nature": "real",
+    "shows": "A live cell dividing, shown in 3D, with a chromosome bridge (Andrew Burgess, Garvan Institute).",
+    "timescale": "not stated (time-lapse)",
+    "topics": [
+      "l4-cell-cycle"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "mitosis-cho-cell",
+    "kind": "youtube",
+    "videoId": "DDqDmsQwfLU",
+    "title": "Mitosis in an Animal Cell Under the Microscope",
+    "channel": "Science Source",
+    "nature": "real",
+    "shows": "Chinese hamster ovary cells going through mitosis under a light microscope.",
+    "timescale": "not stated (time-lapse)",
+    "topics": [
+      "l4-cell-cycle"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "drosophila-embryogenesis-keller",
+    "kind": "youtube",
+    "videoId": "h9RfeU5u85k",
+    "title": "Drosophila Embryogenesis",
+    "channel": "Howard Hughes Medical Institute (HHMI)",
+    "nature": "real",
+    "shows": "Time-lapse imaging of a fruit fly embryo developing, narrated by Philipp Keller of HHMI Janelia, whose lab images embryos by light-sheet microscopy.",
+    "timescale": "not stated (time-lapse)",
+    "topics": [
+      "l2-light-sheet",
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "isoview-drosophila-time-lapse",
+    "kind": "youtube",
+    "videoId": "4VrYmSSe-CA",
+    "title": "IsoView: Long-term Time Lapse Recording of Drosophila Embryo Development",
+    "channel": "Howard Hughes Medical Institute (HHMI)",
+    "nature": "real",
+    "shows": "Long-term IsoView light-sheet recording of a whole Drosophila embryo developing.",
+    "timescale": "not stated (time-lapse)",
+    "topics": [
+      "l2-light-sheet",
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "zebrafish-digital-embryo-embl",
+    "kind": "youtube",
+    "videoId": "vC72_ZSZkd8",
+    "title": "Zebrafish developing under microscope - Digital Embryo",
+    "channel": "European Molecular Biology Laboratory (EMBL)",
+    "nature": "real",
+    "shows": "A zebrafish embryo developing, built from 453,620 light-sheet images and seen from two directions (EMBL Digital Embryo).",
+    "timescale": "not stated (time-lapse)",
+    "topics": [
+      "l2-light-sheet",
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "zebrafish-digital-embryo-tracking-embl",
+    "kind": "youtube",
+    "videoId": "3xh441Wdv84",
+    "title": "Digital zebrafish embryo",
+    "channel": "European Molecular Biology Laboratory (EMBL)",
+    "nature": "real",
+    "shows": "Every cell of a zebrafish embryo tracked in 3D as cells move and divide.",
+    "timescale": "about the first 24 hours of development shown in 51 s (description)",
+    "topics": [
+      "l2-light-sheet",
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "planarian-regeneration-time-lapse",
+    "kind": "youtube",
+    "videoId": "hTC1eNTBXvE",
+    "title": "Planaria Regeneration Time-lapse",
+    "channel": "Sci- Inspi",
+    "nature": "real",
+    "shows": "Two cut pieces of a planarian flatworm regrowing a head and a tail, photographed once a day.",
+    "timescale": "7 days compressed into about 4.5 minutes, one image per day (description)",
+    "topics": [
+      "l6-bioelectric",
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "frog-electric-face-tufts",
+    "kind": "youtube",
+    "videoId": "ndFe5CaDTlI",
+    "title": "The Face of a Frog",
+    "channel": "Tufts University",
+    "nature": "real",
+    "shows": "Voltage-sensitive dye reveals a pattern of membrane voltage on a frog embryo that prefigures where the face will form (Tufts University, Levin lab).",
+    "timescale": "not stated (time-lapse)",
+    "topics": [
+      "l6-bioelectric"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "hydra-neural-activity-yuste",
+    "kind": "youtube",
+    "videoId": "5dCu7volKLk",
+    "title": "Tracking neural activity in behaving hydra - C. Dupre and R. Yuste",
+    "channel": "Marine Biological Laboratory",
+    "nature": "real",
+    "shows": "Calcium imaging of a behaving Hydra with its 620 neurons marked by circles as they fire (Dupre and Yuste).",
+    "timescale": "not stated; the description says neurons were tracked over 20 s and the clip lasts 5 s",
+    "topics": [
+      "l7-nerve-nets"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "chlamydomonas-cryo-et-foerster",
+    "kind": "youtube",
+    "videoId": "1LfoDApbEgY",
+    "title": "Inside a cell",
+    "channel": "Friedrich Foerster",
+    "nature": "real",
+    "shows": "Cryo-electron tomogram of a Chlamydomonas reinhardtii cell, with ribosomes visible on the endoplasmic reticulum and nuclear envelope.",
+    "timescale": "no time axis (3D reconstruction of a frozen sample)",
+    "topics": [
+      "l2-cryo-et"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-atp-synthesis",
+    "kind": "youtube",
+    "videoId": "OT5AXGS1aL8",
+    "title": "Synthesis of ATP (2018) Drew Berry and Franc Tétaz",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "Drew Berry's animation of ATP synthase turning as protons flow through it and releasing ATP.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-atp-synthase",
+      "l3-electron-transport"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-electron-transport-chain",
+    "kind": "youtube",
+    "videoId": "nmoLoiFakxY",
+    "title": "Electron Transport Chain (2019) Drew Berry wehi.tv",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "The respiratory complexes passing electrons along and pumping protons across the inner mitochondrial membrane.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-electron-transport"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-mitochondria-cristae",
+    "kind": "youtube",
+    "videoId": "zlkF2vxzUsw",
+    "title": "Mitochondria interior – Transection through cristae tubule (2020) Drew Berry wehi.tv",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "A cut through a mitochondrial crista showing respiratory complexes I to V in the membrane and protons moving.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-electron-transport",
+      "l3-atp-synthase"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-dna-replication-2010",
+    "kind": "youtube",
+    "videoId": "6j8CV3droDw",
+    "title": "DNA Replication 2010",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "The replisome copying DNA at the replication fork.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l1-dna-replication"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-ribosome",
+    "kind": "youtube",
+    "videoId": "morl5e-jBNk",
+    "title": "Ribosome",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "A ribosome reading messenger RNA and building a protein chain (by Charles Reilly, WEHI).",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l1-translation"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-gene-translation-2003",
+    "kind": "youtube",
+    "videoId": "WkI_Vbwn14g",
+    "title": "Gene Translation - Central Dogma Part 2 (2003) by Drew Berry wehi.tv",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "Drew Berry's 2003 animation of messenger RNA being translated into protein at the ribosome.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l1-translation"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-glycolysis",
+    "kind": "youtube",
+    "videoId": "1VrRl0UTlA8",
+    "title": "\"Glycolysis\" by wehi.tv (2021)",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "The enzyme reactions of glycolysis breaking glucose down into pyruvate, shown molecule by molecule.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-glycolysis"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "wehi-citric-acid-cycle",
+    "kind": "youtube",
+    "videoId": "aV-kI_ep1Rk",
+    "title": "Citric Acid Cycle (2020) by Drew Berry wehi.tv – #TCA #Krebs",
+    "channel": "WEHImovies",
+    "nature": "animation",
+    "shows": "The enzyme reactions of the citric acid (Krebs) cycle, following carbon atoms from glycolysis.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-krebs"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "kinesin-walking-graham-johnson",
+    "kind": "youtube",
+    "videoId": "YAva4g3Pk6k",
+    "title": "Kinesin Walking Narrated Version for Garland",
+    "channel": "Graham Johnson",
+    "nature": "animation",
+    "shows": "Narrated animation of kinesin walking along a microtubule protofilament, made in 1999 for the Vale lab.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l5-kinesin"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "flagellar-motor-stewart-lab",
+    "kind": "youtube",
+    "videoId": "cwDRZGj2nnY",
+    "title": "The Bacterial Flagellar Motor",
+    "channel": "Stewart Lab",
+    "nature": "animation",
+    "shows": "Short visualisation of the bacterial flagellar motor's parts and how it turns (rendered by Callum Smits).",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l5-flagellar-motor"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "inner-life-of-the-cell",
+    "kind": "youtube",
+    "videoId": "wJyUtbn0O5Y",
+    "title": "The Inner Life of the Cell Animation",
+    "channel": "XVIVO Scientific Animation",
+    "nature": "animation",
+    "shows": "XVIVO's animation for Harvard of a white blood cell's interior: microtubules, kinesin carrying a vesicle, membranes and signalling, drawn with far fewer molecules than a real cell holds.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l1-cell-crowding"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "inner-life-protein-packing-xvivo",
+    "kind": "youtube",
+    "videoId": "uHeTQLNFTgU",
+    "title": "Inner Life of a Cell | Protein Packing Animation",
+    "channel": "XVIVO Scientific Animation",
+    "nature": "animation",
+    "shows": "The 'protein packing' version of the Inner Life of the Cell, which fills the cytoplasm with molecules to show how crowded it really is.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l1-cell-crowding"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "protein-packing-biovisions",
+    "kind": "youtube",
+    "videoId": "Jr5KEpBj_KQ",
+    "title": "Protein Packing Inside the Cell (BioVisions) (Official Version)",
+    "channel": "LabXchange",
+    "nature": "animation",
+    "shows": "Harvard BioVisions' official version of the protein packing animation, showing the high concentration of proteins in the cytoplasm.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l1-cell-crowding"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "hhmi-electron-transport-chain",
+    "kind": "youtube",
+    "videoId": "zNpeuA4gtq0",
+    "title": "Electron Transport Chain | HHMI BioInteractive Video",
+    "channel": "biointeractive",
+    "nature": "animation",
+    "shows": "How the enzyme complexes of the electron transport chain harvest energy from cofactor molecules (NADH and FADH2) to pump protons.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-electron-transport"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "hhmi-atp-synthesis",
+    "kind": "youtube",
+    "videoId": "CSrtewCJbpg",
+    "title": "ATP Synthesis | HHMI BioInteractive Video",
+    "channel": "biointeractive",
+    "nature": "animation",
+    "shows": "The proton gradient across the mitochondrial membrane driving ATP synthase to make ATP.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-atp-synthase",
+      "l3-electron-transport"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "hhmi-glycolysis",
+    "kind": "youtube",
+    "videoId": "BO0zL03CtDs",
+    "title": "Glycolysis | HHMI BioInteractive Video",
+    "channel": "biointeractive",
+    "nature": "animation",
+    "shows": "Glycolysis converting glucose into pyruvate through its series of enzyme reactions.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-glycolysis"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "hhmi-citric-acid-cycle",
+    "kind": "youtube",
+    "videoId": "IlSFn0gRyC4",
+    "title": "Citric Acid Cycle | HHMI BioInteractive Video",
+    "channel": "biointeractive",
+    "nature": "animation",
+    "shows": "The reactions of the citric acid cycle splitting off carbon atoms and producing NADH and FADH2.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l3-krebs"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "protein-folding-funnel-stony-brook",
+    "kind": "youtube",
+    "videoId": "YANAso8Jxrk",
+    "title": "Protein Folding",
+    "channel": "Stony Brook University",
+    "nature": "animation",
+    "shows": "A schematic protein folding next to its funnel-shaped energy landscape.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l1-protein-folding"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "protein-folding-md-six-microseconds",
+    "kind": "youtube",
+    "videoId": "sD6vyfTtE4U",
+    "title": "Six Microseconds of Protein Folding",
+    "channel": "TCBG UIUC",
+    "nature": "animation",
+    "shows": "Molecular dynamics simulation of a protein folding (Theoretical and Computational Biophysics Group, UIUC).",
+    "timescale": "slowed down: about 6 microseconds of simulated time shown in 45 s",
+    "topics": [
+      "l1-protein-folding"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "lac-operon-ndsu",
+    "kind": "youtube",
+    "videoId": "oBwtxdI1zvk",
+    "title": "Lac Operon",
+    "channel": "ndsuvirtualcell",
+    "nature": "animation",
+    "shows": "How the lac repressor and lactose switch the lac operon genes of E. coli off and on.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l4-gene-regulation"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "action-potential-harvard",
+    "kind": "youtube",
+    "videoId": "oa6rvUJlg7o",
+    "title": "Action Potential in the Neuron",
+    "channel": "Harvard Extension School",
+    "nature": "animation",
+    "shows": "A typical neuron at its resting membrane potential and then firing an action potential, with the ion movements shown.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l7-action-potential"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "crispr-cas9-mcgovern",
+    "kind": "youtube",
+    "videoId": "2pp17E4E-O8",
+    "title": "Genome Editing with CRISPR-Cas9",
+    "channel": "McGovern Institute",
+    "nature": "animation",
+    "shows": "Cas9 guided by an RNA finds its matching DNA sequence, cuts it, and the cell repairs the break.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l8-crispr"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "crispr-immunity-igi",
+    "kind": "youtube",
+    "videoId": "Aqw4DihmoQY",
+    "title": "CRISPR Immunity Explained: How Cas9 Protects Bacteria from Viruses",
+    "channel": "Innovative Genomics Institute – IGI",
+    "nature": "animation",
+    "shows": "How bacteria use CRISPR-Cas9 to remember and cut the DNA of viruses that infect them.",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l8-crispr"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "cryo-et-explainer-jensen-atlas",
+    "kind": "youtube",
+    "videoId": "c4KV15BxFGE",
+    "title": "1.6 Cryogenic Electron Tomography",
+    "channel": "Jensen Lab",
+    "nature": "animation",
+    "shows": "How cryogenic electron tomography works, from the Atlas of Bacterial and Archaeal Cell Structure (Jensen lab).",
+    "timescale": "not stated (animation)",
+    "topics": [
+      "l2-cryo-et"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "alphafold-making-of-deepmind",
+    "kind": "youtube",
+    "videoId": "gg7WjuFs8F4",
+    "title": "AlphaFold: The making of a scientific breakthrough",
+    "channel": "Google DeepMind",
+    "nature": "lecture",
+    "shows": "Google DeepMind's short documentary on how the AlphaFold team built the system that predicts protein structures.",
+    "timescale": "real time",
+    "topics": [
+      "l8-alphafold"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "protein-folding-explained-deepmind",
+    "kind": "youtube",
+    "videoId": "KpedmJdrTpY",
+    "title": "Protein folding explained",
+    "channel": "Google DeepMind",
+    "nature": "lecture",
+    "shows": "DeepMind's Kathryn Tunyasuvunakool explains what proteins are and why predicting their folded shape matters.",
+    "timescale": "real time",
+    "topics": [
+      "l8-alphafold",
+      "l1-protein-folding"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "ron-vale-molecular-motors-1",
+    "kind": "youtube",
+    "videoId": "9RUHJhskW00",
+    "title": "Ron Vale (UCSF, HHMI) 1: Molecular Motor Proteins",
+    "channel": "Science Communication Lab",
+    "nature": "lecture",
+    "shows": "Ron Vale's iBiology lecture introducing kinesin, dynein and myosin and how they turn ATP into movement.",
+    "timescale": "real time",
+    "topics": [
+      "l5-kinesin"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "nick-lane-why-is-life-ri",
+    "kind": "youtube",
+    "videoId": "gLcWfecmZhE",
+    "title": "Why is Life the Way it Is? with Nick Lane",
+    "channel": "The Royal Institution",
+    "nature": "lecture",
+    "shows": "Nick Lane at the Royal Institution on why energy flow across membranes shaped life from its origin to complex cells.",
+    "timescale": "real time",
+    "topics": [
+      "l3-electron-transport",
+      "l3-atp-synthase"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "nick-lane-electrical-origins",
+    "kind": "youtube",
+    "videoId": "FLaTU-t1CQM",
+    "title": "Nick Lane: The electrical origins of life",
+    "channel": "NCCR Molecular Systems Engineering",
+    "nature": "lecture",
+    "shows": "Nick Lane's talk on the electrical (proton gradient) origins of life.",
+    "timescale": "real time",
+    "topics": [
+      "l3-electron-transport"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "nick-lane-krebs-cycle-ri",
+    "kind": "youtube",
+    "videoId": "vBiIDwBOqQA",
+    "title": "How the Krebs cycle powers life and death – with Nick Lane",
+    "channel": "The Royal Institution",
+    "nature": "lecture",
+    "shows": "Nick Lane at the Royal Institution on how the Krebs cycle powers life and death.",
+    "timescale": "real time",
+    "topics": [
+      "l3-krebs"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "michael-levin-ted",
+    "kind": "youtube",
+    "videoId": "XheAMrS8Q1c",
+    "title": "Michael Levin: The electrical blueprints that orchestrate life | TED",
+    "channel": "TED",
+    "nature": "lecture",
+    "shows": "Michael Levin's TED talk on the bioelectric signals that tell cells what to build.",
+    "timescale": "real time",
+    "topics": [
+      "l6-bioelectric"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "henderson-nobel-lecture",
+    "kind": "youtube",
+    "videoId": "XY4czaK4koA",
+    "title": "Nobel Lecture: Richard Henderson, Nobel Prize in Chemistry 2017",
+    "channel": "Nobel Prize",
+    "nature": "lecture",
+    "shows": "Richard Henderson's 2017 Nobel Lecture, 'From Electron Crystallography to Single Particle cryoEM'.",
+    "timescale": "real time",
+    "topics": [
+      "l2-cryo-em",
+      "l2-cryo-et"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "henderson-cryo-em-serious-science",
+    "kind": "youtube",
+    "videoId": "L6U--sYUF9s",
+    "title": "Electron Cryomicroscopy — Richard Henderson",
+    "channel": "Serious Science",
+    "nature": "lecture",
+    "shows": "Richard Henderson explains electron cryomicroscopy and how its resolution improved.",
+    "timescale": "real time",
+    "topics": [
+      "l2-cryo-em",
+      "l2-cryo-et"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "baumeister-kendrew-lecture-cryo-et",
+    "kind": "youtube",
+    "videoId": "7vrKLnLXebY",
+    "title": "Kendrew Lecture 2023 - Cryo-electron tomography or the power of seeing the whole picture",
+    "channel": "MRC Laboratory of Molecular Biology",
+    "nature": "lecture",
+    "shows": "Wolfgang Baumeister's 2023 Kendrew Lecture on cryo-electron tomography and seeing molecules inside intact cells.",
+    "timescale": "real time",
+    "topics": [
+      "l2-cryo-et"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "life-at-low-re-mit-gore",
+    "kind": "youtube",
+    "videoId": "TuXFwKrWQg8",
+    "title": "Life at Low Reynolds Number",
+    "channel": "MIT OpenCourseWare",
+    "nature": "lecture",
+    "shows": "Jeff Gore's MIT Systems Biology lecture on life at low Reynolds number.",
+    "timescale": "real time",
+    "topics": [
+      "l0-low-reynolds"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "lindquist-protein-folding-disease",
+    "kind": "youtube",
+    "videoId": "foJqK357PZE",
+    "title": "Susan Lindquist (Whitehead Institute, MIT, HHMI): Protein Folding and Disease",
+    "channel": "Science Communication Lab",
+    "nature": "lecture",
+    "shows": "Susan Lindquist's iBiology talk on how proteins fold and what happens in disease when they misfold.",
+    "timescale": "real time",
+    "topics": [
+      "l1-protein-folding"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "planarian-regeneration-hhmi",
+    "kind": "youtube",
+    "videoId": "roZeOBZAa2Q",
+    "title": "Planarian Regeneration and Stem Cells | HHMI BioInteractive Video",
+    "channel": "biointeractive",
+    "nature": "lecture",
+    "shows": "HHMI BioInteractive mini-documentary on planarian regeneration and the stem cells behind it, with Alejandro Sánchez Alvarado.",
+    "timescale": "real time",
+    "topics": [
+      "l6-bioelectric",
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "hydra-regenerating-nervous-system-cell-press",
+    "kind": "youtube",
+    "videoId": "YLssTiSmB28",
+    "title": "Synchronization of a regenerating nervous system / Curr. Biol., July 22, 2021 (Vol. 31, Issue 17)",
+    "channel": "Cell Press",
+    "nature": "lecture",
+    "shows": "Video summary by Lovas and Yuste of their Current Biology paper on how the nerve net of a regenerating Hydra becomes synchronised.",
+    "timescale": "real time",
+    "topics": [
+      "l7-nerve-nets"
+    ],
+    "verified": "2026-12-11 oEmbed OK"
+  },
+  {
+    "id": "goodsell-ecoli-2021",
+    "kind": "image",
+    "url": "https://cdn.rcsb.org/pdb101/goodsell/png-800/escherichia-coli-bacterium.png",
+    "page": "https://pdb101.rcsb.org/sci-art/goodsell-gallery/escherichia-coli-bacterium",
+    "title": "Escherichia coli Bacterium, 2021 (David S. Goodsell)",
+    "nature": "illustration",
+    "shows": "A painted cross-section through an E. coli cell: the two membranes and cell wall, the DNA nucleoid, and the crowded cytoplasm full of ribosomes and proteins.",
+    "license": "CC-BY-4.0 (gallery page: \"These illustrations are free for use under CC-BY-4.0 license. Acknowledgement should be given as shown for each illustration.\")",
+    "credit": "Illustration by David S. Goodsell, RCSB Protein Data Bank. doi: 10.2210/rcsb_pdb/goodsell-gallery-028",
+    "topics": [
+      "l1-cell-crowding"
+    ],
+    "verified": "2026-12-11 page opened"
+  },
+  {
+    "id": "goodsell-biosites-cytoplasm",
+    "kind": "image",
+    "url": "https://cdn.rcsb.org/pdb101/goodsell/png-800/biosites-cytoplasm.png",
+    "page": "https://pdb101.rcsb.org/sci-art/goodsell-gallery/biosites-cytoplasm",
+    "title": "Biosites: Cytoplasm, 2005 (David S. Goodsell)",
+    "nature": "illustration",
+    "shows": "A crowded patch of eukaryotic cytoplasm with a microtubule, an intermediate filament, actin filaments, ribosomes and a proteasome.",
+    "license": "CC-BY-4.0 (gallery page: \"These illustrations are free for use under CC-BY-4.0 license. Acknowledgement should be given as shown for each illustration.\")",
+    "credit": "Illustration by David S. Goodsell. doi: 10.2210/rcsb_pdb/goodsell-gallery-006",
+    "topics": [
+      "l1-cell-crowding"
+    ],
+    "verified": "2026-12-11 page opened"
+  },
+  {
+    "id": "goodsell-mycoplasma-mycoides",
+    "kind": "image",
+    "url": "https://cdn.rcsb.org/pdb101/goodsell/png-800/mycoplasma-mycoides.png",
+    "page": "https://pdb101.rcsb.org/sci-art/goodsell-gallery/mycoplasma-mycoides",
+    "title": "Mycoplasma mycoides, 2011 (David S. Goodsell)",
+    "nature": "illustration",
+    "shows": "An entire Mycoplasma mycoides cell about 300 nanometres across, with all its major molecules drawn.",
+    "license": "CC-BY-4.0 (gallery page: \"These illustrations are free for use under CC-BY-4.0 license. Acknowledgement should be given as shown for each illustration.\")",
+    "credit": "Illustration by David S. Goodsell, The Scripps Research Institute. doi: 10.2210/rcsb_pdb/goodsell-gallery-011",
+    "topics": [
+      "l1-cell-crowding"
+    ],
+    "verified": "2026-12-11 page opened"
+  },
+  {
+    "id": "goodsell-jcvi-syn3a",
+    "kind": "image",
+    "url": "https://cdn.rcsb.org/pdb101/goodsell/png-800/jcvi-syn3a-minimal-cell.png",
+    "page": "https://pdb101.rcsb.org/sci-art/goodsell-gallery/jcvi-syn3a-minimal-cell",
+    "title": "JCVI-syn3A Minimal Cell, 2022 (David S. Goodsell)",
+    "nature": "illustration",
+    "shows": "The synthetic minimal cell JCVI-syn3A (493 genes), painted from its genome, proteome counts and cryo-EM images.",
+    "license": "CC-BY-4.0 (gallery page: \"These illustrations are free for use under CC-BY-4.0 license. Acknowledgement should be given as shown for each illustration.\")",
+    "credit": "Illustration by David S. Goodsell, RCSB Protein Data Bank. doi: 10.2210/rcsb_pdb/goodsell-gallery-042",
+    "topics": [
+      "l1-cell-crowding"
+    ],
+    "verified": "2026-12-11 page opened"
+  },
+  {
+    "id": "pdb101-motm-atp-synthase-dimer",
+    "kind": "image",
+    "url": "https://cdn.rcsb.org/pdb101/motm/72/72-ATP_Synthase-6b8h.jpg",
+    "page": "https://pdb101.rcsb.org/motm/72",
+    "title": "Dimeric complex of ATP synthase (Molecule of the Month: ATP Synthase)",
+    "nature": "illustration",
+    "shows": "A dimer of ATP synthase (PDB 6b8h) as it sits in the mitochondrial membrane.",
+    "license": "CC-BY-4.0 (RCSB policies page https://www.rcsb.org/pages/policies: \"Molecule of the Month illustrations are available under a CC-BY-4.0 license.\")",
+    "credit": "Image from the RCSB PDB (RCSB.org) December 2005 Molecule of the Month feature ATP Synthase by David S. Goodsell (doi: 10.2210/rcsb_pdb/mom_2005_12)",
+    "topics": [
+      "l3-atp-synthase"
+    ],
+    "verified": "2026-12-11 page opened"
+  },
+  {
+    "id": "atp-synthase-structure-commons",
+    "kind": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Atp_synthase.PNG",
+    "page": "https://commons.wikimedia.org/wiki/File:Atp_synthase.PNG",
+    "title": "Atp synthase.PNG",
+    "nature": "illustration",
+    "shows": "A PyMOL rendering of the whole ATP synthase, assembled from PDB structures 1C17 (Fo) and 1E79 (F1) on the 1QO1 framework.",
+    "license": "GNU Free Documentation License, Version 1.2 or any later version (no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts); and Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0)",
+    "credit": "Alex.X, via Wikimedia Commons, CC BY-SA 3.0",
+    "topics": [
+      "l3-atp-synthase"
+    ],
+    "verified": "2026-12-11 page opened"
+  },
+  {
+    "id": "mitochondria-tem-howard",
+    "kind": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mitochondria%2C_mammalian_lung_-_TEM.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mitochondria,_mammalian_lung_-_TEM.jpg",
+    "title": "Mitochondria, mammalian lung - TEM.jpg",
+    "nature": "real",
+    "shows": "Transmission electron micrograph of a thin section of mammalian lung tissue showing two mitochondria with their cristae.",
+    "license": "Public domain (released into the public domain by its author, Louisa Howard; applies worldwide)",
+    "credit": "Louisa Howard (Dartmouth Electron Microscope Facility), public domain",
+    "topics": [
+      "l3-electron-transport",
+      "l3-atp-synthase"
+    ],
+    "verified": "2026-12-11 page opened"
+  },
+  {
+    "id": "ecoli-sem-niaid",
+    "kind": "image",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/E._coli_Bacteria_%287316101966%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg",
+    "title": "E. coli Bacteria (7316101966).jpg",
+    "nature": "real",
+    "shows": "Scanning electron micrograph of Escherichia coli cells grown in culture and stuck to a cover slip.",
+    "license": "Public domain (in the United States, as material from NIAID, part of the NIH, a US Government agency); the Flickr original was confirmed as cc-by-2.0",
+    "credit": "NIAID",
+    "topics": [
+      "l5-chemotaxis"
+    ],
+    "verified": "2026-12-11 page opened"
+  }
+]

@@ -1,0 +1,60 @@
+.md {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  line-height: 1.65;
+}
+
+.md ul,
+.md ol {
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.md code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--surface-raised);
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+}
+
+.md a {
+  color: var(--accent);
+}
+
+.md__display-math {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
+.md__table {
+  overflow-x: auto;
+}
+
+.md table {
+  border-collapse: collapse;
+  min-width: 60%;
+  font-size: 0.94em;
+}
+
+.md th,
+.md td {
+  text-align: left;
+  padding: 0.4em 0.8em 0.4em 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.md th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.katex {
+  font-size: 1.05em;
+}
