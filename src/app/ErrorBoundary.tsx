@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { isStaleChunkError } from '@/shared/lazy'
 import { Button, Notice, Stack } from '@/shared/ui'
 
 /** Shows a readable message instead of a blank screen when a section throws. */
@@ -12,6 +13,17 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: E
   render() {
     const { error } = this.state
     if (!error) return this.props.children
+    if (isStaleChunkError(error))
+      return (
+        <Stack>
+          <Notice>A new version of the app is available. Reload to finish updating.</Notice>
+          <div>
+            <Button variant="primary" onClick={() => window.location.reload()}>
+              Reload
+            </Button>
+          </div>
+        </Stack>
+      )
     return (
       <Stack>
         <Notice tone="bad">Something went wrong in this section: {error.message}</Notice>

@@ -1,56 +1,57 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import type { ComponentType, LazyExoticComponent } from 'react'
+import { lazyWithReload } from '@/shared/lazy'
 
 /** Every simulation, by the id topics use in a `sim` block. Add one: a component file and a line here. */
 export const sims: Record<string, { title: string; summary: string; Component: LazyExoticComponent<ComponentType<{ caption?: string }>> }> = {
   'random-walk': {
     title: 'Random walk and diffusion',
     summary: 'Release walkers and watch the mean-square distance grow as a straight line in time.',
-    Component: lazy(() => import('./RandomWalkSim')),
+    Component: lazyWithReload(() => import('./RandomWalkSim')),
   },
   'membrane-voltage': {
     title: 'Membrane voltage',
     summary: 'Set ion gradients and permeabilities; read the Nernst and resting potentials.',
-    Component: lazy(() => import('./MembraneSim')),
+    Component: lazyWithReload(() => import('./MembraneSim')),
   },
   boltzmann: {
     title: 'The Boltzmann factor',
     summary: 'Molecules hopping between two energy levels; change the gap and the temperature.',
-    Component: lazy(() => import('./BoltzmannSim')),
+    Component: lazyWithReload(() => import('./BoltzmannSim')),
   },
   'binding-curve': {
     title: 'Binding curves and cooperativity',
     summary: 'Occupancy against ligand concentration; move Kd and the Hill coefficient.',
-    Component: lazy(() => import('./BindingSim')),
+    Component: lazyWithReload(() => import('./BindingSim')),
   },
   'michaelis-menten': {
     title: 'Enzyme kinetics',
     summary: 'Rate against substrate, with competitive or noncompetitive inhibitors.',
-    Component: lazy(() => import('./MichaelisSim')),
+    Component: lazyWithReload(() => import('./MichaelisSim')),
   },
   'gene-circuit': {
     title: 'Gene circuits',
     summary: 'Simple regulation, negative autoregulation, a toggle switch and the repressilator, running live.',
-    Component: lazy(() => import('./GeneCircuitSim')),
+    Component: lazyWithReload(() => import('./GeneCircuitSim')),
   },
   'action-potential': {
     title: 'The action potential',
     summary: 'The Hodgkin–Huxley neuron: threshold, spike and refractory period.',
-    Component: lazy(() => import('./ActionPotentialSim')),
+    Component: lazyWithReload(() => import('./ActionPotentialSim')),
   },
   turing: {
     title: 'Turing patterns',
     summary: 'Reaction and diffusion making spots, stripes and waves from nothing.',
-    Component: lazy(() => import('./TuringSim')),
+    Component: lazyWithReload(() => import('./TuringSim')),
   },
   diffraction: {
     title: 'The diffraction limit',
     summary: 'Two points of light through a lens: when do they blur into one?',
-    Component: lazy(() => import('./DiffractionSim')),
+    Component: lazyWithReload(() => import('./DiffractionSim')),
   },
   chemotaxis: {
     title: 'Chemotaxis',
     summary: 'Run-and-tumble swimmers finding food by comparing now with a second ago.',
-    Component: lazy(() => import('./ChemotaxisSim')),
+    Component: lazyWithReload(() => import('./ChemotaxisSim')),
   },
 }
 
