@@ -66,11 +66,36 @@ Each generator's `make(rng)` returns one problem. The `rng` (`src/course/rng.ts`
 
 ## Simulations
 
-Available `sim` ids: `random-walk` (walkers spreading, mean-square displacement vs time), `membrane-voltage`
-(ion concentrations, permeabilities and temperature → Nernst and resting potentials), `boltzmann` (two energy
-levels, temperature → populations). Use one only where it genuinely helps.
+Embed with `{ kind: 'sim', sim: '<id>', caption: '...' }`, only where one genuinely helps. Available ids:
 
-## Checking
+| id | What it shows |
+|---|---|
+| `random-walk` | Walkers spreading; mean-square displacement vs time |
+| `membrane-voltage` | Ion concentrations, permeabilities, temperature → Nernst and Goldman resting potentials |
+| `boltzmann` | Two energy levels; gap and temperature → populations |
+| `binding-curve` | Occupancy vs ligand concentration (log axis); Kd and Hill coefficient sliders; marks the 10–90% span |
+| `michaelis-menten` | Reaction rate vs substrate; Vmax, Km, and a competitive or noncompetitive inhibitor |
+| `gene-circuit` | Protein level over time: simple regulation, negative autoregulation, toggle switch (bistable), repressilator |
+| `action-potential` | Hodgkin–Huxley neuron: stimulus pulse → voltage and gating variables; threshold and refractory period |
+| `turing` | Reaction–diffusion (Gray–Scott) patterns; feed and kill rates give spots, stripes, mazes |
+| `diffraction` | Two point sources imaged through a lens; wavelength, numerical aperture and separation → resolved or not |
+| `chemotaxis` | Run-and-tumble bacteria in an attractant gradient; tumbling bias on/off |
+
+## Writing a planned topic (Levels 1-9)
+
+`src/course/plan.ts` is the course map. For each topic you write:
+
+- File: `src/course/level<N>/<slug>.ts` where the id is `l<N>-<slug>`; export one `const` (camelCase of the slug)
+  typed `Topic`. Files are picked up automatically; there is no index to edit.
+- `id`, `level`, `unit` and `prereqs` exactly as in the plan (the course test checks). Prerequisites that are not
+  written yet are fine.
+- Cover the plan's `scope`; it lists what must be in the topic, not a script. Set `confidence` if the plan does.
+- Clips: `src/media/catalog.json` holds verified videos and images. List relevant ids in the topic's `media` field
+  (shown at the end of the page) or embed one in the body with a `media` block. Do not edit the catalog.
+- Facts that change (approvals, prices, model releases, records) must be checked against a current source and
+  dated in the prose ("as of 2026").
+
+
 
 ```bash
 npx vitest run src/course   # graph + every generator for 200 seeds

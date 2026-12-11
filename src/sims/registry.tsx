@@ -17,6 +17,41 @@ export const sims: Record<string, { title: string; summary: string; Component: L
     summary: 'Molecules hopping between two energy levels; change the gap and the temperature.',
     Component: lazy(() => import('./BoltzmannSim')),
   },
+  'binding-curve': {
+    title: 'Binding curves and cooperativity',
+    summary: 'Occupancy against ligand concentration; move Kd and the Hill coefficient.',
+    Component: lazy(() => import('./BindingSim')),
+  },
+  'michaelis-menten': {
+    title: 'Enzyme kinetics',
+    summary: 'Rate against substrate, with competitive or noncompetitive inhibitors.',
+    Component: lazy(() => import('./MichaelisSim')),
+  },
+  'gene-circuit': {
+    title: 'Gene circuits',
+    summary: 'Simple regulation, negative autoregulation, a toggle switch and the repressilator, running live.',
+    Component: lazy(() => import('./GeneCircuitSim')),
+  },
+  'action-potential': {
+    title: 'The action potential',
+    summary: 'The Hodgkin–Huxley neuron: threshold, spike and refractory period.',
+    Component: lazy(() => import('./ActionPotentialSim')),
+  },
+  turing: {
+    title: 'Turing patterns',
+    summary: 'Reaction and diffusion making spots, stripes and waves from nothing.',
+    Component: lazy(() => import('./TuringSim')),
+  },
+  diffraction: {
+    title: 'The diffraction limit',
+    summary: 'Two points of light through a lens: when do they blur into one?',
+    Component: lazy(() => import('./DiffractionSim')),
+  },
+  chemotaxis: {
+    title: 'Chemotaxis',
+    summary: 'Run-and-tumble swimmers finding food by comparing now with a second ago.',
+    Component: lazy(() => import('./ChemotaxisSim')),
+  },
 }
 
 export function SimById(props: { id: string; caption?: string }) {

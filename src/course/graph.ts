@@ -2,10 +2,10 @@ import type { Level, Topic } from './types'
 
 /**
  * Checks that the course is a valid knowledge graph: unique ids, every
- * prerequisite exists, every unit exists, no cycles. Returns a list of problems
- * (empty when valid); the course test fails on any.
+ * prerequisite exists (written, or planned and still to be written), every unit exists, no cycles. Returns a list
+ * of problems (empty when valid); the course test fails on any.
  */
-export function validateCourse(topics: readonly Topic[], levels: readonly Level[]): string[] {
+export function validateCourse(topics: readonly Topic[], levels: readonly Level[], planned: ReadonlySet<string> = new Set()): string[] {
   const errors: string[] = []
   const ids = new Set<string>()
   for (const topic of topics) {
@@ -14,7 +14,7 @@ export function validateCourse(topics: readonly Topic[], levels: readonly Level[
   }
   for (const topic of topics) {
     for (const prereq of topic.prereqs) {
-      if (!ids.has(prereq)) errors.push(`${topic.id} needs unknown topic ${prereq}`)
+      if (!ids.has(prereq) && !planned.has(prereq)) errors.push(`${topic.id} needs unknown topic ${prereq}`)
     }
     const level = levels.find((candidate) => candidate.number === topic.level)
     if (!level) errors.push(`${topic.id} is in unknown level ${topic.level}`)

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { levels } from '@/course/levels'
+import { plannedTopics } from '@/course/plan'
 import { topicById, topics } from '@/course/registry'
 import { learner, today } from '@/learning/store'
 import { displayStatus, STATUS_LABEL, type DisplayStatus } from '@/learning/status'
@@ -44,6 +45,7 @@ function CourseMap() {
       ) : (
         levels.map((level) => {
           const levelTopics = topics.filter((topic) => topic.level === level.number)
+          const comingTopics = plannedTopics.filter((planned) => planned.level === level.number && !topicById(planned.id))
           const mastered = levelTopics.filter((topic) => state.topics[topic.id]?.status === 'mastered').length
           return (
             <section key={level.number} className={levelTopics.length ? 'course-level' : 'course-level course-level--coming'}>
@@ -68,13 +70,14 @@ function CourseMap() {
               </div>
               {level.units.map((unit) => {
                 const unitTopics = levelTopics.filter((topic) => topic.unit === unit.id)
-                if (unitTopics.length === 0) return null
+                const unitComing = comingTopics.filter((planned) => planned.unit === unit.id)
+                if (unitTopics.length + unitComing.length === 0) return null
                 const unknown = unitTopics.filter((topic) => state.topics[topic.id]?.status !== 'mastered')
                 return (
                   <div key={unit.id}>
                     <div className="course-unit">
                       <h3>{unit.title}</h3>
-                      {unknown.length > 0 && (
+                      {unknown.length > 0 && unitTopics.length > 0 && (
                         <Button size="small" variant="ghost" onClick={() => navigate(`study/testout/${unit.id}`)}>
                           Test out
                         </Button>
@@ -99,6 +102,15 @@ function CourseMap() {
                         </button>
                       )
                     })}
+                    {unitComing.map((planned) => (
+                      <div key={planned.id} className="topic-row topic-row--coming">
+                        <span className="status-dot status-dot--coming" />
+                        <span className="topic-row__text">
+                          <span className="topic-row__title">{planned.title}</span>
+                        </span>
+                        <span className="topic-row__meta">coming</span>
+                      </div>
+                    ))}
                   </div>
                 )
               })}

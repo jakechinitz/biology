@@ -1,5 +1,6 @@
 import { levels } from '@/course/levels'
 import { dependents } from '@/course/graph'
+import { plannedTopics } from '@/course/plan'
 import { topicById, topics } from '@/course/registry'
 import type { Topic } from '@/course/types'
 import { learner, today } from '@/learning/store'
@@ -99,7 +100,14 @@ function TopicLinks(props: { ids: string[] }) {
     <div className="topic-links">
       {props.ids.map((id) => {
         const topic = topicById(id)
-        if (!topic) return <span key={id} className="topic-link">{id} (coming)</span>
+        if (!topic) {
+          const planned = plannedTopics.find((candidate) => candidate.id === id)
+          return (
+            <span key={id} className="topic-link topic-link--coming">
+              {planned?.title ?? id} (coming)
+            </span>
+          )
+        }
         return (
           <button key={id} type="button" className="topic-link" onClick={() => navigate(`course/${id}`)}>
             <StatusDot status={displayStatus(topic, state.topics, today())} />

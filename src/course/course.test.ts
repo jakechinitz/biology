@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { validateCourse } from './graph'
 import { levels } from './levels'
-import { topics } from './registry'
+import { plannedTopics } from './plan'
+import { topics, unplanned } from './registry'
 import { createRng } from './rng'
 import type { Problem } from './types'
+import { sims } from '@/sims/registry'
+import { mediaById } from '@/media/catalog'
 
 /**
  * Checks the whole course: a valid graph, and every problem generator producing a
@@ -13,7 +16,21 @@ describe('course', () => {
   it('is a valid knowledge graph', () => {
     // Prerequisites may point at topics not written yet while a level is in progress;
     // those are reported here so they are never forgotten.
-    expect(validateCourse(topics, levels)).toEqual([])
+    expect(validateCourse(topics, levels, new Set(plannedTopics.map((topic) => topic.id)))).toEqual([])
+  })
+
+  it('matches the plan: every written topic is planned, with the planned level, unit and prerequisites', () => {
+    expect(unplanned).toEqual([])
+    const mismatches = topics.flatMap((topic) => {
+      const planned = plannedTopics.find((candidate) => candidate.id === topic.id)
+      if (!planned) return []
+      const same =
+        planned.level === topic.level &&
+        planned.unit === topic.unit &&
+        [...planned.prereqs].sort().join() === [...topic.prereqs].sort().join()
+      return same ? [] : [topic.id]
+    })
+    expect(mismatches).toEqual([])
   })
 
   for (const topic of topics) {
@@ -28,6 +45,13 @@ describe('course', () => {
         expect(topic.sources.length).toBeGreaterThan(0)
         expect(new Set(topic.problems.map((p) => p.id)).size).toBe(topic.problems.length)
         expect(topic.minutes).toBeGreaterThan(0)
+      })
+
+      it('uses only simulations and clips that exist', () => {
+        const simIds = topic.body.flatMap((block) => (block.kind === 'sim' ? [block.sim] : []))
+        const mediaIds = [...(topic.media ?? []), ...topic.body.flatMap((block) => (block.kind === 'media' ? [block.id] : []))]
+        expect(simIds.filter((id) => !sims[id])).toEqual([])
+        expect(mediaIds.filter((id) => !mediaById(id))).toEqual([])
       })
 
       for (const generator of topic.problems) {

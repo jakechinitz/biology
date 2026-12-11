@@ -15,7 +15,7 @@
 .course-level__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .course-level__title { font-size: 1.15rem; font-weight: 650; }
 .course-level__num { color: var(--text-muted); font-weight: 500; margin-right: 6px; }
-.course-level--coming { opacity: 0.6; }
+.course-level--coming .course-level__head { opacity: 0.7; }
 
 .course-unit { margin: 14px 0 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .course-unit h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
@@ -64,3 +64,7 @@
 .confidence { font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
 .confidence--mainstream { color: var(--warn); }
 .confidence--contested { color: var(--bad); }
+.topic-row--coming { cursor: default; opacity: 0.55; }
+.topic-row--coming:hover { background: transparent; }
+.status-dot--coming { background: transparent; border: 1px dashed var(--border); }
+.topic-link--coming { opacity: 0.6; }
