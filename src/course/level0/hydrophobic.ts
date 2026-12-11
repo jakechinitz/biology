@@ -54,7 +54,8 @@ $k_B \\ln 2$, and the free energy cost is $T\\Delta S$:
 
 $$\\Delta G \\approx 10 \\times k_BT \\ln 2 \\approx 7\\ k_BT \\text{ per nm}^2$$
 
-The measured value for large nonpolar surfaces is about **4 $k_BT$ per nm²** (about 10 kJ/mol per nm²). A crude
+The measured value for molecule-sized nonpolar surfaces (about 1 nm and up; a flat macroscopic
+oil–water interface costs about three times more) is about **4 $k_BT$ per nm²** (about 10 kJ/mol per nm²). A crude
 count of lost orientations lands within a factor of two.`,
     },
     {
@@ -65,9 +66,9 @@ $e^4 \\approx 50$.`,
     },
     {
       kind: 'text',
-      md: `Measurements confirm the entropy picture at body-like temperatures: transferring a hydrocarbon into water is
-opposed mainly by entropy at 22 °C. The enthalpy part (the heat) is small, and even slightly favourable, because the
-oriented water at the surface makes good hydrogen bonds with itself.
+      md: `Measurements confirm the entropy picture near room temperature: at 22 °C transferring a hydrocarbon into water is
+opposed almost entirely by entropy, with a near-zero enthalpy (the heat), because the oriented water at the surface
+makes good hydrogen bonds with itself. By body temperature an unfavourable enthalpy term has started to contribute.
 
 Because the cost scales with exposed area, nonpolar molecules in water behave as if pushed together: any arrangement
 that hides oily surface from water wins. Some sizes:
@@ -87,7 +88,9 @@ that hides oily surface from water wins. Some sizes:
   grows in step with the number of carbons in its tails, so the tendency to assemble grows exponentially with tail length.
 - **Micelles.** Single-tailed detergents form small spheres above a threshold, the **critical micelle concentration**
   (CMC). For sodium alkyl sulfates it is 0.13 M with 8 carbons, 0.0083 M with 12 (the detergent SDS) and 0.0021 M with
-  14: about 2-fold lower per extra carbon, which is $\\ln 2 \\approx 0.7\\ k_BT$ of extra drive per CH₂ group.
+  14: about 2-fold lower per extra carbon. For these charged detergents part of each CH₂'s drive is offset by the
+  counter-ions the micelle must bind; uncharged detergents show the full effect, about a 3-fold drop per CH₂, which is
+  $\\ln 3 \\approx 1.1\\ k_BT$ per group, close to 4 $k_BT$/nm² times the 0.3 nm² a CH₂ group exposes.
 - **Proteins.** A chain with oily side chains folds so that most of them end up inside, away from water. Hiding
   them is the main driving force of folding.`,
     },
@@ -100,13 +103,15 @@ protein) because disorder increases in the water.`,
     },
     {
       kind: 'text',
-      md: `An entropic force gets stronger as temperature rises, because the free energy cost is $-T\\Delta S$. Over the
+      md: `At a fixed entropy cost, the free energy cost $-T\\Delta S$ would grow in proportion to temperature. Over the
 biological range the hydrophobic effect does strengthen with warming. It does not grow forever: the entropy of
 transferring a hydrocarbon into water shrinks as the water warms and falls to zero near 113 °C, and simulations of small
 nonpolar molecules put the peak of the cost around 400 K (about 130 °C).
 
-Run it the other way and cooling weakens the hydrophobic effect. Some proteins therefore unfold when chilled well
-below their normal temperature, a phenomenon called **cold denaturation**.`,
+Run it the other way and the hydrophobic effect weakens on cooling, faster than the simple $-T\\Delta S$ picture
+suggests, because hydrating nonpolar groups has a large heat capacity: both its enthalpy and its entropy change
+steeply with temperature. A protein's stability therefore peaks at some temperature and falls on either side, so
+some proteins unfold when chilled well below their normal temperature, which is called **cold denaturation**.`,
     },
     {
       kind: 'callout',
@@ -192,12 +197,13 @@ The measured value is about 4.`,
         return {
           kind: 'numeric',
           prompt: `In the ${series}, the critical micelle concentration is ${a.cmc} M with ${a.n} tail carbons and ${b.cmc} M
-with ${b.n}. If the CMC goes as $e^{-n\\varepsilon/k_BT}$, how much extra drive $\\varepsilon$ does each added CH₂ group
-supply, in $k_BT$?`,
+with ${b.n}. If the CMC goes as $e^{-n\\varepsilon/k_BT}$, what *apparent* drive $\\varepsilon$ per added CH₂ group does this
+imply, in $k_BT$?`,
           answer,
           unit: 'kT',
           solution: `$\\varepsilon/k_BT = \\ln(${a.cmc}/${b.cmc}) / ${dn} = \\ln(${(a.cmc / b.cmc).toFixed(1)}) / ${dn} \\approx$ ${num(answer)}:
-each CH₂ halves the CMC.`,
+each CH₂ halves the CMC. (For charged detergents this understates the true hydrophobic drive, about 1.1 $k_BT$,
+because counter-ion binding offsets part of it.)`,
           hint: 'Take the ratio of the two CMCs and divide its logarithm by the number of extra carbons.',
         }
       },
@@ -261,13 +267,13 @@ It is positive (unfavourable) mainly because of the entropy term, which grows wi
           kind: 'choice',
           prompt: 'Some proteins unfold when cooled well below their normal temperature. What explains this?',
           options: [
-            'The hydrophobic effect is mainly entropic, so its strength ($-T\\Delta S$) falls as temperature falls.',
+            'Hydrating nonpolar groups has a large heat capacity, so the hydrophobic effect weakens steeply on cooling and the protein\'s stability curve turns down at low temperature.',
             'Cold water forms ice crystals inside the protein that push it apart.',
             'Hydrogen bonds inside the protein break when it is cooled.',
             'Covalent bonds in the backbone become unstable at low temperature.',
           ],
           correct: 0,
-          solution: 'Cooling weakens the main force holding the protein\'s oily core together, which is cold denaturation. Hydrogen bonds actually become *more* stable as temperature drops.',
+          solution: 'Because exposing nonpolar groups to water has a large heat capacity, the hydrophobic effect weakens steeply on cooling; stability peaks at some temperature and falls on both sides, which is cold denaturation. Hydrogen bonds actually become *more* stable as temperature drops.',
         }
       },
     },
@@ -292,6 +298,16 @@ so the assembled bilayer is overwhelmingly favoured and forms spontaneously.`,
     },
   ],
   sources: [
+    {
+      title: 'Privalov 1990, "Cold denaturation of proteins", Critical Reviews in Biochemistry and Molecular Biology 25:281',
+      url: 'https://doi.org/10.3109/10409239009090612',
+      detail: 'Cold denaturation is general, caused by the strongly temperature-dependent hydration of nonpolar groups (large heat capacity change on unfolding).',
+    },
+    {
+      title: 'Griko, Privalov, Sturtevant & Venyaminov 1988, "Cold denaturation of staphylococcal nuclease", PNAS 85:3343',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC280205/',
+      detail: 'Heat denaturation raises enthalpy and entropy; cold denaturation lowers both.',
+    },
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "What is the energy scale associated with the hydrophobic effect?"',
       url: 'https://book.bionumbers.org/what-is-the-energy-scale-associated-with-the-hydrophobic-effect/',

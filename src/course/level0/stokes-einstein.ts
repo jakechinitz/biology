@@ -78,8 +78,10 @@ Stokes–Einstein predicts $D \\approx 87$ µm²/s, and the measured value in di
 this exact is partly built in, because a Stokes radius is itself often inferred from how fast a molecule moves, but
 the relation holds across a huge range of sizes. At 37 °C the same protein would have $D \\approx 117$ µm²/s.
 
-The memory time is just as revealing. GFP has 238 amino acids, roughly 24 kDa or $4 \\times 10^{-23}$ kg. Its
-friction coefficient in 37 °C water is $3.7 \\times 10^{-11}$ kg/s, so $\\tau = m/\\gamma \\approx 1$ picosecond,
+The memory time is just as revealing. GFP has 238 amino acids, about 27 kDa or $4.5 \\times 10^{-23}$ kg. Its
+friction coefficient in 37 °C water is $3.7 \\times 10^{-11}$ kg/s, so $\\tau = m/\\gamma \\approx 1$ picosecond
+(a heuristic: on such short times the water's own inertia matters too, but the final $D = k_BT/\\gamma$ does not
+depend on it),
 and each straight stretch is about $10\\ \\text{m/s} \\times 1\\ \\text{ps} \\approx 0.01$ nm, a tenth of an ångström.
 The random walk of a protein is made of steps far smaller than an atom.
 
@@ -288,7 +290,7 @@ because the cell is packed with 200-300 g/L of macromolecules. The liquid betwee
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "How big is the \'average\' protein?"',
       url: 'https://book.bionumbers.org/how-big-is-the-average-protein/',
-      detail: 'GFP 238 amino acids; average amino acid ≈ 100 Da; radius scales as sequence length to the 1/3 power.',
+      detail: 'GFP 238 amino acids, about 27 kDa (average residue about 113 Da); radius scales as sequence length to the 1/3 power.',
     },
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "How much energy is released in ATP hydrolysis?"',

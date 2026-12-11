@@ -60,9 +60,14 @@ With it, the energy of charges $z_1 e$ and $z_2 e$ is simply $U / k_BT = z_1 z_2
 | Water | 80 | 0.67 nm |
 
 The value usually quoted for water at room temperature is 0.71 nm; at 37 °C, with the true dielectric constant of
-about 74, it is 0.73 nm. Either way, **about 0.7 nm**: two ions in water closer than that stick together; farther
-apart, thermal motion dominates. In oil the reach is 40 times longer, which is one reason a lone ion essentially
-never enters the inside of a membrane.`,
+about 74, it is 0.73 nm. Either way, **about 0.7 nm**: closer than that, two ions' attraction beats thermal energy, though for single
+charges only modestly (Na⁺ and Cl⁻ at contact are held by a few $k_BT$ and still come apart easily); farther
+apart, thermal motion dominates. The table uses the round value 80 throughout.
+
+In oil the reach is 40 times longer. The same weak screening is why a lone ion essentially never enters the inside
+of a membrane: pulling an ion out of water into a medium with $\\varepsilon_r \\approx 2$ costs it about half of
+$\\ell_B/a$ in that medium, where $a$ is the ion's radius, some 50 $k_BT$ for a small ion. Level 1 calls this the
+Born energy.`,
     },
     {
       kind: 'text',
@@ -187,8 +192,8 @@ $\\ell_B = 2.307 \\times 10^{-28} / (${eps} \\times ${fmt(BOLTZMANN * T)}) \\app
         const answer = debyeNm(I)
         return {
           kind: 'numeric',
-          prompt: `Using $\\lambda_D = \\sqrt{\\varepsilon_0 \\varepsilon_r k_BT / (2 N_A e^2 c)}$ with $\\varepsilon_r = ${WATER_DIELECTRIC}$
-at 37 °C, what is the Debye length in a ${I} mM solution of a 1:1 salt, in nm? (${I} mM $= ${I}$ mol/m³.)`,
+          prompt: `Using $\\lambda_D = \\sqrt{\\varepsilon_0 \\varepsilon_r k_BT / (2 N_A e^2 c)}$ with the round value $\\varepsilon_r = ${WATER_DIELECTRIC}$
+and $T$ = 37 °C, what is the Debye length in a ${I} mM solution of a 1:1 salt, in nm? (${I} mM $= ${I}$ mol/m³.)`,
           answer,
           unit: 'nm',
           solution: `Numerator: $${fmt(VACUUM_PERMITTIVITY, 4)} \\times ${WATER_DIELECTRIC} \\times ${fmt(kT())}$ = ${num(VACUUM_PERMITTIVITY * WATER_DIELECTRIC * kT())}.

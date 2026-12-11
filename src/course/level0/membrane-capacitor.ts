@@ -14,7 +14,7 @@ export const membraneCapacitor: Topic = {
   prereqs: ['l0-charge-voltage', 'l0-counting'],
   minutes: 15,
   why: `A membrane voltage is made of charge, so it is natural to ask how much. The answer is astonishingly little:
-moving a few millionths of a cell's ions across its membrane sets its voltage. That is why a neuron can fire
+moving about one part in 10⁴ to 10⁵ of a cell's ions across its membrane sets its voltage. That is why a neuron can fire
 thousands of times without running down its ion gradients, and why voltage and concentration can be treated as
 separate dials in every later topic.`,
   body: [
@@ -79,7 +79,7 @@ across, and about one part in $10^{4}$ in a bacterium.`,
     {
       kind: 'callout',
       tone: 'key',
-      md: `Changing the membrane voltage by 100 mV moves only a few millionths of the cell's ions. So **voltage changes
+      md: `Changing the membrane voltage by 100 mV moves only about one part in 10⁴ to 10⁵ of the cell's ions. So **voltage changes
 leave concentrations essentially unchanged**, and the two can be treated as independent: the ion gradients set the
 equilibrium voltages (next topic), while a handful of ions crossing sets the actual voltage.`,
     },

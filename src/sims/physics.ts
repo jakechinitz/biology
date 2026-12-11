@@ -7,8 +7,9 @@ export function thermalVoltage(celsius: number, valence = 1): number {
   return ((BOLTZMANN * (celsius + 273.15)) / (valence * ELEMENTARY_CHARGE)) * 1000
 }
 
-/** Nernst potential (inside relative to outside) in mV. */
+/** Nernst potential (inside relative to outside) in mV. `valence` must be non-zero (e.g. +1, −1, +2). */
 export function nernst(outside: number, inside: number, valence: number, celsius: number): number {
+  if (valence === 0) throw new Error('nernst: valence must be non-zero')
   return thermalVoltage(celsius, valence) * Math.log(outside / inside)
 }
 
@@ -20,7 +21,8 @@ export interface IonState {
 
 /**
  * Goldman–Hodgkin–Katz resting potential (inside relative to outside) in mV for K+, Na+ and Cl−.
- * Chloride is negative, so its inside and outside swap places in the formula.
+ * Monovalent ions only (a Ca²⁺ term needs a different form). Chloride is negative, so its inside and outside swap
+ * places in the formula.
  */
 export function goldman(ions: { K: IonState; Na: IonState; Cl: IonState }, celsius: number): number {
   const top = ions.K.permeability * ions.K.outside + ions.Na.permeability * ions.Na.outside + ions.Cl.permeability * ions.Cl.inside

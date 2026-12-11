@@ -69,13 +69,13 @@ Always ask "how long to go how far?"`,
   ],
   worked: {
     problem: `A neurotransmitter is released into a synapse and must cross the 20 nm gap to the receptors on the
-far side. Its diffusion coefficient is about 500 µm²/s. Roughly how long does the crossing take?`,
+far side. Its diffusion coefficient in the cleft is about 330 µm²/s. Roughly how long does the crossing take?`,
     steps: [
       'The gap is crossed in one direction, so use the one-dimensional form: $t \\approx L^2 / 2D$.',
       'Put everything in µm: $L = 20$ nm $= 0.02$ µm, so $L^2 = 4 \\times 10^{-4}$ µm².',
-      '$t \\approx (4 \\times 10^{-4}) / (2 \\times 500) = 4 \\times 10^{-7}$ s.',
+      '$t \\approx (4 \\times 10^{-4}) / (2 \\times 330) \\approx 6 \\times 10^{-7}$ s.',
     ],
-    answer: `About 0.4 microseconds. The delay at a chemical synapse, roughly half a millisecond, comes from the
+    answer: `About 0.6 microseconds. The delay at a chemical synapse, about half a millisecond or more, comes from the
 machinery that releases the transmitter, not from the trip across the gap.`,
   },
   problems: [
@@ -184,6 +184,21 @@ with motor-driven transport, internal compartments, or flattened shapes that kee
     },
   ],
   sources: [
+    {
+      title: 'BioNumbers BNID 100721: typical synaptic cleft distance',
+      url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100721',
+      detail: '20-40 nm; about 20 nm at central synapses.',
+    },
+    {
+      title: '"Modulation of synaptic plasticity by glutamatergic gliotransmission: a modeling study" (arXiv 1608.03655), appendix B.1',
+      url: 'https://arxiv.org/pdf/1608.03655',
+      detail: 'Glutamate diffusion coefficient in the synaptic cleft 0.33 µm²/ms (330 µm²/s), from Nielsen et al.',
+    },
+    {
+      title: 'Britannica, "synaptic delay"',
+      url: 'https://britannica.com/science/synaptic-delay',
+      detail: 'Squid synapse and frog neuromuscular junction: 0.5 to 4.0 ms between presynaptic and postsynaptic action potentials.',
+    },
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "What are the time scales for diffusion in cells?"',
       url: 'https://book.bionumbers.org/what-are-the-time-scales-for-diffusion-in-cells/',

@@ -64,8 +64,8 @@ with volume.`,
     {
       kind: 'callout',
       tone: 'number',
-      md: `In *E. coli* (1 fL): **1 nM ≈ 1 molecule, 1 µM ≈ 600, 1 mM ≈ 600,000.** In a human cell, multiply by the
-volume ratio, roughly a thousand.`,
+      md: `In *E. coli* (1 fL): **1 nM ≈ 1 molecule, 1 µM ≈ 600, 1 mM ≈ 600,000.** In a HeLa cell (about 2000 fL),
+multiply by about 2000: 1 nM is about 1200 molecules.`,
     },
     {
       kind: 'text',
@@ -109,7 +109,7 @@ What would the same 10 copies amount to in a HeLa cell of 2000 µm³?`,
     ],
     answer: `About 17 nM in the bacterium, consistent with the "1 nM per copy" rule. The same ten molecules in a human
 cell are 2000 times more dilute, about 8 pM, far too little to find a binding site quickly. Human transcription factors
-therefore run at thousands to millions of copies.`,
+are in fact present at thousands to millions of copies.`,
   },
   problems: [
     {

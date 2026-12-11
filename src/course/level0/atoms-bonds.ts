@@ -30,8 +30,9 @@ export const atomsBonds: Topic = {
   minutes: 15,
   why: `Every molecule in a cell is a set of atoms held together by covalent bonds. Those bonds are worth more than
 a hundred times the thermal energy, so at body temperature they essentially never break on their own. That single
-fact explains why a cell's molecules keep their identity for years, and why every chemical change in a cell has to
-be made by an enzyme.`,
+fact explains why a cell's molecular skeletons are stable, and why almost every chemical change a cell wants has to
+be made by an enzyme. The uncatalysed reactions that do happen, such as the spontaneous loss of a few thousand DNA bases per human cell per day, are
+mostly damage that the cell must repair.`,
   body: [
     {
       kind: 'text',
@@ -45,8 +46,8 @@ phosphorus for every 60 carbons. P sits in DNA, RNA, ATP and membrane lipids; S 
     },
     {
       kind: 'text',
-      md: `This is not simply what was lying around. The Earth's crust is, by weight, about 60% oxygen, 20% silicon and
-6% aluminium, and carbon ranks only 17th. Life selected elements for what their electrons can do. Each forms a fixed
+      md: `This is not simply what was lying around. Counted by atoms, the Earth's crust is about 60% oxygen, 20%
+silicon and 6% aluminium (by weight 46%, 28% and 8%), and carbon ranks only 17th. Life selected elements for what their electrons can do. Each forms a fixed
 number of bonds: H forms 1, O forms 2, N forms 3, C forms 4. Carbon's four bonds let it build chains, branches and
 rings of almost any shape, which is why biology is carbon chemistry.`,
     },
@@ -84,8 +85,9 @@ Weak interactions (next topic) are **a few $k_BT$**.`,
       kind: 'text',
       md: `How often would heat alone snap a C–C bond? The Boltzmann factor says the chance that a given attempt carries
 enough energy is $e^{-134} \\approx 8 \\times 10^{-59}$. A bond "attempts" to break each time it vibrates, which is
-about $10^{13}$ times a second (molecular vibrations run at $10^{13}$ to $10^{14}$ Hz; the simple estimate $k_BT/h$
-gives $6.5 \\times 10^{12}$ per second). So the rate is about $6.5 \\times 10^{12} \\times 8 \\times 10^{-59} \\approx
+about $10^{13}$ times a second (molecular vibrations run at $10^{13}$ to $10^{14}$ Hz; transition-state theory uses
+$k_BT/h \\approx 6.5 \\times 10^{12}$ per second; measured values for bond breaking are higher still, but no plausible
+prefactor rescues a factor of $10^{-58}$). So the rate is about $6.5 \\times 10^{12} \\times 8 \\times 10^{-59} \\approx
 5 \\times 10^{-46}$ per second.
 
 The average wait is $2 \\times 10^{45}$ seconds, about $10^{38}$ years. The universe is $1.4 \\times 10^{10}$ years
@@ -105,7 +107,7 @@ A real reaction swaps partners: a water molecule attacks as an old bond loosens,
 moment, the **activation barrier**, is much smaller than the bond energy. It is still large.
 
 Breaking a peptide bond (the C–N link that joins amino acids) with water releases energy, 8 to 16 kJ/mol. It is
-downhill. But at 25 °C and neutral pH its half-life is 350 to 600 years, which puts the barrier near 53 $k_BT$.
+downhill. But at 25 °C its half-life is 350 to 600 years, which puts the barrier near 53 $k_BT$ (at 25 °C).
 Downhill and fast are different questions.`,
     },
     {
@@ -281,9 +283,19 @@ Life draws on a handful of elements quite different from the rock around it.`,
   ],
   sources: [
     {
+      title: 'BioNumbers BNID 112975: number of DNA depurinations (Lindahl 1993, Nature 362:709)',
+      url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112975',
+      detail: '2,000-10,000 depurinations per human cell per day; DNA damage that repair systems must fix.',
+    },
+    {
+      title: 'Wikipedia, "Abundance of elements in Earth\'s crust"',
+      url: 'https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust',
+      detail: 'By weight: oxygen 46.1%, silicon 28.2%, aluminium 8.2%.',
+    },
+    {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "What is the elemental composition of a cell?"',
       url: 'https://book.bionumbers.org/what-is-the-elemental-composition-of-a-cell/',
-      detail: 'E. coli dry weight C4:H7:O2:N1 (BNID 101800); C:N:P ≈ 60:15:1 from composition estimate; Earth\'s crust O 60.5%, Si 20.5%, Al 6.2%, carbon 17th.',
+      detail: 'E. coli dry weight C4:H7:O2:N1 (BNID 101800); C:N:P ≈ 60:15:1 from composition estimate; Earth\'s crust O 60.5%, Si 20.5%, Al 6.2% (these are atom percentages; the figure labels them by weight), carbon 17th.',
     },
     {
       title: 'LibreTexts Chemistry, "Bond Energies" (University of Toronto, Chemistry: Physical Principles, 12.02)',

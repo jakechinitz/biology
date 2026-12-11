@@ -72,8 +72,10 @@ Water molecules move at hundreds of metres per second, and even a protein moves 
       kind: 'text',
       md: `So why does a protein take seconds to cross a cell 20 µm wide? Because it never keeps going. It is packed
 in water and struck from all sides, and its velocity is randomised in about a picosecond ($10^{-12}$ s, a figure
-that follows from water's viscosity and is derived in a later lesson). In that time a 16 m/s protein travels about
-0.025 nm, a tenth of the width of an atom. Then it heads off in a new random direction. Fast motion with no memory
+that follows from water's viscosity and is derived in a later lesson; it is an order-of-magnitude estimate, since
+the surrounding water also has to get moving, so the real velocity memory fades over one to a few picoseconds with a
+long, weak tail). In that time the protein, moving at about 9 m/s along any one axis, travels about 0.01 nm, a tenth
+of an ångström, far smaller than an atom. Then it heads off in a new random direction. Fast motion with no memory
 is a random walk, and that is what diffusion is.`,
     },
     {
@@ -147,7 +149,7 @@ move than ${b.name} (${num(b.da)} Da)?`,
     {
       id: 'temperature-scaling',
       make(rng) {
-        const [c1, c2] = rng.pick([[25, 37], [37, 42], [4, 37], [37, 95], [20, 70]] as const)
+        const [c1, c2] = rng.pick([[25, 37], [4, 37], [37, 95], [20, 70], [0, 100]] as const)
         const v1 = rng.pick([100, 200, 600, 650])
         const v2 = v1 * Math.sqrt((c2 + 273.15) / (c1 + 273.15))
         return {
@@ -209,7 +211,7 @@ gravity? Solve $mgh = kT$ with $g = 9.81$ m/s² and ignore buoyancy.`,
             'Gravity pulls it to the bottom of the cell, so it has to climb back each time.',
           ],
           correct: 0,
-          solution: 'Between direction changes it covers only about 0.025 nm. Progress then grows with the square root of time, as diffusion, not linearly.',
+          solution: 'Between direction changes it covers only about 0.01 nm. Progress then grows with the square root of time, as diffusion, not linearly.',
         }
       },
     },

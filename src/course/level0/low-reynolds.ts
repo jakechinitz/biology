@@ -65,7 +65,8 @@ Model the cell as a sphere of radius 1 µm with the density of water. Then
 - stopping time: $\\tau = m/\\gamma \\approx 3 \\times 10^{-7}$ s, a third of a microsecond,
 - coasting distance: $30\\ \\text{µm/s} \\times 3.2 \\times 10^{-7}\\ \\text{s} \\approx 10^{-11}$ m $= 0.1$ Å.
 
-A tenth of an ångström is smaller than any atom. Purcell, who made this estimate famous in 1977, got the same
+A tenth of an ångström is smaller than any atom. (This is a simplified estimate: including the inertia of the water
+dragged along changes the answer by a small factor, still far below an atom.) Purcell, who made this estimate famous in 1977, got the same
 0.1 Å. Writing the ratio out for a sphere shows why: the coasting distance in units of the cell's own size is
 $v_0\\tau / r = \\tfrac29\\,\\rho v_0 r / \\eta$, which is a Reynolds number. At Re $\\sim 10^{-4}$, the cell glides
 about $10^{-4}$ of its own size, or less.`,

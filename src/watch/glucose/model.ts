@@ -6,7 +6,8 @@
  * Accounting (per glucose, standard textbook values):
  * - Glycolysis (cytosol): 2 ATP spent, 4 made (net 2), 2 NADH.
  * - Pyruvate → acetyl-CoA (mitochondrion): 2 CO2, 2 NADH.
- * - Krebs cycle, two turns: 4 CO2, 6 NADH, 2 FADH2, 2 ATP (made as GTP).
+ * - Krebs cycle, two turns: 4 CO2, 6 NADH, 2 FADH2, 2 ATP (made directly or as GTP). The FADH2 stays bound
+ *   inside succinate dehydrogenase, which is complex II, so its tokens are drawn at complex II.
  * - Electron transport: about 10 H+ pumped per NADH, 6 per FADH2 → 112 H+ (the 2 NADH from glycolysis
  *   assumed delivered by the malate–aspartate shuttle). 6 O2 consumed.
  * - ATP synthase: about 4 H+ per ATP, counting the cost of importing phosphate and exporting ATP → 28 ATP.
@@ -103,12 +104,13 @@ const acetylB = [{ x: 628, y: 318 }, { x: 642, y: 318 }]
 const glycolysisNadh = pack({ x: 330, y: 168 }, 2, 18)
 const pdhNadh = pack({ x: 560, y: 360 }, 2, 18)
 const krebsNadh = ring(LAYOUT.krebs, LAYOUT.krebs.r + 26, 6, -Math.PI / 3)
-const krebsFadh2 = [
-  { x: LAYOUT.krebs.x - 20, y: LAYOUT.krebs.y + LAYOUT.krebs.r + 30 },
-  { x: LAYOUT.krebs.x + 4, y: LAYOUT.krebs.y + LAYOUT.krebs.r + 30 },
-]
 const atComplexI = { x: LAYOUT.complexes.I, y: LAYOUT.complexes.y + 22 }
 const atComplexII = { x: LAYOUT.complexes.II, y: LAYOUT.complexes.y + 22 }
+// FADH2 is made inside complex II (succinate dehydrogenase) and never leaves it.
+const krebsFadh2 = [
+  { x: LAYOUT.complexes.II - 8, y: LAYOUT.complexes.y + 24 },
+  { x: LAYOUT.complexes.II + 8, y: LAYOUT.complexes.y + 24 },
+]
 
 const allNadh = [...glycolysisNadh, ...pdhNadh, ...krebsNadh]
 
@@ -117,7 +119,8 @@ export const AEROBIC: Step[] = [
     id: 'start',
     title: 'One glucose molecule',
     place: 'Outside the cell',
-    text: `Glucose is a ring of **six carbon atoms** (the dots), with hydrogens and oxygens attached. Its chemical
+    text: `Glucose has **six carbon atoms** (the dots): five form a ring with an oxygen and the sixth hangs off it,
+with hydrogens and oxygens attached. Its chemical
 energy is stored in the arrangement of its electrons. Over the next steps the cell will strip those electrons
 off, use them to pump protons, and let the protons drive a rotary motor that makes ATP. The carbons leave as CO₂.`,
     seconds: 1,
@@ -171,7 +174,8 @@ From here on, everything happens twice per glucose.`,
     title: 'Glycolysis, part 3: the payoff',
     place: 'Cytosol',
     text: `Each half is oxidised: electrons are pulled off and loaded onto a carrier, **NAD⁺ → NADH** (the glowing
-packets). The energy released attaches phosphate groups that are handed straight to ADP, making ATP.
+packets). The energy released, together with a later rearrangement, makes high-energy phosphate groups that
+are handed straight to ADP, making ATP.
 Four ATP made, two spent: **net +2 ATP and 2 NADH**, and two molecules of **pyruvate**.`,
     seconds: 2,
     counters: { ...ZERO, atp: 2, nadh: 2 },
@@ -212,7 +216,8 @@ pieces are handed on as **acetyl-CoA**.`,
     title: 'The Krebs cycle',
     place: 'Matrix',
     text: `Each acetyl group joins a four-carbon carrier and goes round the **Krebs cycle**, which strips off its
-remaining electrons: per turn, 3 NADH, 1 FADH₂ (another carrier) and 1 ATP (made as GTP), and 2 more CO₂.
+remaining electrons: per turn, 3 NADH, 1 FADH₂ (another carrier) and 1 ATP (made directly, or as GTP), and
+2 more CO₂. The FADH₂ is made inside **succinate dehydrogenase**, a Krebs enzyme built into the inner membrane.
 Two turns per glucose. All six carbons have now left as CO₂; **the energy now sits in the 10 NADH and 2 FADH₂.**
 (Strictly, the carbons released in a given turn came from an earlier acetyl group; the cycle's carrier swaps
 atoms around. The total is the same.)`,
@@ -226,8 +231,9 @@ atoms around. The total is the same.)`,
     id: 'etc',
     title: 'The electron transport chain pumps protons',
     place: 'Inner membrane',
-    text: `NADH hands its electrons to **complex I**, FADH₂ to **complex II**. The electrons pass down the chain
-(I → III → IV), each step a drop in energy, and complexes I, III and IV use those drops to **pump protons (H⁺)
+    text: `NADH carries its electrons to **complex I**. The FADH₂ never travels: succinate dehydrogenase *is*
+**complex II** and passes its electrons straight on. They go down the chain (I or II → ubiquinone → III →
+cytochrome c → IV), each step a drop in energy, and complexes I, III and IV use those drops to **move protons (H⁺)
 out of the matrix** into the narrow space between the membranes. At the end, complex IV hands the electrons to
 **oxygen**, which picks up protons and becomes water. That is why you breathe: oxygen is the final electron
 acceptor. About 10 protons per NADH and 6 per FADH₂: **112 protons**.`,
@@ -309,9 +315,11 @@ as lactate, none as CO₂, and almost all of glucose's energy leaves with them.`
     id: 'anaerobic-total',
     title: 'The score: 2 ATP',
     place: 'Whole cell',
-    text: `**2 ATP instead of about 32.** This is what a sprinting muscle falls back on when oxygen delivery cannot keep
-up, and why it can only do it for seconds to a minute or two. Many cancer cells lean on this path even with
-oxygen present (the Warburg effect), trading efficiency for speed and building blocks.`,
+    text: `**2 ATP instead of about 32.** A sprinting muscle leans on this path, even with oxygen present, when it
+needs ATP faster than its mitochondria can supply it, and it can keep that up only for seconds to a minute or two;
+the lactate is not waste, other tissues burn it. Many cancer cells also make lactate with oxygen present while
+still respiring (the Warburg effect); a leading explanation is that it trades efficiency for speed and building
+blocks.`,
     seconds: 1,
     counters: { ...ZERO, atp: 2, lactate: 2 },
     positions: place(lactateOut),

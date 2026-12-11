@@ -57,7 +57,7 @@ Compare: ATP hydrolysis in a cell is worth about 18 to 20 $k_BT$, a C–C bond a
       kind: 'callout',
       tone: 'number',
       md: `A visible photon carries **about 60 to 120 $k_BT$**, roughly **1.7 to 3.3 eV**. Green light is about 84 $k_BT$,
-several ATPs' worth, but below the energy of a single covalent bond.`,
+several ATPs' worth, but below the energy of most single covalent bonds.`,
     },
     {
       kind: 'text',
@@ -91,8 +91,9 @@ Pigments such as retinal and chlorophyll exist precisely to absorb visible light
       kind: 'text',
       md: `The wave nature of light matters as much as its photons. A lens cannot focus light to a point smaller than
 roughly half a wavelength; a common form of this limit is $d \\approx \\lambda / (2\\,\\text{NA})$, where NA, the
-numerical aperture, measures how wide a cone of light the lens collects (up to about 1.4 to 1.6). Green light with
-NA = 1 gives about 250 nm. That is why an ordinary light microscope can see a bacterium but not a protein, and Level 2
+numerical aperture, measures how wide a cone of light the lens collects (up to about 1.4 to 1.6). Light of 500 nm
+with NA = 1 gives 250 nm. That is why an ordinary light microscope can resolve the shape of a bacterium but not of a
+protein, and Level 2
 is about the ingenious ways around this limit.`,
     },
   ],

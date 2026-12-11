@@ -29,8 +29,8 @@ export const nernst: Topic = {
   minutes: 18,
   why: `Cells keep potassium in and sodium out, and those two gradients are why the inside of a cell is negative. The
 Nernst equation says exactly what voltage each gradient is worth, straight from the Boltzmann factor. With it you can
-read a table of ion concentrations and predict, to within a few millivolts, the voltages that run nerves, muscles and
-mitochondria.`,
+read a table of ion concentrations and predict the voltage each gradient is worth, the starting point for the voltages that run
+nerves, muscles and mitochondria.`,
   body: [
     {
       kind: 'text',

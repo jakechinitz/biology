@@ -91,7 +91,8 @@ store the energy of food as a gradient of protons before turning it into ATP.`,
       tone: 'caution',
       md: `Fick's law gives the **net** flux. Individual molecules still cross in both directions; there are just more
 crossings one way. It also applies to each kind of molecule separately: glucose flows down the glucose gradient
-whatever sodium or water are doing.`,
+whatever sodium or water are doing. For a charged molecule, a voltage adds a second push, the subject of the
+electricity topics.`,
     },
   ],
   worked: {

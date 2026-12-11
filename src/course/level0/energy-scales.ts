@@ -23,8 +23,8 @@ units that biologists, chemists and physicists all use.`,
   body: [
     {
       kind: 'text',
-      md: `Every molecule in a cell is constantly being struck by its neighbours. The typical energy delivered in
-those collisions is set by temperature, and is written $kT$: Boltzmann's constant $k = 1.381 \\times 10^{-23}$ J/K
+      md: `Every molecule in a cell is constantly being struck by its neighbours. The typical energy involved in
+those collisions is of order $kT$: Boltzmann's constant $k = 1.381 \\times 10^{-23}$ J/K
 times the absolute temperature $T$ in kelvin. The next lessons show exactly why kT is the right yardstick; here we
 get to know its size.
 
@@ -68,7 +68,7 @@ about 4% smaller (4.1 pN·nm, 2.5 kJ/mol).`,
 | A hydrogen bond (depends strongly on its surroundings) | 6-30 kJ/mol | 2-12 |
 | ATP hydrolysis, standard conditions | 28-34 kJ/mol | 11-13 |
 | ATP hydrolysis inside a cell | 47 kJ/mol (*E. coli*) to 70 kJ/mol (recovering muscle) | 18-27 |
-| A photon of green light (500 nm) | 2.5 eV, about 240 kJ/mol | about 93 |
+| A photon of green light (550 nm) | 2.25 eV, about 218 kJ/mol | about 84 |
 | A carbon-carbon single bond | 347-377 kJ/mol | 135-146 |
 
 Three regimes stand out. **Weak bonds, a few kT**, break and re-form constantly, which is why molecular
@@ -178,7 +178,7 @@ $RT = 2.58$ kJ/mol at 310 K).`,
             'A photon of green light',
             'A carbon-carbon covalent bond',
           ],
-          solution: 'About 1 kT, 2-12 kT, about 20 kT, about 93 kT and about 140 kT.',
+          solution: 'About 1 kT, 2-12 kT, about 20 kT, about 84 kT and about 140 kT.',
         }
       },
     },

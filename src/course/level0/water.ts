@@ -95,7 +95,7 @@ In water it is divided by 80, leaving about 2.4 $k_BT$, which thermal kicks over
 then surrounded by water dipoles that stabilise it.
 
 In hexane, with $\\varepsilon_r \\approx 2$, the same pair is held by about 100 $k_BT$. That is why salt dissolves to
-about 6 M in water (360 g per litre) and essentially not at all in oil.`,
+about 6 moles per kilogram of water (360 g per litre of water) and essentially not at all in oil.`,
     },
     {
       kind: 'callout',
@@ -114,8 +114,8 @@ molecules does it contain? Treat the water as filling 70% of the volume at 55.3 
       'Moles $= 55.3 \\times 0.7 \\times 10^{-15} \\approx 3.9 \\times 10^{-14}$ mol.',
       'Molecules $= 3.9 \\times 10^{-14} \\times 6.02 \\times 10^{23} \\approx 2.3 \\times 10^{10}$.',
     ],
-    answer: `About $2 \\times 10^{10}$ water molecules, within a factor of a few of the $10^{11}$ quoted for *E. coli* in
-Cell Biology by the Numbers (cells differ in size). Against the million or more proteins in that volume, that is of
+    answer: `About $2 \\times 10^{10}$ water molecules, matching the $2 \\times 10^{10}$ of BioNumbers BNID 101851. (Cell
+Biology by the Numbers rounds this up to $10^{11}$ in its pH chapter, more than a 1 µm³ cell can hold.) Against the million or more proteins in that volume, that is of
 order $10^4$ water molecules per protein.`,
   },
   problems: [
@@ -249,6 +249,11 @@ and about 100 $k_BT$ in hexane ($\\varepsilon_r \\approx 2$). Thermal motion pul
     },
   ],
   sources: [
+    {
+      title: 'BioNumbers BNID 101851: number of water molecules per E. coli cell',
+      url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101851',
+      detail: '≈ 2 × 10¹⁰ water molecules, from 70% of a 1 pg cell mass.',
+    },
     {
       title: 'Wikipedia, "Properties of water"',
       url: 'https://en.wikipedia.org/wiki/Properties_of_water',

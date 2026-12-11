@@ -71,7 +71,7 @@ $$k_{removal} = k_{degradation} + \\mu$$
 
 In fast-growing bacteria most proteins are not actively degraded, so dilution sets their lifetime and their
 levels can change only about as fast as the cells divide. Human cells divide much more slowly (a cell cycle of
-order 3000 minutes even in fast growth), so active degradation does more of the work.`,
+a day or more, about 3000 minutes in the Cell Biology by the Numbers estimate), so active degradation does more of the work.`,
     },
     {
       kind: 'callout',

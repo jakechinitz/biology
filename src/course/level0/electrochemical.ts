@@ -66,7 +66,7 @@ used: many transporters let Na⁺ in only if it brings a sugar or amino acid alo
       md: `**What the pump pays.** The sodium-potassium pump moves 3 Na⁺ out and 2 K⁺ in for each ATP. Pushing Na⁺ out
 costs $+12.5$ kJ/mol per ion; pushing K⁺ in costs $F \\times 0.020$ V $\\approx +1.9$ kJ/mol per ion. One cycle costs
 about $3 \\times 12.5 + 2 \\times 1.9 \\approx 41$ kJ/mol. Inside living cells ATP hydrolysis releases roughly
-50-70 kJ/mol (about 47 in growing *E. coli*, up to about 70 in recovering human muscle), so one ATP covers it with some
+47-70 kJ/mol (about 47 in growing *E. coli*, up to about 70 in recovering human muscle), so one ATP covers it with some
 to spare. The pump also moves one net positive charge out per cycle, so it adds slightly to the negative voltage.`,
     },
     {
@@ -121,7 +121,7 @@ the matrix was at pH 7.78 and the space just outside the inner membrane at 6.88,
 Then $\\Delta p \\approx -160 - 61.5 \\times 0.9 \\approx -215$ mV. Both terms push protons in. Estimates vary with
 tissue and state; a measurement on rat liver mitochondria gave a total of about 172 mV in magnitude, so think of
 150-220 mV. At −215 mV each proton entering releases about $8\\,kT$, and with roughly 4 protons used per ATP that is
-about 83 kJ/mol available for each ATP made, comfortably more than the 50-70 kJ/mol ATP is worth. Level 3 follows
+about 83 kJ/mol available for each ATP made, comfortably more than the 47-70 kJ/mol ATP is worth. Level 3 follows
 the protons through ATP synthase.`,
     },
   ],
@@ -240,7 +240,7 @@ Use $F = 96{,}485$ C/mol.`,
           unit: 'kJ/mol',
           solution: `Na⁺ in would release $F(V_m - E_{Na}) = ${fmt(-costNa)}$ kJ/mol, so pushing it out costs ${num(costNa)} each.
 K⁺ in costs $F(V_m - E_K) = ${fmt(costK)}$ kJ/mol each. Total $= 3 \\times ${fmt(costNa)} + 2 \\times ${fmt(costK)} \\approx$ ${num(total)} kJ/mol,
-within what one ATP (about 50-70 kJ/mol in cells) can pay.`,
+within what one ATP (about 47-70 kJ/mol in cells) can pay.`,
         }
       },
     },

@@ -49,7 +49,7 @@ for an ordinary light microscope (Level 2 explains why).`,
 | Virus | tens to hundreds of nm | about 100 nm is typical; a common bacteriophage is about 70 nm |
 | Bacterium (*E. coli*) | about 1 µm wide, 2 µm long | volume about 1 µm³ |
 | Red blood cell | 7-8 µm across | volume about 100 µm³ |
-| Typical human cell (HeLa) | about 20 µm | volume about 2000 µm³, varying several-fold |
+| Typical human cell (HeLa) | about 20 µm (spread flat on a dish) | volume about 2000 µm³, varying several-fold |
 | Human egg cell | about 120 µm | one of the largest human cells |
 
 Notice the steps: an atom to a protein is about a factor of 30, a protein to a bacterium a factor of a few
@@ -75,8 +75,8 @@ diameter of a cell and its volume grows $2^3 = 8$ times; make it ten times wider
 as much. Surface area grows only as the square, so the **surface-to-volume ratio** falls as a cell grows (for a
 sphere it is $3/r$).
 
-This is why a human cell about 20 µm across, only 10-20 times wider than *E. coli*, has a volume about 2000
-times larger. It is also why a large cell has relatively little membrane through which to feed its interior,
+This is why a HeLa cell, about 2000 µm³ (a sphere about 16 µm across, though on a dish it spreads flat to about
+20 µm), has about 2000 times the volume of *E. coli* while being only 10-20 times wider. It is also why a large cell has relatively little membrane through which to feed its interior,
 a theme that returns with diffusion and metabolism.`,
     },
     {

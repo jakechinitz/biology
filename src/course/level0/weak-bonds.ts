@@ -64,7 +64,8 @@ hydrogen bond means breaking bonds to water first, so only the *difference* coun
       md: `Because each weak interaction is only a few $k_BT$, thermal kicks break it constantly. A simple estimate of
 its lifetime is $\\tau \\approx \\tau_0 e^{E/k_BT}$, where $\\tau_0$ is the time between attempts. A standard estimate is
 $\\tau_0 \\approx h/k_BT \\approx 0.15$ picoseconds, with $h$ Planck's constant. A 5 $k_BT$ bond then lasts about $0.15 \\times e^5 \\approx 20$ picoseconds. Measured hydrogen bonds
-between water molecules last about 10 picoseconds, so the estimate is the right size.
+between water molecules last about 10 picoseconds, so the estimate is the right size (it is crude: friction with the
+surrounding water makes real attempt rates somewhat lower).
 
 By the Boltzmann factor, a single 3 $k_BT$ bond spends only about $e^3 \\approx 20$ times as long made as broken.
 That is not a grip that holds a structure together.`,
@@ -77,8 +78,9 @@ $e^{n\\varepsilon/k_BT}$. Ten hydrogen bonds of 3 $k_BT$ give 30 $k_BT$ and a fa
 
 This is the **Velcro principle**. Any single hook lets go many times a second, but the others hold while it
 reattaches, so the whole only separates if most hooks happen to be open at once. A DNA double helix works the same
-way: each base pair is held by two (A–T) or three (G–C) hydrogen bonds, and millions of pairs together make a stable
-molecule that can still be unzipped locally a few pairs at a time.`,
+way: each base pair is held by two (A–T) or three (G–C) hydrogen bonds and, more importantly, by stacking against
+its neighbours. Each contact is a few $k_BT$, but a few dozen pairs together make a stable duplex that can still be
+unzipped locally a few pairs at a time. The hydrogen bonds matter most for *which* base pairs with which.`,
     },
     {
       kind: 'callout',
@@ -90,8 +92,8 @@ often; missing three such contacts costs 1000-fold.`,
     {
       kind: 'text',
       md: `Specificity is how a protein tells its partner from look-alikes. A molecule that fits slightly worse makes a
-few fewer contacts, and each missing $k_BT$ costs a factor of $e \\approx 2.7$. One real example: a transporter
-discriminates phosphate from arsenate, a near-twin, by about 500-fold, mostly because arsenate's slightly larger size
+few fewer contacts, and each missing $k_BT$ costs a factor of $e \\approx 2.7$. One real example: a bacterial
+phosphate-binding protein discriminates phosphate from arsenate, a near-twin, by about 500-fold, mostly because arsenate's slightly larger size
 bends the hydrogen bonds. Where a single missing contact is all that separates right from wrong, a 10-fold margin is
 not enough, and cells add proofreading steps; Level 1 covers how.`,
     },
@@ -224,12 +226,17 @@ so $n \\geq$ ${exact.toFixed(2)}: at least ${answer} contacts.`,
             'Free energy of ATP hydrolysis in a cell',
             'A covalent C–C bond',
           ],
-          solution: 'Van der Waals contacts are under 1 $k_BT$; hydrogen bonds 2 to 12 $k_BT$; ATP hydrolysis in a cell about 18 to 20 $k_BT$; C–C about 134 $k_BT$.',
+          solution: 'Van der Waals contacts are under 1 $k_BT$; hydrogen bonds 2 to 12 $k_BT$; ATP hydrolysis in a cell about 18 to 27 $k_BT$; C–C about 134 $k_BT$.',
         }
       },
     },
   ],
   sources: [
+    {
+      title: 'Yakovchuk, Protozanova & Frank-Kamenetskii 2006, "Base-stacking and base-pairing contributions into thermal stability of the DNA double helix", Nucleic Acids Research 34:564',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC1360284/',
+      detail: 'Duplex stability is mainly determined by stacking; base pairing contributes little or is slightly destabilising (A·T).',
+    },
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "What is the energy of a hydrogen bond?"',
       url: 'https://book.bionumbers.org/what-is-the-energy-of-a-hydrogen-bond/',

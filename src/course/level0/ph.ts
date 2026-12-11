@@ -34,7 +34,7 @@ count them. Counting them literally, in a real cell, gives a surprising answer t
 $\\text{H}_3\\text{O}^+$ and hops from one water to the next about once a picosecond. Biologists still write $\\text{H}^+$.
 
 The product of the two concentrations is fixed: $[\\text{H}^+][\\text{OH}^-] \\approx 10^{-14}$ M² at 25 °C. In pure
-water the two are equal, so each is $10^{-7}$ M.`,
+water the two are equal, so each is $10^{-7}$ M (at 37 °C the product is larger and neutral water is pH 6.8).`,
     },
     {
       kind: 'text',
@@ -53,7 +53,7 @@ Pure water is pH 7. Lower pH means more protons (acidic); higher means fewer (ba
 | Yeast vacuole | 5.5 to 6.5 |
 | Lysosome | 4.5 to 5.0 |
 
-The lysosome, a cell's digestive compartment, holds about 160 to 500 times more free protons per litre than the
+The lysosome, a cell's digestive compartment, holds about 200 to 600 times more free protons per litre than the
 cytoplasm around it, maintained by a membrane pump that spends ATP.`,
     },
     {

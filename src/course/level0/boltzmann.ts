@@ -27,6 +27,9 @@ The answer, worked out by Boltzmann, is that the probability of a state falls ex
 
 $$P \\propto e^{-E/kT} \\qquad \\Longrightarrow \\qquad \\frac{P_B}{P_A} = e^{-\\Delta E / kT}$$
 
+For a molecule whose "state" is really a family of many similar shapes, $\\Delta E$ is replaced by a free energy
+$\\Delta G$; the next two lessons show why.
+
 The quantity $e^{-\\Delta E/kT}$ is the **Boltzmann factor**. Only the ratio $\\Delta E/kT$ matters, which is why
 kT is the natural unit of energy.`,
     },

@@ -84,7 +84,7 @@ equilibrium, by regenerating ATP as fast as it is spent.`,
       kind: 'callout',
       tone: 'number',
       md: `**ATP hydrolysis: about −30 kJ/mol standard (12 kT), about −47 to −70 kJ/mol in cells (18-27 kT).** The extra
-comes entirely from concentrations: cells keep ATP high and ADP and phosphate low.`,
+comes mostly from concentrations: cells keep ATP high and ADP and phosphate low.`,
     },
     {
       kind: 'text',
@@ -131,9 +131,13 @@ products scarce. It matches the −47 kJ/mol measured in growing *E. coli*.`,
     {
       id: 'dg-from-q',
       make(rng) {
-        const dg0 = rng.pick([-15, -5, 5, 10, 20])
-        const q = rng.pick([1e-4, 1e-3, 0.01, 0.1, 10, 100])
-        const dg = dg0 + 2.58 * Math.log(q)
+        // Skip near-cancelling pairs, where the lesson's 5.9 kJ/mol-per-tenfold shortcut would miss by more than 5%.
+        let dg0: number, q: number, dg: number
+        do {
+          dg0 = rng.pick([-15, -5, 5, 10, 20])
+          q = rng.pick([1e-4, 1e-3, 0.01, 0.1, 10, 100])
+          dg = dg0 + 2.58 * Math.log(q)
+        } while (Math.abs(dg) < 5)
         return {
           kind: 'numeric',
           prompt: `A reaction with $\\Delta G^\\circ = ${dg0}$ kJ/mol runs in a cell where its reaction quotient is $Q = ${fmt(q)}$.
