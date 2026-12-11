@@ -6,14 +6,14 @@ import { navigate } from '@/shared/router'
 import { layoutGraph, NODE_HEIGHT, NODE_WIDTH, shortTitle } from './graphLayout'
 
 const FILL: Record<DisplayStatus, string> = {
-  locked: 'var(--surface)',
+  ahead: 'var(--surface)',
   available: 'color-mix(in srgb, var(--status-available) 18%, var(--surface))',
   learning: 'color-mix(in srgb, var(--status-learning) 18%, var(--surface))',
   mastered: 'color-mix(in srgb, var(--status-mastered) 18%, var(--surface))',
   due: 'color-mix(in srgb, var(--status-due) 22%, var(--surface))',
 }
 const STROKE: Record<DisplayStatus, string> = {
-  locked: 'var(--border)',
+  ahead: 'var(--border)',
   available: 'var(--status-available)',
   learning: 'var(--status-learning)',
   mastered: 'var(--status-mastered)',
@@ -58,7 +58,7 @@ export function KnowledgeGraph(props: { topics: readonly Topic[]; progress: Prog
                 y={NODE_HEIGHT / 2 + 4}
                 textAnchor="middle"
                 fontSize={12}
-                fill={status === 'locked' ? 'var(--text-muted)' : 'var(--text)'}
+                fill="var(--text)"
               >
                 {shortTitle(node.topic.title)}
               </text>

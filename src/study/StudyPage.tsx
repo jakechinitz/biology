@@ -37,7 +37,7 @@ function TodayPlan() {
     <Page title="Study" subtitle="Reviews that are due, mixed with new lessons from the edge of what you know.">
       <Card title="Today">
         {tasks.length === 0 ? (
-          <Empty>Nothing due and nothing new unlocked. Come back tomorrow, or read ahead in the Course.</Empty>
+          <Empty>Nothing due today. Pick any topic in the Course to learn next; everything is open.</Empty>
         ) : (
           <Stack>
             <div>

@@ -4,7 +4,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--status-locked);
+  background: var(--status-ahead);
 }
 .status-dot--available { background: var(--status-available); }
 .status-dot--learning { background: var(--status-learning); }
@@ -31,7 +31,6 @@
 .topic-row__title { font-weight: 550; }
 .topic-row__summary { color: var(--text-muted); font-size: 0.88rem; }
 .topic-row__meta { color: var(--text-muted); font-size: 0.8rem; white-space: nowrap; }
-.topic-row--locked .topic-row__title { color: var(--text-muted); }
 
 .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--text-muted); font-size: 0.82rem; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }

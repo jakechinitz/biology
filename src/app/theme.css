@@ -113,7 +113,7 @@ textarea {
 /* Biology additions */
 :root {
   --teal: #5fcfb4;
-  --status-locked: #4a5060;
+  --status-ahead: #4a5060;
   --status-available: var(--accent);
   --status-learning: var(--warn);
   --status-mastered: var(--good);

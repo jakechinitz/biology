@@ -47,13 +47,10 @@ export function TopicPage(props: { topic: Topic }) {
 
       <Row>
         {status === 'due' && <Button variant="primary" onClick={() => navigate(`study/review/${topic.id}`)}>Review now</Button>}
-        {(status === 'available' || status === 'learning') && (
+        {(status === 'available' || status === 'learning' || status === 'ahead') && (
           <Button variant="primary" onClick={() => navigate(`study/lesson/${topic.id}`)}>
-            Start lesson
+            {status === 'learning' ? 'Continue lesson' : 'Start lesson'}
           </Button>
-        )}
-        {status === 'locked' && (
-          <Button onClick={() => navigate(`study/lesson/${topic.id}`)}>Start lesson anyway</Button>
         )}
         {status === 'mastered' && <Button onClick={() => navigate(`study/review/${topic.id}`)}>Practise again</Button>}
         {entry && entry.answered > 0 && (
@@ -65,8 +62,9 @@ export function TopicPage(props: { topic: Topic }) {
       </Row>
 
       {missing.length > 0 && (
-        <Notice tone="warn">
-          Builds on topics you have not mastered yet. You can read it now; the lesson will make more sense after those.
+        <Notice>
+          Builds on {missing.length === 1 ? 'a topic' : `${missing.length} topics`} you have not done yet (listed below).
+          Jump in anyway if you like; if it feels steep, those are the ones to look at.
         </Notice>
       )}
 

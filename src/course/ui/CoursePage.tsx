@@ -32,7 +32,7 @@ function CourseMap() {
       actions={<Tabs value={view} tabs={[{ value: 'list', label: 'List' }, { value: 'graph', label: 'Graph' }]} onChange={setView} />}
     >
       <div className="legend" style={{ marginBottom: 18 }}>
-        {(['available', 'learning', 'mastered', 'due', 'locked'] as DisplayStatus[]).map((status) => (
+        {(['available', 'learning', 'mastered', 'due', 'ahead'] as DisplayStatus[]).map((status) => (
           <span key={status}>
             <StatusDot status={status} /> {STATUS_LABEL[status]}
           </span>
