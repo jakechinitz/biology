@@ -34,7 +34,7 @@ const SCHULTZ_CASES = [
 ]
 const SCHULTZ_WRONG = [
   'Steady firing throughout, because dopamine neurons encode how pleasant the juice is.',
-  'A burst only when the monkey drinks, however well the light predicts it.',
+  'A burst at the light and a second, equal burst at the juice, because both are rewarding events.',
   'A dip at the light, because the cue delays the reward.',
 ]
 
@@ -102,14 +102,16 @@ without waiting for the final outcome and without a model of how the world works
       md: `**Why it explains the dopamine data.** Take three states: the light, a delay, and the end of the trial, with juice
 ($r = 1$) on the step from delay to end, $\\gamma = 1$ and $\\alpha = 0.5$, starting from $V = 0$ everywhere.
 
-| Trial | δ at the light step | δ at the juice step | V(light) after | V(delay) after |
+| Trial | δ on the light → delay step | δ on the juice step | V(light) after | V(delay) after |
 |---|---|---|---|---|
 ${WORKED.map((r) => `| ${r.trial} | ${fmt(r.dLight)} | ${fmt(r.dReward)} | ${fmt(r.vLight)} | ${fmt(r.vDelay)} |`).join('\n')}
 
 On trial 1 all the error is at the juice. On later trials it shrinks there and appears one step earlier, because the
-delay state has acquired value. Once learning is complete, $V(\\text{delay}) = V(\\text{light}) = 1$: the juice brings
-$\\delta = 1 + 0 - 1 = 0$, and the error sits at the unpredictable onset of the light, $\\delta = 0 + 1 - 0 = 1$. Withhold
-the juice and $\\delta = 0 + 0 - 1 = -1$ at the moment it was due: the dip.
+delay state has acquired value. Once learning is complete, $V(\\text{delay}) = V(\\text{light}) = 1$, and both columns of
+the table fall to zero: the juice brings $\\delta = 1 + 0 - 1 = 0$, and the step from light to delay brings
+$\\delta = 0 + 1 - 1 = 0$. The surviving error is one step earlier still, at the **onset of the light itself**, which
+nothing predicted: moving from a worthless waiting state into a state worth 1 gives $\\delta = 0 + 1 - 0 = 1$. That is
+the burst the recordings show. Withhold the juice and $\\delta = 0 + 0 - 1 = -1$ at the moment it was due: the dip.
 
 Schultz, Dayan and Montague (1997) made this match explicit. The dopamine burst behaves like $\\delta$.`,
     },

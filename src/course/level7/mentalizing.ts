@@ -109,7 +109,7 @@ $$\\log_{10} N = ${DUNBAR_A} + ${DUNBAR_B}\\,\\log_{10} C_R \\qquad (r^2 = 0.764
 
 For humans, $C_R = ${HUMAN_CR}$, about 50% above any other primate, which gives $N \\approx ${fmt(dunbarN(HUMAN_CR))}$ (his 95% limits:
 100 to 231). Rounded, that is **Dunbar's number**, 150. Primates bond by grooming, and on his second fit
-($G = -0.772 + 0.287N$, percent of the day) a group of 148 would need about ${fmt(groomingPct(dunbarN(HUMAN_CR)), 2)}% of waking time grooming, more than
+($G = -0.772 + 0.287N$, percent of the day) a group of 148 would need about ${fmt(groomingPct(dunbarN(HUMAN_CR)), 2)}% of the day grooming, more than
 double any monkey or ape. Dunbar suggested that language evolved partly as a cheaper way to bond, talking to several
 people at once.`,
     },
@@ -117,8 +117,8 @@ people at once.`,
       kind: 'callout',
       tone: 'caution',
       md: `Dunbar's number is **debated**. Lindenfors, Wartel and Lind (2021) re-ran the analysis with newer data and methods and
-got average predictions of 16 to 109 with 95% intervals as wide as 2 to 520, concluding that "specifying any one number
-is futile". Dunbar replies that they used the wrong kind of regression, and that the right one gives 158. Other comparative
+got average predictions ranging from 16 to 109, with 95% intervals running as low as 2 and as high as 520 depending on
+the method, and concluded that "specifying any one number is futile". Dunbar replies that they used the wrong kind of regression, and that the right one gives 158. Other comparative
 work suggests diet may explain the link between brain size and group size. Treat the social brain idea as plausible and the
 number 150 as rough at best.`,
     },

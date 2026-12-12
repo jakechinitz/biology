@@ -43,6 +43,12 @@ studded with **receptors**, proteins that bind the transmitter and respond, here
     },
     {
       kind: 'media',
+      id: 'neuromuscular-synapse-tem-heuser',
+      caption:
+        'A real electron micrograph, not a drawing, of the junction described above. The nerve terminal is the pouch filled with small round synaptic vesicles; the muscle fibre is the darker tissue beneath it, and the narrow pale band between them is the synaptic cleft. Everything in this topic is about the step across that band.',
+    },
+    {
+      kind: 'media',
       id: 'inner-life-of-the-cell',
       caption:
         'An animation, not real footage, of the inside of a white blood cell rather than a neuron. Look for the small membrane vesicles budding and being carried along filaments: synaptic vesicles are the same kind of object, about 40 nm across, kept waiting at the terminal membrane until calcium arrives.',
@@ -248,8 +254,9 @@ slope was 3.78, which gives ${num(f ** CA_SLOPE)}.)`,
     {
       id: 'vesicle-concentration',
       make(rng) {
-        const dIn = rng.pick([25, 30, 34])
         const N = rng.pick([1500, 2000, 3000, 5000])
+        // Pair the larger contents with the larger vesicles, so the answer stays in the few-hundred-mM range that is measured.
+        const dIn = rng.pick(N >= 3000 ? [30, 34] : [25, 30, 34])
         const rM = (dIn / 2) * 1e-9
         const volumeL = ((4 / 3) * Math.PI * rM ** 3) * 1000
         const cmM = (N / AVOGADRO / volumeL) * 1000
@@ -269,12 +276,12 @@ far above anything in the cytoplasm: a vesicle is a tiny, very concentrated pack
       id: 'quantal-content',
       make(rng) {
         const q = rng.pick([0.3, 0.4, 0.5])
-        const epp = rng.pick([1.2, 2, 20, 40])
+        const epp = rng.pick([1.2, 2, 3, 5])
         const m = epp / q
         return {
           kind: 'numeric',
           prompt: `Spontaneous miniature potentials at a junction average ${q} mV. Nerve stimulation gives responses averaging
-${epp} mV (small enough that they add linearly). About how many quanta does each nerve spike release on average?`,
+${epp} mV, small enough that the quanta add linearly. About how many quanta does each nerve spike release on average?`,
           answer: m,
           unit: 'quanta',
           solution: `$m = $ mean response / quantum size $= ${epp} / ${q} \\approx$ ${num(m)} quanta.`,
@@ -443,4 +450,5 @@ calcium entry and vesicle fusion, not the cleft, and it buys gain, sign changes 
       detail: 'Typical mammal: Ca²⁺ 0.0001 mM (100 nM) inside, 1 mM outside.',
     },
   ],
+  media: ['nerve-ending-vesicles-sem-cil214', 'neuromuscular-junction-tem-nimh'],
 }

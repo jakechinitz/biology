@@ -105,7 +105,8 @@ postsynaptic spike 60 times and measured the change in the synapse:
 
 - postsynaptic spike **within about 20 ms after** the presynaptic one: the synapse strengthened (LTP);
 - postsynaptic spike **within about 20 ms before** it: the synapse weakened (LTD);
-- separated by more than about 40 ms either way: no change.
+- separated by more than about 40 ms either way: little or no change (the fitted curves have not quite reached zero
+  there, but the measured changes were small and scattered).
 
 Both directions needed NMDA receptors. This is **spike-timing-dependent plasticity** (STDP). Fitting exponentials to the
 data gives, with $\\Delta t = t_{\\text{post}} - t_{\\text{pre}}$,
@@ -247,8 +248,8 @@ ${which === 'ratio' ? `Ratio ${num(answer)}: in these data, random timing would 
         return {
           kind: 'numeric',
           prompt: `Glutamate is bound to a spine's NMDA receptors. With 1 mM Mg²⁺ the unblocked fraction is
-$B = 1/(1 + e^{-0.062V}/3.57)$. A back-propagating spike depolarises the spine from ${Vrest} mV to ${Vdep} mV. By what
-factor does the unblocked fraction increase?`,
+$B = 1/(1 + e^{-0.062V}/3.57)$. The neuron then fires, and the spike spreads back out along the dendrite and depolarises
+the spine from ${Vrest} mV to ${Vdep} mV. By what factor does the unblocked fraction increase?`,
           answer: ratio,
           unit: '×',
           solution: `$B(${Vrest}) = ${fmt(mgUnblocked(Vrest))}$, $B(${Vdep}) = ${fmt(mgUnblocked(Vdep))}$; ratio ${num(ratio)}. Glutamate alone opens few channels;

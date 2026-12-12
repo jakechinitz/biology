@@ -133,8 +133,9 @@ And the gates' targets and time constants, $x_\\infty$ ($\\tau_x$), computed fro
 ${[-65, -55, -40, 0].map(gateRow).join('\n')}
 
 Read it column by column. $m$ is **fast** (a few tenths of a millisecond) and swings from nearly shut at rest to nearly
-open above −20 mV. $h$ does the **opposite**, open at rest and shut when depolarised, but ten or more times slower. $n$
-rises with depolarisation, also slowly. Those three facts are the whole spike.`,
+open above −20 mV. $h$ does the **opposite**, open at rest and shut when depolarised, and it is much slower: its time
+constant runs from about 4 times $m$'s when depolarised to about 36 times at rest. $n$ rises with depolarisation, and is
+slow in the same way. Those three facts are the whole spike.`,
     },
     {
       kind: 'callout',

@@ -35,17 +35,13 @@ every neuron and connection has been mapped, shows how much behaviour 302 neuron
 The worm is *Caenorhabditis elegans*, a transparent roundworm about 1 mm long that eats bacteria in rotting vegetation;
 biologists use it because its body is built from exactly 959 cells in the adult hermaphrodite (the common sex, which
 fertilises its own eggs), 302 of them neurons. It crawls at about ${WORM_SPEED} mm/s, a slow sine-wave wriggle, and
-before long it is at the salt.
-
-There is no clip of the worm in this course yet. The real time-lapse below shows a different worm-shaped animal, a
-flatworm (planarian), regrowing after being cut. Ignore the regrowth: notice the long body with a distinct head end.
-That front-to-back body plan is what this topic is about.`,
+before long it is at the salt. Here is the animal itself.`,
     },
     {
       kind: 'media',
-      id: 'planarian-regeneration-time-lapse',
+      id: 'c-elegans-adult-wormatlas',
       caption:
-        'Real time-lapse photographs of planarian flatworms. Like C. elegans, a planarian is a bilaterian: a head end with sensors and a small brain, a tail end, and a left and right side.',
+        'A real light micrograph, not a drawing, of a whole adult C. elegans, about 1 mm long. The animal is transparent, so its gut and eggs show through. The head is the end with the mouth; the body tapers to a thin tail. Almost all of this topic follows from the fact that the worm has a head end and moves forward.',
     },
     {
       kind: 'text',
@@ -71,7 +67,8 @@ nothing to aim with.
 Max Bennett, in *A Brief History of Intelligence* (2023) and a 2021 paper, calls this **Breakthrough 1: steering**. He
 argues that early bilaterians gathered neurons into the first brain because steering requires **integration**: many
 inputs (a smell of food, a whiff of a predator, a touch, temperature, hunger) must be combined into one decision,
-forward or turn. A worm smelling food on the far side of a copper barrier must weigh one against the other.`,
+forward or turn. A worm smelling food on the far side of a strip of copper salts, which it finds unpleasant and
+normally refuses to cross, must weigh the one against the other.`,
     },
     {
       kind: 'text',
@@ -345,5 +342,5 @@ gives a minimum age for bilaterians with a front and back.`,
       detail: 'Breakthrough 1: steering. General framing.',
     },
   ],
-  media: ['planarian-regeneration-time-lapse', 'ecoli-run-tumble-wilson'],
+  media: ['planarian-regeneration-time-lapse', 'ecoli-run-tumble-wilson', 'c-elegans-adult-wormatlas'],
 }

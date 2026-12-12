@@ -39,8 +39,19 @@ follows.`,
   body: [
     {
       kind: 'text',
-      md: `**One neuron, many inputs.** Picture a **pyramidal neuron**, the main excitatory neuron of the cerebral cortex and
-hippocampus whose axon carries signals to other regions, named for its cone-shaped cell body, about 20 µm long. From the tip of the cone a single long,
+      md: `**One neuron, many inputs.** The picture below is a real one of the cell this topic is about. Look at how much
+of it is dendrite: that branching tree is where the computing happens.`,
+    },
+    {
+      kind: 'media',
+      id: 'pyramidal-neuron-gfp-lee-2006',
+      caption:
+        'A real confocal micrograph, not a drawing: one pyramidal neuron in a slice of mouse cerebral cortex, filled with a green fluorescent protein so that it stands out from its neighbours (the red cells are inhibitory interneurons). The thick dendrite climbing upward is the apical dendrite described below; the scale bar is 100 µm.',
+    },
+    {
+      kind: 'text',
+      md: `A **pyramidal neuron** is the main excitatory neuron of the cerebral cortex and
+hippocampus, whose axon carries signals to other regions; it is named for its cone-shaped cell body, about 20 µm long. From the tip of the cone a single long,
 thick **apical dendrite** climbs toward the brain surface and branches; from the base, three to five **basal
 dendrites** spread out. One axon leaves from the base, and the cell releases glutamate.
 
@@ -54,7 +65,8 @@ on average **0.77 mV**, and most connections are weaker than that: the distribut
       kind: 'text',
       md: `**The arithmetic of firing.** With threshold about 15 mV above rest, a neuron needs about
 20 average inputs ($15 / 0.77 \\approx ${fmt(THRESHOLD_ABOVE_REST / EPSP_MV, 2)}$) arriving close together to fire, out of thousands. "Close together" is set by
-the membrane **time constant** $\\tau = R_mC_m$ from the cable topic, typically about 20 ms: an EPSP decays roughly as
+the membrane **time constant** $\\tau = R_mC_m$ from the cable topic, typically about 20 ms: an **EPSP** (excitatory
+postsynaptic potential, the small depolarisation one excitatory input produces) decays roughly as
 $e^{-t/\\tau}$, so inputs within a few tens of milliseconds add up (**temporal summation**), and inputs onto different
 branches add up too (**spatial summation**). Inhibition subtracts, or, when it reverses near rest, divides (the previous
 topics).
@@ -70,8 +82,9 @@ $\\tau\\ln\\frac{RI}{RI - \\theta}$, so with a refractory period $t_{\\text{ref}
 
 $$f = \\frac{1}{t_{\\text{ref}} + \\tau\\ln\\dfrac{RI}{RI - \\theta}}.$$
 
-This is the Hodgkin–Huxley model with the spike itself replaced by a rule, and it is, more or less, the unit of a
-classic artificial neural network: a weighted sum, a threshold, an output rate.`,
+This is the membrane as the plain leaky capacitor of the cable topic, with the spike-generating channels stripped out
+and replaced by a rule, and it is, more or less, the unit of a classic artificial neural network: a weighted sum, a
+threshold, an output rate.`,
     },
     {
       kind: 'callout',
@@ -173,7 +186,7 @@ a leaky integrator has a minimum input, not just a threshold voltage.`,
         const tau = rng.pick([10, 20, 30])
         const theta = rng.pick([10, 15, 20])
         const RI = theta + rng.pick([2, 5, 10, 20])
-        const tref = rng.pick([1, 2, 3])
+        const tref = rng.pick([2, 3, 5])
         const f = lifRate(tau, RI, theta, tref)
         return {
           kind: 'numeric',
@@ -182,6 +195,8 @@ refractory period of ${tref} ms. A steady input gives $RI = ${RI}$ mV. What is i
 $f = 1/(t_{\\text{ref}} + \\tau\\ln[RI/(RI - \\theta)])$.`,
           answer: f,
           unit: 'Hz',
+          // Tight enough that leaving the refractory period out of the period is marked wrong.
+          tolerance: 0.02,
           solution: `$\\tau\\ln\\frac{${RI}}{${RI - theta}} = ${tau} \\times ${fmt(Math.log(RI / (RI - theta)))} = ${fmt(tau * Math.log(RI / (RI - theta)))}$ ms.
 Period $= ${tref} + ${fmt(tau * Math.log(RI / (RI - theta)))} = ${fmt(tref + tau * Math.log(RI / (RI - theta)))}$ ms, so $f =$ ${num(f)} Hz.`,
         }
@@ -394,4 +409,5 @@ Dendritic inhibition could block it. The neuron was detecting coincidence betwee
       detail: 'Na⁺ entry 1.3 times the theoretical minimum in hippocampal mossy fibre axons.',
     },
   ],
+  media: ['pyramidal-neuron-golgi-hippocampus', 'cajal-cortex-drawings'],
 }

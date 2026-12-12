@@ -229,7 +229,8 @@ per second?`,
       id: 'ratchet-steady',
       make(rng) {
         const k = rng.pick([1, 2, 5, 10])
-        const p = rng.pick([0.5, 0.8, 0.9, 0.95, 0.99])
+        // 0.5 is left out: there k/p and k/(1 - p) agree, so the problem could not tell the two apart.
+        const p = rng.pick([0.6, 0.8, 0.9, 0.95, 0.99])
         const s = k / (1 - p)
         return {
           kind: 'numeric',

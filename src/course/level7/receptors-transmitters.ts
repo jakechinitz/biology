@@ -20,7 +20,7 @@ const TAU_AMPA = 5
 const DRUGS = [
   { drug: 'Benzodiazepines (such as diazepam)', action: 'make GABA_A receptor channels open more often when GABA binds, strengthening inhibition' },
   { drug: 'Ketamine', action: 'blocks the open channel of the NMDA receptor' },
-  { drug: 'Curare', action: 'blocks transmission at the neuromuscular junction, paralysing muscle' },
+  { drug: 'Curare', action: 'blocks the muscle\'s nicotinic acetylcholine receptors, so nerve spikes no longer excite it: paralysis' },
   { drug: 'Botulinum toxin', action: 'cuts SNARE proteins inside the terminal, so vesicles cannot fuse and release stops' },
   { drug: 'Cocaine', action: 'blocks the dopamine transporter (the pump that takes dopamine back up), so dopamine lingers in the synapse' },
   { drug: 'Fluoxetine (a selective serotonin reuptake inhibitor, SSRI)', action: 'blocks the reuptake of serotonin, so serotonin stays in the synapse longer' },
@@ -58,7 +58,9 @@ ionotropic nicotinic and metabotropic muscarinic receptors.`,
     {
       kind: 'text',
       md: `**Which way does current flow?** An open channel passes current $I = g\\,(V - E_{\\text{rev}})$, the driving force of
-Level 0 times a conductance. $E_{\\text{rev}}$, the **reversal potential**, is the voltage at which the current through
+Level 0 times a **conductance** $g$, which is one over a resistance and is measured in siemens (S). Single synapses
+deal in nanosiemens (nS, $10^{-9}$ S) and picoamperes (pA, $10^{-12}$ A), and 1 nS times 1 mV is 1 pA.
+$E_{\\text{rev}}$, the **reversal potential**, is the voltage at which the current through
 that channel is zero. For a channel selective for one ion it is that ion's Nernst potential; for a channel passing
 several ions it is a weighted compromise (the Goldman equation).
 
@@ -139,9 +141,9 @@ state of whole circuits: how excitable neurons are, how strongly synapses respon
 
 The numbers are striking. A human brain has about 86 billion neurons, but the main cluster of dopamine neurons, the
 substantia nigra pars compacta, which supplies the striatum (a deep brain region involved in movement and reward),
-holds only about 382,000. Extrapolating from
-rat anatomy, each one's axon is estimated to branch to a total length of about 4.5 metres and to make 1 to 2.4 million
-synapses. Serotonin neurons sit in a few brainstem clusters, the raphe nuclei; most of the body's serotonin, about 90%,
+holds only about 382,000 neurons on each side of the brain (about 12,000 in a rat). Extrapolating from
+rat anatomy, each human one's axon is estimated to branch to a total length of about 4.5 metres and to make 1 to
+2.4 million synapses. Serotonin neurons sit in a few brainstem clusters, the raphe nuclei; most of the body's serotonin, about 90%,
 is actually made in the gut, not the brain. Later topics on valence and reinforcement return to what dopamine signals.`,
     },
     {
@@ -379,4 +381,5 @@ below rest holds it back. That is why GABA depolarises immature neurons, whose c
       detail: 'Botulinum toxin is a protease that cleaves SNARE proteins (types A, C, E cleave SNAP-25; B, D, F target VAMP2).',
     },
   ],
+  media: ['neuromuscular-junction-tem-nimh'],
 }

@@ -48,7 +48,13 @@ const WORKED = (() => {
   return { b0, c1, move, cells, x, y, angle: angleDeg(x, y) }
 })()
 
-/** A population-vector problem whose answer is safely away from 0°/360°. */
+/** Circular distance between two angles in degrees, 0-180. */
+const angleGap = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180)
+
+/**
+ * A population-vector problem whose answer is safely away from 0°/360°, and at least 15° from every preferred
+ * direction, so that naming the most active cell's preferred direction is marked wrong.
+ */
 function populationCase(rng: Rng) {
   const b0 = rng.pick([10, 15, 20, 25])
   const c1 = rng.pick([8, 10, 12, 15])
@@ -64,7 +70,8 @@ function populationCase(rng: Rng) {
     const x = cells.reduce((s, c) => s + ((c.rate - b0) / c1) * Math.cos(rad(c.pref)), 0)
     const y = cells.reduce((s, c) => s + ((c.rate - b0) / c1) * Math.sin(rad(c.pref)), 0)
     const angle = angleDeg(x, y)
-    if (angle > 20 && angle < 340 && Math.hypot(x, y) > 0.3) return { b0, c1, cells, x, y, angle }
+    const clear = prefs.every((pref) => angleGap(angle, pref) > 15)
+    if (angle > 20 && angle < 340 && clear && Math.hypot(x, y) > 0.3) return { b0, c1, cells, x, y, angle }
   }
 }
 
@@ -218,7 +225,7 @@ vocabulary and 9.1% on a 50-word one.`,
 | Willett et al. 2021 | intracortical arrays, attempted handwriting | 90 characters per minute, 94.1% correct before autocorrect |
 | Willett et al. 2023 | 4 × 64-electrode arrays, attempted speech | 62 words/min; 23.8% word errors (125,000 words) |
 | Metzger et al. 2023 | electrode sheet on the cortex surface | 78 words/min; 25% word errors; also a talking face and synthesised voice |
-| Card et al. 2024 | 4 arrays, 256 electrodes | 97.5% of words correct over 8.4 months; about 32 words/min in self-paced conversation, 248 hours of use |
+| Card et al. 2024 | 4 arrays, 256 electrodes | 97.5% of words correct in self-paced use over 8.4 months and 248 hours; about 32 words/min in a self-paced copying task |
 | Wairagkar et al. 2025 | 256 electrodes | voice synthesised instantly as the man attempted to speak, with intonation and simple singing |
 | Kunz et al. 2025 | arrays in 4 people | imagined (inner) speech also decodable from motor cortex, and ways to block unintended decoding |
 
@@ -242,7 +249,7 @@ come: from reading one variable to reading language.`,
       tone: 'number',
       md: `Motor cortex: **${GEORGOPOULOS.tuned} of ${GEORGOPOULOS.active}** task cells directionally tuned, mostly as cosines. Manifold: about
 **${MANIFOLD.modes}** modes for **${MANIFOLD.variancePct}%** of the variance of ${MANIFOLD.neurons} neurons. Speech BCIs: **62-78** words per
-minute in demonstrations, about **32** in daily conversation, versus **160** for normal speech.`,
+minute in demonstrations, about **32** in self-paced copying sustained over months, versus **160** for normal speech.`,
     },
   ],
   worked: {
@@ -263,7 +270,8 @@ moderate excitation and the 180° and 270° cells' suppression pulled the vector
       id: 'tuning-rate',
       make(rng) {
         const b0 = rng.pick([10, 15, 20, 30])
-        const c1 = rng.pick([5, 8, 10, 12])
+        // Modulation below the baseline rate, so the cosine never asks for a negative firing rate.
+        const c1 = rng.pick([5, 8, 10, 12].filter((c) => c < b0))
         const pref = rng.pick([0, 45, 90, 135, 180, 225, 270, 315])
         const offset = rng.pick([0, 30, 45, 60, 120, 135, 150])
         const move = (pref + offset) % 360
@@ -533,7 +541,7 @@ ones is hard (Sadtler et al., 2014). That is evidence that the manifold reflects
     {
       title: 'Card et al. (2024), "An accurate and rapidly calibrating speech neuroprosthesis", NEJM 391:609',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11328962/',
-      detail: 'Four arrays, 256 electrodes; 97.5% accuracy sustained over 8.4 months; ≈ 32 words per minute in self-paced conversation, > 248 cumulative hours.',
+      detail: 'Four arrays, 256 electrodes; 97.5% accuracy sustained over 8.4 months; the participant\'s self-paced rate in the Copy Task was 31.6 words per minute (the paper gives no words-per-minute figure for conversation mode); > 248 cumulative hours; conversational English ≈ 160 words per minute (Yuan et al. 2006).',
     },
     {
       title: 'Wairagkar et al. (2025), "An instantaneous voice-synthesis neuroprosthesis", Nature',

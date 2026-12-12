@@ -45,12 +45,19 @@ what a neuron computes, is built on it.`,
       md: `**A neuron** is a cell specialised to carry electrical signals. It has a **cell body** (the part with the
 nucleus), many branching **dendrites** that receive signals from other cells, and one long thin **axon** that sends
 its own signal on, sometimes for a metre. The signal it sends is the **action potential**, also called a nerve
-impulse or simply a **spike**: a brief reversal of the membrane voltage that travels down the axon.
+impulse or simply a **spike**: a brief reversal of the membrane voltage that travels down the axon. The micrograph
+below shows one.
 
 Most axons are far too thin to work on directly, so the classic experiments used the **squid giant axon**, a nerve
 fibre up to 1.5 mm wide, typically about 0.5 mm. In 1939, at the marine laboratory in Plymouth, Alan Hodgkin and Andrew
 Huxley slid a fine tube lengthways inside one and recorded the voltage across the membrane during a spike from inside
 the fibre. The animation below (a drawing, not real footage) shows what they were measuring.`,
+    },
+    {
+      kind: 'media',
+      id: 'pyramidal-neuron-golgi-hippocampus',
+      caption:
+        'A real light micrograph, not a drawing: one neuron from a human hippocampus, stained black by the Golgi method, which fills a few cells at random and leaves the rest invisible. The blob is the cell body and the branching lines are its dendrites; the axon leaves from the other side. Everything in this topic happens across the membrane of a cell shaped like this.',
     },
     {
       kind: 'media',
@@ -172,8 +179,8 @@ running all the time. That pumping is a large part of why the brain is so expens
       kind: 'callout',
       tone: 'number',
       md: `**About 100 mV, about 1 ms, threshold about 15 mV above rest.** A 100 mV swing needs at least
-**about 6,000 Na⁺ ions per µm²** of membrane; real spikes use about 1.3 times that in mammals and about 3-4 times in
-squid. Each spike changes the sodium concentration inside a large axon by parts per million.`,
+**about 6,200 Na⁺ ions per µm²** of membrane (the same count as in *The membrane as a capacitor*); real spikes use
+about 1.3 times that in mammals and about 3-4 times in squid. Each spike changes the sodium concentration inside a large axon by parts per million.`,
     },
     {
       kind: 'text',

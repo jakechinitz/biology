@@ -120,6 +120,12 @@ width. That is the squid's strategy, and its limit: reaching 100 m/s this way wo
 about ${fmt(SQUID.d * (100 / SQUID_V) ** 2 / 1000, 1)} mm thick. A nervous system built of such cables would not fit in a body.`,
     },
     {
+      kind: 'media',
+      id: 'myelinated-axon-tem',
+      caption:
+        'A real electron micrograph, not a drawing: one axon cut across, wrapped in myelin. The axon is the pale disc in the middle; the dark concentric rings around it are the stacked membranes of a glial cell, wound on like tape. Count the rings: each one adds resistance and subtracts capacitance. The scale bar is 500 nm.',
+    },
+    {
       kind: 'text',
       md: `**Myelin: insulate, and jump.** Vertebrates found another way. **Glial cells**, the non-neuronal support cells
 of the nervous system, wrap many layers of their own membrane tightly around an axon to make **myelin**, a sheath that is
@@ -226,7 +232,8 @@ ${lam} µm. How large is it ${x} µm away, in mV?`,
       make(rng) {
         const d1 = rng.pick([0.25, 1, 4, 100, 500])
         const v1 = Number(unmyelinated(d1).toPrecision(2))
-        const k = rng.pick([0.25, 4, 9, 16])
+        // Only scale down from axons thick enough that a quarter of the diameter is still a real axon.
+        const k = rng.pick(d1 >= 4 ? [0.25, 4, 9, 16] : [4, 9, 16])
         const d2 = d1 * k
         const v2 = v1 * Math.sqrt(k)
         return {
@@ -405,4 +412,5 @@ own, so the passive current may be too weak to fire the next node.`,
       detail: 'Protein diffusion coefficient about 10 µm²/s in cytoplasm.',
     },
   ],
+  media: ['myelinated-fibres-nodes-of-ranvier'],
 }
