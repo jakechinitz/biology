@@ -27,7 +27,7 @@ Live: https://jakechinitz.github.io/biology/ (after GitHub Pages is turned on: S
 | 5 | Mechanics and movement | 16 |
 | 6 | Collectives: tissues with goals | 19 |
 | 7 | Nervous systems and intelligence | 18 |
-| 8 | Tools and the frontier | 14 |
+| 8 | Tools and the frontier | 20 |
 | 9 | Medicine: from mechanism to evidence | 18 |
 
 `src/course/plan.ts` is the course map: every topic's unit, prerequisites and scope. A topic listed there without a

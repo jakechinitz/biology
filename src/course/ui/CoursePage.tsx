@@ -35,7 +35,7 @@ function CourseMap() {
   return (
     <Page
       title="Course"
-      subtitle="Nine levels from the physics of molecules to brains and medicine. Every topic lists what it builds on."
+      subtitle="Ten levels from the physics of molecules to brains and medicine. Every topic lists what it builds on."
       actions={<Tabs value={view} tabs={[{ value: 'list', label: 'List' }, { value: 'graph', label: 'Graph' }]} onChange={setView} />}
     >
       <div className="legend" style={{ marginBottom: 18 }}>
