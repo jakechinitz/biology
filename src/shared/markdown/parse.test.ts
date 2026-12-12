@@ -46,4 +46,13 @@ $$\\langle x^2 \\rangle = 2Dt$$
     const blocks = parseMarkdown('$$\na = b\n$$')
     expect(blocks).toEqual([{ kind: 'math', tex: 'a = b' }])
   })
+
+  it('reads $$…$$ inside a line, such as an indented list item, as display math', () => {
+    expect(parseInline('so $$t = 1$$ and $x$')).toEqual([
+      { kind: 'text', text: 'so ' },
+      { kind: 'math', tex: 't = 1', display: true },
+      { kind: 'text', text: ' and ' },
+      { kind: 'math', tex: 'x' },
+    ])
+  })
 })

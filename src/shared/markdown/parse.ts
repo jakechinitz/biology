@@ -9,7 +9,7 @@ export type Inline =
   | { kind: 'bold'; children: Inline[] }
   | { kind: 'italic'; children: Inline[] }
   | { kind: 'code'; text: string }
-  | { kind: 'math'; tex: string }
+  | { kind: 'math'; tex: string; display?: boolean }
   | { kind: 'link'; href: string; children: Inline[] }
 
 export type BlockNode =
@@ -122,6 +122,16 @@ export function parseInline(text: string): Inline[] {
       buffer += '$'
       i += 2
       continue
+    }
+    if (rest.startsWith('$$')) {
+      // Display math inside a list item or paragraph line: rendered as its own centred line.
+      const end = text.indexOf('$$', i + 2)
+      if (end > i + 2) {
+        flush()
+        out.push({ kind: 'math', tex: text.slice(i + 2, end).trim(), display: true })
+        i = end + 2
+        continue
+      }
     }
     if (rest[0] === '$') {
       const end = findClosing(text, i + 1, '$')

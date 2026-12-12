@@ -74,7 +74,7 @@ function renderInline(node: Inline): ReactNode {
     case 'code':
       return <code>{node.text}</code>
     case 'math':
-      return <TeX tex={node.tex} />
+      return <TeX tex={node.tex} display={node.display} />
     case 'link':
       return (
         <a href={node.href} target="_blank" rel="noreferrer">
