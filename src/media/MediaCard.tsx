@@ -9,6 +9,7 @@ import './media.css'
 export function MediaCard(props: { media: Media; caption?: string }) {
   const { media, caption } = props
   const [playing, setPlaying] = useState(false)
+  const [imageFailed, setImageFailed] = useState(false)
   return (
     <figure className="media">
       {media.kind === 'youtube' ? (
@@ -29,7 +30,13 @@ export function MediaCard(props: { media: Media; caption?: string }) {
         )
       ) : (
         <a href={media.page} target="_blank" rel="noreferrer" className="media__image">
-          <img src={media.url} alt={media.shows} loading="lazy" />
+          {imageFailed ? (
+            // The picture is hosted by the museum, archive or encyclopaedia that owns it; if their server is
+            // unreachable, say so rather than showing a broken frame.
+            <span className="media__missing">Picture did not load. Tap to open it at {new URL(media.page).hostname}.</span>
+          ) : (
+            <img src={media.url} alt={media.shows} loading="lazy" onError={() => setImageFailed(true)} />
+          )}
         </a>
       )}
       <figcaption>

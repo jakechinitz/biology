@@ -18,3 +18,4 @@
 .media__credit a { color: var(--accent); }
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--gap); align-items: start; }
 .media__caption { font-size: 0.95rem; color: var(--text); margin: 4px 0 6px; line-height: 1.45; }
+.media__missing { display: block; padding: 24px 16px; text-align: center; color: var(--text-muted); font-size: 0.9rem; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }

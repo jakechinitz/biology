@@ -32,6 +32,8 @@ export interface ImageMedia extends MediaBase {
   page: string
   license: string
   credit: string
+  /** The file's own name where it is hosted, kept for attribution. */
+  file?: string
 }
 
 export type Media = VideoMedia | ImageMedia

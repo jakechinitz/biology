@@ -989,9 +989,9 @@
   {
     "id": "atp-synthase-structure-commons",
     "kind": "image",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Atp_synthase.PNG",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Atp_synthase.PNG?width=1200",
     "page": "https://commons.wikimedia.org/wiki/File:Atp_synthase.PNG",
-    "title": "Atp synthase.PNG",
+    "title": "ATP synthase, rendered from its structure",
     "nature": "illustration",
     "shows": "A PyMOL rendering of the whole ATP synthase, assembled from PDB structures 1C17 (Fo) and 1E79 (F1) on the 1QO1 framework.",
     "license": "GNU Free Documentation License, Version 1.2 or any later version (no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts); and Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0)",
@@ -999,14 +999,15 @@
     "topics": [
       "l3-atp-synthase"
     ],
-    "verified": "2026-12-11 page opened"
+    "verified": "2026-12-11 page opened",
+    "file": "Atp synthase.PNG"
   },
   {
     "id": "mitochondria-tem-howard",
     "kind": "image",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mitochondria%2C_mammalian_lung_-_TEM.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mitochondria%2C_mammalian_lung_-_TEM.jpg?width=1200",
     "page": "https://commons.wikimedia.org/wiki/File:Mitochondria,_mammalian_lung_-_TEM.jpg",
-    "title": "Mitochondria, mammalian lung - TEM.jpg",
+    "title": "Mitochondria in mammalian lung, electron micrograph",
     "nature": "real",
     "shows": "Transmission electron micrograph of a thin section of mammalian lung tissue showing two mitochondria with their cristae.",
     "license": "Public domain (released into the public domain by its author, Louisa Howard; applies worldwide)",
@@ -1015,14 +1016,15 @@
       "l3-electron-transport",
       "l3-atp-synthase"
     ],
-    "verified": "2026-12-11 page opened"
+    "verified": "2026-12-11 page opened",
+    "file": "Mitochondria, mammalian lung - TEM.jpg"
   },
   {
     "id": "ecoli-sem-niaid",
     "kind": "image",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/E._coli_Bacteria_%287316101966%29.jpg",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/E._coli_Bacteria_%287316101966%29.jpg?width=1200",
     "page": "https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_(7316101966).jpg",
-    "title": "E. coli Bacteria (7316101966).jpg",
+    "title": "E. coli bacteria, scanning electron micrograph",
     "nature": "real",
     "shows": "Scanning electron micrograph of Escherichia coli cells grown in culture and stuck to a cover slip.",
     "license": "Public domain (in the United States, as material from NIAID, part of the NIH, a US Government agency); the Flickr original was confirmed as cc-by-2.0",
@@ -1030,6 +1032,571 @@
     "topics": [
       "l5-chemotaxis"
     ],
-    "verified": "2026-12-11 page opened"
+    "verified": "2026-12-11 page opened",
+    "file": "E. coli Bacteria (7316101966).jpg"
+  },
+  {
+    "id": "hela-golgi-microtubules-nih",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HeLa-I.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:HeLa-I.jpg",
+    "title": "HeLa cells: Golgi, microtubules and DNA",
+    "nature": "real",
+    "shows": "Multiphoton fluorescence micrograph of cultured human HeLa cells: a fluorescent protein marks the Golgi apparatus (orange), microtubules are green and DNA is cyan.",
+    "license": "Public domain (work of the US National Institutes of Health)",
+    "credit": "National Institutes of Health (NIH), public domain",
+    "topics": [
+      "l0-first-look",
+      "l1-cell-tour"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "HeLa-I.jpg"
+  },
+  {
+    "id": "hela-actin-microtubules-nih",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HeLa-II.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:HeLa-II.jpg",
+    "title": "HeLa cells: actin, microtubules and nuclei",
+    "nature": "real",
+    "shows": "Multiphoton fluorescence micrograph of cultured human HeLa cells stained for actin with phalloidin (red), microtubules (cyan) and nuclei (blue).",
+    "license": "Public domain (work of the US National Institutes of Health)",
+    "credit": "National Institutes of Health (NIH), public domain",
+    "topics": [
+      "l0-first-look",
+      "l1-cell-tour"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "HeLa-II.jpg"
+  },
+  {
+    "id": "chloroplast-tem-anemone",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chloroplast_in_leaf_of_Anemone_sp_TEM_12000x.png?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Chloroplast_in_leaf_of_Anemone_sp_TEM_12000x.png",
+    "title": "A chloroplast and its thylakoids, electron micrograph",
+    "nature": "real",
+    "shows": "Transmission electron micrograph of a chloroplast in a leaf cell of Anemone, at 12,000x: the dark stacked lines inside are the thylakoid membranes.",
+    "license": "Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0) or GNU Free Documentation License 1.2+ (share-alike)",
+    "credit": "and3k and caper437, via Wikimedia Commons, CC BY-SA 3.0",
+    "topics": [
+      "l3-photosynthesis",
+      "l3-carbon-fixation"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Chloroplast in leaf of Anemone sp TEM 12000x.png"
+  },
+  {
+    "id": "lettuce-thylakoids-stem-tomography",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Lettuce_Thylakoid.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Lettuce_Thylakoid.jpg",
+    "title": "Lettuce thylakoid membranes, electron tomography",
+    "nature": "real",
+    "shows": "A 10-nm-thick slice from scanning transmission electron microscope (STEM) tomography of a lettuce chloroplast: stacked thylakoids (grana) joined by unstacked stromal thylakoids (stroma lamellae). Scale bar 200 nm.",
+    "license": "Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)",
+    "credit": "Yuv345, via Wikimedia Commons, CC BY-SA 4.0",
+    "topics": [
+      "l3-photosynthesis"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Lettuce Thylakoid.jpg"
+  },
+  {
+    "id": "skeletal-muscle-sarcomeres-tem-howard",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Human_skeletal_muscle_tissue_1_-_TEM.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Human_skeletal_muscle_tissue_1_-_TEM.jpg",
+    "title": "Human skeletal muscle sarcomeres, electron micrograph",
+    "nature": "real",
+    "shows": "Transmission electron micrograph of a thin longitudinal section of human skeletal muscle: several myofibrils with the banding of sarcomeres (dark A bands with a lighter H zone, light I bands cut by dark Z-lines), and paired mitochondria beside the Z-lines.",
+    "license": "Public domain (released into the public domain by its author, Louisa Howard)",
+    "credit": "Louisa Howard (Dartmouth Electron Microscope Facility), public domain",
+    "topics": [
+      "l5-muscle",
+      "l5-myosin"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Human skeletal muscle tissue 1 - TEM.jpg"
+  },
+  {
+    "id": "axoneme-9-2-chlamydomonas-tem",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Chlamydomanas_reinhardtii_Flagella_9_-_TEM.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Chlamydomanas_reinhardtii_Flagella_9_-_TEM.jpg",
+    "title": "The 9+2 axoneme in cross-section, electron micrograph",
+    "nature": "real",
+    "shows": "Transmission electron micrograph of a thin cross-section through isolated Chlamydomonas flagellar axonemes: the '9+2' ring of nine doublet microtubules around two central singlets, with dynein arms on each doublet, radial spokes and the inner sheath.",
+    "license": "Public domain (released into the public domain by its authors)",
+    "credit": "Elizabeth Smith, Louisa Howard, Erin Dymek (Dartmouth), public domain",
+    "topics": [
+      "l5-dynein-cilia"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Chlamydomanas reinhardtii Flagella 9 - TEM.jpg"
+  },
+  {
+    "id": "lung-cilia-cross-sections-tem-howard",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bronchiolar_area_cilia_cross-sections_2.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Bronchiolar_area_cilia_cross-sections_2.jpg",
+    "title": "Lung cilia in cross-section, electron micrograph",
+    "nature": "real",
+    "shows": "High-magnification transmission electron micrograph of cilia cut in cross-section in mouse lung (bronchiole): each cilium shows the 9+2 axoneme, with dynein arms projecting from the doublets.",
+    "license": "Public domain (released into the public domain by its authors)",
+    "credit": "Louisa Howard and Michael Binder (Dartmouth Electron Microscope Facility), public domain",
+    "topics": [
+      "l5-dynein-cilia"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Bronchiolar area cilia cross-sections 2.jpg"
+  },
+  {
+    "id": "coated-vesicles-tem-cil39768",
+    "kind": "image",
+    "url": "https://cildata.crbs.ucsd.edu/media/images/39768/39768.jpg",
+    "page": "https://www.cellimagelibrary.org/images/39768",
+    "title": "CIL:39768, coated vesicles in mouse cardiac tissue",
+    "nature": "real",
+    "shows": "Transmission electron micrograph of a thin section of mouse heart tissue showing coated vesicles along the cell membrane (the page explains they carry receptor-bound cargo in receptor-mediated endocytosis). Scale bar 500 nm.",
+    "license": "Public domain (Cell Image Library licensing: \"This image is in the public domain\"; credit to the content provider requested as a courtesy)",
+    "credit": "Dee Lauzon, Sue Lancelle, Marian Rice (Mount Holyoke College), Cell Image Library CIL:39768, doi:10.7295/W9CIL39768",
+    "topics": [
+      "l5-membrane-mechanics",
+      "l5-intracellular-transport"
+    ],
+    "verified": "2026-12-11 page opened and licence read; file fetched (image/jpeg, 1252x1850) and viewed"
+  },
+  {
+    "id": "clathrin-pits-fluorescence-cil10105",
+    "kind": "image",
+    "url": "https://cildata.crbs.ucsd.edu/media/images/10105/10105.jpg",
+    "page": "https://www.cellimagelibrary.org/images/10105",
+    "title": "CIL:10105, clathrin-coated pits in human RPE cells",
+    "nature": "real",
+    "shows": "Fluorescence micrograph of human retinal pigment epithelial cells: each green dot is a clathrin-coated pit (EGFP-tagged clathrin light chain), focal adhesions are red (paxillin) and nuclei blue (DAPI).",
+    "license": "Public domain (Cell Image Library licensing: \"This image is in the public domain\"; credit to the content provider requested as a courtesy)",
+    "credit": "Marcel Mettlen and Sandra L. Schmid (The Scripps Research Institute), Cell Image Library CIL:10105, doi:10.7295/W9CIL10105",
+    "topics": [
+      "l5-membrane-mechanics",
+      "l5-intracellular-transport"
+    ],
+    "verified": "2026-12-11 page opened and licence read; file fetched (image/jpeg, 1344x1024) and viewed"
+  },
+  {
+    "id": "clathrin-cage-cryoem-render",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Clathrin_cage_viewed_by_croelectron_microscopy.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Clathrin_cage_viewed_by_croelectron_microscopy.jpg",
+    "title": "A clathrin cage, rendered from a cryo-EM map",
+    "nature": "illustration",
+    "shows": "A computer rendering (UCSF Chimera) of a clathrin cage from cryo-EM map EMD-5119, with one three-legged clathrin triskelion highlighted in blue.",
+    "license": "Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)",
+    "credit": "Mazuraan, via Wikimedia Commons, CC BY-SA 4.0",
+    "topics": [
+      "l5-membrane-mechanics",
+      "l5-intracellular-transport"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Clathrin cage viewed by croelectron microscopy.jpg"
+  },
+  {
+    "id": "keratocytes-lacayo-2007-fig1",
+    "kind": "image",
+    "url": "https://journals.plos.org/plosbiology/article/figure/image?size=medium&id=10.1371/journal.pbio.0050233.g001",
+    "page": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0050233",
+    "title": "Lacayo et al. 2007, PLoS Biology, Figure 1",
+    "nature": "real",
+    "shows": "Two fish keratocytes, each shown in phase contrast and with VASP immunofluorescence: the thin fan-shaped lamellipodium spreads ahead of the cell body; one cell has a smooth leading edge lined with VASP, the other a rough edge. Scale bar 10 um.",
+    "license": "Creative Commons Attribution License (CC BY) (article: \"open-access article distributed under the terms of the Creative Commons Attribution License\")",
+    "credit": "Lacayo CI, Pincus Z, VanDuijn MM, Wilson CA, Fletcher DA, Gertler FB, Mogilner A, Theriot JA (2007) PLoS Biol 5(9): e233. doi:10.1371/journal.pbio.0050233, Figure 1, CC BY",
+    "topics": [
+      "l5-cell-crawling"
+    ],
+    "verified": "2026-12-11 article page opened and licence read; url returns image/png (566x600) after a redirect to PLoS's storage host; viewed"
+  },
+  {
+    "id": "lamellipodium-actin-fibroblast-cil7429",
+    "kind": "image",
+    "url": "https://cildata.crbs.ucsd.edu/media/images/7429/7429.jpg",
+    "page": "https://www.cellimagelibrary.org/images/7429",
+    "title": "CIL:7429, actin at the leading edge of a lamellipodium",
+    "nature": "real",
+    "shows": "Widefield fluorescence micrograph of the lamellipodium of a migrating mouse embryonic fibroblast: newly added actin (red) forms a narrow band only at the very front edge, while the filament network behind it is labelled green.",
+    "license": "Public domain (Cell Image Library licensing: \"This image is in the public domain\"; credit to the content provider requested as a courtesy)",
+    "credit": "Ingo Thieverssen (spelling as on the page) and Clare M. Waterman, Cell Image Library CIL:7429, doi:10.7295/W9CIL7429",
+    "topics": [
+      "l5-cell-crawling"
+    ],
+    "verified": "2026-12-11 page opened and licence read; file fetched (image/jpeg, 500x500) and viewed"
+  },
+  {
+    "id": "nerve-ending-vesicles-sem-cil214",
+    "kind": "image",
+    "url": "https://cildata.crbs.ucsd.edu/media/images/214/214.jpg",
+    "page": "https://www.cellimagelibrary.org/images/214",
+    "title": "CIL:214, nerve ending broken open to show synaptic vesicles",
+    "nature": "real",
+    "shows": "Colourised scanning electron micrograph of a nerve ending broken open to reveal the synaptic vesicles (orange and blue) beneath the cell membrane.",
+    "license": "Public domain (Cell Image Library licence field links to the Creative Commons public-domain dedication)",
+    "credit": "Tina Carvalho, Cell Image Library CIL:214, doi:10.7295/W9CIL214 (from the NIGMS booklet Inside the Cell)",
+    "topics": [
+      "l7-synapse",
+      "l7-receptors-transmitters"
+    ],
+    "verified": "2026-12-11 page opened and licence read; file fetched (image/jpeg, 3000x2395) and viewed"
+  },
+  {
+    "id": "neuromuscular-synapse-tem-heuser",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/HeuserNeuro.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:HeuserNeuro.jpg",
+    "title": "A nerve-muscle synapse, electron micrograph",
+    "nature": "real",
+    "shows": "Transmission electron micrograph of a neuromuscular synapse (the page's description); the nerve terminal, packed with small round synaptic vesicles, sits in a groove on the muscle fibre.",
+    "license": "Public domain (released into the public domain by its author)",
+    "credit": "John Heuser (Wikimedia user Jgheuser), public domain",
+    "topics": [
+      "l7-synapse",
+      "l7-receptors-transmitters"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "HeuserNeuro.jpg"
+  },
+  {
+    "id": "neuromuscular-junction-tem-nimh",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Electron_micrograph_of_neuromuscular_junction_%28cross-section%29.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Electron_micrograph_of_neuromuscular_junction_(cross-section).jpg",
+    "title": "A neuromuscular junction in cross-section, electron micrograph",
+    "nature": "real",
+    "shows": "Electron micrograph of a cross-section through a neuromuscular junction: T is the axon terminal, M the muscle fibre; an arrow marks the junctional folds with basal lamina, and postsynaptic densities show at the tips between folds. Scale 0.3 um.",
+    "license": "Public domain (work of the US National Institute of Mental Health, NIH)",
+    "credit": "Synapse Web, National Institute of Mental Health (NIH), public domain",
+    "topics": [
+      "l7-synapse",
+      "l7-receptors-transmitters"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Electron micrograph of neuromuscular junction (cross-section).jpg"
+  },
+  {
+    "id": "pyramidal-neuron-gfp-lee-2006",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/PLoSBiol4.e126.Fig6fNeuron.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:PLoSBiol4.e126.Fig6fNeuron.jpg",
+    "title": "A pyramidal neuron filled with green fluorescent protein",
+    "nature": "real",
+    "shows": "Confocal image stack of a coronal section of mouse cerebral cortex: a pyramidal neuron filled with green GFP, its dendrites spreading upward, among GABA-producing interneurons stained red. Scale bar 100 um.",
+    "license": "Creative Commons Attribution 2.5 Generic (CC BY 2.5)",
+    "credit": "Lee WCA, Huang H, Feng G, Sanes JR, Brown EN, So PT, Nedivi E (2006) PLoS Biol 4(2): e29, Figure 6f (scale bar added), via Wikimedia Commons, CC BY 2.5",
+    "topics": [
+      "l7-action-potential",
+      "l7-neuron-computation"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "PLoSBiol4.e126.Fig6fNeuron.jpg"
+  },
+  {
+    "id": "pyramidal-neuron-golgi-hippocampus",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pyramidal_hippocampal_neuron_40x.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg",
+    "title": "A Golgi-stained hippocampal pyramidal neuron",
+    "nature": "real",
+    "shows": "Light micrograph (40x) of a Golgi-stained pyramidal neuron in human hippocampus (from an epileptic patient): the dark cell body and spine-covered dendrites.",
+    "license": "Creative Commons Attribution-Share Alike 2.5 Generic (CC BY-SA 2.5)",
+    "credit": "MethoxyRoxy, via Wikimedia Commons, CC BY-SA 2.5",
+    "topics": [
+      "l7-action-potential",
+      "l7-neuron-computation"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Pyramidal hippocampal neuron 40x.jpg"
+  },
+  {
+    "id": "cajal-cortex-drawings",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cajal_cortex_drawings.png?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Cajal_cortex_drawings.png",
+    "title": "Cajal's drawings of the cortex",
+    "nature": "illustration",
+    "shows": "Three drawings by Santiago Ramon y Cajal (1899) of human cerebral cortex: Nissl-stained adult visual cortex, Nissl-stained adult motor cortex, and Golgi-stained cortex of a 1.5-month-old infant showing whole neurons.",
+    "license": "Public domain (artwork published 1899)",
+    "credit": "Santiago Ramon y Cajal (1899); file by Looie496, via Wikimedia Commons, public domain",
+    "topics": [
+      "l7-action-potential",
+      "l7-neuron-computation"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Cajal cortex drawings.png"
+  },
+  {
+    "id": "myelinated-axon-tem",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Myelinated_neuron.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Myelinated_neuron.jpg",
+    "title": "A myelinated axon in cross-section, electron micrograph",
+    "nature": "real",
+    "shows": "Transmission electron micrograph of a myelinated axon in cross-section: the concentric layers of the myelin sheath wrap the axon, with organelles visible inside. Scale bar 500 nm.",
+    "license": "Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0) or GNU Free Documentation License (share-alike); the description also says the image was deposited into the public domain by the Electron Microscopy Facility at Trinity College",
+    "credit": "Electron Microscopy Facility at Trinity College; uploaded by Roadnottaken, via Wikimedia Commons, CC BY-SA 3.0",
+    "topics": [
+      "l7-cable"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Myelinated neuron.jpg"
+  },
+  {
+    "id": "myelinated-fibres-nodes-of-ranvier",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Myelinated_nerve_fibers%2C_Ranvier_nodes.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Myelinated_nerve_fibers,_Ranvier_nodes.jpg",
+    "title": "Myelinated nerve fibres with nodes of Ranvier",
+    "nature": "real",
+    "shows": "Light micrograph of darkly stained myelinated nerve fibres (the page gives only the title, 'Myelinated nerve fibers, Ranvier nodes'); the narrow gaps in the dark myelin along each fibre are the nodes of Ranvier.",
+    "license": "GNU Free Documentation License 1.2+ or Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0) (share-alike)",
+    "credit": "Department of Histology, Jagiellonian University Medical College, via Wikimedia Commons, CC BY-SA 3.0",
+    "topics": [
+      "l7-cable"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Myelinated nerve fibers, Ranvier nodes.jpg"
+  },
+  {
+    "id": "staghorn-coral-polyps-noaa",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Staghorn_coral_closeup.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Staghorn_coral_closeup.jpg",
+    "title": "Staghorn coral with its polyps out",
+    "nature": "real",
+    "shows": "Close-up photograph of a staghorn coral branch with its small polyps extended, Florida Keys National Marine Sanctuary.",
+    "license": "Public domain (work of the US National Oceanic and Atmospheric Administration)",
+    "credit": "Commander William Harrigan, NOAA Corps (ret.); Florida Keys National Marine Sanctuary (NOAA Photo Library reef2561)",
+    "topics": [
+      "l6-corals-symbiosis"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Staghorn coral closeup.jpg"
+  },
+  {
+    "id": "coral-reef-healthy-and-bleaching-noaa",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Coral_reef_with_healthy_corals_and_corals_with_signs_of_bleaching.png?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Coral_reef_with_healthy_corals_and_corals_with_signs_of_bleaching.png",
+    "title": "A reef with healthy and bleaching corals",
+    "nature": "real",
+    "shows": "Underwater photograph of a coral reef with some healthy corals and some corals showing signs of bleaching.",
+    "license": "Public domain (work of the US National Oceanic and Atmospheric Administration)",
+    "credit": "NOAA (unidentified photographer), public domain",
+    "topics": [
+      "l6-corals-symbiosis"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Coral reef with healthy corals and corals with signs of bleaching.png"
+  },
+  {
+    "id": "bleached-corals-sombrero-key-noaa",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bleached_brain_corals_staghorn_corals_Sombrero_Key_Reef_summer_2023.png?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Bleached_brain_corals_staghorn_corals_Sombrero_Key_Reef_summer_2023.png",
+    "title": "Bleached corals, Sombrero Key Reef, summer 2023",
+    "nature": "real",
+    "shows": "Underwater photograph of bleached brain corals and staghorn corals on Sombrero Key Reef, Florida, in summer 2023.",
+    "license": "Public domain (work of the US National Oceanic and Atmospheric Administration)",
+    "credit": "Ananda Ellis/NOAA (climate.gov), public domain",
+    "topics": [
+      "l6-corals-symbiosis"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
+    "file": "Bleached brain corals staghorn corals Sombrero Key Reef summer 2023.png"
+  },
+  {
+    "id": "volvox-aureus-herron",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Volvox_aureus.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Volvox_aureus.jpg",
+    "title": "A Volvox colony with daughter colonies inside",
+    "nature": "real",
+    "shows": "Stacked-focus light micrograph of a Volvox aureus colony: a hollow sphere of hundreds of small green cells with several dark green daughter colonies inside.",
+    "license": "Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)",
+    "credit": "Matthew Herron, via Wikimedia Commons, CC BY-SA 4.0",
+    "topics": [
+      "l6-multicellularity"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Volvox aureus.jpg"
+  },
+  {
+    "id": "mixed-culture-biofilm-sem",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mixed-culture_biofilm.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Mixed-culture_biofilm.jpg",
+    "title": "A mixed bacterial biofilm, scanning electron micrograph",
+    "nature": "real",
+    "shows": "Scanning electron micrograph of a mixed-culture bacterial biofilm grown on stainless steel in a flow reactor: rod- and sphere-shaped bacteria embedded in extracellular polymeric substances. Scale bar 10 um.",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "credit": "Krzysztof A. Zacharski, via Wikimedia Commons, CC BY 4.0",
+    "topics": [
+      "l6-quorum"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Mixed-culture biofilm.jpg"
+  },
+  {
+    "id": "zebrafish-adult-stripes-meguro-2024",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Danio_rerio_Aletas.png?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Danio_rerio_Aletas.png",
+    "title": "The stripes of an adult zebrafish",
+    "nature": "real",
+    "shows": "Side-view photographs of adult zebrafish showing their body and fin stripes; red boxes mark the tail, anal and dorsal fins (from a study using stripe differences to tell individual fish apart).",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "credit": "Shinichi Meguro, Takahiro Hasumura (2024) PLoS ONE 19(10): e0311372, doi:10.1371/journal.pone.0311372, via Wikimedia Commons, CC BY 4.0",
+    "topics": [
+      "l6-turing"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Danio rerio Aletas.png"
+  },
+  {
+    "id": "planarian-schmidtea-mediterranea",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Smed.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Smed.jpg",
+    "title": "The planarian flatworm Schmidtea mediterranea",
+    "nature": "real",
+    "shows": "Photograph of the planarian flatworm Schmidtea mediterranea.",
+    "license": "Creative Commons Attribution-Share Alike 2.5 Generic (CC BY-SA 2.5)",
+    "credit": "Alejandro Sanchez Alvarado, via Wikimedia Commons, CC BY-SA 2.5",
+    "topics": [
+      "l6-regeneration"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Smed.jpg"
+  },
+  {
+    "id": "axolotl-wild-type",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Axolotl_Wild_Type.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Axolotl_Wild_Type.jpg",
+    "title": "An axolotl in wild-type colouring",
+    "nature": "real",
+    "shows": "Photograph of an adult male axolotl (Ambystoma mexicanum) in wild-type colouring.",
+    "license": "Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)",
+    "credit": "Mariblubb, via Wikimedia Commons, CC BY-SA 4.0",
+    "topics": [
+      "l6-regeneration"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Axolotl Wild Type.jpg"
+  },
+  {
+    "id": "dictyostelium-late-aggregation",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dictyostelium_Late_Aggregation_1.JPG?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Dictyostelium_Late_Aggregation_1.JPG",
+    "title": "Dictyostelium streaming into a mound",
+    "nature": "real",
+    "shows": "Photograph through a microscope of Dictyostelium at late aggregation (the page's title): streams of amoebae converge on a central mound, with an elongated slug beside it.",
+    "license": "Public domain (released into the public domain by its author)",
+    "credit": "Bruno in Columbus, via Wikimedia Commons, public domain",
+    "topics": [
+      "l6-multicellularity"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Dictyostelium Late Aggregation 1.JPG"
+  },
+  {
+    "id": "dictyostelium-fruiting-bodies",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dictyostelium_Fruiting_Bodies.JPG?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Dictyostelium_Fruiting_Bodies.JPG",
+    "title": "Dictyostelium fruiting bodies",
+    "nature": "real",
+    "shows": "Photograph through a microscope of Dictyostelium fruiting bodies: thin stalks each topped by a round ball of spores.",
+    "license": "Public domain (released into the public domain by its author)",
+    "credit": "Bruno in Columbus, via Wikimedia Commons, public domain",
+    "topics": [
+      "l6-multicellularity"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Dictyostelium Fruiting Bodies.JPG"
+  },
+  {
+    "id": "dictyostelium-aggregation-tglab",
+    "kind": "youtube",
+    "videoId": "tpdIvlSochk",
+    "title": "Dictyostelium aggregation",
+    "channel": "tglab",
+    "nature": "real",
+    "shows": "Time-lapse of Dictyostelium discoideum amoebae (about one cell layer on 0.5% agar) aggregating, forming a migrating slug and then a fruiting body, from 3 to 18 hours after starvation; the description credits Vijay Ramani.",
+    "timescale": "sped up (about 15 hours shown)",
+    "topics": [
+      "l6-multicellularity"
+    ],
+    "verified": "2026-12-11 oEmbed OK; description read from the YouTube page"
+  },
+  {
+    "id": "c-elegans-adult-wormatlas",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Adult_Caenorhabditis_elegans.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Adult_Caenorhabditis_elegans.jpg",
+    "title": "An adult C. elegans worm",
+    "nature": "real",
+    "shows": "Light micrograph of a whole adult Caenorhabditis elegans worm, donated by WormAtlas.",
+    "license": "Creative Commons Attribution-Share Alike 2.5 Generic (CC BY-SA 2.5)",
+    "credit": "Zeynep F. Altun (WormAtlas), via Wikimedia Commons, CC BY-SA 2.5",
+    "topics": [
+      "l7-steering",
+      "l7-connectomics"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Adult Caenorhabditis elegans.jpg"
+  },
+  {
+    "id": "mitotic-spindle-kinetochores",
+    "kind": "image",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kinetochore.jpg?width=1200",
+    "page": "https://commons.wikimedia.org/wiki/File:Kinetochore.jpg",
+    "title": "A metaphase spindle with kinetochores marked",
+    "nature": "real",
+    "shows": "Fluorescence micrograph of the mitotic spindle in a human cell at metaphase: microtubules green, chromosomes (DNA) blue, kinetochores red.",
+    "license": "Public domain (released into the public domain by its author)",
+    "credit": "Afunguy at English Wikipedia, via Wikimedia Commons, public domain",
+    "topics": [
+      "l4-cell-cycle",
+      "l5-mitosis-mechanics"
+    ],
+    "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit); image viewed via Commons thumbnail",
+    "file": "Kinetochore.jpg"
+  },
+  {
+    "id": "xenopus-gastrulation-to-tailbud-xenbase",
+    "kind": "youtube",
+    "videoId": "D76B0K-D4rY",
+    "title": "Xenopus laevis - Gastrulation through Neurulation and Tailbud",
+    "channel": "Xenbase: Xenopus Research Knowledge Base",
+    "nature": "real",
+    "shows": "Time-lapse, dorsal view, of a Xenopus laevis frog embryo from gastrulation through neurulation to the tailbud stage (by H. Williams and J. Smith).",
+    "timescale": "not stated",
+    "topics": [
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK; description read from the YouTube page"
+  },
+  {
+    "id": "xenopus-single-cell-to-tailbud-xenbase",
+    "kind": "youtube",
+    "videoId": "vlwT44B6uXk",
+    "title": "Xenopus laevis embryonic development from single cell stage to tailbud stage",
+    "channel": "Xenbase: Xenopus Research Knowledge Base",
+    "nature": "real",
+    "shows": "Time-lapse of a Xenopus laevis frog embryo from the single-cell stage to the tailbud stage, filmed by Peter Vize at the National Xenopus Resource, Woods Hole.",
+    "timescale": "not stated",
+    "topics": [
+      "l6-development"
+    ],
+    "verified": "2026-12-11 oEmbed OK; description read from the YouTube page"
   }
 ]
