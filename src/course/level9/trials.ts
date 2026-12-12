@@ -184,10 +184,18 @@ eventually approved, with phase-to-phase transitions of about **66%** from phase
 
 Those two sets of numbers do not multiply to each other, and the discrepancy is instructive rather than an error:
 the overall figure is estimated path by path over whole development programmes, while the transitions are estimated
-pairwise, and a compound can enter a phase more than once, in more than one indication. Other compilations, counting
-differently, report phase 1 success near 52% and phase 2 success near 29%; those two circulate widely without a
-citation attached, which is its own warning. When a success rate is quoted at you, the definition is doing much of
-the work, and sometimes nobody can tell you what the definition was.
+pairwise, and a compound can enter a phase more than once, in more than one indication.
+
+A second large count, of **12,728 phase transitions** across 9,704 programmes between 2011 and 2020, puts the same
+transitions at **52.0%**, **28.9%** and **57.8%**, with **7.9%** approved from phase 1. Both studies are careful and
+they disagree by a factor of nearly two on the overall figure, because they count different things: this one divides
+the programmes that advanced by the programmes that advanced *or were suspended*, so a programme dropped for
+commercial or portfolio reasons counts as a failure, and it stops at the transition rather than following a
+compound's whole path. Its authors also warn that the phase 1 figure is probably flattered, because a large company
+need not disclose a phase 1 programme it quietly drops.
+
+Neither number is the true one. When a success rate is quoted at you, the definition is doing most of the work, so
+the first question is what counted as a failure.
 
 Two differences inside that average matter more than the average:
 
@@ -465,7 +473,13 @@ before that.`,
       title: 'Wikipedia, "Phases of clinical research"',
       url: 'https://en.wikipedia.org/wiki/Phases_of_clinical_research',
       detail:
-        'Phase 1 20-100 participants, cost about $1.4-6.6M; phase 2 100-300 patients, $7-20M; phase 3 300-3,000+, $11-53M with a median of $19M across the 59 approvals of 2015-16; whole process about 12-18 years and about $2 billion; about 90% of candidates fail across phases 1-3. The costs are cited on the page (Sertkaya et al. 2016; Moore et al. 2018), but the summary table\'s phase success rates (about 52%, 28.9%, 57.8%) carry no citation there and are tied to no study in the text; the likeliest origin is the BIO / Informa Pharma Intelligence / QLS Advisors report "New Clinical Development Success Rates 2011-2020" in its reference list, which has not been read here. This topic uses them only as the second of two sets of figures, labelled as counted differently.',
+        'Phase 1 20-100 participants, cost about $1.4-6.6M; phase 2 100-300 patients, $7-20M; phase 3 300-3,000+, $11-53M with a median of $19M across the 59 approvals of 2015-16; whole process about 12-18 years and about $2 billion; about 90% of candidates fail across phases 1-3. The costs are cited on the page (Sertkaya et al. 2016; Moore et al. 2018). The page also tabulates phase success rates with no citation; this topic takes those from the BIO report below instead.',
+    },
+    {
+      title: 'BIO, Informa Pharma Intelligence and QLS Advisors, "Clinical Development Success Rates and Contributing Factors 2011-2020"',
+      url: 'https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf',
+      detail:
+        'February 2021, from Informa Pharma Intelligence Biomedtracker and Pharmapremia data: 12,728 phase transitions across 9,704 development programmes at 1,779 companies, 1 January 2011 to 30 November 2020. Phase I to II 52.0% (n=4,414), Phase II to III 28.9% (n=4,933), Phase III to NDA/BLA 57.8% (n=1,928), NDA/BLA to approval 90.6% (n=1,453); likelihood of approval from Phase I 7.9% (n=12,728). A transition success rate is programmes that advanced divided by programmes that advanced or were suspended, so terminations for commercial, regulatory or portfolio reasons count against it. The report cautions that the Phase I rate may be inflated by delayed reporting or omission bias, since some larger companies do not disclose failed Phase I programmes.',
     },
     {
       title: 'Wouters, McKee & Luyten (2020), "Estimated research and development investment needed to bring a new medicine to market, 2009-2018", JAMA 323:844',

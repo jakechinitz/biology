@@ -8,7 +8,10 @@ import type { Topic } from '../types'
  * - Wong, Siah & Lo (2019): overall probability of success phase 1 to approval 13.8%; transitions 66.4%, 58.3%,
  *   59.0%; biomarker-selected programmes 10.3% vs 5.5%.
  * - Wikipedia "Phases of clinical research": phase 1 cost $1.4-6.6M, phase 2 $7-20M, phase 3 $11-53M with a median
- *   of $19M; phase success rates 52%, 28.9%, 57.8%.
+ *   of $19M.
+ * - BIO / Informa / QLS, "Clinical Development Success Rates 2011-2020" (Feb 2021), read directly: phase transitions
+ *   52.0% (n=4,414), 28.9% (n=4,933), 57.8% (n=1,928), 90.6% (n=1,453); LOA from phase 1 7.9%; a transition counts
+ *   advanced / (advanced + suspended); the report warns its phase 1 rate may be inflated by omission bias.
  * - Wouters, McKee & Luyten (2020): median capitalised R&D per approved agent $985.3M, mean $1,335.9M; median
  *   uncapitalised outlays $319.3M.
  * - Brown et al. (2022): median 8.3 years from first-in-human to approval, 405 drugs approved 2010-2020.
@@ -159,8 +162,12 @@ have produced one together. It is not evidence that the drug works.
 
 **The portfolio.** An analysis of the clinical pipelines of AI-native biotechnology companies found that
 AI-discovered molecules had a phase 1 success rate of **80-90%**, well above historic industry averages (66% by the
-transition-based estimate, about 52% by another), and a phase 2 success rate of about **40%**, comparable to historic
-averages, on a small sample.`,
+transition-based estimate, 52% by the programme-based one), and a phase 2 success rate of about **40%**, comparable to
+historic averages, on a small sample.
+
+Before reading anything into that, note that BIO's own report warns its phase 1 figure is probably flattered: a
+large company need not disclose a phase 1 programme it quietly drops, while an AI-native company's whole pipeline is
+its pitch. Part of the phase 1 gap could be disclosure rather than chemistry.`,
     },
     {
       kind: 'callout',
@@ -169,10 +176,11 @@ averages, on a small sample.`,
 either 58.3% or 28.9% historically, depending on which compilation you take as the base
 rate. The gap between those two is not a disagreement about what happened; it is the definitional problem the trials
 topic set out. 58.3% is Wong and colleagues' phase-2-to-phase-3 *transition*, estimated pairwise over 2000-2015, in
-which a compound entering phase 2 again in a second indication counts again. 28.9% comes from a different
-compilation over a later period with its own rules for programmes whose fate is unknown or which stopped for reasons
-other than failure; it is also the weaker figure in another sense, appearing in an uncited table, so the report
-behind it has not been read here. Whichever you take, 40% is above one benchmark and below the other, which is why
+which a compound entering phase 2 again in a second indication counts again. 28.9% comes from BIO's count of
+12,728 phase transitions over 2011-2020, which divides programmes that advanced by programmes that advanced *or were
+suspended*, so a programme dropped for commercial or portfolio reasons counts against it. That second rule is the
+reason it is so much lower, and it cuts both ways here: it makes 40% look good, but the AI figure is not computed
+that way either. Whichever you take, 40% is above one benchmark and below the other, which is why
 the authors call it comparable to historic averages rather than better or worse. The honest reading: a large
 improvement in the cheap phase, and nothing yet distinguishable from the base rate in the phase where programmes
 actually die.`,
@@ -504,7 +512,13 @@ ask how the group was drawn and how many members it has before believing the num
       title: 'Wikipedia, "Phases of clinical research"',
       url: 'https://en.wikipedia.org/wiki/Phases_of_clinical_research',
       detail:
-        'Phase 1 cost about $1.4-6.6 million, phase 2 $7-20 million and phase 3 $11-53 million (Sertkaya et al. 2016), with a median of about $19 million across the 59 approvals of 2015-16 (Moore et al. 2018); whole process about 12-18 years; about 90% of candidates fail across phases 1-3. Caution: the phase success rates in the page\'s summary table (about 52%, 28.9%, 57.8%) carry no citation on the page and are tied to no study in its text; the likeliest origin is the BIO / Informa Pharma Intelligence / QLS Advisors report "New Clinical Development Success Rates 2011-2020" in its reference list, which has not been read here. They are used in this level only as the second of two comparators, with that status stated.',
+        'Phase 1 cost about $1.4-6.6 million, phase 2 $7-20 million and phase 3 $11-53 million (Sertkaya et al. 2016), with a median of about $19 million across the 59 approvals of 2015-16 (Moore et al. 2018); whole process about 12-18 years; about 90% of candidates fail across phases 1-3. The page also tabulates phase success rates with no citation; the 52.0%, 28.9% and 57.8% used here come from the BIO report below instead.',
+    },
+    {
+      title: 'BIO, Informa Pharma Intelligence and QLS Advisors, "Clinical Development Success Rates and Contributing Factors 2011-2020"',
+      url: 'https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf',
+      detail:
+        'February 2021, from Biomedtracker and Pharmapremia data: 12,728 phase transitions across 9,704 development programmes at 1,779 companies, 1 January 2011 to 30 November 2020. Phase I to II 52.0% (n=4,414), Phase II to III 28.9% (n=4,933), Phase III to NDA/BLA 57.8% (n=1,928), NDA/BLA to approval 90.6% (n=1,453). A transition success rate is programmes that advanced divided by programmes that advanced or were suspended, so terminations for commercial, regulatory or portfolio reasons count against it. The report cautions that the Phase I rate may be inflated by delayed reporting or omission bias, since some larger companies do not disclose failed Phase I programmes.',
     },
     {
       title: 'EurekAlert news release (2025) for Huang et al., "A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial", Nature Medicine, 3 June 2025 (doi 10.1038/s41591-025-03743-2)',
