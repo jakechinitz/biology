@@ -3,6 +3,11 @@ import { lazyWithReload } from '@/shared/lazy'
 
 /** Every simulation, by the id topics use in a `sim` block. Add one: a component file and a line here. */
 export const sims: Record<string, { title: string; summary: string; Component: LazyExoticComponent<ComponentType<{ caption?: string }>> }> = {
+  zoom: {
+    title: 'Zoom from a cell to an atom',
+    summary: 'A powers-of-ten zoom with cells, viruses, proteins and atoms drawn at their true relative sizes.',
+    Component: lazyWithReload(() => import('./ZoomSim')),
+  },
   'random-walk': {
     title: 'Random walk and diffusion',
     summary: 'Release walkers and watch the mean-square distance grow as a straight line in time.',

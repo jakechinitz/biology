@@ -6,8 +6,8 @@ import './media.css'
  * A video or image with what it is labelled up front: real footage or a drawing, and how much
  * time is compressed. Videos load only when played (nothing is sent to YouTube until then).
  */
-export function MediaCard(props: { media: Media }) {
-  const { media } = props
+export function MediaCard(props: { media: Media; caption?: string }) {
+  const { media, caption } = props
   const [playing, setPlaying] = useState(false)
   return (
     <figure className="media">
@@ -39,6 +39,7 @@ export function MediaCard(props: { media: Media }) {
             <span className="media__tag">{media.timescale}</span>
           )}
         </div>
+        {caption && <div className="media__caption">{caption}</div>}
         <div className="media__title">{media.title}</div>
         <div className="media__shows">{media.shows}</div>
         <div className="media__credit">
@@ -57,7 +58,7 @@ export function MediaCard(props: { media: Media }) {
   )
 }
 
-export function MediaById(props: { id: string }) {
+export function MediaById(props: { id: string; caption?: string }) {
   const media = mediaById(props.id)
-  return media ? <MediaCard media={media} /> : null
+  return media ? <MediaCard media={media} caption={props.caption} /> : null
 }

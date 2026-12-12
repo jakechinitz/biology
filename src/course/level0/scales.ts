@@ -19,7 +19,7 @@ export const scales: Topic = {
   unit: 'scale',
   title: 'Sizes in biology: from atoms to cells',
   summary: 'Between five and six powers of ten separate an atom from a human cell, and volumes grow with the cube of size.',
-  prereqs: [],
+  prereqs: ['l0-first-look'],
   minutes: 15,
   why: `Every argument in this course starts with "how big is it?". Size decides how fast things diffuse, how
 many molecules fit in a compartment, and which forces matter. Getting the ladder from atoms to cells into your

@@ -31,6 +31,25 @@ One idea, learnable in 10-20 minutes, defined by `Topic` in `src/course/types.ts
 7. **Connect forward.** Mention what later levels build on this (membrane voltage → ATP synthase, Boltzmann →
    binding), in one sentence, not a tour.
 
+## Assume nothing the learner hasn't been shown
+
+The learner is smart but new to biology. Treat everything outside this topic and its prerequisites as unknown,
+however familiar it feels to you.
+
+- **Say what a thing is before measuring it.** The first time a topic mentions a protein, ribosome, virus,
+  receptor, organelle, cell line, unit or technique that its prerequisites have not introduced, give it one plain
+  sentence ("a ribosome, the machine that reads a gene's message and builds the protein") before any number about it.
+- **No unexplained jargon or shorthand.** Spell out units (a dalton is the mass of one hydrogen atom), names of
+  cell lines (HeLa, a human cell line grown in labs since 1951), organisms (*E. coli*, the gut bacterium biology
+  uses as its standard cell) and abbreviations, every time a topic first uses them.
+- **Show it.** When a topic is about a thing the learner has never seen (a cell, an organelle, a molecule, a
+  machine), include a picture or clip from the catalog early, before the numbers, and say what the picture shows
+  and whether it is a photograph, a micrograph or a drawing.
+- **Concrete before abstract.** Start from an object, an experiment or a question, then the idea, then the
+  equation.
+- **Read it cold.** Before finishing, reread the topic as someone who knows only its prerequisites and fix every
+  place they would stall.
+
 ## Numbers and sources
 
 - Physical constants come from `src/course/constants.ts`. Import them; never retype them.

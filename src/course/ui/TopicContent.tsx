@@ -80,7 +80,7 @@ function BlockView(props: { block: Block }) {
         </Suspense>
       )
     case 'media':
-      return <MediaById id={block.id} />
+      return <MediaById id={block.id} caption={block.caption} />
   }
 }
 

@@ -44,7 +44,7 @@ export type Block =
   /** An interactive simulation from `src/sims/registry.ts`. */
   | { kind: 'sim'; sim: string; caption?: string }
   /** A clip from the media catalog. */
-  | { kind: 'media'; id: string }
+  | { kind: 'media'; id: string; /** What to notice, shown above the catalog's own description. */ caption?: string }
 
 export interface WorkedExample {
   /** Markdown. */

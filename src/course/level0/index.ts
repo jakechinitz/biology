@@ -3,12 +3,14 @@ import { batchA } from './batchA'
 import { batchB } from './batchB'
 import { batchC } from './batchC'
 import { diffusion } from './diffusion'
+import { firstLook } from './first-look'
 
 /**
  * Course order for Level 0: when several lessons are unlocked, earlier ones are offered first.
  * Every Level 0 topic id appears here exactly once.
  */
 export const LEVEL0_ORDER = [
+  'l0-first-look',
   'l0-scales',
   'l0-counting',
   'l0-exponentials',
@@ -36,6 +38,6 @@ export const LEVEL0_ORDER = [
   'l0-light',
 ]
 
-const all = [diffusion, ...batchA, ...batchB, ...batchC]
+const all = [firstLook, diffusion, ...batchA, ...batchB, ...batchC]
 
 export const level0: Topic[] = LEVEL0_ORDER.flatMap((id) => all.filter((topic) => topic.id === id))
