@@ -77,8 +77,8 @@ about 43 million clusters of related sequences drawn from about 138 million.
 | 8 million parameters | ${PERPLEXITY_8M} |
 | 15 billion parameters | ${PERPLEXITY_15B} |
 
-So a thousandfold more parameters narrows ${ALPHABET} effective options to ${PERPLEXITY_15B}. That looks unimpressive
-until you ask what else changed.`,
+So nearly two thousandfold more parameters (8 million to 15 billion is a factor of 1,875) narrows ${ALPHABET}
+effective options to ${PERPLEXITY_15B}. That looks unimpressive until you ask what else changed.`,
     },
     {
       kind: 'text',
@@ -88,6 +88,13 @@ much weight to give each other position when updating it. That table of weights 
 patterns turn out to encode which residues are in contact in the folded protein. The co-evolution
 signal that the previous topic described, direct couplings between contacting residues, is exactly what a good
 blank-filler has to pick up.
+
+One more piece of vocabulary, because every claim in the rest of this unit uses it. On its way to a prediction the
+model turns each position, and each whole sequence, into a list of a few thousand numbers. Those lists are
+**embeddings**: the model's internal description of the thing, in a space where similar things sit close together.
+Embeddings are worth naming separately from the model's output, because you can throw the output away, keep the
+embeddings, and train some small ordinary model on top of them for a task the big model was never trained on. When a
+paper says a result used "the model's embeddings", that is what happened, and it means labels were used somewhere.
 
 And the two track each other almost perfectly across model sizes. Over the ESM-2 family, validation perplexity
 correlates with structural accuracy at about $-0.99$ to $-1.00$, and contact precision read off the attention maps
@@ -134,6 +141,9 @@ than individual organisms, in about two weeks on roughly 2,000 GPUs. The result 
 | Good confidence | about 365 million | 59% |
 | High confidence | about 225 million | 36% |
 | Very high confidence | about 113 million | 18% |
+
+Both columns are the paper's, and the shares are rounded down, so they do not multiply out exactly: 36% of 617 million
+is 222 million, not 225. Take the counts as the figures and the shares as labels.
 
 Of a random million high-confidence predictions, 76.8% had no sequence in UniRef90 above 90% identical, 3.4% had no
 significant match there at all, 12.6% had no structure in the PDB with a TM-score above 0.5, and 10.4% had both no
@@ -183,9 +193,12 @@ observed as pathogenic. No clinical or experimental pathogenicity data went in.
 | Likely benign | ${fmt(MISSENSE_BENIGN * 100)}% |
 | Uncertain | 11% |
 
-On ClinVar, the public archive of clinically classified variants, it reaches an area under the receiver operating
-curve above 0.9, and across experimental assays on 25 proteins its mean Spearman correlation is near 0.5. At a
-threshold matched to known disease variants it reports 90% precision.
+On ClinVar, the public archive of clinically classified variants, it reaches an **AUROC** above 0.9. AUROC, the area
+under the receiver operating characteristic curve, is the chance that the model scores a randomly chosen pathogenic
+variant above a randomly chosen benign one: 0.5 is no skill at all, 1.0 is perfect, so "above 0.9" sits about four
+fifths of the way from chance to perfect. Across experimental assays on 25 proteins its mean Spearman correlation is
+near 0.5. At a threshold matched to known disease variants it reports 90% **precision**, meaning that nine of ten
+variants it flags at that threshold are ones the reference set calls pathogenic.
 
 The authors are explicit that the predictions are not for direct clinical use, and the reason is worth stating plainly:
 the training signal was "humans do not carry this", which is a good proxy for "this is bad" and not the same claim.`,
@@ -200,9 +213,11 @@ variants so that the ones worth investigating come first. That is genuinely valu
     {
       kind: 'text',
       md: `**Generating sequences, not just scoring them: ESM3.** A model that assigns probabilities to sequences can
-also be sampled from. ESM3, from EvolutionaryScale in 2025, is trained on three tracks at once, sequence, structure and
-function, all tokenised and partly masked, so any one can be predicted from the others; the largest version has 98
-billion parameters and was trained with over $10^{24}$ floating-point operations.
+also be sampled from. ESM3, from the company EvolutionaryScale, is trained on three tracks at once, sequence, structure
+and function, all tokenised and partly masked, so any one can be predicted from the others; the largest version has 98
+billion parameters and was trained with over $10^{24}$ floating-point operations. The figures in this section are the
+company's own, from its announcement and from its authors' paper (Hayes et al., *Science*, 2025); no independent
+replication of the esmGFP result has been published.
 
 The demonstration was a new green fluorescent protein. Green fluorescent protein, from a jellyfish, folds into a
 barrel that forms its own light-emitting chemical group and glows green; it is the standard tool for making other
@@ -215,6 +230,12 @@ which makes it about ${fmt(((ESMGFP_LENGTH - ESMGFP_DIFFERENCES) / ESMGFP_LENGTH
 million years of evolution", comes from looking at pairs of natural fluorescent proteins that are about that similar
 and noting how long ago they diverged. It is an analogy drawn from sequence identity, not a measured rate, and that is
 worth remembering when it is quoted as a result.`,
+    },
+    {
+      kind: 'media',
+      id: 'pyramidal-neuron-gfp-lee-2006',
+      caption:
+        'A real fluorescence micrograph, not a drawing: a confocal image of mouse cerebral cortex in which one nerve cell has been filled with green fluorescent protein, its branches spreading upward, among red-stained neighbouring cells. The green is the protein itself glowing, which is why GFP is the standard way to make something in a cell visible, and why a generated version can be judged by eye in a day. This is the protein ESM3 was asked to reinvent from a handful of its residues.',
     },
     {
       kind: 'text',
@@ -236,8 +257,9 @@ Spearman of 0.5 on a laboratory assay does not convert into a number of joules p
 **Complexes.** ESMFold was not trained on protein complexes, and matches the accuracy category of AlphaFold-Multimer
 (AlphaFold's version for complexes) on 53.2% of chain pairs. A model of one chain is not a model of a machine.
 
-**Confidence is calibrated, not guaranteed.** Only the very high confidence band, above 0.9, approaches experimental
-accuracy.
+**Confidence is calibrated, not guaranteed.** ESMFold reports the same pLDDT the previous topic described, but on a
+0-to-1 scale rather than 0-to-100, and only its very-high band, pLDDT above 0.9 (that is, above 90 in AlphaFold's
+spelling), approaches experimental accuracy.
 
 The next topic applies the same recipe to DNA rather than protein, where the sequences are far longer and the thing to
 be predicted, which parts of a genome are switched on where, is much less directly encoded.`,
@@ -526,9 +548,9 @@ produces an absolute number.`,
     {
       title:
         'Lin, Akin, Rao, Hie, Zhu, Lu et al. (2023), "Evolutionary-scale prediction of atomic-level protein structure with a language model", Science 379:1123-1130 (preprint text read)',
-      url: 'https://www.biorxiv.org/content/10.1101/2022.07.20.500902v2.full',
+      url: 'https://www.biorxiv.org/content/10.1101/2022.07.20.500902v3.full',
       detail:
-        'ESM-2 trained from 8 million to 15 billion parameters by masked language modelling on sequences alone, no MSA; UniRef sampling even across about 43 million UniRef50 clusters drawn from about 138 million UniRef90 sequences, with about 65 million unique sequences seen over training. Held-out perplexity at 270K steps falls from 10.45 (8M) to 6.37 (15B). Validation perplexity correlates with TM-score at about −0.99 (CASP14) and −1.00 (CAMEO); contact precision from attention maps correlates with atomic TM-score at 0.96 (CASP14) and 0.99 (CAMEO). ESMFold TM-score 0.83 (CAMEO) and 0.68 (CASP14), against AlphaFold2 with MSA and templates at 0.88 and 0.85, and RoseTTAFold 0.82 on CAMEO; AlphaFold and RoseTTAFold run without an MSA fall well below ESMFold. Speed: 14.2 s for a 384-residue protein on one V100, about 6× faster than one AlphaFold2 model and up to about 60× on short sequences; sensitive MSA search alone can exceed 10 minutes. ESM Metagenomic Atlas: about 617 million MGnify90 proteins (20-1024 residues) folded in about two weeks on roughly 2,000 GPUs; about 365 million (59%) at good confidence, about 225 million (36%) high, about 113 million very high. In a random million high-confidence structures, 76.8% have under 90% identity to any UniRef90 sequence, 3.4% no significant UniRef90 match, 12.6% no PDB structure with TM-score above 0.5, and 10.4% both. Limitations: within 0.05 lDDT of AlphaFold2 on just over half of proteins; accuracy tracks language-model perplexity (CASP14 target T1074 at perplexity 16.6 predicted poorly); single-sequence performance without the language model falls to 0.58 lDDT on CAMEO; not trained on complexes, matching AlphaFold-Multimer\'s DockQ category for 53.2% of chain pairs; only predictions above pLDDT 0.9 approach experimental accuracy.',
+        'ESM-2 trained from 8 million to 15 billion parameters by masked language modelling on sequences alone, no MSA; UniRef sampling even across about 43 million UniRef50 clusters drawn from about 138 million UniRef90 sequences, with about 65 million unique sequences seen over training. Held-out perplexity at 270K steps falls from 10.45 (8M) to 6.37 (15B). Validation perplexity correlates with TM-score at about −0.99 (CASP14) and −1.00 (CAMEO); contact precision from attention maps correlates with atomic TM-score at 0.96 (CASP14) and 0.99 (CAMEO). ESMFold TM-score 0.83 (CAMEO) and 0.68 (CASP14), against AlphaFold2 with MSA and templates at 0.88 and 0.85, and RoseTTAFold 0.82 on CAMEO; AlphaFold and RoseTTAFold run without an MSA fall well below ESMFold. Speed: 14.2 s for a 384-residue protein on one V100, about 6× faster than one AlphaFold2 model and up to about 60× on short sequences; sensitive MSA search alone can exceed 10 minutes. ESM Metagenomic Atlas: about 617 million MGnify90 proteins (20-1024 residues) folded in about two weeks on roughly 2,000 GPUs; about 365 million (59%) at good confidence, about 225 million (36%) high, about 113 million very high. In a random million high-confidence structures, 76.8% have under 90% identity to any UniRef90 sequence, 3.4% no significant UniRef90 match, 12.6% no PDB structure with TM-score above 0.5, and 10.4% both. Limitations: within 0.05 lDDT of AlphaFold2 on just over half of proteins; accuracy tracks language-model perplexity (CASP14 target T1074 at perplexity 16.6 predicted poorly); single-sequence performance without the language model falls to 0.58 lDDT on CAMEO; not trained on complexes, matching AlphaFold-Multimer\'s DockQ category for 53.2% of chain pairs; only predictions above pLDDT 0.9 approach experimental accuracy. The TM-score figures were re-checked against preprint v3, the version matching the Science publication, which states them verbatim: "ESMFold achieves an average TM-score of 0.83 on CAMEO and 0.68 on CASP14" and "AlphaFold2 achieves 0.88 and 0.85 on CAMEO and CASP14 respectively", with ESMFold lDDT 0.83 against AlphaFold2 0.85 on CAMEO. The published Science abstract (Europe PMC, read 12 December 2026) confirms ">617 million metagenomic protein sequences, including >225 million that are predicted with high confidence" but gives no TM-scores, so the accuracy table rests on the preprint text.',
     },
     {
       title:

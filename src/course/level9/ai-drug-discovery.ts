@@ -118,13 +118,14 @@ improve.`,
       kind: 'text',
       md: `## What the models have actually changed
 
-From Level 8, in order of how settled each is.
+Here is the drug-discovery pipeline step by step, in order of how settled each is. The first two rows are the
+Level 8 tools you have met; the rest are steps Level 8 does not cover, included so the picture is complete.
 
 | Step | State as of 2026 |
 |---|---|
 | Protein structure prediction (working out the folded shape of a protein from its amino-acid sequence alone, which until 2020 meant months to years of crystallography or cryo-electron microscopy per structure) | Transformed. Accurate structures from sequence in minutes, at a scale no experimental programme could match. |
 | Hit generation and optimisation | Substantially faster. Generative models propose molecules that fit a pocket and satisfy property constraints; one company reports synthesising about 60-200 molecules per project rather than thousands. |
-| Synthesis planning, property prediction, patent-space navigation | Routine, incremental, real. |
+| Synthesis planning (working out a route of chemical reactions that would actually make a proposed molecule), property prediction (estimating solubility, stability or toxicity before synthesising it) and patent-space navigation (checking whether a molecule is already claimed) | Routine, incremental, real. Software has done these for years; the models made them better, not new. |
 | Target selection | Helped at the margins. Models rank hypotheses from omics and literature; the ranking cannot be validated except by the clinic. |
 | Clinical development | Barely touched, except in operations: site selection, recruitment, monitoring. |
 

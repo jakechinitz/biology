@@ -19,7 +19,8 @@ import type { Topic } from '../types'
  *   perturbations, 10x Flex, >50,000 UMIs per cell, about 1,000 cells per perturbation; 5,000+ registrants from
  *   114 countries, 1,200+ teams submitting, 300+ final submissions.
  * - Independent comparisons: Ahlmann-Eltze, Huber & Anders, Nat Methods 22:1657-1661 (2025); Denvis,
- *   Research Square preprint (2026): State +26% over cell mean, linear +19%, GEARS +22%.
+ *   Research Square preprint (2026): State +26% over cell mean, linear +19%, GEARS +22%; VCBench, bioRxiv preprint
+ *   (2026): on Norman, additive baseline PRR 0.890, mean baseline 0.579, State 0.402.
  * - The 31.1% detectable-phenotype figure is from the Perturb-seq topic (Replogle 2022).
  */
 const DETECTABLE_FRACTION = 0.311
@@ -61,7 +62,7 @@ in the wrong way at least once.`,
       kind: 'media',
       id: 'hela-actin-microtubules-nih',
       caption:
-        'This is what the models in this topic are standing in for: a real fluorescence micrograph of cultured human cells, with the protein scaffolding and the nuclei stained in different colours. The models never see anything like it. What they receive per cell is a list of about 20,000 counts, one per gene, and nothing about shape, position, protein levels or where in the cell anything is. Keep the picture in mind when a prediction is called a virtual cell.',
+        'This is what the models in this topic are standing in for: a real multiphoton fluorescence micrograph of HeLa cells, a human cell line grown in laboratories since 1951, with the cell\'s internal scaffolding stained red and cyan and the nuclei blue. The models never see anything like it. What they receive per cell is a list of about 20,000 counts, one per gene, and nothing about shape, position, protein levels or where in the cell anything is. Keep the picture in mind when a prediction is called a virtual cell.',
     },
     {
       kind: 'text',
@@ -164,7 +165,8 @@ perturbation. A subset, epithelial responses to cytokines, was tested experiment
 as capturing biologically meaningful, cell-type-specific effects.
 
 Two caveats are load-bearing. Arc's announcement publishes **no metric values** for Stack, only the statement that it
-consistently outperformed other foundation models, principal-component analysis and scVI, a widely used statistical
+consistently outperformed other foundation models, principal-component analysis (the standard way of summarising a
+cell's 20,000 numbers by the few directions along which cells differ most) and scVI, a widely used statistical
 model for single-cell data, on perturbation prediction, disease classification and integration. And the authors say plainly that the predictions are less accurate than real
 experiments and should be a starting point when experiments are not feasible.`,
     },
@@ -198,8 +200,10 @@ classical statistical features.
 
 One entry makes the point even more sharply. A team from Turbine, calling itself Mean Predictors, used a simple
 regression model, led the leaderboard for a while and finished **15th** overall, and also scored well on the generalist
-ranking. Their estimate of the effective size of the challenge's training signal: roughly **300** usable data points, in
-a space of 20,000 genes.`,
+ranking. Their accounting of the challenge's effective size is the part to keep: about **150** training points, 50 more
+for the leaderboard and 100 for the final evaluation, **300** effective data points in all, in a space of 20,000
+genes. Most of their predictive power, they say, came from feeding in other people's published Perturb-seq datasets as
+extra input features.`,
       },
     {
       kind: 'callout',
@@ -209,19 +213,24 @@ regression model finished 15th.** That is the honest state of perturbation predi
     },
     {
       kind: 'text',
-      md: `## Two independent evaluations
+      md: `## Three independent evaluations, which do not agree
 
-Neither of these was run by a group with a model to sell, which is what makes them worth more than their page count.
+None of these was run by a group with a model to sell, which is what makes them worth more than their page count. Only
+the first is peer reviewed.
 
-**Ahlmann-Eltze, Huber and Anders**, *Nature Methods* 2025. They compared five single-cell foundation models, plus GEARS
-and CPA, against the simple baselines on four public datasets, with 62 held-out double perturbations in the main test.
+**Ahlmann-Eltze, Huber and Anders**, *Nature Methods* 2025. They compared five single-cell **foundation models**
+(scGPT, scFoundation, scBERT, Geneformer and UCE: large models pretrained on millions of unlabelled cells and then
+adapted, exactly as the language models of the previous topics were), plus two purpose-built perturbation predictors,
+GEARS, which puts the genes on a graph of known relationships so that an unseen perturbation can borrow from its
+neighbours, and CPA, which learns a separate vector for each perturbation and adds it to the cell, against the simple
+baselines on four public datasets, with 62 held-out double perturbations in the main test.
 Conclusion, in their words: none outperformed the baselines. Three findings underneath it matter more than the headline.
 Several models' predictions barely varied from one perturbation to the next. Pretraining on a large single-cell atlas
 gave only a small benefit over random embeddings, while pretraining on perturbation data helped. And they suggest the
 comparisons in the original model papers may have been easy ones, giving a concrete example where a competitor's "linear
 baseline" collapsed to predicting no change on unseen perturbations and so was easy to beat.
 
-**Denvis**, a 2026 preprint, not yet peer reviewed. Eleven methods, five families, nine datasets, with splits,
+**Denvis**, a 2026 preprint, not peer reviewed. Eleven methods, five families, nine datasets, with splits,
 preprocessing and metrics held fixed. On unseen single-gene perturbations, measured as improvement over a cell-mean
 baseline:
 
@@ -231,13 +240,34 @@ baseline:
 | GEARS | 22% |
 | Linear baseline | 19% |
 
-Read those three rows carefully. State beats the linear baseline, so the deep model is doing something. The margin over
-the best simple method is about six percent, not 26%. Several foundation-model predictors scored *below* the linear
-baseline. The same preprint reports an all-genes Pearson correlation that is **maximised by a model predicting no
-change**, which disqualifies that metric entirely, and it finds reproducible gains for deep models in three specific
-places: non-additive combinations of perturbations, transfer to unseen cell types, and representation tasks such as
-annotating and integrating datasets, where learned embeddings clearly beat linear ones. Its summary is that the field has
-built a useful virtual microscope rather than a virtual simulator.`,
+Read those three rows carefully. State beats the linear baseline, so on this test the deep model is doing something.
+But the margin over the best simple method is about six percent, not 26%. Several foundation-model predictors scored
+*below* the linear baseline. The same preprint reports an all-genes Pearson correlation that is **maximised by a model
+predicting no change**, which disqualifies that metric entirely, and it finds reproducible gains for deep models in
+three specific places: non-additive combinations of perturbations, transfer to unseen cell types, and representation
+tasks such as annotating and integrating datasets, where learned embeddings clearly beat linear ones. Its summary is
+that the field has built a useful virtual microscope rather than a virtual simulator.
+
+**VCBench**, also a 2026 preprint, also not peer reviewed, and from a single company. It re-ran five foundation models
+on fixed splits. One of its datasets is Norman, a screen of CRISPR *activation* in a leukaemia cell line: activation is
+the mirror image of the knockdown the Perturb-seq topic described, the same guide-RNA targeting wired to turn a gene up
+instead of down.
+
+Its metric is the average per-perturbation correlation between predicted and measured changes. On that dataset it
+reports the additive baseline at **0.890**, ahead of every model tested; the mean baseline at **0.579**; and State at
+**0.402**, *below* the mean baseline. Its summary is that simple baselines match or exceed the best foundation model on
+four of the five dimensions it scores.
+
+Hold the last two side by side rather than picking one. Different datasets, different splits, different metrics: one
+finds State about six percent ahead of a linear baseline, the other finds it behind a mean baseline. The State figure
+is also VCBench's own fine-tuning of the model rather than Arc's, and VCBench reports that an earlier configuration of
+its own gave State a flattering 0.949 until a pre-submission audit found a train-test leak in it. That is a point in
+the authors' favour and a warning about how easily these numbers move.
+
+So state the conclusion narrowly. As of late 2026 no independent evaluation has established a reproducible advantage
+for a deep virtual-cell model over a well-tuned simple baseline on single-gene perturbation response, and the two that
+tried disagree about the sign. What is *not* in dispute is where the deep models do win: representation, transfer to
+unseen cell types, and non-additive combinations.`,
     },
     {
       kind: 'callout',
@@ -260,7 +290,12 @@ different tissues, three for the live leaderboard and three held back for final 
 And the score is now an aggregate of **six** metrics rather than a narrow function, because, as Arc puts it, in 2025 no
 single metric captured model quality and a narrow scoring function invited optimising against the metric rather than the
 biology. That is the second lesson of the topic, and it generalises: when a benchmark becomes a prize, it stops being a
-measurement.`,
+measurement.
+
+The results are not in. The test set was released on 22 October 2026 and final submissions closed on 5 November, with
+winners expected in mid-to-late November; as of 12 December 2026 Arc had published no winners, scores or leaderboard
+for the 2026 round. When they appear, the question to take to them is the one the 2025 round answered honestly: on how
+many of the six metrics did the best entry beat the naive baselines.`,
     },
     {
       kind: 'text',
@@ -342,7 +377,7 @@ training set, because the unit of training signal is the perturbation, not the c
     {
       id: 'genes-per-training-point',
       make(rng) {
-        const points = rng.pick([150, 300, 2024, 55000])
+        const points = rng.pick([150, 300, 1138, 2024])
         const ratio = GENES_MEASURED / points
         return {
           kind: 'numeric',
@@ -504,7 +539,8 @@ deep model, so ask for the comparison against cell mean, perturbation mean, addi
 convert the two improvements into a ratio, since 26% over baseline against 19% over baseline is a 6% advantage. **Which
 split:** held-out perturbations in a seen cell line is a far easier task than an unseen cell line, which is why the 2026
 challenge went zero-shot. **Who measured it:** every headline figure for State and Stack is self-reported, and
-the independent evaluations have been consistently less flattering. **How many distinct perturbations:** the training
+the two independent evaluations are both less flattering and disagree with each other about whether State beats a
+simple baseline at all. **How many distinct perturbations:** the training
 signal is perturbations, not cells, and a few hundred perturbations in a 20,000-gene space is badly underdetermined.
 What would raise my confidence: gains on a zero-shot split in an unseen cell line, reported on several metrics against
 simple baselines by someone with nothing to sell, plus wet-lab confirmation of a prediction nobody had made before. What
@@ -525,10 +561,10 @@ are worth more than any headline percentage.`,
   ],
   sources: [
     {
-      title: 'Adduri, Gautam, Bevilacqua et al., "Predicting cellular responses to perturbation across diverse contexts with State", Cell (2026); bioRxiv 2025.06.26.661135',
+      title: 'Adduri, Gautam, Bevilacqua et al., "Predicting cellular responses to perturbation across diverse contexts with State", Cell 189:5914-5931.e20 (online 31 August 2026); bioRxiv 2025.06.26.661135',
       url: 'https://www.biorxiv.org/content/10.1101/2025.06.26.661135v1.full',
       detail:
-        'Published as Cell paper DOI 10.1016/j.cell.2026.07.052 (per the bioRxiv record). State Embedding: 600M-parameter encoder-decoder, 16 transformer layers, 16 attention heads, hidden dimension 2048, trained on 167 million human cells from scBaseCount, CZ CELLxGENE and Tahoe-100M across 14,420 AnnData files for 4 epochs, Tahoe cell lines held out. State Transition: over 100 million chemically or genetically perturbed cells; bidirectional transformer attending over sets of cells. Training sets: Tahoe-100M (50 cancer cell lines, 1,138 conditions, 380 drugs), Parse-PBMC (90 cytokine perturbations, 12 donors, 18 cell types, about 10 million cells), Replogle-Nadig (2,024 genetic perturbations, four cell lines). Reported gains: perturbation discrimination +54% (Tahoe) and +29% (PBMC); Pearson of expression changes +63% and +47%; effect-size Spearman +70%, +53%, +22%; differential-expression AUPRC +184% over next best on the genetic dataset; zero-shot SE gains over 17% on Parse-PBMC and Replogle-Nadig. Reported failures: on the genetic dataset State only matched the perturbation mean on some metrics, the linear model beat it on DE overlap by 20% and the context mean beat it on fold change by 10%; zero-shot gains inconsistent on noisy datasets, which were excluded below a baseline threshold; not tested on entirely held-out datasets with no seen cell contexts. Baselines named: context mean, perturbation mean, linear, scVI, CPA, scGPT.',
+        'Published as Cell 189(19):5914-5931.e20, DOI 10.1016/j.cell.2026.07.052, PMID 42673963, online 31 August 2026 (record confirmed via Europe PMC, 12 December 2026); the figures below are from the bioRxiv preprint text, which is what was readable. State Embedding: 600M-parameter encoder-decoder, 16 transformer layers, 16 attention heads, hidden dimension 2048, trained on 167 million human cells from scBaseCount, CZ CELLxGENE and Tahoe-100M across 14,420 AnnData files for 4 epochs, Tahoe cell lines held out. State Transition: over 100 million chemically or genetically perturbed cells; bidirectional transformer attending over sets of cells. Training sets: Tahoe-100M (50 cancer cell lines, 1,138 conditions, 380 drugs), Parse-PBMC (90 cytokine perturbations, 12 donors, 18 cell types, about 10 million cells), Replogle-Nadig (2,024 genetic perturbations, four cell lines). Reported gains: perturbation discrimination +54% (Tahoe) and +29% (PBMC); Pearson of expression changes +63% and +47%; effect-size Spearman +70%, +53%, +22%; differential-expression AUPRC +184% over next best on the genetic dataset; zero-shot SE gains over 17% on Parse-PBMC and Replogle-Nadig. Reported failures: on the genetic dataset State only matched the perturbation mean on some metrics, the linear model beat it on DE overlap by 20% and the context mean beat it on fold change by 10%; zero-shot gains inconsistent on noisy datasets, which were excluded below a baseline threshold; not tested on entirely held-out datasets with no seen cell contexts. Baselines named: context mean, perturbation mean, linear, scVI, CPA, scGPT.',
     },
     {
       title: 'Arc Institute, "Arc Institute\'s first virtual cell model: State" (23 June 2025)',
@@ -567,10 +603,17 @@ are worth more than any headline percentage.`,
         'Preprint, not peer reviewed, dated 22 July 2026. Eleven methods from five families (GEARS, CPA, chemCPA, scGen; Geneformer, scGPT, scFoundation, UCE embeddings; State), six task families, nine public datasets, with splits, preprocessing and metrics held fixed. On unseen single-gene perturbations no method clearly beats a well-tuned additive/linear baseline: State improves over a cell-mean baseline by 26%, versus 19% for the linear baseline and 22% for GEARS, and several foundation-model predictors score below the linear baseline. An all-genes Pearson correlation is maximised by a model predicting no change. Reproducible deep-model gains on combinatorial non-additive perturbations, transfer to unseen cell types, and representation tasks such as annotation and integration. The authors conclude the field is closer to a virtual microscope than a virtual simulator.',
     },
     {
+      title:
+        'Weidener, Brkić, Jovanović, Ulgac & Meduri (2026), "VCBench: a multi-dimensional benchmark for single-cell foundation models", bioRxiv 10.64898/2026.06.18.733146',
+      url: 'https://www.biorxiv.org/content/10.64898/2026.06.18.733146v1.full.pdf',
+      detail:
+        'Preprint, posted 2026 (DOI dated 18 June 2026), no peer-review status stated; the only affiliation listed is Applied Scientific Intelligence, Inc. Evaluates Geneformer V2-316M, scGPT, UCE, TranscriptFormer and Arc State across five dimensions against baselines including the Ahlmann-Eltze additive baseline, a mean-prediction baseline, PCA+kNN, PCA+DPT, PCA+ridge and no-change. Metric PRR (Perturbation Response Recovery), the mean per-perturbation Pearson correlation between predicted and observed log-fold-change vectors relative to control, bounded -1 to 1. On the Norman CRISPRa (K562) GEARS test split: "On the additive-evaluable subset, the additive baseline achieved PRR 0.890, exceeding the best foundation model" (71-perturbation subset); Geneformer 0.627, mean baseline 0.579, scGPT 0.545, TranscriptFormer -0.165; "Arc State, retrained under the correct GEARS split, produced PRR 0.402, falling below the mean baseline (0.579)", reported on the full 107-perturbation set. The authors fine-tuned State themselves and report that an earlier configuration of their own "produced an inflated PRR of 0.949 via a train-test leak" found "during pre-submission audit". Conclusion: "simple baselines match or exceed the best foundation model on four of five dimensions"; foundation models add value mainly on novel perturbations the additive baseline cannot handle. Read 12 December 2026.',
+    },
+    {
       title: 'Turbine, "How did we get a regression model to the top of the Virtual Cell Challenge"',
       url: 'https://turbine.ai/?p=2537',
       detail:
-        'Team "Mean Predictors" used a simple regression model with no pretraining, led the Virtual Cell Challenge leaderboard for a period and finished 15th overall, also scoring well on Arc\'s generalist criteria; predicted pseudobulk (cluster-level) rather than single-cell behaviour; estimates the challenge\'s effective data at about 150 training points, 50 for the leaderboard and 100 for final evaluation, roughly 300 in total, against a 20,000-gene space, and Tahoe-100M at about 55,000 effective points; external Perturb-seq datasets (Replogle, Nadig) added as input features contributed most of the predictive power; reports an artefact in the AUPRC metric generous to pseudobulk predictions.',
+        'Team "Mean Predictors" used a simple regression model with no pretraining, led the Virtual Cell Challenge leaderboard for a period and finished 15th overall, also scoring well on Arc\'s generalist criteria; predicted pseudobulk (cluster-level) rather than single-cell behaviour; quotes "150 training points", "50 for the leaderboard" and "100 for the final evaluation", "which means 300 effective data points", against a 20,000-gene space, and estimates Tahoe-100M at about 55,000 effective points (50 cell lines multiplexed with about 1,100 perturbations, so these are perturbation-by-cell-line combinations, not distinct perturbations); page read 12 December 2026; external Perturb-seq datasets (Replogle, Nadig) added as input features contributed most of the predictive power; reports an artefact in the AUPRC metric generous to pseudobulk predictions.',
     },
     {
       title: 'Vevo Therapeutics press release, "Vevo Therapeutics to open source milestone Tahoe-100M dataset" (13 January 2025)',

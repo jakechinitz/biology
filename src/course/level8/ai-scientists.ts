@@ -92,13 +92,14 @@ benchmarks the announcements actually cite.
 
 **LAB-Bench and LABBench2.** LAB-Bench, from the non-profit laboratory FutureHouse, asks a model the kinds of question a
 biologist asks during a working day: find the paper, read the figure, troubleshoot the protocol, design the cloning. Its
-2026 successor, LABBench2, holds **1,912** tasks in eleven families. The family counts matter, and here is why:
+2026 successor, LABBench2, holds **1,912** tasks in eleven families, by the counts in its own Table 1; its abstract
+rounds that to "nearly 1,900". The family counts matter, and here is why:
 
 | Family | Tasks | What it asks |
 |---|---|---|
 | SeqQA2 | 400 | Reasoning over DNA and protein sequences |
-| FigQA2 | 303 | Reading figures |
-| TableQA2 | 300 | Reading tables |
+| FigQA2 | 303 | Reading figures: 101 figures, each asked three ways (retrieve it, read it from a PDF, read it as an image) |
+| TableQA2 | 300 | Reading tables: 100 tables, each asked three ways |
 | LitQA3 | 168 | Finding and understanding literature |
 | SourceQuality | 150 | Judging how good a source is |
 | ProtocolQA2, SuppQA2 | 125 each | Troubleshooting protocols; reading supplementary material |
@@ -106,8 +107,11 @@ biologist asks during a working day: find the paper, read the figure, troublesho
 | DbQA2 | 86 | Querying databases |
 | **CloningQA** | **14** | End-to-end design of a cloning experiment, checked in software |
 
-Moving from LAB-Bench to LABBench2 costs models between **26% and 46%** of their accuracy, which tells you how much of
-the earlier benchmark's apparent progress came from the questions being easy to retrieve rather than hard to do.
+Moving from LAB-Bench to LABBench2 costs accuracy across the board: the paper reports "model-specific differences in
+accuracy ranging from **−26% to −46%**" across subtasks. It does not say whether those are percentage points or
+relative reductions, which changes what they mean by a lot, so treat the direction as the finding and the size as
+unresolved. Either way it tells you how much of the earlier benchmark's apparent progress came from the questions being
+easy to retrieve rather than hard to do.
 
 **BixBench**, also from FutureHouse. Over **50** real computational-biology analyses with nearly **300** open-ended
 questions: the model gets data and a notebook and has to produce an answer. The reported result is the one to remember.
@@ -115,7 +119,9 @@ Best accuracy, open-answer: about **17%**. In multiple-choice mode, frontier mod
 
 **Protocol QA.** A multiple-choice test of whether a model understands laboratory protocols. In Anthropic's October 2025
 reporting, Claude Sonnet 4.5 scored **0.83** against a **human baseline of 0.79**, up from 0.74 for the previous model,
-with ten worked examples in the prompt.
+with ten worked examples in the prompt. Note what is missing: a multiple-choice test has a chance floor, and neither
+the number of options nor a random-guessing score is given, so 0.83 cannot be placed between chance and perfect the way
+the AUROCs of the previous topics could.
 
 Notice what these measure. Answering questions about research is not doing research. A system can pass Protocol QA above
 the human level and still be useless in a laboratory, and the 17% on BixBench is the closest thing here to a measurement
@@ -173,8 +179,11 @@ hypotheses, a research overview, and experimental protocols.
 number that rises when you beat a rated opponent. Here the opponents are the system's own other hypotheses, in its own
 tournaments, judged by itself. Google states plainly that this is an automatic evaluation and not based on independent
 ground truth. Higher Elo did correlate with higher accuracy on a general science question set, which is weak external
-support. Seven domain experts curated 15 open research goals; on 11 of them the experts rated the system's output higher
-for novelty and impact than other models' and preferred it. The authors note the sample was small.
+support.
+
+The external evidence is an expert panel. Seven domain experts curated 15 open research goals; on 11 of them the
+experts rated the system's output higher for novelty and impact than other models' and preferred it. The authors note
+the sample was small.
 
 **The three wet-lab case studies**, which are the real evidence:
 
@@ -214,7 +223,9 @@ the immune system was already paying some attention, and do nothing elsewhere.
 
 The model screened over **4,000** drugs in two simulated contexts, one with the immune signal and one without, and
 predicted that **silmitasertib**, an inhibitor of the enzyme CK2, would strongly raise antigen presentation in the
-immune-positive context and barely act in the neutral one. Google states this combination had not been reported.
+immune-positive context and barely act in the neutral one. What Google says had not been reported is the link itself:
+that inhibiting CK2 with silmitasertib raises antigen presentation. The claim is about the drug and the effect, not
+about the drug pairing, and it is Google's own literature search rather than an independent one.
 
 **What the laboratory found.** In human neuroendocrine cell models, cells that release hormones in response to nerve
 signals, which the model had not seen in training: silmitasertib alone did nothing, low-dose interferon alone had a
@@ -247,16 +258,19 @@ Read that against the previous topic and it is a striking piece of reporting, in
 baseline named is the right one: the population average is the same trivial predictor that beat most of the Virtual
 Cell Challenge on error, and claiming to beat it on all 32 evaluations is a claim about the thing that actually matters.
 On the other side, "true biological signal" is not a standard metric with a definition you can look up, the figures come
-from a preprint written by the model's authors, and as of December 2026 no independent evaluation had appeared.
+from a preprint written by the model's authors, the announcement names no other baseline and gives no score for any one
+of the 32 evaluations, it lists no limitations, and as of December 2026 no independent evaluation had appeared.
 
 **The wet-lab demonstration** is the strongest part. The target was GPNMB, a protein found on the surface of some tumour
 cells and the target of an experimental **CAR-T** therapy, in which a patient's own immune T cells are engineered to
 carry a receptor that recognises a chosen surface protein and kill the cell displaying it. The problem with GPNMB is that
 many tumours display too little of it for the therapy to grip. CellGemma was used to screen about **20,000** human genes
-and **15,000** drugs, over a million simulated perturbations, for anything that would raise GPNMB. Several prioritised
-drugs did raise GPNMB protein in thyroid cancer cell lines that had started with little or none, and tumour cells
-pretreated with those drugs were then killed by GPNMB CAR-T cells, where the CAR-T cells alone were not. Google calls
-this a proof of concept, and does not name the drugs or say how many of the prioritised candidates worked.`,
+and **15,000** drugs, over a million simulated perturbations, for anything that would raise GPNMB.
+
+Several prioritised drugs did raise GPNMB protein in thyroid cancer cell lines that had started with little or none,
+and tumour cells pretreated with those drugs were then killed by GPNMB CAR-T cells where the CAR-T cells alone were
+not, followed by live-cell microscopy over 48 hours. Google calls this a proof of concept, and does not name the drugs
+or say how many of the prioritised candidates worked.`,
     },
     {
       kind: 'text',
@@ -413,9 +427,12 @@ realistic inputs instead of clean ones, costs models ${drop}% of their accuracy.
           answer: newScore,
           unit: 'accuracy',
           tolerance: 0.03,
-          solution: `${original} × (1 − ${drop / 100}) = ${num(newScore)}. The measured drop from LAB-Bench to
-LABBench2 was 26% to 46% across subtasks, which means a good part of the first benchmark's apparent progress came from
-the inputs being tidy rather than the reasoning being right.`,
+          solution: `${original} × (1 − ${drop / 100}) = ${num(newScore)}. Read the prompt's convention carefully,
+because it is the one the real benchmark leaves open: LABBench2 reports accuracy differences of −26% to −46% across
+subtasks without saying whether they are percentage points or relative reductions. On the relative reading the prompt
+specifies, ${original} becomes ${num(newScore)}; had the ${drop} meant percentage points it would have become
+${num(original - drop / 100)} instead. Either way, a good part of the first benchmark's apparent progress came from the
+inputs being tidy rather than the reasoning being right.`,
         }
       },
     },
@@ -561,7 +578,7 @@ measured it, and find out whether anything happened at a bench.`,
       title: 'Edison Scientific, FutureHouse & Broad Institute (2026), "LABBench2: an improved benchmark for AI systems performing biology research", arXiv 2604.09554',
       url: 'https://arxiv.org/pdf/2604.09554',
       detail:
-        'More than 1,900 tasks (Table 1 sums to 1,912) in five categories and eleven subtask families: LitQA3 168, PatentQA 121, TrialQA 120, SourceQuality 150, DbQA2 86, SuppQA2 125, ProtocolQA2 125, SeqQA2 400, CloningQA 14, FigQA2 303, TableQA2 300. CloningQA asks for end-to-end molecular cloning designs including reagents and protocol steps across restriction-ligation, Gibson assembly and Golden Gate, checked in silico. Model accuracy drops 26% to 46% across subtasks moving from LAB-Bench to LABBench2; tool access helps most on literature and patent/trial tasks; DbQA2 remains among the hardest; retrieval-based variants perform very poorly. No absolute per-model accuracies in the page text. On the original LAB-Bench CloningScenarios set the authors say performance has risen to match or surpass human level, with caveats about that human evaluation.',
+        'arXiv 2604.09554, submitted 4 February 2026, v2 of 5 May 2026; authors Laurent, Bou, Pieler, Igoe, Andonian, Narayanan, Braza, Sanchez Vassopoulos, Steenwyk, Lash, White and Rodriques. The abstract says "nearly 1,900 tasks" and the body "more than 1,900 total tasks"; Table 1 sums to 1,912. Five categories and eleven subtask families: LitQA3 168, PatentQA 121, TrialQA 120, SourceQuality 150, DbQA2 86, SuppQA2 125, ProtocolQA2 125, SeqQA2 400, CloningQA 14, FigQA2 303, TableQA2 300. CloningQA asks for end-to-end molecular cloning designs including reagents and protocol steps across restriction-ligation, Gibson assembly and Golden Gate, checked in silico. FigQA2\'s 303 is 101 figures in three presentation modes (retrieve, pdf, img) and TableQA2\'s 300 is 100 tables in the same three modes, so the distinct-item count is a third of the task count. On the move from LAB-Bench to LABBench2, section 3.1 says "Across all task families and models, we observe a consistent drop when moving from LAB-Bench to LABBench2, with model-specific differences in accuracy ranging from -26% to -46%"; the paper nowhere states whether these are percentage points or relative reductions, and the Figure 1 caption does not clarify.  tool access helps most on literature and patent/trial tasks; DbQA2 remains among the hardest; retrieval-based variants perform very poorly. No absolute per-model accuracies in the page text. On the original LAB-Bench CloningScenarios set the authors say performance has risen to match or surpass human level, with caveats about that human evaluation.',
     },
     {
       title: 'Mitchener et al. (2025), "BixBench: a comprehensive benchmark for LLM-based agents in computational biology", arXiv 2503.00096',

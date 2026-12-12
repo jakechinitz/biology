@@ -46,9 +46,10 @@ crystal, shine X-rays through it, solve the phase problem, and deposit coordinat
 PDB, the public archive of experimentally determined structures).
 
 Those two facts together describe a gap. The sequence of a protein is cheap: you read it off DNA. The structure is
-expensive: months to years of work per protein, and many proteins never crystallise at all. As of 12 December 2026 the
-PDB holds ${exact(264460)} experimentally determined structures. The AlphaFold database, built by prediction, covers
-more than 214 million distinct protein sequences. The ratio is about 800 to 1.
+expensive, months to years of work per protein, and many proteins never crystallise at all.
+
+Count it. As of 12 December 2026 the PDB holds ${exact(264460)} experimentally determined structures, while the
+AlphaFold database, built by prediction, holds ${exact(241070489)} predicted ones. The ratio is about 900 to 1.
 
 Put the gap in one protein's worth of terms. Before AlphaFold, experimental structures covered about
 **${fmt(EXPERIMENTAL_FRACTION * 100)}% of the residues** in human protein sequences. Not 17% of proteins, 17% of residues:
@@ -152,8 +153,9 @@ it, trained against the PDB to turn constraints into coordinates.`,
 2. The **structure module** then outputs coordinates directly: a position and orientation for every residue, refined
    rather than assembled from fragments.
 
-The whole network is then run again on its own output, four times. That is called **recycling**, and it is why the
-system can correct a bad first guess.
+The whole network is then run again on its own output, for four passes in all. That is called **recycling**, and it
+is why the system can correct a bad first guess: the paper traces 192 intermediate structures through a prediction,
+which is 4 passes $\\times$ 48 blocks.
 
 Training used PDB structures released up to 30 April 2018, plus a trick worth knowing: the trained model predicted
 structures for about 350,000 sequences with no experimental structure, the high-confidence ones were kept, and the
@@ -174,8 +176,11 @@ inter-residue distances are right, computed without superimposing anything).
 | below 50 | not a structure prediction; often a prediction of disorder |
 
 The calibration is published, and it is close to a straight line: lDDT-Cα $\\approx$ ${fmt(PLDDT_SLOPE)} $\\times$
-pLDDT $-$ ${fmt(Math.abs(PLDDT_INTERCEPT))}, with a Pearson correlation of 0.76 over 10,795 chains. A correlation of
-0.76 is useful, not airtight: pLDDT tells you which parts of a model to trust, and it is sometimes wrong.
+pLDDT $-$ ${fmt(Math.abs(PLDDT_INTERCEPT))}, with a **Pearson correlation** of 0.76 over 10,795 chains. A Pearson
+correlation measures how close two quantities are to a straight-line relationship: 1 is a perfect line sloping up, 0 is
+no linear relationship at all, and $-1$ is a perfect line sloping down. It is the statistic quoted for every model in
+this unit, so it is worth fixing the scale now. A correlation of 0.76 is useful, not airtight: pLDDT tells you which
+parts of a model to trust, and it is sometimes wrong.
 
 A long stretch below 50 is a real result, not a failure. It usually means the region has no single structure on its
 own, which is what **intrinsic disorder** is. Some such regions do fold, but only when bound to a partner, and those
@@ -184,10 +189,15 @@ can score high.`,
     {
       kind: 'text',
       md: `**The database.** The method was published on 15 July 2021, and a database of predictions launched a week
-later with over 350,000 structures. By 28 July 2022 it held over 200 million, and its 2024 description covers over 214 million UniProt sequences.
-(The database's website in December 2026 advertises a higher figure, over 260 million, without saying what was added,
-so take 200-214 million as the figure you can source.) DeepMind reports over 3 million users in more than 190
-countries.
+later with over 350,000 structures. By 28 July 2022 it held over 200 million. Release 4, described in 2024, held
+214,683,829 predictions; release 6, synchronised with UniProt in October 2025, holds ${exact(241070489)} and added
+protein isoforms for the first time.
+
+Those are the figures the release notes give, and they are worth checking against the advertising. The database's front
+page in December 2026 says "over 260 million" in one place and "over 200 million" in another, and reconciles them
+nowhere: the sourceable number is 241 million. Note too that the count moves both ways, because entries follow UniProt,
+which retires records as well as adding them, and release 6 added 65.7 million while removing 39.3 million. DeepMind
+reports over 3 million users in more than 190 countries.
 
 For the human **proteome**, meaning all the proteins a genome encodes, the numbers are a fair summary of what
 prediction bought:
@@ -224,13 +234,17 @@ sugar units that cells attach to many proteins; an **antigen** is whatever an an
 handedness, the fact that most biological molecules exist in only one of two mirror-image forms, so a model that
 outputs the wrong one has output a molecule that does not exist.
 
-| | Result |
-|---|---|
-| Protein-ligand placement (PoseBusters, within 2 Å) | about ${fmt(POSEBUSTERS_SUCCESS * 100)}% |
-| Single-residue glycans attached correctly | 46.1% (n = 167) |
-| Multi-residue glycans | 42.1% (n = 131) |
-| Antibody-antigen interfaces | best of the tested models, but still failing more than half the time, and accuracy keeps improving up to 1,000 random seeds |
-| Chirality violations on PoseBusters | 4.4%, even with a penalty against them |
+**PoseBusters** is the benchmark the ligand claim rests on: a set of recent protein-ligand crystal structures, scored
+by whether the predicted ligand lands within 2 Å root-mean-square deviation of the experimental one after the pocket is
+aligned. Every row below uses a stated criterion; none is a general "accuracy".
+
+| | Result | Measured how |
+|---|---|---|
+| Protein-ligand placement, PoseBusters | about ${fmt(POSEBUSTERS_SUCCESS * 100)}% | share of ligands within 2 Å pocket-aligned r.m.s.d. The paper reports AlphaFold 3 greatly outperforming classical docking (AutoDock Vina, $P = 2.3\\times10^{-13}$) and the nearest blind-docking model (RoseTTAFold All-Atom, $P = 4.5\\times10^{-25}$), without giving their percentages in the text; another model, Chai-1, scores about the same, 77% |
+| Single-residue glycans | 46.1% (n = 167) | same 2 Å criterion, applied to the attached sugar |
+| Multi-residue glycans | 42.1% (n = 131 clusters) | same |
+| Antibody-antigen interfaces | best of the models tested on FoldBench, but failing more than half the time, and accuracy keeps improving up to 1,000 random seeds | interface quality against the experimental complex; the antibody figures use 1,000 seeds against five for everything else |
+| Chirality violations on PoseBusters | 4.4%, even with a penalty against them | share of outputs with the wrong handedness |
 
 A **seed** is one random starting point for the model; run more seeds and you get more candidate answers. That last row
 and the antibody row are the ones to carry away. A system that needs 1,000 seeds to find its best answer is not giving
@@ -310,7 +324,7 @@ start asking where an atom is.`,
           kind: 'numeric',
           prompt: `A predicted model of a ${residues}-residue protein is superimposed on the experimental structure. The
 number of α-carbons within each cutoff of their experimental position is ${counts[0]} within 1 Å, ${counts[1]} within
-2 Å, ${counts[2]} within 4 Å and ${counts[3]} within 8 Å. What is the GDT_TS?`,
+2 Å, ${counts[2]} within 4 Å and ${counts[3]} within 8 Å. What is the GDT_TS, on the 0-to-100 scale?`,
           answer,
           tolerance: 0.02,
           solution: `Each count becomes a percentage of ${residues} residues: ${percentages
@@ -352,7 +366,8 @@ the only one that reports atomic accuracy, and a high total can hide a low one.`
         return {
           kind: 'numeric',
           prompt: `AlphaFold reports pLDDT ${plddt} for a residue. Its published calibration is lDDT-Cα $=
-${fmt(PLDDT_SLOPE)} \\times$ pLDDT $- ${fmt(Math.abs(PLDDT_INTERCEPT))}$. What lDDT-Cα does that predict?`,
+${fmt(PLDDT_SLOPE)} \\times$ pLDDT $- ${fmt(Math.abs(PLDDT_INTERCEPT))}$. What lDDT-Cα does that predict, on the
+same 0-to-100 scale?`,
           answer,
           tolerance: 0.03,
           solution: `${fmt(PLDDT_SLOPE)} $\\times ${plddt} - ${fmt(Math.abs(PLDDT_INTERCEPT))} =$ ${num(answer)}. The
@@ -515,7 +530,7 @@ of cereblon even for the unbound form. Sampling many seeds gives you many sample
             'Search sequence databases for homologues and stack them into a multiple sequence alignment',
             'The Evoformer passes information between the alignment and a table of residue pairs, 48 blocks deep',
             'The structure module turns the pair and single representations into a position and orientation for every residue',
-            'The whole network runs again on its own output, up to four times (recycling)',
+            'The whole network runs again on its own output until four passes have been made (recycling)',
             'A per-residue pLDDT confidence is reported alongside the coordinates',
             'You decide which regions of the model to trust, and design an experiment to test the rest',
           ],
@@ -665,6 +680,12 @@ letter.`,
       url: 'https://alphafold.ebi.ac.uk/',
       detail:
         'Read 12 December 2026. The site gives two different figures without reconciling them: "over 260 million protein structure predictions" in the introduction and "over 200 million entries" in the background section.',
+    },
+    {
+      title: 'AlphaFold Database release notes, PDBe (EMBL-EBI)',
+      url: 'https://www.ebi.ac.uk/pdbe/news/alphafold-database-release-notes',
+      detail:
+        'Read 12 December 2026. Release v4: 214,683,829 predicted structures. Release v6 (page dated 21 October 2025, synchronised with UniProt release 2025_03): 241,070,489 structures including 40,054 isoforms; 65,711,653 added, 39,324,993 removed, 276,539 changed and 175,082,297 unchanged relative to v4, the additions and removals following UniProt. No release of about 260 million is listed, so the front page\'s "over 260 million" is not reconciled anywhere EMBL-EBI publishes; the accompanying EMBL-EBI/DeepMind partnership announcement of 7 October 2025 says only "over 200 million proteins".',
     },
     {
       title: 'RCSB PDB holdings API (data.rcsb.org/rest/v1/holdings/current/entry_ids), queried 12 December 2026',

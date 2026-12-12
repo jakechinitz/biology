@@ -63,7 +63,7 @@ reading a claim about the field.
 |---|---|---|
 | Backbone generation | What shape should it be? | RFdiffusion |
 | Sequence design | Which sequence folds into that shape? | ProteinMPNN (LigandMPNN with a bound molecule) |
-| Filtering | Would this sequence really fold into that shape? | AlphaFold2 or ESMFold, run on the designed sequence |
+| Filtering | Would this sequence really fold into that shape? | AlphaFold2, or ESMFold (a structure predictor that needs no alignment of relatives, which the topic after next covers), run on the designed sequence |
 
 The third job is why the previous topic matters here. Structure prediction became the design field's test bench: predict
 the structure of your designed sequence, and if the prediction comes back matching the shape you asked for, with high
@@ -136,23 +136,42 @@ Binding strength is quoted as a **dissociation constant**, $K_d$: the concentrat
 sites are occupied. Lower is tighter. A **nanomolar** $K_d$ is $10^{-9}$ mol per litre; antibodies used as medicines
 are typically nanomolar or tighter.
 
-RFdiffusion was tested on five unrelated targets: influenza haemagglutinin (the protein on the surface of a flu
-virus), IL-7Rα, PD-L1, the insulin receptor and TrkA. Ninety-five designs were made and tested per target.
-**Nineteen per cent** bound at or above half the strength of a known binder used as a benchmark, and several reached
-about 30 nM with no experimental optimisation at all; the best flu binder was 28 nM, and a cryo-electron-microscopy
-structure of it (imaging the frozen complex directly instead of crystallising it) at 2.9 Å resolution matched the
-design model to 0.63 Å. In a separate problem, scaffolding the stretch of the human p53 protein that binds the protein
-MDM2, 55 of 96 designs bound, the best two at 0.5 and 0.7 nM.
+RFdiffusion was tested on five unrelated targets: influenza haemagglutinin (the protein on the surface of a flu virus,
+the one antibodies to flu mostly aim at), IL-7Rα (a receptor on T cells for a growth signal), PD-L1 (a protein tumours
+display to switch off T cells that come to kill them), the insulin receptor and TrkA (a nerve-growth-factor receptor).
+Ninety-five designs were made and tested per target. **Nineteen per cent** counted as successes, and the definition is
+the thing to hold on to: a design succeeded if, screened at 10 µM, it produced a binding signal **at or above 50% of
+the maximal response of a positive control**, a known binder to the same target. That is a signal threshold in one
+assay, not an affinity, and it counts weak binders.
+
+Several designs reached about 30 nM with no experimental optimisation at all; the best flu binder was 28 nM, and a
+cryo-electron-microscopy structure of it (imaging the frozen complex directly instead of crystallising it) at 2.9 Å
+resolution matched the design model to 0.63 Å. In a separate problem, scaffolding the stretch of the human p53 protein
+that binds the protein MDM2, 55 of 96 designs showed detectable binding at 10 µM, the best two at 0.5 and 0.7 nM
+against 600 nM for the natural p53 peptide.
+
+Two things the paper does and does not give. It calls the 19% conservative, but for a specific reason: some designs
+could not be screened at all because too little protein was made, and they count in the denominator. And it does not
+state the success rate target by target in its text; the figure that does appear per target is the rate their *earlier*
+method reached on the same five, with the same AlphaFold2 filter: 0% for haemagglutinin, 2.2% for IL-7Rα, 5.5% for the
+insulin receptor, 3.7% for PD-L1 and 1.5% for TrkA. Those are the comparators for the 19%, and they are also the reason
+to ask for the breakdown: on one of the five, the older method had yielded nothing at all.
 
 The authors put the improvement at roughly two orders of magnitude in experimental success rate over their own earlier
-Rosetta approach, which had needed tens of thousands of sequences tested per campaign.`,
+Rosetta approach, which had needed tens of thousands of sequences tested per campaign. Keep the two comparisons apart.
+Against those per-target rates of 0-5.5%, which already include an AlphaFold2 filter, 19% is a factor of about four to
+twenty. The hundredfold is against the unfiltered Rosetta campaigns that screened tens of thousands of sequences to get
+a binder at all. Both are the authors' own framing of their own prior work, which is the weakest kind of baseline there
+is, and neither has been reproduced by anyone else.`,
     },
     {
       kind: 'callout',
       tone: 'number',
-      md: `**Ninety-five designs tested, 19% of them bound, with no optimisation, at tens of nanomolar.** Against tens of
-thousands of designs for a comparable earlier result. The right way to state progress in this field is designs ordered
-per design that works, and it fell by about a hundredfold between 2020 and 2023.`,
+      md: `**Ninety-five designs tested per target, 19% of them above half the positive control's signal, with no
+optimisation, several at tens of nanomolar.** Against 0-5.5% per target for the same group's previous filtered method,
+and tens of thousands of designs per hit for the unfiltered Rosetta era. The right way to state progress in this field
+is designs ordered per design that works, and on the authors' own comparison it fell by about a hundredfold between
+2020 and 2023.`,
     },
     {
       kind: 'text',
@@ -167,9 +186,9 @@ quoted interchangeably.
 | Functional | binds, or catalyses, at some measurable level |
 | Useful | tight enough, selective enough, stable enough to be worth developing |
 
-"42.5% success" is the second row. "19% success" is the fourth, and it is defined as binding at half the strength of a
-control, which is a low bar deliberately set to be conservative. When somebody quotes a success rate, the question is
-which row.`,
+"42.5% success" is the second row. "19% success" is the fourth, and it is defined as a binding signal at or above half
+the positive control's maximum in one assay at 10 µM, which counts weak binders. When somebody quotes a success rate,
+the question is which row.`,
     },
     {
       kind: 'text',
@@ -193,13 +212,25 @@ whether the active site stays correctly arranged across the reaction's several s
 |---|---|
 | First | 2 of 129 (1.6%) |
 | Second | 10 of 192 (5.2%) |
-| After filtering on four reaction states with PLACER | 8 of 11 (73%) |
+| Third | 20 of 132 hydrolysed the test ester (15%), but only 2 of 132 (1.5%) kept turning substrate over |
+| Fourth: designs filtered on four reaction states with PLACER | 8 of 11 (73%) |
+
+The third round is the row to read twice. Scaling up the same pipeline did not raise the rate of designs that work
+properly: 1.5% against round one's 1.6%. (The paper quotes that 20 as 18%, which is 20 out of the 111 designs that had
+passed an earlier chemical-labelling check, not out of the 132 made; both numbers are in the paper and they use
+different denominators.) What changed the rate was the fourth round's filter.
 
 The best design reached a $k_{cat}/K_M$ of ${num(DESIGN_KCAT_KM)} $\\mathrm{M^{-1}s^{-1}}$, from a $k_{cat}$ of
-${fmt(DESIGN_KCAT)} s⁻¹ and a $K_M$ of 0.26 µM. Place that honestly: a natural acetylcholinesterase on its own
-substrate exceeds $10^{8}\\ \\mathrm{M^{-1}s^{-1}}$, so the design is still some 500-fold short of a good natural
-enzyme. But on activated esters it is comparable to or better than natural **proteases**, enzymes that cut proteins
-(α-chymotrypsin manages 3,530 and subtilisin 610 on one such substrate), and it beats an earlier de novo designed hydrolase by about 60,000-fold.
+${fmt(DESIGN_KCAT)} s⁻¹ and a $K_M$ of 0.26 µM. Place that honestly, in both directions.
+
+A natural acetylcholinesterase on its own substrate exceeds $10^{8}\\ \\mathrm{M^{-1}s^{-1}}$, so the design is still
+about 450-fold short of a good natural enzyme working on the substrate it evolved for. But on an activated ester the
+design is *faster* than natural **proteases**, enzymes that cut proteins: α-chymotrypsin manages 3,530 and subtilisin
+610 on one such substrate, so the design is about 60 and 360 times quicker. And it beats an earlier designed hydrolase
+of this kind by about 60,000-fold.
+
+The caveat on all three comparisons is that the substrates differ, which is why the paper gives several rather than
+one.
 
 That 1.6% to 73% jump is the most useful result in the paper, and it is not about generating better shapes. It is about
 having a filter that models the catalytic geometry in every reaction state rather than one.`,
@@ -207,21 +238,30 @@ having a filter that models the catalytic geometry in every reaction state rathe
     {
       kind: 'text',
       md: `**Designed proteins in the clinic, as of December 2026.** Three honest data points, none of them an approved
-designed medicine.
+designed medicine. **De novo**, used throughout this topic, is Latin for "from scratch": a de novo protein is one whose
+sequence was invented rather than copied or mutated from something natural.
 
 **Skycovione (GBP510)**, a COVID-19 vaccine from SK bioscience and the Institute for Protein Design, was approved in
-South Korea on 29 June 2022 and given a World Health Organization emergency use listing in June 2023. The designed
+South Korea on 29 June 2022 and given a World Health Organization emergency use listing on 16 June 2023. The designed
 part is the scaffold: a self-assembling two-component protein nanoparticle that displays many copies of a natural
 piece of the virus, the part of its spike that grips human cells. In a 4,037-participant phase 3 trial (a phase 3 trial
-is the large comparison that supports approval) it produced about three times more antibodies than the
-Oxford-AstraZeneca vaccine. Then demand collapsed: production was suspended indefinitely in November 2022 with
-3,787 doses administered out of 10 million purchased, the European application was withdrawn in September 2023, and the
-WHO delisted it in May 2024.
+is the large comparison that supports approval) it raised about three times more antibodies than the
+Oxford-AstraZeneca vaccine. Note what that endpoint is: an immune response compared against another vaccine, not a
+count of infections prevented, so it supports approval by bridging to a vaccine already known to work rather than by
+measuring efficacy itself.
+
+Then demand collapsed. Production was suspended indefinitely in November 2022 with 3,787 doses administered out of
+10 million purchased, and the WHO delisted it on 16 May 2024. The European application was withdrawn on 1 September
+2023, and the European Medicines Agency's own account of that withdrawal is worth reading rather than paraphrasing:
+the company gave commercial reasons, but the regulator had outstanding concerns about the product's quality and about
+the validation of the tests measuring the immune response, and its provisional opinion was that the vaccine could not
+have been authorised as the application stood. One approval in one country is the whole of the designed-protein
+regulatory record, and it is thinner than "approved" suggests.
 
 **NL-201**, from Neoleukin Therapeutics, was a de novo designed mimic of two immune-signalling proteins, built to
 stimulate the useful receptors and not the ones that cause toxicity. It entered a first-in-human phase 1 cancer trial
-(phase 1 is the first test in people, aimed at safety and dose) on 5 May 2021 (NCT04659629) and a combination trial with an antibody drug in January 2022. Neoleukin discontinued it
-in November 2022.
+(phase 1 is the first test in people, aimed at safety and dose) on 5 May 2021 (NCT04659629) and a combination trial with an antibody drug in January 2022. Neoleukin announced on
+14 November 2022 that it was discontinuing development, two days after its board approved a restructuring.
 
 **A designed PD-L1 binder as an imaging agent.** A 79-residue de novo miniprotein against the contact between the
 immune-checkpoint proteins PD-1 and PD-L1 was reported in 2025 at a $K_d$ of 1.15 pM, that is
@@ -384,7 +424,7 @@ Rosetta save?`,
           unit: 'hours',
           solution: `Work to do: ${backbones} $\\times$ ${residues}$/100 =$ ${num(units)} hundred-residue units.
 ProteinMPNN: ${fmt(units)} $\\times$ ${fmt(MPNN_SECONDS_PER_100)} $=$ ${num(mpnnSeconds)} s. Rosetta: ${fmt(units)}
-$\\times$ ${ROSETTA_SECONDS_PER_100} $=$ ${num(rosettaSeconds)} s. The difference, divided by 3{,}600 s in an
+$\\times$ ${ROSETTA_SECONDS_PER_100} $=$ ${num(rosettaSeconds)} s. The difference, divided by the 3,600 s in an
 hour, is ${num(answer)} hours. Rosetta runs are parallelised across many processors in practice,
 so read this as a cost ratio of about ${fmt(ROSETTA_SECONDS_PER_100 / MPNN_SECONDS_PER_100, 2)} to 1 rather than as
 wall-clock time.`,
@@ -431,7 +471,8 @@ factor is the design faster (a factor below 1 meaning slower)?`,
           unit: '×',
           solution: `${num(DESIGN_KCAT_KM)} divided by ${num(natural.value)} is ${num(answer)}. Both comparisons are fair and
 they say different things, which is why the paper gives several: against a natural enzyme working on its own substrate
-the designs are far behind, and against natural proteases on an activated ester they are competitive.`,
+the design is about 450-fold slower, while against natural proteases on an activated ester it is 60 to 360 times
+faster. The substrates differ in every pairing, so each ratio answers a different question.`,
           hint: 'A ratio of two efficiencies.',
         }
       },
@@ -455,9 +496,8 @@ $\\text{occupancy} = C/(C + K_d)$.`,
           answer,
           unit: '%',
           solution: `$C/(C + K_d) = ${fmt(concentration)} / (${fmt(concentration)} + ${fmt(binder.kd)})$, which is
-${num(answer / 100)}, i.e. ${num(answer)}%. This is why the difference between 275 nM and 1 pM matters so much more
-than the ratio suggests: at a fixed dose the tighter binder is saturating its target while the weaker one is barely
-touching it.`,
+${num(answer / 100, 4)}, i.e. ${num(answer, 4)}%. Occupancy depends only on the ratio $C/K_d$, so the span from 275 nM
+to 1 pM, a factor of 240,000, is what decides whether a fixed dose saturates the target or barely touches it.`,
           hint: 'Compare the concentration with $K_d$: equal means half occupied.',
         }
       },
@@ -470,7 +510,7 @@ touching it.`,
           prompt:
             'RFdiffusion\'s binder paper reports a 19% experimental success rate. Which statement is a correct reading of that figure?',
           options: [
-            'Of 95 designs made and tested per target, about 19% bound at or above half the strength of a positive control, a bar the authors set deliberately low, so it counts weak binders as successes and says nothing about selectivity.',
+            'Of 95 designs made and tested per target, about 19% gave a binding signal at or above half the positive control\'s maximum when screened at 10 µM, a threshold that counts weak binders as successes and says nothing about affinity or selectivity.',
             'About 19% of the backbones RFdiffusion generates fold into the shape requested.',
             '19% of designed binders are tight enough and selective enough to develop as drugs.',
             'The model is right about 19% of the time, so its predictions are wrong four times out of five.',
@@ -479,7 +519,8 @@ touching it.`,
           solution: `Each wrong option moves the number to a different row of the funnel. In-silico fold success was
 reported separately (42.5% for TIM barrels, 54.1% for NTF2). Nothing in the paper speaks to developability or
 proteome-wide selectivity, which the authors list as unfinished. And a success rate over a batch of designs is not an
-accuracy for the model.`,
+accuracy for the model. The paper itself calls the 19% conservative, for the narrow reason that designs which yielded
+too little protein to screen still count in the denominator.`,
         }
       },
     },
@@ -557,16 +598,18 @@ ProteinMPNN recovers 52.4% of native residues against Rosetta's 32.9%, and took 
 soluble. Designed enzymes went from 2 of 129 active to 8 of 11 once the filter modelled the catalytic geometry in every
 reaction state.
 
-What 19% does not cover: it is binding at half the strength of a positive control, a bar the authors deliberately set
-low, so it counts weak binders. It says nothing about selectivity across the proteome, which the authors list as
+What 19% does not cover: it is a binding signal at or above half the positive control's maximum at 10 µM, so it counts
+weak binders and is not an affinity. (The authors call the figure conservative, but for a different reason: designs
+that yielded too little protein to screen stay in the denominator.) It says nothing about selectivity across the proteome, which the authors list as
 uncharacterised. The targets were chosen, with nonpolar binding sites, and the paper says polar sites and sites with no
 known natural partner need further work. It is a rate per design tested, not a rate per target attempted, so "any
 target" is not what was shown.
 
 The clinical claim is where the gap is widest. As of December 2026 no de novo designed protein is an approved
 therapeutic. The one approved product using designed protein, Skycovione, used a designed nanoparticle scaffold
-carrying a natural antigen, and its production was suspended in November 2022 after 3,787 of 10 million doses were
-used. The designed therapeutic that reached phase 1, NL-201, was discontinued in November 2022. A designed PD-L1
+carrying a natural antigen, was approved in one country, had its production suspended in November 2022 after 3,787 of
+10 million doses were used, and was delisted by the WHO in May 2024; its European application was withdrawn with the
+regulator's quality and assay-validation concerns unresolved. The designed therapeutic that reached phase 1, NL-201, was discontinued on 14 November 2022. A designed PD-L1
 miniprotein with a 1.15 pM $K_d$ has been given to three patients as an imaging tracer, reported in a preprint.
 
 What to ask for: per-target success rates, not a pooled figure, and for targets the company did not choose; measured
@@ -576,7 +619,7 @@ immune system; and for the pipeline chart, which stage each programme is really 
 implies about the step from a good binder to a drug.`,
           rubric: [
             'States the strong results concretely: 19% of 95 designs across five targets, about 30 nM unoptimised, cryo-EM confirmation, 55 of 96 for p53/MDM2, and the roughly hundredfold fall in designs tested per hit',
-            'Pins down what the 19% measures (binding at half a positive control) and what it omits (selectivity, unchosen and polar targets, per-target variation)',
+            'Pins down what the 19% measures (a binding signal at half the positive control\'s maximum at 10 µM, not an affinity) and what it omits (selectivity, unchosen and polar targets, per-target variation)',
             'Separates the design results from the clinical record, naming Skycovione, NL-201 and the three-patient PD-L1 tracer, and concludes that no de novo designed protein is an approved therapeutic',
             'Asks for specific evidence: per-target rates on targets the company did not pick, measured affinity and selectivity, a structure of a designed complex, and developability data',
           ],
@@ -610,13 +653,13 @@ has almost no data there yet.`,
       title: 'Watson, Juergens, Bennett, Trippe, Yim, Eisenach et al. (2023), "De novo design of protein structure and function with RFdiffusion", Nature 620:1089-1100',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10468394/',
       detail:
-        'RoseTTAFold fine-tuned as the denoiser of a diffusion model; generation starts from random residue frames and typically runs 200 denoising steps; sequences then designed with ProteinMPNN, usually eight per backbone; in-silico success judged by AlphaFold2 (predicted aligned error below 5, backbone r.m.s.d. below 2 Å to the design, below 1 Å on any scaffolded site). Unconditional monomers up to about 600 residues generated, reproduced well in silico up to about 400; of the 200- and 300-residue designs tested, 9 of 18 expressed solubly and the folded designs were highly thermostable. Fold-conditioned in-silico success 42.5% (TIM barrel) and 54.1% (NTF2); of 11 TIM-barrel designs tested at least 8 were soluble, thermostable and matched the design by circular dichroism. Symmetric oligomers: 608 designs characterised by size-exclusion chromatography, at least 87 matching the design models at 95% confidence; cyclic, dihedral and icosahedral assemblies confirmed by electron microscopy, including a 15 nm icosahedron. Motif scaffolding: 23 of 25 benchmark problems solved, against 19 for RFjoint inpainting and 15 for hallucination, at 100 designs per problem. Binders: five targets (influenza HA, IL-7Rα, PD-L1, insulin receptor, TrkA), 95 designs tested per target, 19% overall experimental success (binding at or above 50% of a positive control, described by the authors as conservative); several binders at about 30 nM without optimisation, HA_20 at 28 nM with a 2.9 Å cryo-EM structure matching the design to 0.63 Å; p53 motif scaffolding gave 55 of 96 designs binding MDM2 at 10 µM, best binders 0.5 and 0.7 nM; 18 of 36 Ni²⁺-binding C4 designs bound nickel. Authors state roughly two orders of magnitude higher experimental success than their earlier Rosetta approach, which needed tens of thousands of sequences tested. Stated limitations: bound small molecules cannot yet be modelled explicitly; binder results are for nonpolar sites, with polar sites and sites lacking a known native partner unresolved; very large designs exceed single-sequence prediction and are hard to validate in silico; enzyme active-site success required fine-tuning; proteome-wide specificity not characterised.',
+        'RoseTTAFold fine-tuned as the denoiser of a diffusion model; generation starts from random residue frames and typically runs 200 denoising steps; sequences then designed with ProteinMPNN, usually eight per backbone; in-silico success judged by AlphaFold2 (predicted aligned error below 5, backbone r.m.s.d. below 2 Å to the design, below 1 Å on any scaffolded site). Unconditional monomers up to about 600 residues generated, reproduced well in silico up to about 400; of the 200- and 300-residue designs tested, 9 of 18 expressed solubly and the folded designs were highly thermostable. Fold-conditioned in-silico success 42.5% (TIM barrel) and 54.1% (NTF2); of 11 TIM-barrel designs tested at least 8 were soluble, thermostable and matched the design by circular dichroism. Symmetric oligomers: 608 designs characterised by size-exclusion chromatography, at least 87 matching the design models at 95% confidence; cyclic, dihedral and icosahedral assemblies confirmed by electron microscopy, including a 15 nm icosahedron. Motif scaffolding: 23 of 25 benchmark problems solved, against 19 for RFjoint inpainting and 15 for hallucination, at 100 designs per problem. Binders: five targets (influenza HA, IL-7Rα, PD-L1, insulin receptor, TrkA), "95 were selected for each target for experimental characterization", 19% overall experimental success, defined as "binding at or above 50% of the maximal response for the positive control" when screened at 10 µM and called "a conservative estimate" because some designs yielded too little material to be screened at all. Full text read 12 December 2026: the article text gives no per-target RFdiffusion success rates (they appear only in Fig. 6b, which the text does not state); the per-target figures the Fig. 6b caption does give are the estimated success rates of the group\'s earlier Rosetta-plus-AF2-filter method on the same five targets, HA 0%, IL-7Rα 2.2%, InsR 5.5%, PD-L1 3.7%, TrkA 1.5%. Several binders at about 30 nM without optimisation, HA_20 at 28 nM with a 2.9 Å cryo-EM structure matching the design to 0.63 Å (binder alone 0.6 Å); p53 motif scaffolding gave "out of the 96 designs, 55 showed some detectable binding at 10 µM", of which 32 monomeric, best binders p53_design_89 and p53_design_53 at 0.7 and 0.5 nM against 600 nM for the native p53 peptide; 18 of 36 Ni²⁺-binding C4 designs bound nickel. Authors state roughly two orders of magnitude higher experimental success than their earlier Rosetta approach, which needed tens of thousands of sequences tested. Stated limitations: bound small molecules cannot yet be modelled explicitly; binder results are for nonpolar sites, with polar sites and sites lacking a known native partner unresolved; very large designs exceed single-sequence prediction and are hard to validate in silico; enzyme active-site success required fine-tuning; proteome-wide specificity not characterised.',
     },
     {
       title: 'Lauko, Pellock, Sumida, Anishchenko, Juergens, Ahern et al. (2025), "Computational design of serine hydrolases", Science 388:eadu2454',
       url: 'https://www.bakerlab.org/wp-content/uploads/2025/02/science.adu2454.pdf',
       detail:
-        'De novo serine hydrolases hydrolysing 4-methylumbelliferone esters with a Ser-His-Asp/Glu triad and an oxyanion hole. Pipeline: RFdiffusion builds backbones around the catalytic motif, LigandMPNN designs sequences, Rosetta FastRelax refines, AlphaFold2 filters, and PLACER (a network developed by the authors) generates structural ensembles for each reaction state to score catalytic preorganisation. Screening: round 1, 2 of 129 active (1.6%); round 2, 10 of 192 (5.2%); round 3, 2 of 132 with multiple turnover and 20 of 132 hydrolysing 4MU substrates; PLACER-filtered four-state redesigns, 8 of 11 active (73%). Best design momi120-103 on 4MU-PhAc: kcat/KM 2.2 × 10⁵ M⁻¹s⁻¹, kcat 0.057 s⁻¹, KM 0.26 µM. Comparisons given: native acetylcholinesterase with acetylcholine above 10⁸ M⁻¹s⁻¹; α-chymotrypsin with p-nitrophenyl acetate 3,530 M⁻¹s⁻¹ and subtilisin 610 M⁻¹s⁻¹; the earlier designed esterase OE1 210 M⁻¹s⁻¹ before and 3,190 after directed evolution; a cysteine-based de novo design 3.7 M⁻¹s⁻¹, which momi120-103 exceeds by about 60,000-fold.',
+        'De novo serine hydrolases hydrolysing 4-methylumbelliferone esters with a Ser-His-Asp/Glu triad and an oxyanion hole. Pipeline: RFdiffusion builds backbones around the catalytic motif, LigandMPNN designs sequences, Rosetta FastRelax refines, AlphaFold2 filters, and PLACER (a network developed by the authors) generates structural ensembles for each reaction state to score catalytic preorganisation. Screening (PDF read 12 December 2026, resolving the round-3 denominators): round 1, 2 of 129 active, "two round 1 designs (1.6%)"; round 2, "10 round 2 designs (5.2%)"; round 3, "Of 132 round 3 designs, 111 (84%) displayed FP probe labeling, 20 hydrolyzed 4MU substrates (18%)" and "two designs (1.5%) displayed multiple turnover activity" - so both the 2 and the 20 are out of the 132 designs made, and the paper\'s own "18%" is 20/111, the FP-labelled subset, not 20/132 (15%); fourth round, "Of the 11 four-state filtered designs tested, 10 (91%) labeled with FP-probe" and "8 (73%) displayed activity". Best design momi120-103 on 4MU-PhAc: kcat/KM 2.2 × 10⁵ M⁻¹s⁻¹, kcat 0.057 s⁻¹, KM 0.26 µM. Comparisons given: native acetylcholinesterase with acetylcholine above 10⁸ M⁻¹s⁻¹; α-chymotrypsin with p-nitrophenyl acetate 3,530 M⁻¹s⁻¹ and subtilisin 610 M⁻¹s⁻¹; the earlier designed esterase OE1 210 M⁻¹s⁻¹ before and 3,190 after directed evolution; a cysteine-based de novo design 3.7 M⁻¹s⁻¹, which momi120-103 exceeds by about 60,000-fold.',
     },
     {
       title: 'Baker lab, "Computational design of serine hydrolases" (13 February 2025)',
@@ -629,6 +672,24 @@ has almost no data there yet.`,
       url: 'https://en.wikipedia.org/wiki/Skycovione',
       detail:
         'GBP510, a protein subunit COVID-19 vaccine from SK bioscience and the Institute for Protein Design at the University of Washington, using University of Washington nanoparticle technology and GSK\'s AS03 adjuvant; approved in South Korea 29 June 2022; WHO Emergency Use Listing June 2023. Phase 3 with 4,037 participants produced about three times more antibodies than the Oxford-AstraZeneca vaccine; adverse events 13.3% versus about 14.6% in controls, serious adverse events 0.5% in each arm. Production suspended indefinitely November 2022 with 3,787 doses administered of 10 million purchased; EU marketing authorisation application withdrawn September 2023; WHO delisting May 2024.',
+    },
+    {
+      title: 'Neoleukin Therapeutics, "Neoleukin Therapeutics announces third quarter 2022 financial results and corporate update" (press release filed as Exhibit 99.1 to Form 8-K, 14 November 2022)',
+      url: 'https://www.sec.gov/Archives/edgar/data/1404644/000162828022029828/ex-991xpressreleaseofneole.htm',
+      detail:
+        'The company states it "is discontinuing development of NL-201"; the board approved the restructuring on 12 November 2022; the release refers to the cost and timing of discontinuing the NL-201 clinical trial and thanks the patients in the phase 1 trial. Primary source for the discontinuation date, read 12 December 2026.',
+    },
+    {
+      title: 'WHO, "Summary status of COVID-19 vaccines within WHO EUL/PQ evaluation process" (13 May 2025)',
+      url: 'https://extranet.who.int/prequal/sites/default/files/document_files/Summary%20Status%20of%20COVID-19%20Vaccines%20within%20WHO%20EUL-PQ%20evaluation%20process%20-13May2025.pdf',
+      detail:
+        'Row for SK Bioscience SKYCovione (GBP510), recombinant protein subunit: EUL date 16/06/2023, status DELISTED 16/05/2024. Primary source for both dates, read 12 December 2026.',
+    },
+    {
+      title: 'European Medicines Agency, "Skycovion: withdrawal of the marketing authorisation application"',
+      url: 'https://www.ema.europa.eu/en/medicines/human/EPAR/skycovion',
+      detail:
+        'SK Chemicals GmbH withdrew the application on 1 September 2023, published 15 September 2023, page last updated 22 January 2025; the company cited commercial reasons. At withdrawal the EMA had unresolved concerns about the quality of the medicine and about the validation of the tests used to measure the immune response, considered a conditional marketing authorisation inappropriate, and its provisional opinion was that the vaccine could not have been authorised. The vaccine was never authorised in the EU. Read 12 December 2026.',
     },
     {
       title: 'Wikipedia, "NL-201"',

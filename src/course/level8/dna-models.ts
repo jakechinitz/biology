@@ -8,7 +8,8 @@ import type { Topic } from '../types'
  * - Evo 2 (Nature, 4 March 2026; bioRxiv 2025.02.18.638918): 7B and 40B parameter models, trained on 2.4T and 9.3T
  *   tokens from OpenGenome2 (about 8.8 trillion nucleotides; Arc's announcement says over 9.3 trillion nucleotides
  *   from over 128,000 whole genomes plus metagenomic data). Pretraining context 8,192 tokens, midtraining to 1M.
- *   BRCA1 supervised classifier on Evo 2 embeddings: AUROC 0.95 / AUPRC 0.86 (all SNVs), 0.94 / 0.84 (coding SNVs).
+ *   BRCA1 supervised ridge regression on Evo 2 embeddings: published Nature figures AUROC 0.95 / AUPRC 0.88 on a
+ *   789-variant test split; the preprint reported 0.95 / 0.86 (all SNVs) and 0.94 / 0.84 (coding SNVs).
  *   BRCA1 labels: 823 loss-of-function, 3,070 functional-or-intermediate SNVs. BRCA2: 1,156 and 5,681.
  *   ClinVar coding SNVs: 40B ranked fourth, 7B fifth, behind AlphaMissense, ESM-1b and GPN-MSA.
  * - AlphaGenome (Nature 649:1206-1218, online 28 January 2026): 1 Mb (2^20 nt) input, 5,930 human and 1,128 mouse
@@ -99,8 +100,9 @@ nucleotides, so the model is mostly trained on large genomes. And pathogens that
 organisms were deliberately **excluded**, a safety decision with a measurable consequence that shows up below.
 
 **Context length.** Pretraining used a window of 8,192 nucleotides. A later stage, which the authors call midtraining,
-extended the window to **1 million nucleotides**. That is a third of one percent of the human genome, and it is enough
-to hold a typical human gene together with the regulatory DNA around it. The architecture used to make a window that
+extended the window to **1 million nucleotides**. Put that against the genome before being impressed: one million out
+of 3.1 billion is about **three hundredths of one percent**, one part in 3,100. It is enough to hold a typical human
+gene together with the regulatory DNA around it, and nothing like enough to hold a chromosome. The architecture used to make a window that
 long affordable is called StripedHyena 2: it alternates convolution-like operations, which mix nearby positions
 cheaply, with attention, which can relate any two positions but costs far more as the window grows.`,
     },
@@ -135,10 +137,12 @@ makes thousands of single-letter changes to a gene and measures, for each one, w
 labels: in the set used here, **823** single-nucleotide variants were loss-of-function and **3,070** were functional or
 intermediate.
 
-Read the paper and the 90% claim resolves into something more specific. The reported figures, **AUROC 0.95** and
-**AUPRC 0.86** across all BRCA1 single-nucleotide variants, come from a classifier that was *trained on these labels*
-using Evo 2's internal representations as its input features. That is a supervised model built on top of Evo 2, not
-Evo 2's own zero-shot score.
+Read the paper and the 90% claim resolves into something more specific. The published figures, **AUROC 0.95** and
+**AUPRC 0.88**, come from a *ridge regression* - a penalised linear fit, the same kind of simple model the next topic
+treats as a baseline - that was **trained on these labels**, taking Evo 2's embeddings as its input features and
+scored on a held-out test split of 789 variants. The paper says so, and says that this supervised classifier beat
+Evo 2's own zero-shot score on that test set. So the headline number for the single most quoted task is not the
+genome model's unaided prediction: it is a linear model reading the genome model's internals.
 
 Two metrics you need, because almost every claim in this field is stated in them:
 
@@ -147,9 +151,15 @@ Two metrics you need, because almost every claim in this field is stated in them
 | AUROC | The chance the model scores a randomly chosen harmful variant above a randomly chosen harmless one | 0.5 |
 | AUPRC | Area under the precision-recall curve: rewards finding the harmful ones without flooding the list with false alarms | The fraction of the set that is harmful |
 
-AUPRC has no fixed floor. In the BRCA1 set, 823 of 3,893 variants are harmful, so a model that ranks at random scores
-about 0.21. Against that floor, 0.86 is roughly four times no-skill performance, which is a real result. Against a
-floor of 0.5 it would be unremarkable. **An AUPRC quoted without its base rate is not a number.**`,
+AUPRC has no fixed floor. In the labelled BRCA1 set, 823 of 3,893 variants are harmful, so a model that ranks at
+random scores about 0.21. Against that floor, 0.88 is roughly four times no-skill performance, which is a real result.
+Against a floor of 0.5 it would be unremarkable. **An AUPRC quoted without its base rate is not a number.**
+
+One caveat on that arithmetic, which is the kind you have to make yourself: the published AUPRC is measured on the
+789-variant test split, and the paper does not give that split's mix of harmful and harmless. The 0.21 floor is the
+whole labelled set's base rate, so the lift is right if the split kept the same proportions and approximate if it did
+not. Asking for the base rate of the exact set a number was measured on is the question; here the paper answers it
+only for the full set.`,
     },
     {
       kind: 'text',
@@ -163,8 +173,9 @@ protein-based methods have nothing to say, so the gain is where it is most neede
 
 **Does not lead:** on **ClinVar** coding single-nucleotide variants, ClinVar being the public database where
 laboratories deposit their clinical interpretations of human variants, the 40-billion model ranked **fourth** and the
-7-billion model **fifth**, behind AlphaMissense, ESM-1b and GPN-MSA, three methods narrower in scope than a model of
-every genome. On protein fitness measured by deep mutational scans, Evo 2 is described as
+7-billion model **fifth**, behind AlphaMissense (the fine-tuned AlphaFold from the previous topic), ESM-1b (an earlier
+protein language model of the ESM family) and GPN-MSA (a DNA model that, like AlphaFold, is given an alignment of
+related genomes rather than sequence alone) - three methods narrower in scope than a model of every genome. On protein fitness measured by deep mutational scans, Evo 2 is described as
 *competitive* with dedicated protein models, not better. On predicting which genes a bacterium cannot live without, it
 matched Evo 1 rather than improving on it. And on human viral proteins it showed no correlation at all, and its
 generation was essentially random, which is the designed consequence of excluding human pathogens from training.`,
@@ -251,9 +262,27 @@ genomes at about 580,000 base pairs, generated from a 10,500-nucleotide prompt, 
 genes matching a known protein family in Pfam, a library of protein-family signatures. And 330,000 base pairs continuing
 yeast chromosome III, which came out with a lower density of genes and of those small-RNA features than the real
 chromosome.
-None of these was synthesised.
+None of these genomes was synthesised, and the paper says plainly that testing genome-scale designs will require
+large-scale, iterative effort.
 
-**Built and tested.** A separate Arc result, from September 2025, fine-tuned Evo on **14,466** sequences from the
+**Built and tested, in the same paper, but not a genome.** Evo 2 was also used generatively on a much smaller target
+with a measurable readout: DNA designed so that, once inside a cell, it would be unpacked and accessible in a chosen
+pattern along its length. The designs spelled out shapes in those accessibility peaks, including the letters "EVO2".
+They were synthesised, inserted at a chosen site in the genome of mouse embryonic stem cells, and the accessibility
+actually achieved was measured by ATAC-seq, an assay that sequences whichever DNA an enzyme can reach. The patterns came
+out as asked: for the three letter designs the measured accessibility matched the intended pattern with AUROCs of
+0.92-0.95, the AUROC here running over positions, the chance that a position the design asked to be open really is more
+open than one it asked to be closed. Five designs were also tested in a human kidney cell line and thirty-one in a
+human leukaemia line.
+
+Two qualifications, and they cut in both directions. Evo 2 did not do this alone: as the paper's own abstract puts it,
+the patterns are generated "when guided by predictive models and inference-time search", which means candidates were
+scored by separate regulatory predictors and the good ones kept, so the credit is shared between the generator and the
+scorer. And the target is regulatory DNA a few thousand bases long, not an organism. But it is a real wet-lab
+validation of a generative result, in the paper itself, and anyone who reads only the genome-scale section will miss
+it.
+
+**Built and tested elsewhere.** A separate Arc result, from September 2025, fine-tuned Evo on **14,466** sequences from the
 Microviridae, a family of tiny DNA viruses, and generated variants of bacteriophage ΦX174, a well-studied virus with
 **5,386** nucleotides and 11 genes that infects *E. coli*. Of **285** designs assembled and tested for their ability to
 kill bacteria, **16** worked. Each working genome carried between 67 and 392 mutations not present in its nearest
@@ -301,22 +330,23 @@ whole cell does when you perturb it. The baseline problem there is sharper still
     },
   ],
   worked: {
-    problem: `Evo 2's BRCA1 result is quoted as "AUPRC 0.86". The labelled set contains 823 loss-of-function variants and
+    problem: `Evo 2's BRCA1 result is quoted as "AUPRC 0.88". The labelled set contains 823 loss-of-function variants and
 3,070 functional or intermediate variants. (a) What AUPRC would a model that ranked the variants at random achieve?
-(b) How many times better than random is 0.86? (c) Does this figure show that Evo 2 predicts BRCA1 variant effects
+(b) How many times better than random is 0.88? (c) Does this figure show that Evo 2 predicts BRCA1 variant effects
 without being trained on labels?`,
     steps: [
       '(a) The no-skill AUPRC is the fraction of the set that is positive (loss-of-function).',
       'Total variants: $823 + 3070 = 3893$.',
       'Positive fraction: $823 / 3893 = 0.211$.',
-      '(b) Lift over random: $0.86 / 0.211 = 4.07$.',
-      '(c) No. That figure comes from a classifier trained on these labels, using Evo 2 embeddings as its input features.',
+      '(b) Lift over random: $0.88 / 0.211 = 4.16$.',
+      '(c) No. That figure comes from a ridge regression trained on these labels, taking Evo 2 embeddings as its input features.',
     ],
-    answer: `Random ranking scores about **0.21**, so 0.86 is about **four times** no-skill performance: a genuine
-result, and much less impressive-sounding than 0.86 out of 1.00 looks if you assume the floor is 0.5. And it is a
+    answer: `Random ranking scores about **0.21**, so 0.88 is about **four times** no-skill performance: a genuine
+result, and much less impressive-sounding than 0.88 out of 1.00 looks if you assume the floor is 0.5. And it is a
 supervised result. Evo 2's zero-shot scores are reported separately, and on ClinVar coding substitutions they place
-fourth behind three smaller models. Three questions get you through most claims in this field: what was the baseline,
-was the model trained on labels, and which task exactly.`,
+fourth behind three smaller models; the paper itself says the supervised classifier beat the zero-shot score on this
+test set. Three questions get you through most claims in this field: what was the baseline, was the model trained on
+labels, and which task exactly.`,
   },
   problems: [
     {
@@ -332,8 +362,8 @@ was the model trained on labels, and which task exactly.`,
           unit: '%',
           tolerance: 0.03,
           solution: `${window.toLocaleString('en-US')} ÷ 3,100,000,000 = ${num(window / GENOME_BP)}, i.e. ${num(percent)}%.
-Even the million-nucleotide window holds a third of one percent of the genome, which is why "long context" here means
-long enough for a gene and its neighbourhood, not long enough for a chromosome.`,
+Even the million-nucleotide window holds only about three hundredths of one percent of the genome, which is why "long
+context" here means long enough for a gene and its neighbourhood, not long enough for a chromosome.`,
         }
       },
     },
@@ -364,7 +394,7 @@ which is the whole reason to model DNA rather than protein.`,
           [BRCA1_LOF, BRCA1_OTHER],
           [1156, 5681],
         ])
-        const auprc = rng.pick([0.84, 0.86])
+        const auprc = rng.pick([0.84, 0.88])
         const baseRate = positives / (positives + negatives)
         const lift = auprc / baseRate
         return {
@@ -468,14 +498,14 @@ read until somebody sequences it.`,
           prompt:
             'Evo 2 is reported with AUROC 0.95 on BRCA1 single-nucleotide variants. What does that number actually measure?',
           options: [
-            'A classifier trained on labelled BRCA1 variants, using Evo 2\'s internal representations as its input features, so labels were required.',
+            'A ridge regression trained on labelled BRCA1 variants, using Evo 2\'s embeddings as its input features, so labels were required.',
             'Evo 2\'s zero-shot likelihood score, with no labels used anywhere in the pipeline.',
             'The fraction of BRCA1 variants Evo 2 assigns to the correct clinical category.',
             'How often Evo 2 reproduces the BRCA1 sequence when asked to generate it.',
           ],
           correct: 0,
           solution:
-            'The 0.95 figure comes from a supervised classifier built on Evo 2 embeddings and trained on the deep mutational scan labels. Zero-shot scores are reported separately and rank lower against purpose-built methods on coding substitutions. AUROC is also not an accuracy: it is the chance a harmful variant outranks a harmless one.',
+            'The 0.95 figure comes from a supervised classifier - a ridge regression - built on Evo 2 embeddings and trained on the deep mutational scan labels, and scored on a held-out split of 789 variants. The paper says it beat Evo 2\'s own zero-shot score there, and the zero-shot scores rank lower than purpose-built methods on coding substitutions. AUROC is also not an accuracy: it is the chance a harmful variant outranks a harmless one.',
         }
       },
     },
@@ -527,8 +557,8 @@ from that sentence?`,
           modelAnswer: `Four things. **Which variants:** coding substitutions, splice variants and non-coding variants are
 three different problems with three different difficulty levels, and a method can lead on one while ranking fourth on
 another. **What metric, against what floor:** "accuracy" on an unbalanced set is nearly meaningless, AUROC's no-skill
-value is 0.5, and AUPRC's no-skill value is the fraction of the set that is positive, so 0.86 can be four times random
-or barely above it depending on the set. **Zero-shot or supervised:** a classifier trained on the benchmark's own
+value is 0.5, and AUPRC's no-skill value is the fraction of the set that is positive, so 0.88 can be four times random
+or barely above it depending on the set, and you need the base rate of the exact split it was measured on. **Zero-shot or supervised:** a classifier trained on the benchmark's own
 labels, using the model's embeddings, measures something quite different from the model's unaided score, and the two get
 quoted interchangeably. **Who measured it, and against which competitors:** self-reported comparisons choose their
 baselines, so ask for the ranking against named alternatives, and for an independent evaluation if one exists. Then ask
@@ -550,17 +580,17 @@ checkable results, and both are quoted in public with the baseline removed.`,
   sources: [
     {
       title:
-        'Brixi, Durrant, Ku et al. (2026), "Genome modelling and design across all domains of life with Evo 2", Nature, published 4 March 2026',
-      url: 'https://www.eurekalert.org/news-releases/1118060',
+        'Brixi, Durrant, Ku et al. (2026), "Genome modelling and design across all domains of life with Evo 2", Nature 652:1349-1361 (published online 4 March 2026)',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13128491/',
       detail:
-        'DOI 10.1038/s41586-026-10176-5, published 4 March 2026 (preprint February 2025). Trained on over 9.3 trillion nucleotides from more than 128,000 whole genomes plus metagenomic data, DNA from over 100,000 species; context up to 1 million nucleotides; over 90% accuracy distinguishing benign from potentially pathogenic BRCA1 variants; human-infecting pathogens excluded from the base training set. The nature.com article page returned a client error and could not be opened; this release and the preprint below were used instead.',
+        'DOI 10.1038/s41586-026-10176-5, PMID 41781614, Nature 652(8112):1349-1361, online 4 March 2026 (preprint February 2025); record and dates confirmed via Europe PMC, full text read on PMC 12 December 2026. Abstract: trained on 9 trillion DNA base pairs across all domains of life, 1 million token context at single-nucleotide resolution; predicts functional impacts of genetic variation "without task-specific fine-tuning"; interpretability features for exon-intron boundaries, transcription-factor binding sites, protein structural elements and prophage regions; generation at genome scale for mitochondrial, prokaryotic and eukaryotic sequences; "generates experimentally validated chromatin accessibility patterns when guided by predictive models and inference-time search". BRCA1 in the published version: Fig. 3f uses n = 3,893 loss-of-function versus functional/intermediate variants; the supervised classifier is "a simple ridge regression model trained with Evo 2 embeddings exclusively on BRCA1 variants", reaching AUROC 0.95 and AUPRC 0.88 on a test set of n = 789 and "outperforming zero-shot prediction by Evo 2 40B on the test set"; the test split\'s class balance is not given. Chromatin-accessibility design was validated experimentally: designed sequences were synthesised, assembled and site-specifically integrated into mouse embryonic stem cell genomes, accessibility measured by ATAC-seq, with experimental AUROCs of 0.92-0.95 for the three "Morse code" letter patterns (LO, ARC, EVO2) and success (AUROC > 0.89) for simpler peak patterns; five designs tested in HEK293T and 31 in K562. No bacteriophage or genome-synthesis experiments: the paper states that experimentally testing genome-scale designs will require large-scale, iterative effort. The nature.com article page returned a client error; the EurekAlert release (https://www.eurekalert.org/news-releases/1118060, read 12 December 2026) confirms the date, the DOI, over 9.3 trillion nucleotides from over 128,000 whole genomes, 1 million nucleotides of context, over 90% accuracy on benign versus potentially pathogenic BRCA1 variants, and that its "Method of Research" is computational modelling, with the designed-phage work linked as a separate Arc item rather than described in the paper.',
     },
     {
       title:
         'Brixi et al. (2025), "Genome modeling and design across all domains of life with Evo 2", bioRxiv 2025.02.18.638918 (preprint of the Nature paper)',
       url: 'https://www.biorxiv.org/content/10.1101/2025.02.18.638918v1.full',
       detail:
-        '7B and 40B parameter models (plus a 1B base model on 1T tokens); 7B trained on 2.4T tokens, 40B on 9.3T tokens at single-nucleotide resolution; OpenGenome2 about 8.8 trillion nucleotides (eukaryotic 6.98T, prokaryotic 357B, metagenomic 854B, organelle 2.82B, eukaryotic gene windows 602B); pretraining context 8,192 tokens, midtraining to 1M tokens (40B: 6.6T tokens at 1024, 1.1T at 8192, about 600B in midtraining); StripedHyena 2. BRCA1 supervised classifier on Evo 2 embeddings: coding SNVs AUROC 0.94 / AUPRC 0.84, all SNVs AUROC 0.95 / AUPRC 0.86 (best embedding block 20 reached AUROC 0.92; the 128-nt window model reached 0.95). BRCA1 labels 823 loss-of-function and 3,070 functional/intermediate SNVs; BRCA2 1,156 and 5,681. Leads on non-coding and splice variants, non-SNV coding variants and combined BRCA1/BRCA2 sets; on ClinVar coding SNVs (release 2024.02.28) the 40B and 7B ranked fourth and fifth behind AlphaMissense, ESM-1b and GPN-MSA; competitive but not superior on protein DMS fitness; matched Evo 1 on prokaryotic gene essentiality; no correlation with human viral protein fitness and essentially random generation there. Generation: 250 unique ~16 kb human mitochondrial-like genomes with roughly correct CDS/tRNA/rRNA counts; ten M. genitalium-scale (~580 kb) genomes from a 10.5 kb prompt with about 70% of genes giving Pfam hits; 330 kb continuing S. cerevisiae chromosome III, with lower tRNA and gene density than the native chromosome; checks were computational (BLAST, HHpred, AlphaFold, ESMFold) with no synthesis reported. Sparse autoencoder with 32,768 features. Chromatin design scored in silico with Enformer and Borzoi only.',
+        '7B and 40B parameter models (plus a 1B base model on 1T tokens); 7B trained on 2.4T tokens, 40B on 9.3T tokens at single-nucleotide resolution; OpenGenome2 about 8.8 trillion nucleotides (eukaryotic 6.98T, prokaryotic 357B, metagenomic 854B, organelle 2.82B, eukaryotic gene windows 602B); pretraining context 8,192 tokens, midtraining to 1M tokens (40B: 6.6T tokens at 1024, 1.1T at 8192, about 600B in midtraining); StripedHyena 2. BRCA1 supervised classifier on Evo 2 embeddings: coding SNVs AUROC 0.94 / AUPRC 0.84, all SNVs AUROC 0.95 / AUPRC 0.86 (best embedding block 20 reached AUROC 0.92; the 128-nt window model reached 0.95) - the published Nature version gives AUROC 0.95 / AUPRC 0.88 on a 789-variant test split, so the topic uses the published pair. BRCA1 labels 823 loss-of-function and 3,070 functional/intermediate SNVs; BRCA2 1,156 and 5,681. Leads on non-coding and splice variants, non-SNV coding variants and combined BRCA1/BRCA2 sets; on ClinVar coding SNVs (release 2024.02.28) the 40B and 7B ranked fourth and fifth behind AlphaMissense, ESM-1b and GPN-MSA; competitive but not superior on protein DMS fitness; matched Evo 1 on prokaryotic gene essentiality; no correlation with human viral protein fitness and essentially random generation there. Generation: 250 unique ~16 kb human mitochondrial-like genomes with roughly correct CDS/tRNA/rRNA counts; ten M. genitalium-scale (~580 kb) genomes from a 10.5 kb prompt with about 70% of genes giving Pfam hits; 330 kb continuing S. cerevisiae chromosome III, with lower tRNA and gene density than the native chromosome; checks were computational (BLAST, HHpred, AlphaFold, ESMFold) with no synthesis reported. Sparse autoencoder with 32,768 features. Chromatin design scored in silico with Enformer and Borzoi only in this preprint; the published Nature version adds the ATAC-seq validation in mouse embryonic stem cells.',
     },
     {
       title: 'Arc Institute, "AI can now model and design the genetic code for all domains of life with Evo 2" (announcement)',
