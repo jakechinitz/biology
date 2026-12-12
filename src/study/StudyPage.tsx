@@ -1,9 +1,11 @@
 import { levels } from '@/course/levels'
-import { topicById, topics } from '@/course/registry'
+import { metaById, topicMetas } from '@/course/meta'
+import { useTopic, useTopicList } from '@/course/useTopic'
+import { goToNextTask } from '@/learning/nextTask'
 import { plan } from '@/learning/scheduler'
 import { learner, today } from '@/learning/store'
 import { navigate } from '@/shared/router'
-import { Button, Card, Empty, Stack } from '@/shared/ui'
+import { Button, Card, Empty, Loading, Stack } from '@/shared/ui'
 import { Page } from '@/shared/ui/Page'
 import { LessonRun } from './LessonRun'
 import { ReviewRun } from './ReviewRun'
@@ -12,27 +14,32 @@ import './study.css'
 
 export default function StudyPage(props: { path: string[] }) {
   const [mode, id] = props.path
-  if (mode === 'lesson' || mode === 'review') {
-    const topic = id ? topicById(id) : undefined
-    if (topic) return mode === 'lesson' ? <LessonRun key={topic.id} topic={topic} /> : <ReviewRun key={topic.id} topic={topic} />
-  }
+  if ((mode === 'lesson' || mode === 'review') && id && metaById(id)) return <Run key={`${mode}-${id}`} mode={mode} id={id} />
   if (mode === 'testout' && id) {
-    const unitTopics = topics.filter((topic) => topic.unit === id)
+    const unitIds = topicMetas.filter((topic) => topic.unit === id).map((topic) => topic.id)
     const unit = levels.flatMap((level) => level.units).find((candidate) => candidate.id === id)
-    if (unit && unitTopics.length) return <TestOutRun key={id} unitTitle={unit.title} topics={unitTopics} />
+    if (unit && unitIds.length) return <TestOut key={id} unitTitle={unit.title} ids={unitIds} />
   }
   return <TodayPlan />
 }
 
-/** Goes to the next task in today's plan, or back to the plan when there is none. */
-export function goToNextTask() {
-  const [next] = plan(topics, learner.get().topics, today())
-  navigate(next ? `study/${next.kind}/${next.topic.id}` : 'study')
+/** A lesson or review, once its level's content has loaded. */
+function Run(props: { mode: 'lesson' | 'review'; id: string }) {
+  const content = useTopic(props.id)
+  if (content.state !== 'ready') return <Page title={metaById(props.id)?.title ?? 'Study'}><Loading what="this topic" /></Page>
+  const { value } = content
+  return props.mode === 'lesson' ? <LessonRun topic={value} /> : <ReviewRun topic={value} />
+}
+
+function TestOut(props: { unitTitle: string; ids: string[] }) {
+  const content = useTopicList(props.ids)
+  if (content.state !== 'ready') return <Page title={props.unitTitle}><Loading what="this unit" /></Page>
+  return <TestOutRun unitTitle={props.unitTitle} topics={content.value} />
 }
 
 function TodayPlan() {
   const state = learner.use()
-  const tasks = plan(topics, state.topics, today())
+  const tasks = plan(topicMetas, state.topics, today())
   return (
     <Page title="Study" subtitle="Reviews that are due, mixed with new lessons from the edge of what you know.">
       <Card title="Today">

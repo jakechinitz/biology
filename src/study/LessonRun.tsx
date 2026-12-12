@@ -6,7 +6,7 @@ import { finishLesson } from '@/learning/store'
 import { navigate } from '@/shared/router'
 import { Button } from '@/shared/ui'
 import { ProblemView } from './ProblemView'
-import { goToNextTask } from './StudyPage'
+import { goToNextTask } from '@/learning/nextTask'
 import '@/course/ui/course.css'
 
 /** A lesson: read the explanation, then practise until 3 right (mastered) or 3 wrong (read again later). */

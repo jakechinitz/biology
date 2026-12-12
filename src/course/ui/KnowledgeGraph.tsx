@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Topic } from '@/course/types'
+import type { TopicMeta } from '@/course/types'
 import type { Progress } from '@/learning/scheduler'
 import { displayStatus, type DisplayStatus } from '@/learning/status'
 import { navigate } from '@/shared/router'
@@ -25,7 +25,7 @@ const STROKE: Record<DisplayStatus, string> = {
  * topics the whole course at once is a wall, so it is drawn one level at a time, with the earlier-level topics
  * this level rests on shown faded on the left.
  */
-export function KnowledgeGraph(props: { topics: readonly Topic[]; progress: Progress; today: string }) {
+export function KnowledgeGraph(props: { topics: readonly TopicMeta[]; progress: Progress; today: string }) {
   const levels = useMemo(() => [...new Set(props.topics.map((topic) => topic.level))].sort((a, b) => a - b), [props.topics])
   const [level, setLevel] = useState(levels[0] ?? 0)
   const shown = useMemo(() => props.topics.filter((topic) => topic.level === level), [props.topics, level])
@@ -35,7 +35,7 @@ export function KnowledgeGraph(props: { topics: readonly Topic[]; progress: Prog
   }, [props.topics, shown, level])
   const layout = useMemo(() => layoutGraph(shown, context), [shown, context])
   const position = new Map(layout.nodes.map((node) => [node.topic.id, node]))
-  const isContext = (topic: Topic) => topic.level !== level
+  const isContext = (topic: TopicMeta) => topic.level !== level
 
   return (
     <div className="graph">

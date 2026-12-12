@@ -100,6 +100,12 @@ Embed with `{ kind: 'sim', sim: '<id>', caption: '...' }`, only where one genuin
 | `diffraction` | Two point sources imaged through a lens; wavelength, numerical aperture and separation → resolved or not |
 | `chemotaxis` | Run-and-tumble bacteria in an attractant gradient; tumbling bias on/off |
 
+## After editing a topic
+
+If you changed a topic's id, level, unit, title, summary, prereqs or minutes, run `npm run gen:meta`. The course map
+and the scheduler read `src/course/meta.gen.ts`, not the topic files, so without it the app shows the old title or
+the old prerequisites. `npx vitest run src/course` fails when it is stale.
+
 ## Writing a planned topic (Levels 1-9)
 
 `src/course/plan.ts` is the course map. For each topic you write:

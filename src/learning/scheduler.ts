@@ -1,5 +1,5 @@
 import { ancestors } from '@/course/graph'
-import type { Topic } from '@/course/types'
+import type { TopicMeta } from '@/course/types'
 
 /**
  * Spaced review with implicit credit, after Math Academy's design.
@@ -60,17 +60,17 @@ function interval(reps: number): number {
 }
 
 /** True when every prerequisite of `topic` is mastered. */
-export function isUnlocked(topic: Topic, progress: Progress): boolean {
+export function isUnlocked(topic: TopicMeta, progress: Progress): boolean {
   return topic.prereqs.every((id) => progressOf(progress, id).status === 'mastered')
 }
 
 /** Topics ready to learn: not yet mastered, every prerequisite mastered. In course order. */
-export function frontier(topics: readonly Topic[], progress: Progress): Topic[] {
+export function frontier<T extends TopicMeta>(topics: readonly T[], progress: Progress): T[] {
   return topics.filter((topic) => progressOf(progress, topic.id).status !== 'mastered' && isUnlocked(topic, progress))
 }
 
 /** Mastered topics due for review on `today`, most overdue first, then lowest level first. */
-export function dueReviews(topics: readonly Topic[], progress: Progress, today: string): Topic[] {
+export function dueReviews<T extends TopicMeta>(topics: readonly T[], progress: Progress, today: string): T[] {
   return topics
     .filter((topic) => {
       const entry = progressOf(progress, topic.id)
@@ -91,7 +91,7 @@ export interface Outcome {
 
 /** Records a lesson. A pass masters the topic and credits everything beneath it. */
 export function recordLesson(
-  topics: readonly Topic[],
+  topics: readonly TopicMeta[],
   progress: Progress,
   id: string,
   outcome: Outcome,
@@ -111,7 +111,7 @@ export function recordLesson(
 
 /** Records a review. A pass pushes the next review further out and credits what lies beneath. */
 export function recordReview(
-  topics: readonly Topic[],
+  topics: readonly TopicMeta[],
   progress: Progress,
   id: string,
   outcome: Outcome,
@@ -153,7 +153,7 @@ export function recordTestOut(progress: Progress, ids: readonly string[], today:
   return next
 }
 
-function creditAncestors(topics: readonly Topic[], progress: Progress, id: string, today: string): Progress {
+function creditAncestors(topics: readonly TopicMeta[], progress: Progress, id: string, today: string): Progress {
   const next = { ...progress }
   for (const [ancestor, distance] of ancestors(id, topics)) {
     const entry = next[ancestor]
@@ -171,21 +171,21 @@ function creditAncestors(topics: readonly Topic[], progress: Progress, id: strin
   return next
 }
 
-export type Task = { kind: 'review'; topic: Topic } | { kind: 'lesson'; topic: Topic }
+export type Task<T extends TopicMeta = TopicMeta> = { kind: 'review'; topic: T } | { kind: 'lesson'; topic: T }
 
 /**
  * Today's plan: due reviews first (up to `maxReviews`), interleaved with new lessons
  * from the frontier so a session is never only review. Lessons come in course order.
  */
-export function plan(
-  topics: readonly Topic[],
+export function plan<T extends TopicMeta>(
+  topics: readonly T[],
   progress: Progress,
   today: string,
   options: { maxReviews?: number; maxLessons?: number } = {},
-): Task[] {
+): Task<T>[] {
   const reviews = dueReviews(topics, progress, today).slice(0, options.maxReviews ?? 8)
   const lessons = frontier(topics, progress).slice(0, options.maxLessons ?? 3)
-  const tasks: Task[] = []
+  const tasks: Task<T>[] = []
   // Two reviews, then a lesson, so new material is never buried.
   let r = 0
   let l = 0

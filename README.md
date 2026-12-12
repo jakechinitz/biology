@@ -34,6 +34,9 @@ Live: https://jakechinitz.github.io/biology/ (after GitHub Pages is turned on: S
 file yet shows on the course page as "coming". Nothing is locked: any topic can be started at any time, and topics
 whose prerequisites you have not done are marked "Ahead".
 
+Opening the app downloads the course map only (about 360 KiB with the app itself); a level's topics arrive when you
+open one, and the rest follow quietly in the background so everything works offline afterwards.
+
 Every level has been read by an independent reviewer who recomputed the numbers, checked the claims against the
 cited sources, and reread each topic as a beginner. Those reviews are in `reviews/`.
 

@@ -1,24 +1,25 @@
 import { levels } from '@/course/levels'
 import { dependents } from '@/course/graph'
+import { metaById, topicMetas } from '@/course/meta'
 import { plannedTopics } from '@/course/plan'
-import { topicById, topics } from '@/course/registry'
-import type { Topic } from '@/course/types'
+import { useTopic } from '@/course/useTopic'
 import { learner, today } from '@/learning/store'
 import { displayStatus, STATUS_LABEL } from '@/learning/status'
 import { navigate } from '@/shared/router'
-import { Button, Notice, Row } from '@/shared/ui'
+import { Button, Loading, Notice, Row } from '@/shared/ui'
 import { StatusDot } from './StatusDot'
 import { Sources, TopicContent } from './TopicContent'
 
 /** A topic to read at any time. Practice starts from here or from Study. */
-export function TopicPage(props: { topic: Topic }) {
-  const { topic } = props
+export default function TopicPage(props: { id: string }) {
+  const topic = metaById(props.id)!
+  const content = useTopic(props.id)
   const state = learner.use()
   const status = displayStatus(topic, state.topics, today())
   const level = levels.find((candidate) => candidate.number === topic.level)!
   const unit = level.units.find((candidate) => candidate.id === topic.unit)
   const missing = topic.prereqs.filter((id) => state.topics[id]?.status !== 'mastered')
-  const leadsTo = dependents(topic.id, topics)
+  const leadsTo = dependents(topic.id, topicMetas)
   const entry = state.topics[topic.id]
 
   return (
@@ -78,7 +79,7 @@ export function TopicPage(props: { topic: Topic }) {
         </div>
       )}
 
-      <TopicContent topic={topic} />
+      {content.state === 'ready' ? <TopicContent topic={content.value} /> : <Loading what="this topic" />}
 
       {leadsTo.length > 0 && (
         <div>
@@ -89,7 +90,7 @@ export function TopicPage(props: { topic: Topic }) {
         </div>
       )}
 
-      <Sources topic={topic} />
+      {content.state === 'ready' && <Sources topic={content.value} />}
     </article>
   )
 }
@@ -99,7 +100,7 @@ function TopicLinks(props: { ids: string[] }) {
   return (
     <div className="topic-links">
       {props.ids.map((id) => {
-        const topic = topicById(id)
+        const topic = metaById(id)
         if (!topic) {
           const planned = plannedTopics.find((candidate) => candidate.id === id)
           return (

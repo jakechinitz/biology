@@ -6,7 +6,7 @@ import { navigate } from '@/shared/router'
 import { Button } from '@/shared/ui'
 import { Pips } from './LessonRun'
 import { ProblemView } from './ProblemView'
-import { goToNextTask } from './StudyPage'
+import { goToNextTask } from '@/learning/nextTask'
 
 /** A review: three problems, two right passes. */
 export function ReviewRun(props: { topic: Topic }) {

@@ -1,11 +1,11 @@
 import { levels } from '@/course/levels'
-import { topics } from '@/course/registry'
+import { topicMetas as topics } from '@/course/meta'
 import { dueReviews, frontier, plan } from '@/learning/scheduler'
 import { learner, streak, today } from '@/learning/store'
 import { navigate } from '@/shared/router'
 import { Button, Card, Progress, Row, Stack } from '@/shared/ui'
 import { Page } from '@/shared/ui/Page'
-import { goToNextTask } from '@/study/StudyPage'
+import { goToNextTask } from '@/learning/nextTask'
 import './home.css'
 
 export default function HomePage() {

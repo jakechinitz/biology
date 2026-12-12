@@ -141,6 +141,11 @@ export function Notice(props: { tone?: 'info' | 'warn' | 'bad'; children: ReactN
   return <div className={classes('notice', props.tone && `notice--${props.tone}`)}>{props.children}</div>
 }
 
+/** Shown while a level's content is on its way. */
+export function Loading(props: { what?: string }) {
+  return <p className="muted">Loading {props.what ?? 'this'}…</p>
+}
+
 export function Empty(props: { children: ReactNode }) {
   return <div className="empty">{props.children}</div>
 }

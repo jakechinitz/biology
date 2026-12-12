@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "gen:meta": "GEN_META=1 vitest run src/course/meta.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

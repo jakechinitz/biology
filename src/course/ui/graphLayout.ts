@@ -1,8 +1,8 @@
 import { depths } from '@/course/graph'
-import type { Topic } from '@/course/types'
+import type { TopicMeta } from '@/course/types'
 
 export interface NodePosition {
-  topic: Topic
+  topic: TopicMeta
   x: number
   y: number
 }
@@ -18,15 +18,15 @@ const ROW_GAP = 14
  * which keeps most edges short and uncrossed.
  */
 export function layoutGraph(
-  topics: readonly Topic[],
+  topics: readonly TopicMeta[],
   /** Topics shown faded on the left as context: prerequisites that live in an earlier level. */
-  context: readonly Topic[] = [],
+  context: readonly TopicMeta[] = [],
 ): { nodes: NodePosition[]; width: number; height: number } {
   const depth = depths(topics)
   // Only depths that actually occur become columns, so a topic whose prerequisites are not written yet
   // does not leave an empty column behind it.
   const used = [...new Set(topics.map((topic) => depth.get(topic.id) ?? 0))].sort((a, b) => a - b)
-  const columns: Topic[][] = used.map((d) => topics.filter((topic) => (depth.get(topic.id) ?? 0) === d))
+  const columns: TopicMeta[][] = used.map((d) => topics.filter((topic) => (depth.get(topic.id) ?? 0) === d))
   const y = new Map<string, number>()
   const nodes: NodePosition[] = []
   columns.forEach((column, index) => {
