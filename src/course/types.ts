@@ -1,11 +1,12 @@
 import type { Rng } from './rng'
 
 /**
- * The course is a knowledge graph: small topics, each listing exactly which
- * topics it builds on. Everything the app teaches is a `Topic` in a level file
- * under `src/course/level*`, registered in `registry.ts`.
+ * The course is a knowledge graph: small topics, each listing exactly which topics it builds on. Everything the app
+ * teaches is a `Topic` in a level file under `src/course/level*`, collected by `registry.ts`.
  */
-export interface Topic {
+
+/** What the app needs to draw the course map and schedule work: everything but the topic's content. */
+export interface TopicMeta {
   /** Stable id, never renamed once published: progress is stored against it. `l0-diffusion`. */
   id: string
   level: number
@@ -18,6 +19,15 @@ export interface Topic {
   prereqs: string[]
   /** Typical minutes for the lesson, explanation and problems together. */
   minutes: number
+  /** How settled the science is. Defaults to settled. */
+  confidence?: Confidence
+}
+
+/**
+ * A topic and its content. The content is the heavy part, so the course map, the daily plan and progress all run on
+ * `TopicMeta` alone (`meta.gen.ts`); the topics themselves load a level at a time, when one is opened.
+ */
+export interface Topic extends TopicMeta {
   /** Two or three sentences: why this matters and what it connects to. Markdown. */
   why: string
   /** The explanation, in order. */
@@ -28,8 +38,6 @@ export interface Topic {
   problems: ProblemGenerator[]
   /** Where the content and every number in it comes from. */
   sources: Source[]
-  /** How settled the science is. Defaults to settled. */
-  confidence?: Confidence
   /** Media catalog ids to show with the topic. */
   media?: string[]
 }

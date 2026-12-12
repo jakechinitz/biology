@@ -1,4 +1,4 @@
-import { topics } from '@/course/registry'
+import { topicMetas as topics } from '@/course/meta'
 import { dayKey } from '@/shared/format'
 import { createStore } from '@/shared/storage/documents'
 import { addDays, recordLesson, recordReview, recordTestOut, type Outcome, type Progress } from './scheduler'

@@ -1,23 +1,29 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { levels } from '@/course/levels'
-import { plannedTopics } from '@/course/plan'
-import { topicById, topics } from '@/course/registry'
+import { comingTopics as coming, metaById, topicMetas } from '@/course/meta'
 import { learner, today } from '@/learning/store'
 import { displayStatus, STATUS_LABEL, type DisplayStatus } from '@/learning/status'
 import { navigate } from '@/shared/router'
 import { Button, Progress, Tabs } from '@/shared/ui'
 import { Page } from '@/shared/ui/Page'
+import { lazyWithReload } from '@/shared/lazy'
+import { Loading } from '@/shared/ui'
 import { KnowledgeGraph } from './KnowledgeGraph'
 import { StatusDot } from './StatusDot'
-import { TopicPage } from './TopicPage'
+
+// The topic page brings the markdown renderer and KaTeX with it, so the course map does not load it until a topic
+// is opened.
+const TopicPage = lazyWithReload(() => import('./TopicPage'))
 import './course.css'
 
 export default function CoursePage(props: { path: string[] }) {
   const [topicId] = props.path
-  if (topicId) {
-    const topic = topicById(topicId)
-    if (topic) return <TopicPage topic={topic} />
-  }
+  if (topicId && metaById(topicId))
+    return (
+      <Suspense fallback={<Loading what="this topic" />}>
+        <TopicPage id={topicId} />
+      </Suspense>
+    )
   return <CourseMap />
 }
 
@@ -41,11 +47,11 @@ function CourseMap() {
       </div>
 
       {view === 'graph' ? (
-        <KnowledgeGraph topics={topics} progress={state.topics} today={day} />
+        <KnowledgeGraph topics={topicMetas} progress={state.topics} today={day} />
       ) : (
         levels.map((level) => {
-          const levelTopics = topics.filter((topic) => topic.level === level.number)
-          const comingTopics = plannedTopics.filter((planned) => planned.level === level.number && !topicById(planned.id))
+          const levelTopics = topicMetas.filter((topic) => topic.level === level.number)
+          const comingTopics = coming.filter((planned) => planned.level === level.number)
           const mastered = levelTopics.filter((topic) => state.topics[topic.id]?.status === 'mastered').length
           return (
             <section key={level.number} className={levelTopics.length ? 'course-level' : 'course-level course-level--coming'}>

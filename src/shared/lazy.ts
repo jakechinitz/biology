@@ -34,3 +34,14 @@ export function lazyWithReload<T extends ComponentType<any>>(load: () => Promise
     }),
   )
 }
+
+/**
+ * A dynamic import that recovers from stale chunks the same way, for data rather than components: after a deploy
+ * the page reloads once instead of surfacing "failed to fetch".
+ */
+export function lazyChunk<T>(load: () => Promise<T>): Promise<T> {
+  return load().catch((error: unknown) => {
+    if (isStaleChunkError(error) && reloadForUpdate()) return new Promise<T>(() => {})
+    throw error
+  })
+}

@@ -1,4 +1,4 @@
-import type { Topic } from '@/course/types'
+import type { TopicMeta } from '@/course/types'
 import { isUnlocked, progressOf, type Progress } from './scheduler'
 
 /**
@@ -7,7 +7,7 @@ import { isUnlocked, progressOf, type Progress } from './scheduler'
  */
 export type DisplayStatus = 'ahead' | 'available' | 'learning' | 'mastered' | 'due'
 
-export function displayStatus(topic: Topic, progress: Progress, today: string): DisplayStatus {
+export function displayStatus(topic: TopicMeta, progress: Progress, today: string): DisplayStatus {
   const entry = progressOf(progress, topic.id)
   if (entry.status === 'mastered') return entry.due !== null && entry.due <= today ? 'due' : 'mastered'
   if (!isUnlocked(topic, progress)) return 'ahead'

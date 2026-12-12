@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
+import { prefetchCourse } from './course/content'
 import { registerServiceWorker } from './app/serviceWorker'
 import { reloadForUpdate } from './shared/lazy'
 import { requestPersistentStorage } from './shared/storage/files'
@@ -20,3 +21,7 @@ window.addEventListener('vite:preloadError', (event) => {
 
 registerServiceWorker()
 void requestPersistentStorage()
+
+// The app starts on the course map's metadata alone; fetch the levels themselves afterwards, so a topic opened for
+// the first time while offline is already there.
+setTimeout(() => prefetchCourse(), 6000)
