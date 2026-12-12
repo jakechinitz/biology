@@ -60,7 +60,7 @@ export default function HomePage() {
         <Card title="The path" className="home-path">
           <Stack tight>
             <div className="muted" style={{ fontSize: '0.85rem' }}>
-              {mastered} of {topics.length} topics written so far mastered
+              {mastered} of {topics.length} topics mastered
             </div>
             <Progress fraction={topics.length ? mastered / topics.length : 0} />
             <ol className="home-levels">
@@ -72,7 +72,7 @@ export default function HomePage() {
                       <span>
                         <span className="muted">L{level.number}</span> {level.title}
                       </span>
-                      <span className="muted">{count ? `${count} topics` : 'coming'}</span>
+                      <span className="muted">{count ? `${count} topic${count === 1 ? '' : 's'}` : 'coming'}</span>
                     </Row>
                   </li>
                 )
