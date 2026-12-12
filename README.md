@@ -7,25 +7,35 @@ Live: https://jakechinitz.github.io/biology/ (after GitHub Pages is turned on: S
 ## What is in it
 
 - **Course**: a knowledge graph of short topics. Each topic has a why, a lesson, a worked example, generated practice problems and the sources its numbers come from. The graph view shows what builds on what.
-- **Study**: lessons unlock once their prerequisites are mastered. A lesson ends after 3 right answers (or 3 wrong). Mastered topics come back as spaced reviews (1, 3, 7, 16, 35, 75, 150, 300 days); reviewing an advanced topic gives partial credit to what it builds on, and a failed review brings its prerequisites forward. Each unit has a test-out.
+- **Study**: a lesson ends after 3 right answers (or 3 wrong). Nothing is locked, so any topic can be started at any time; the daily plan still suggests them in prerequisite order. Mastered topics come back as spaced reviews (1, 3, 7, 16, 35, 75, 150, 300 days); reviewing an advanced topic gives partial credit to what it builds on, and a failed review brings its prerequisites forward. Each unit has a test-out.
 - **Watch**: a step-by-step animation of one glucose molecule through glycolysis, the Krebs cycle, the electron transport chain and ATP synthase, with an oxygen switch, plus a library of clips. Every clip is labelled real footage, animation, lecture or illustration.
-- **Lab**: simulations (random walk and diffusion, membrane voltage, the Boltzmann factor).
+- **Lab**: ten simulations — a powers-of-ten zoom from a cell to an atom, random walk and diffusion, membrane
+  voltage, the Boltzmann factor, binding curves, enzyme kinetics with inhibitors, gene circuits (negative
+  autoregulation, a toggle switch, the repressilator), the Hodgkin–Huxley action potential, Turing patterns, the
+  diffraction limit, and run-and-tumble chemotaxis.
 - **Claude (optional)**: add an Anthropic API key in Settings to have written explanations graded against a rubric. The key stays in the browser and is never included in backups. Without a key you compare your answer with a model answer.
 
 ## Levels
 
-| Level | Subject | Status |
+| Level | Subject | Topics |
 |---|---|---|
-| 0 | Physics of the very small | first 25 topics |
-| 1 | Molecules of life | planned |
-| 2 | How we know: seeing cells and molecules (light, electron and cryo-EM, cryo-ET) | planned |
-| 3 | Energy: electrons, protons and mitochondria | planned |
-| 4 | Information: how cells decide | planned |
-| 5 | Mechanics and movement | planned |
-| 6 | Collectives: tissues with goals (bioelectricity, development) | planned |
-| 7 | Nervous systems and intelligence | planned |
-| 8 | Tools and the frontier (CRISPR, mRNA, AlphaFold, virtual cell models) | planned |
-| 9 | Research level | planned |
+| 0 | Physics of the very small | 26 |
+| 1 | Molecules of life | 20 |
+| 2 | How we know: seeing cells and molecules | 19 |
+| 3 | Energy: electrons, protons and mitochondria | 19 |
+| 4 | Information: how cells decide | 20 |
+| 5 | Mechanics and movement | 16 |
+| 6 | Collectives: tissues with goals | 19 |
+| 7 | Nervous systems and intelligence | 18 |
+| 8 | Tools and the frontier | 14 |
+| 9 | Medicine: from mechanism to evidence | 18 |
+
+`src/course/plan.ts` is the course map: every topic's unit, prerequisites and scope. A topic listed there without a
+file yet shows on the course page as "coming". Nothing is locked: any topic can be started at any time, and topics
+whose prerequisites you have not done are marked "Ahead".
+
+Every level has been read by an independent reviewer who recomputed the numbers, checked the claims against the
+cited sources, and reread each topic as a beginner. Those reviews are in `reviews/`.
 
 ## Develop
 
