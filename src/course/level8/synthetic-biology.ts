@@ -43,8 +43,9 @@ in a minimal cell full of genes nobody can explain.`,
 A steel tank of engineered yeast makes a precursor of **artemisinin**, the front-line antimalarial, at 25 grams per
 litre of broth, so the supply no longer depends entirely on a harvest of *Artemisia annua*.
 
-A bacterium divides on a plate whose genome was designed in a computer, synthesised chemically, and installed in a
-cell emptied of its own: **473 genes**, the smallest genome of any autonomously replicating cell known.
+A bacterium divides on a plate whose genome was designed in a computer, synthesised chemically, and put into a
+recipient cell of a related species in place of that cell's own genome: **473 genes**, the smallest genome of any
+autonomously replicating cell known.
 
 A circular piece of DNA in *E. coli* holds a two-gene circuit that remembers which of two chemicals it last saw, long
 after the chemical is gone.
@@ -108,7 +109,8 @@ Artemisinin is the compound at the centre of the artemisinin-based combination t
 Organization recommends for uncomplicated malaria, a disease with more than **200 million cases** and at least
 **655,000 deaths** in 2010. It came from a plant, *Artemisia annua*, so supply and price swung with harvests.
 
-The engineering problem was to make its precursor, **artemisinic acid**, in baker's yeast. Earlier attempts reached
+The engineering problem was to make its precursor, **artemisinic acid**, in baker's yeast. The number a bioprocess is
+judged by is its **titre**, the grams of product per litre of broth at the end of a run. Earlier attempts reached
 **1.6 g/L**, far too little. The 2013 paper reconstructed the complete biosynthetic route, including a plant
 dehydrogenase and a second cytochrome that the authors identified, and reached fermentation titres of
 **25 g/L**, about sixteen times better. They also developed a scalable chemical step to convert the acid to

@@ -51,7 +51,8 @@ about 0.17 megabases an hour. The Human Genome Project was done this way, which 
 $$Q = -10 \\log_{10} p$$
 
 where $p$ is the probability that the base is wrong. So Q20 is 1 error in 100, Q30 is 1 in 1000, Q40 is 1 in 10,000.
-Scores add the way logarithms do: averaging two independent Q30 reads of the same base gives far better than Q30.`,
+Errors on independent reads of the same base multiply rather than add, so two reads that agree are far more
+trustworthy than either alone. That is the basis of the consensus methods further down this page.`,
     },
     {
       kind: 'text',
@@ -72,9 +73,10 @@ apart the two reads are in the original molecule.
 
 The trade-off is built into step 3: the chemistry drifts out of step, so accuracy falls with read length. As of 2026
 Illumina's largest **flow cell** (the glass slide the clusters grow on, held in a cartridge) yields 26-35 billion
-reads, which at $2 \\times 150$ is 8-10.5 terabases ($10^{12}$ bases) in about 48
-hours, with at least 85% of bases at Q30 or better. At $2 \\times 300$, the longest read length offered, the guarantee
-drops to 75% of bases at Q30.`,
+fragments; read from both ends that is 52-70 billion reads, or 8-10.5 terabases ($10^{12}$ bases) in about 48
+hours, with at least 85% of bases at Q30 or better. The longest read length offered is $2 \\times 300$, where the
+guarantee falls to 75% of bases at Q30 and which is sold only on the smallest flow cell: the trade-off between
+length and accuracy, made visible in a price list.`,
     },
     {
       kind: 'text',
@@ -180,7 +182,7 @@ use, and how many bases of the genome would you expect to be covered by no read 
     steps: [
       'Total sequence needed: $d \\times G = 30 \\times 3.1 \\times 10^{9} = 9.3 \\times 10^{10}$ bases, i.e. 93 Gb.',
       'Each read pair gives $2 \\times 150 = 300$ bases, so pairs needed $= 9.3 \\times 10^{10} / 300 = 3.1 \\times 10^{8}$, about 310 million pairs.',
-      'The flow cell gives 35 billion read pairs, so one genome uses $3.1 \\times 10^{8} / 3.5 \\times 10^{10} = 0.89\\%$ of it: about 110 genomes per flow cell, matching the 10.5 Tb output divided by 93 Gb.',
+      'The flow cell gives 35 billion read pairs, so one genome uses $3.1 \\times 10^{8} / 3.5 \\times 10^{10} = 0.89\\%$ of it: about 110 genomes per flow cell, matching the 10.5 Tb output divided by 93 Gb. Illumina itself quotes about 64 genomes per flow cell, because a real run pays for more sequence per genome than the bare $30\\times$ calculation: duplicate fragments, uneven coverage and reads that fail to map.',
       'Uncovered fraction $= e^{-30} = 9.4 \\times 10^{-14}$. Times $3.1 \\times 10^{9}$ bases gives $2.9 \\times 10^{-4}$ bases.',
     ],
     answer: `About 310 million read pairs, under 1% of one large flow cell, and an expected 0.0003 bases missed by
@@ -399,6 +401,7 @@ previous reference. What percentage of the finished genome is that added sequenc
       },
     },
   ],
+  media: ['wehi-dna-replication-2010'],
   sources: [
     {
       title: 'Wikipedia, "Sanger sequencing"',
@@ -416,7 +419,7 @@ previous reference. What percentage of the finished genome is that added sequenc
       title: 'Illumina, NovaSeq X Series specifications (accessed 2026)',
       url: 'https://www.illumina.com/systems/sequencing-platforms/novaseq-x-plus/specifications.html',
       detail:
-        '25B flow cell: 26-35 billion single reads, about 8-10.5 Tb at 2 × 150 in roughly 48 h; read lengths 2 × 50 to 2 × 300; ≥85% of bases at Q30 for 2 × 100 and 2 × 150, ≥90% at 2 × 50, ≥75% at 2 × 300.',
+        '25B flow cell: 26-35 billion single reads and 52-70 billion paired-end reads, about 8-10.5 Tb at 2 × 150 in roughly 48 h, about 64 human genomes and 436 exomes per flow cell; ≥85% of bases at Q30 for 2 × 100 and 2 × 150, ≥90% at 2 × 50; 2 × 300 is listed only for the 1.5B flow cell (about 1-1.4 Tb, ≥75% of bases at Q30). Page read 12 December 2026.',
     },
     {
       title: 'Illumina, "Transition to high-throughput with the NovaSeq X Series" (accessed 2026)',

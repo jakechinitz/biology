@@ -165,7 +165,7 @@ of **carbamoyl phosphate synthetase 1** (CPS1), the liver enzyme that starts the
 ammonia from protein breakdown into urea for excretion. Without it ammonia accumulates and damages the brain.
 
 The editor was designed for his particular variant, which no other patient shares, and delivered in **lipid
-nanoparticles**, droplets of fat a hundred nanometres or so across that carry a cargo into cells and that go to the
+nanoparticles**, droplets of fat 60 to 100 nanometres across that carry a cargo into cells and that go to the
 liver by default (the delivery topic explains why). The team designed, made and tested
 it in about six months. He had a first dose in late February 2025 at six to seven months of age and two further doses in
 March and April. The reported outcome: no serious side effects, more dietary protein tolerated, less
@@ -199,12 +199,13 @@ end up with at least one corrected copy, and is that likely to be enough?`,
       'The disease allele has A where the healthy sequence has G, so the correction needed is A→G: an adenine base editor, not a cytosine one. (A cytosine base editor would make the change in the wrong direction.)',
       'Per allele the chance of correction is 0.40, so the chance an allele is *not* corrected is 0.60.',
       'Both alleles uncorrected: $0.60^2 = 0.36$. So 64% of cells have at least one corrected copy.',
-      'A cell with one corrected copy makes roughly half the normal amount of enzyme, like a carrier. If 64% of cells do that, the tissue produces roughly $0.64 \\times 50\\% = 32\\%$ of normal activity, above the 20% threshold.',
+      'Split that 64%: both copies corrected in $0.40^2 = 16\\%$ of cells, exactly one in the remaining 48%.',
+      'Weight each class by the enzyme it makes: $0.16 \\times 100\\% + 0.48 \\times 50\\% = 40\\%$ of normal activity, twice the 20% threshold. (Note the identity: with enzyme level proportional to corrected alleles, tissue activity always comes out equal to the per-allele correction rate, here 40%.)',
     ],
-    answer: `An adenine base editor; about 64% of cells get at least one corrected copy, giving roughly 32% of normal
-activity, which clears the 20% threshold. This is the usual logic of editing therapies: the target is not a perfect
-genome but enough corrected cells to cross a functional threshold, which is why recessive enzyme deficiencies are the
-easiest first indications.`,
+    answer: `An adenine base editor; about 64% of cells get at least one corrected copy, and the tissue makes about 40%
+of normal activity, which clears the 20% threshold. This is the usual logic of editing therapies: the target is not a
+perfect genome but enough corrected cells to cross a functional threshold, which is why recessive enzyme deficiencies
+are the easiest first indications.`,
   },
   problems: [
     {
@@ -334,7 +335,11 @@ this disease is ${threshold}%.)`,
           tolerance: 0.06,
           solution: `Both corrected: $${perAllele}^2 =$ ${num(both)}. Exactly one: $1 - (1-${perAllele})^2 - ${fmt(both)} =$
 ${num(oneOnly)}. Activity: ${num(oneOnly)} $\\times 0.5 +$ ${num(both)} $\\times 1 =$ ${num(activity / 100)}, i.e.
-${num(activity)}% of normal, which is ${activity > threshold ? 'above' : 'below'} the ${threshold}% threshold.`,
+${num(activity)}% of normal, which is ${activity > threshold ? 'above' : 'below'} the ${threshold}% threshold.
+The algebra collapses: $2p(1-p)\\times\\tfrac12 + p^2 = p$, so whenever enzyme output is proportional to the number of
+corrected alleles, tissue activity simply equals the per-allele correction rate. The common mistake is to treat all
+the cells with at least one corrected copy as half-expressing, which here would give ${num((1 - (1 - perAllele) ** 2) * 50)}% and
+understates the result.`,
           hint: 'Weight each class of cell by how much enzyme it makes.',
         }
       },
@@ -439,6 +444,7 @@ to about 0.74%.`,
       },
     },
   ],
+  media: ['crispr-cas9-mcgovern'],
   sources: [
     {
       title: 'Komor, Kim, Packer, Zuris & Liu (2016), "Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage", Nature 533:420-424',

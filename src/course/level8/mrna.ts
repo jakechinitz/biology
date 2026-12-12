@@ -36,8 +36,9 @@ at cancer, gene editing and cell therapy.`,
   body: [
     {
       kind: 'text',
-      md: `Start with what is actually in the syringe. A COVID mRNA vaccine dose is about **30 micrograms** of one RNA
-molecule, **4,284 nucleotides** long, wrapped in the lipid nanoparticles of the previous topic. Nothing in it is a
+      md: `Start with what is actually in the syringe. A dose of the Pfizer-BioNTech COVID vaccine is **30 micrograms**
+of one RNA molecule, **4,284 nucleotides** long, wrapped in the lipid nanoparticles of the previous topic. (Moderna's
+uses the same idea at 100 µg, so take 30 µg as this product's number rather than the platform's.) Nothing in it is a
 protein. The dose is a set of instructions.
 
 Within hours, muscle cells and immune cells near the injection site take up particles, a percent or two of the RNA
@@ -158,10 +159,12 @@ integration risk and nothing permanent. The flip side: anything you want to keep
 
 **Personalised cancer vaccines.** Sequence a patient's tumour, find mutations that make peptides their immune system
 could recognise, and encode those in one bespoke mRNA. In a randomised phase 2b trial in resected high-risk
-melanoma (157 patients), the individualised mRNA therapy mRNA-4157 plus pembrolizumab (an antibody that releases a brake on T cells,
-covered in the next topic) gave
-18-month recurrence-free survival of **79%** against **62%** for pembrolizumab alone (hazard ratio 0.561, 95% CI
-0.309-1.017; the two-sided p value was 0.053). Promising, not conclusive, and a phase 3 is what settles it.
+melanoma (157 patients), the individualised mRNA therapy mRNA-4157 plus pembrolizumab (an antibody that releases a
+brake on T cells, so they attack a tumour they were ignoring; Level 9 takes up this class of drug) gave
+18-month recurrence-free survival of **79%** against **62%** for pembrolizumab alone. The hazard ratio, the rate at
+which cancers came back among the treated divided by the rate among the controls, was 0.561, but its 95% confidence
+interval ran from 0.309 to 1.017, so it does not exclude 1, which would be no effect at all; the two-sided p value was
+0.053. Promising, not conclusive, and a phase 3 is what settles it.
 
 **Making the cell do the engineering.** Because mRNA is just an instruction, it can encode an editing enzyme for a
 one-off edit, or a receptor. In mice, lipid nanoparticles aimed at T cells delivered mRNA for a chimeric antigen

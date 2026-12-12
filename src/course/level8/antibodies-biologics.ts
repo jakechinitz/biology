@@ -34,8 +34,8 @@ const FORMATS = [
     job: 'hold a T cell and a cancer cell together so the T cell kills a target it would otherwise ignore',
   },
   {
-    name: 'An antibody fragment without the Fc region',
-    job: 'act for hours rather than weeks, and reach a tissue a 150 kDa molecule penetrates poorly',
+    name: 'A single-target antibody fragment without the Fc region',
+    job: 'block one target for hours rather than weeks, and get into a tissue that a 150 kDa molecule penetrates poorly',
   },
 ]
 
@@ -154,8 +154,9 @@ complement system, so an antibody coating a cell can mark it for destruction. Th
 enhance or silence this.
 
 **3. Carry a toxin: the antibody-drug conjugate (ADC).** Chemically attach a cell-killing molecule to the antibody,
-and the antibody becomes a delivery address. Trastuzumab deruxtecan targets **HER2** and carries a derivative of
-exatecan, a poison of the DNA-handling enzyme topoisomerase I. It is given intravenously every three weeks
+and the antibody becomes a delivery address. Trastuzumab deruxtecan targets **HER2**, a growth-signal receptor that
+some breast and stomach cancers carry far more of than normal tissue does, and carries a derivative of exatecan, a
+poison of the DNA-handling enzyme topoisomerase I. It is given intravenously every three weeks
 (**6.4 mg/kg** in its gastric-cancer trial); in the 184-patient breast-cancer trial supporting its 2019 US approval,
 60.3% of patients responded, with a median response duration of 14.8 months. The trade is that the payload also leaks, which is why these drugs have real toxicity.
 
@@ -170,7 +171,8 @@ That one number explains the whole clinical protocol.`,
       md: `## Where the grams come from
 
 Antibodies are made by mammalian cells, usually **CHO cells** (Chinese hamster ovary cells, the standard industrial
-cell line), grown in stirred tanks of **5,000 to 25,000 litres**. A modern fed-batch process reaches **1-5 grams per
+cell line, and where almost every antibody drug you have heard of is actually made), grown in stirred tanks of
+**5,000 to 25,000 litres**. A modern fed-batch process reaches **1-5 grams per
 litre** of antibody in the broth, with 10-13 g/L reported for long cultures; the first recombinant processes managed
 well under 1 g/L.
 
@@ -187,10 +189,18 @@ difference between a biologic and a cell therapy: an antibody has a factory with
 does not.`,
     },
     {
+      kind: 'media',
+      id: 'mitosis-cho-cell',
+      caption:
+        'The factory. Real time-lapse microscopy through a light microscope of Chinese hamster ovary cells dividing: the cell line almost every antibody drug is made in. Nothing here looks industrial, and that is the point. A production bioreactor is twenty thousand litres of this.',
+    },
+    {
       kind: 'text',
       md: `**How big the class is.** As of early 2025 more than **200 antibody therapeutics** were on the market, with
 a pipeline of nearly **1,400** candidates in clinical studies, and **21** antibody therapeutics received a first
-approval somewhere in the world during 2024. Bispecifics and ADCs make up a growing share of those.`,
+approval somewhere in the world during 2024. The next year's survey counted **19** more first approvals during 2025
+and **209** molecules in the late-stage pipeline, so the class is still growing by roughly twenty medicines a year.
+Bispecifics and ADCs make up a rising share of them.`,
     },
     {
       kind: 'callout',
@@ -426,6 +436,12 @@ drug is given as a continuous infusion rather than as separate injections.`,
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12952251/',
       detail:
         'Over 200 marketed antibody therapeutics and a pipeline of nearly 1,400 investigational candidates in clinical studies; 21 antibody therapeutics granted a first approval in at least one country during 2024; growing share of bispecifics and antibody-drug conjugates.',
+    },
+    {
+      title: 'Crescioli, Kaplon, Wang et al. (2026), "Antibodies to watch in 2026", mAbs',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12826703/',
+      detail:
+        'First marketing approvals granted to 19 antibody therapeutics during 2025; 26 molecules in regulatory review; 209 molecules in the commercial late-stage pipeline, grown from 26 when the series began in 2010; clinical development plus regulatory review typically took about 6 years. Abstract read 12 December 2026.',
     },
     {
       title: 'Janeway\'s Immunobiology, 10th ed.',

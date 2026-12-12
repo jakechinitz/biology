@@ -66,8 +66,9 @@ carrying one working copy of the missing gene. Price, when it launched in 2019: 
 A patient with an inherited blindness gets a surgeon to lift the retina and inject a few tens of microlitres
 underneath. Same kind of virus, different coat, different gene. **US\\$425,000 per eye**.
 
-Someone gets a shot in the arm. A fatty bubble a few tens of nanometres across carries an mRNA (a working copy of a gene, the
-message a ribosome reads) into muscle and lymph-node cells, which make a viral protein for a few days and then stop.
+Someone gets a shot in the arm. A fatty bubble under a tenth of a micrometre across carries an mRNA (a working copy of
+a gene, the message a ribosome reads) into muscle and lymph-node cells, which make a viral protein for a few days and
+then stop.
 
 In all three the hard part is not designing the cargo. It is the journey.`,
     },
@@ -88,6 +89,12 @@ So a carrier has to do five things in order.
    fuses with a lysosome, the cell's acid-filled recycling compartment.
 5. **Get to where it works.** mRNA only needs the cytosol, where ribosomes are. DNA and an editing enzyme need the
    nucleus.`,
+    },
+    {
+      kind: 'media',
+      id: 'coated-vesicles-tem-cil39768',
+      caption:
+        'Step 3, photographed. A real transmission electron micrograph of a thin slice of mouse heart tissue (scale bar 500 nm), not a drawing. The small dark-rimmed bubbles at the cell membrane are patches of membrane being pinched off with whatever was stuck to them. That is how almost every carrier in this topic gets inside a cell, and the compartment it then has to escape from.',
     },
     {
       kind: 'callout',
@@ -114,8 +121,10 @@ Work out whether the standard CRISPR nuclease fits. Cas9 from *Streptococcus pyo
 
 $$\\frac{160{,}000\\ \\text{Da}}{110\\ \\text{Da/residue}} \\times 3 \\approx 4.4\\ \\text{kb}$$
 
-The protein alone takes 4.4 of the 4.7 kb. There is no room for a decent promoter, let alone the guide RNA. This one
-piece of arithmetic is why so much effort goes into smaller nucleases, split constructs and non-viral carriers.`,
+The protein alone takes 4.4 of the 4.7 kb. That figure is an estimate from the protein's mass rather than a count of
+its codons, and the real coding sequence is a little shorter, but not by enough to change the answer: there is no room
+for a decent promoter, let alone the guide RNA. This one piece of arithmetic is why so much effort goes into smaller
+nucleases, split constructs and non-viral carriers.`,
     },
     {
       kind: 'callout',
@@ -141,18 +150,21 @@ high dose in the trial that led to the spinal muscular atrophy product was $2.0 
 weight. For a 6 kg infant that is $1.2 \\times 10^{15}$ copies, about **40 copies for every cell in the body**
 (a body has roughly $3 \\times 10^{13}$ cells). Most of them never reach a nucleus.
 
-**Why you usually get one shot.** AAV is a common human virus, so people already have antibodies to it: **40-80%
-of people are seropositive** for antibodies against AAV, and for the AAV8 capsid specifically neutralising
-antibodies run **10-40%** depending on where the sampling was done. A first dose also raises antibodies, so a second
+**Why you usually get one shot.** AAV is a common human virus, so people already have antibodies to it. **40-80% of
+people are seropositive**, meaning a blood test finds antibodies against AAV, and for the AAV8 capsid specifically the
+share carrying **neutralising** antibodies, the kind that stick to a particle and stop it infecting anything, runs
+**10-40%** depending on where the sampling was done. A first dose also raises antibodies, so a second
 dose of the same capsid is typically neutralised. One dose, for life, is both the promise and the constraint.`,
     },
     {
       kind: 'text',
       md: `## Lipid nanoparticles: a fatty bubble with a pH trick
 
-A **lipid nanoparticle (LNP)** is a droplet a few tens of nanometres across (**50-70 nm** in one recent series of
-mRNA formulations, with over 95% of the RNA inside the particle), made of four kinds of lipid in a standard ratio of
-about **50 : 10 : 38.5 : 1.5** by moles:
+A **lipid nanoparticle (LNP)** is a droplet typically **60-100 nm** across, made of four kinds of lipid in a standard
+ratio of about **50 : 10 : 38.5 : 1.5** by moles, with over 95% of the RNA inside the particle. The diameter you are
+quoted depends on how it was measured: electron microscopy of one recent series of mRNA formulations gave
+number-average diameters of about 50-70 nm, while light scattering, which sees the hydrated particle and weights the
+large ones, puts the same sort of particle nearer 80-100 nm.
 
 | Component | Share | Job |
 |---|---|---|
@@ -220,7 +232,8 @@ millimolar range.
 The result is a drug with no particle at all: a chemically modified RNA with a sugar tag, injected under the skin.
 Inclisiran, which silences the liver gene *PCSK9* to lower cholesterol, is given as 284 mg on day 1, at three
 months, and **every six months** after that, and lowered LDL cholesterol by 40-51% across its trials. Five
-GalNAc-siRNA drugs had been approved by mid-2024.`,
+GalNAc-siRNA drugs had been approved by mid-2024, and the route keeps being used: plozasiran, approved in 2025, is
+another GalNAc conjugate.`,
     },
     {
       kind: 'text',
@@ -517,6 +530,18 @@ AAV antibodies in 40-80% of people, and the reason delivery dominates the field 
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11609720/',
       detail:
         'Up to 500,000 ASGPR surface binding sites per hepatocyte, endocytosed and recycled about every 15 minutes; triantennary ligands bind in the nanomolar range versus millimolar for monoantennary; approved GalNAc-siRNA drugs givosiran (2019), lumasiran (2020), inclisiran (2020/2021), vutrisiran (2022), nedosiran (2023); inclisiran given at 3 months then every 6 months.',
+    },
+    {
+      title: 'Alasmari et al. (2026), "Analytical characterization and stability assessment of RNA-based vaccines", Pharmaceutics 18:790',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13414977/',
+      detail:
+        'RNA-LNPs described as typically 60-100 nm in diameter, with 80-100 nm particles noted for better long-term lipid stability; the review also contrasts diameters read by dynamic light scattering with smaller values from other methods on the same material (91 nm versus 60-80 nm).',
+    },
+    {
+      title: 'Le & Shim (2026), "Evolution of siRNA therapeutics: from mechanistic foundations to clinical expansion", Pharmaceutics 18:593',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13210848/',
+      detail:
+        'Givlaari (2019), Oxlumo, Leqvio and Amvuttra all use GalNAc-mediated delivery, extending dosing intervals from monthly to as long as every six months; plozasiran, approved in 2025 for familial chylomicronaemia syndrome, uses a GalNAc-based platform; Onpattro is the one approved siRNA given in a lipid nanoparticle rather than as a conjugate.',
     },
     {
       title: 'Wikipedia, "Inclisiran"',

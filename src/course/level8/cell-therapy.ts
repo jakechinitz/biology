@@ -86,9 +86,11 @@ what *chimeric* means. It has four regions:
 | Transmembrane segment | a hydrophobic helix, as in Level 1 | anchors the receptor in the membrane |
 | Signalling tail | CD3ζ, the signalling chain of the real T cell receptor, plus a co-stimulatory domain (CD28 or 4-1BB) | tells the T cell to kill, divide and persist |
 
-The point of the design is that it fuses an **antibody's way of seeing** with a **T cell's way of acting**. A normal
-T cell receptor can only see peptides presented in the groove of an MHC protein, and tumours routinely stop
-presenting. A CAR binds a surface protein directly, so that escape route is closed.
+The point of the design is that it fuses an **antibody's way of seeing** with a **T cell's way of acting**. From
+Level 6, a normal T cell receptor reads short protein fragments held up by another cell; the surface protein that
+holds them up is called **MHC**, and a T cell receptor can see nothing that is not sitting in its groove. Tumours
+routinely stop holding fragments up, which makes them invisible. A CAR binds a surface protein directly, so that
+escape route is closed.
 
 Generations are counted by the tail: first generation was CD3ζ alone and worked poorly, second generation added one
 co-stimulatory domain (this is what every approved product uses), third adds more, fourth also makes a cytokine.`,
@@ -105,9 +107,10 @@ target has to be a protein that the cancer carries and the tissues you need do n
 
 The first and still most used target is **CD19**, a protein on the surface of B cells (the antibody-making
 lymphocytes of Level 6). It is not tumour-specific at all: it is on essentially every B cell, healthy or malignant.
-That is tolerable because a person can live without B cells, topped up with injected antibodies. Every approved
-product targets either CD19 or **BCMA**, another protein of the B-cell lineage, which tells you how narrow the set
-of usable targets still is as of 2026.
+That is tolerable because a person can live without B cells, topped up with injected antibodies. Every CAR-T product
+on the FDA's list of approved cell and gene therapies, checked against that list in December 2026, targets either CD19
+or **BCMA**, another protein of the B-cell lineage. Nine years after the first approval the set of usable targets is
+still those two, which says more about how hard target choice is than about how hard the engineering is.
 
 | Product | Approved | Target | Co-stimulatory domain |
 |---|---|---|---|
@@ -188,8 +191,9 @@ remissions held without drugs.
 The detail that makes it interesting: B cells came back, a mean of **110 ± 32 days** after the infusion, and the
 patients stayed well. The returning B cells were naive ones with unswitched receptors. The treatment had not simply
 removed B cells; it had removed the selected, autoreactive population and allowed the repertoire to be rebuilt. A
-later series followed **15 patients** (8 with lupus, 3 with inflammatory myositis, 4 with systemic sclerosis) for up
-to two years with similar results.
+later series followed **15 patients** for up to two years with similar results: 8 with lupus, 3 with inflammatory
+myositis (in which the immune system attacks muscle) and 4 with systemic sclerosis (in which it drives skin and
+internal organs to scar).
 
 That is a different theory of cure from oncology: not "kill every malignant cell", but "reset a mis-selected
 repertoire". If it holds up in randomised trials, the market logic also inverts, because autoimmune disease is
@@ -390,7 +394,7 @@ not fall much with volume, which is the structural difference from an antibody m
           prompt: `Which protein does ${product.name}, approved in ${product.year}, target?`,
           options,
           correct: options.indexOf(product.target),
-          solution: `${product.name} targets ${product.target}. Every CAR-T product approved as of 2026 targets CD19 or BCMA, both proteins of the B-cell lineage; HER2 is an antibody-drug target and PD-1 a checkpoint protein.`,
+          solution: `${product.name} targets ${product.target}. Every CAR-T product on the FDA's approved list as of 2026 targets CD19 or BCMA, both proteins of the B-cell lineage; HER2 is an antibody-drug target and PD-1 the brake that checkpoint-inhibitor antibodies release.`,
         }
       },
     },
@@ -412,6 +416,12 @@ not fall much with volume, which is the structural difference from an antibody m
       title: 'Wikipedia, "Tisagenlecleucel"',
       url: 'https://en.wikipedia.org/wiki/Tisagenlecleucel',
       detail: 'FDA approval August 2017 for B-cell precursor ALL in patients under 25, May 2018 for relapsed/refractory DLBCL; 4-1BB co-stimulatory domain; manufacturing about 22 days.',
+    },
+    {
+      title: 'FDA, "Approved Cellular and Gene Therapy Products" (page content current as of 30 October 2026)',
+      url: 'https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products',
+      detail:
+        'The licensed list holds exactly seven CAR-T products: ABECMA, AUCATZYL, BREYANZI, CARVYKTI, KYMRIAH, TECARTUS and YESCARTA, i.e. no CAR-T approved since Aucatzyl in November 2024 and none aimed at a target other than CD19 or BCMA. The list also holds engineered T cells that are not CAR-T (TECELRA, a T-cell-receptor therapy) and tumour-infiltrating lymphocytes (AMTAGVI). Page read 12 December 2026.',
     },
     {
       title: 'Health Management, Policy and Innovation (2026), "CAR-T therapy: escalating costs in an expanding market"',

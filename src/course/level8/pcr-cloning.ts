@@ -34,9 +34,11 @@ anyone puts it into a cell.`,
   body: [
     {
       kind: 'text',
-      md: `A single hair left at a crime scene holds, in the few cells at the root, perhaps a few nanograms of DNA, and
-only two copies of any one gene. No chemical test can read two molecules. So the first thing a laboratory does with
-almost any sample is make more of exactly the part it cares about.
+      md: `A single hair left at a crime scene holds, in the few cells at its root, a few picograms of DNA (a
+picogram is $10^{-12}$ g): one human cell carries two copies of a 3.1-billion-base-pair genome, which at the 618
+daltons per base pair used below weighs about 6 pg. So the sample holds only a couple of copies of any one gene. No
+chemical test can read two molecules, and that is why the first thing a laboratory does with almost any sample is
+make more of exactly the part it cares about.
 
 The **polymerase chain reaction** (PCR) does that in a plastic tube. Kary Mullis thought of it at Cetus Corporation in
 1983, and shared the 1993 Nobel Prize in Chemistry for it with Michael Smith. The reaction contains:
@@ -191,8 +193,9 @@ there at the end, and what do they weigh?`,
       `Mass: each 500 bp molecule is $500 \\times 618 = 3.09 \\times 10^{5}$ Da, and one dalton is ${num(DALTON_G)} g, so one molecule weighs ${num(dnaMassGrams(1, 500))} g.`,
       `Total: ${fmt(2 * 1.85 ** 28, 3)} $\\times$ ${num(dnaMassGrams(1, 500))} g $\\approx$ ${num(dnaMassGrams(2 * 1.85 ** 28, 500))} g, about ${fmt(dnaMassGrams(2 * 1.85 ** 28, 500) * 1e9, 2)} ng.`,
     ],
-    answer: `About $6 \\times 10^{7}$ copies, weighing roughly 0.03 ng. That is already plenty for a sequencer, and it
-is why a few cells are enough; a real forensic protocol would run a few more cycles to put a visible band on a gel.`,
+    answer: `About $6 \\times 10^{7}$ copies, weighing roughly 0.03 ng. That is enough to work with, and it is why a
+few cells are enough; a real forensic protocol would run a few more cycles, because most downstream methods want
+around a nanogram and a visible band on a gel needs more still.`,
   },
   problems: [
     {
@@ -225,7 +228,7 @@ Assuming perfect doubling every cycle, how many copies of the target are there a
 whole cycles of PCR are needed before the number of copies first exceeds ${num(target)}?`,
           answer,
           unit: 'cycles',
-          tolerance: 0.02,
+          tolerance: 0.01,
           solution: `Solve $N_0 2^n > N$: $n > \\log_2(${fmt(target)} / ${start}) = ${fmt(exactCycles)}$, so the first whole cycle
 past that is ${answer}.`,
           hint: 'Invert $N = N_0 2^n$ with a base-2 logarithm, then round up.',

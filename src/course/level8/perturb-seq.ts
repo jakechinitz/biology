@@ -58,8 +58,9 @@ which perturbation.`,
 1. **Build a library.** Synthesise one guide RNA sequence for every gene (several per gene if you can afford it) and
    clone the whole set into a lentivirus pool. From the delivery topic: lentivirus integrates its cargo into the
    chromosome, so the guide stays with the cell and its descendants.
-2. **Infect at low dose.** Use a multiplicity of infection of about **0.4-0.6** so that most infected cells receive
-   exactly **one** guide. Then one cell equals one perturbation.
+2. **Infect at low dose.** Use a **multiplicity of infection** of about **0.4-0.6**, that is, roughly half a virus
+   particle per cell on average, so that most infected cells receive exactly **one** guide. Then one cell equals one
+   perturbation.
 3. **Let something happen.** Grow the cells; or stimulate them; or sort them by a marker.
 4. **Sequence the guides.** Count how often each guide appears at the end compared with the start. A guide that gets
    rarer means the gene was needed; a guide that gets commoner means the gene held growth back.
@@ -112,7 +113,7 @@ The landmark dataset (Replogle and colleagues, 2022) ran three screens:
 |---|---|---|
 | K562 (a human leukaemia cell line), all expressed genes | 8 days after transduction | 9,866 (9,608 analysed) |
 | K562, common essential genes | 6 days | 2,057 |
-| RPE1 (a human retinal pigment epithelial line), essential plus selected genes | 7 days | essential set |
+| RPE1 (a human retinal pigment epithelial line), essential plus selected genes | 7 days | common essential genes plus hand-picked ones with notable K562 phenotypes (the paper gives no total) |
 
 In total, more than **2.5 million cells** passed quality control, with a median of over **100 cells per
 perturbation**. Guides were captured directly alongside the mRNA in the droplet chemistry, and the libraries were

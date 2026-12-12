@@ -128,8 +128,9 @@ Requiring an NGG as well multiplies the chance by $1/16$. So the expected number
 
 $$1.24 \\times 10^{10} \\times \\left(\\tfrac{1}{4}\\right)^{20} \\times \\tfrac{1}{16} = 7 \\times 10^{-4}$$
 
-Less than one in a thousand. A 20-letter address, in a genome this size, is essentially unique, with a margin of about
-a hundredfold.
+Less than one in a thousand. A 20-letter address, in a genome this size, is essentially unique. The margin is about a
+hundredfold even before the PAM is counted: there are $4^{20} = 1.1 \\times 10^{12}$ possible addresses for
+$1.24 \\times 10^{10}$ places to put one, which is 89 addresses per place.
 
 And yet off-target cutting is a real, measured problem. The reason is that **Cas9 does not require a perfect match**.
 Jinek and colleagues found that efficient cleavage needs a contiguous stretch of at least 13 paired bases next to the
@@ -167,14 +168,19 @@ therefore measured experimentally for any guide intended for use in a person, no
 is one of the most dangerous things that can happen to a cell, and it triggers an immediate repair response. Two
 pathways compete, and they give completely different results.
 
-**Non-homologous end joining (NHEJ)** simply pushes the two ends back together and ligates them. It is fast, works at
-any point in the cell cycle, and is sloppy: a few bases are often lost or gained at the join, an insertion or deletion
-that is together called an **indel**. For a coding sequence
+**Non-homologous end joining (NHEJ)** simply pushes the two ends back together and ligates them. It is fast and works
+at any point in the cell cycle. The ligation step itself is usually faithful; what makes the outcome sloppy is the
+trimming and filling of the two ends before they are joined, and a competing pathway that lines the ends up on a few
+matching bases and deletes what lies between. Either way a few bases are often lost or gained at the join, an
+insertion or deletion that is together called an **indel**. For a coding sequence
 that is exactly what you want if you want the gene *off*. The cell reads a gene three letters at a time, each triplet
 specifying one building block of the protein, so an insertion or deletion whose length is not a multiple of three shifts
 every triplet after it. Everything downstream is then read in the wrong groupings, and the garbled sequence usually
-reaches one of the triplets that mean "stop" long before the protein is finished. Of indel lengths taken at random, two out of three shift the frame. This is how a
-**knockout** is made, and it is by far the easiest thing CRISPR does.
+reaches one of the triplets that mean "stop" long before the protein is finished. Of indel lengths taken at random,
+two out of three are not multiples of three, so two out of three shift the frame. Treat that 2/3 as a rule of thumb
+rather than a measurement: real indels are not drawn uniformly from all lengths, short ones dominate, and the
+observed frameshift share for a given guide has to be sequenced rather than predicted. This is how a **knockout** is
+made, and it is by far the easiest thing CRISPR does.
 
 **Homology-directed repair (HDR)** uses an intact copy as a template. Supply a DNA molecule carrying the sequence you
 want, flanked by arms matching the regions either side of the cut (extending 40-90 base pairs beyond it), and the cell
@@ -217,9 +223,9 @@ knock out the switch that silences it and it comes back.
 
 The patient's own blood **stem cells** (the cells in the bone marrow that keep making new blood) are taken out, edited
 in a dish, and returned after chemotherapy has destroyed the marrow to make room for them.
-In the trial behind the US approval, 29 of 31 evaluable patients (93.5%) were free of severe pain crises for at least
-12 consecutive months. Reported fetal haemoglobin exceeded 20% of total haemoglobin by month 3 and reached about 40% by
-month 4.
+In the single-arm trial behind the US approval, 44 patients were treated; of the 31 with enough follow-up to be
+evaluable, 29 (93.5%) were free of severe pain crises for at least 12 consecutive months within a 24-month follow-up.
+Reported fetal haemoglobin exceeded 20% of total haemoglobin by month 3 and reached about 40% by month 4.
 
 The limits are as instructive as the result. The process requires chemotherapy that destroys the bone marrow, weeks in
 hospital, and a list price of about 2.2 million US dollars. Level 9 takes the case apart properly.`,
@@ -367,6 +373,7 @@ $${fmt(perAllele)}^2 =$ ${num(perAllele ** 2)}, i.e. ${num(answer)}%.`,
 from 1 to ${maxIndel} bases. What percentage of these shift the reading frame?`,
           answer,
           unit: '%',
+          tolerance: 0.02,
           solution: `Lengths divisible by 3 keep the frame: there are ${inFrame} of them out of ${maxIndel}. So
 $(${maxIndel} - ${inFrame})/${maxIndel} =$ ${num((maxIndel - inFrame) / maxIndel)}, i.e. ${num(answer)}%.`,
           hint: 'The code reads in triplets.',
@@ -485,6 +492,12 @@ from the enzyme's tolerance rather than from the information content of the guid
       url: 'https://en.wikipedia.org/wiki/CRISPR_gene_editing',
       detail:
         'Bolotin 2005 found a CRISPR locus with the large protein Cas9; Koonin 2006 proposed the immune function; Horvath 2007 showed experimentally that CRISPR is adaptive immunity by integrating new phage DNA into the array; Doudna and Charpentier\'s teams first showed RNA-programmed editing of genomic DNA in 2012; HDR repair template should extend 40 to 90 bp beyond the cut; transient inhibition of NHEJ and TMEJ can raise HDR efficiency to as high as 93%; SpCas9\'s NGG PAM occurs roughly every 8 to 12 bp in the human genome; Casgevy approved in the UK November 2023, Bahrain 2 December 2023, US FDA 8 December 2023.',
+    },
+    {
+      title: 'FDA press release, "FDA Approves First Gene Therapies to Treat Patients with Sickle Cell Disease" (8 December 2023)',
+      url: 'https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease',
+      detail:
+        'Casgevy and Lyfgenia approved 8 December 2023 for sickle cell disease in patients 12 and older; Casgevy is the first FDA-approved therapy using CRISPR/Cas9. Single-arm trial: primary outcome freedom from severe vaso-occlusive crises for at least 12 consecutive months during 24 months of follow-up; 44 patients treated, and of the 31 evaluable, 29 (93.5%) met it, with no graft failure or rejection. Page read 12 December 2026.',
     },
     {
       title: 'The Nobel Prize in Chemistry 2020',

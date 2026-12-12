@@ -46,6 +46,12 @@ topic), so a microscope can cleanly separate perhaps four or five dyes. One dye 
 a cell type is defined by hundreds.`,
     },
     {
+      kind: 'media',
+      id: 'clathrin-pits-fluorescence-cil10105',
+      caption:
+        'What "one bright diffraction-limited spot per molecule" looks like down a microscope. This is a real fluorescence micrograph, and the green dots are not mRNA: they are clathrin-coated pits in human retinal cells, each a single object too small for the microscope to resolve, so each is drawn as the same small blur. A single-molecule FISH image of one gene looks like this, with one dot per mRNA.',
+    },
+    {
       kind: 'callout',
       tone: 'key',
       md: `The way out is to spend **rounds** instead of **colours**. Give each gene a binary word, and over $n$ rounds
@@ -67,8 +73,8 @@ which two words differ).
   misidentification controls. A distance-4 code detects any two-bit error and corrects any single-bit error, which
   matters because the commonest failure in the experiment is a probe not binding in one round.
 - The scaled-up experiment used 14 rounds with four 1s and minimum distance 2 (MHD2), which uses every available word:
-  $\\binom{14}{4} = 1001$, which is exactly the number of genes measured. A distance-2 code detects a single-bit error
-  but cannot correct it.
+  $\\binom{14}{4} = 1001$, which is exactly the number of barcodes needed for 985 genes plus 16 misidentification
+  controls. A distance-2 code detects a single-bit error but cannot correct it.
 
 The price of the bigger library is visible in the data. With error correction the 140-gene code called about 80% of
 spots and its copy numbers matched conventional single-molecule FISH at a ratio of $0.82 \\pm 0.06$. The 1001-gene MHD2
@@ -95,8 +101,9 @@ fluorophores.`,
     {
       kind: 'text',
       md: `**The other family: capture and sequence.** Imaging methods are *targeted*: you must choose the genes in
-advance, because you must synthesise probes for them. The complementary approach keeps the whole transcriptome and
-gives up resolution, by moving the barcode from the molecule to the *place*.
+advance, because you must synthesise probes for them. The complementary approach keeps the whole **transcriptome**,
+meaning every RNA message a cell happens to be making rather than a chosen list, and gives up resolution instead, by
+moving the barcode from the molecule to the *place*.
 
 Lay the tissue section on a surface covered in spots of DNA primers, where every spot carries its own positional
 barcode. Permeabilise the tissue so its mRNA falls onto the surface directly beneath, let it be captured and
@@ -140,7 +147,8 @@ inside it.`,
       kind: 'callout',
       tone: 'number',
       md: `MERFISH: **16 rounds**, four 1s per word, $\\binom{16}{4} = 1820$ possible words, **140** used with minimum
-Hamming distance 4; or **14 rounds** giving exactly $\\binom{14}{4} = 1001$ words for 1001 genes at distance 2.
+Hamming distance 4; or **14 rounds** giving exactly $\\binom{14}{4} = 1001$ words, used for 985 genes and 16
+controls at distance 2.
 Calling rate about **80%** with error correction; agreement with single-molecule FISH **0.82**. Visium: **55 µm**
 spots on a **100 µm** pitch covering **24%** of the area, 1-10 cells each. Stereo-seq: **220 nm** spots at **500 nm**
 spacing.`,

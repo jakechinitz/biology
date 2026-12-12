@@ -397,9 +397,9 @@ once in the catalogue and found in one. Summing over people weights by frequency
     },
     {
       title: 'Cohen, Boerwinkle, Mosley & Hobbs (2006), "Sequence variations in PCSK9, low LDL, and protection against coronary heart disease", N Engl J Med 354:1264-1272',
-      url: 'https://www.nejm.org/doi/full/10.1056/NEJMoa054013',
+      url: 'https://europepmc.org/article/MED/16554528',
       detail:
-        'ARIC cohort followed 15 years. Black participants (3,363): 2.6% carried PCSK9 nonsense mutations, with 28% lower mean LDL and an 88% lower risk of coronary heart disease (HR 0.11, 95% CI 0.02-0.81, P = 0.03). White participants (9,524): 3.2% carried a variant with 15% lower LDL and a 47% lower risk (HR 0.50, 95% CI 0.32-0.79, P = 0.003). Figures read from a quoted summary of the abstract; the publisher page itself was not reachable.',
+        'ARIC cohort followed 15 years. Black participants (3,363): 2.6% carried PCSK9 nonsense mutations, with a 28% reduction in mean LDL cholesterol and an 88% reduction in the risk of coronary heart disease (HR 0.11, 95% CI 0.02-0.81, P = 0.03). White participants (9,524): 3.2% carried a sequence variation with a 15% reduction in LDL and a 47% reduction in risk (HR 0.50, 95% CI 0.32-0.79, P = 0.003). Every figure above read from the published abstract (PMID 16554528) through Europe PMC on 12 December 2026, the publisher page being unreachable.',
     },
     {
       title: 'Kotowski et al. (2006), "A spectrum of PCSK9 alleles contributes to plasma levels of low-density lipoprotein cholesterol", Am J Hum Genet 78:410-422',
