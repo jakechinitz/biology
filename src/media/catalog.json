@@ -1598,5 +1598,35 @@
       "l6-development"
     ],
     "verified": "2026-12-11 oEmbed OK; description read from the YouTube page"
+  },
+  {
+    "id": "sickle-cell-sem-cdc",
+    "kind": "image",
+    "url": "https://wwwn.cdc.gov/phil/PHIL_Images/11687/11687_lores.jpg",
+    "page": "https://phil.cdc.gov/Details.aspx?pid=11687",
+    "title": "A sickled red blood cell (CDC PHIL 11687)",
+    "nature": "real",
+    "shows": "Scanning electron micrograph of a single red blood cell from an 18-year-old patient with sickle cell anaemia (HbSS): stiff, curved and pointed at both ends, instead of the usual round disc.",
+    "license": "Public domain (CDC Public Health Image Library: \"None - This image is in the public domain and thus free of any copyright restrictions.\")",
+    "credit": "CDC / Sickle Cell Foundation of Georgia: Jackie George, Beverly Sinclair. Photo by Janice Haney Carr, 2009.",
+    "topics": [
+      "l9-case-sickle"
+    ],
+    "verified": "2026-12-12 page and image opened"
+  },
+  {
+    "id": "sickle-hpfh-sem-cdc",
+    "kind": "image",
+    "url": "https://wwwn.cdc.gov/phil/PHIL_Images/11693/11693_lores.jpg",
+    "page": "https://phil.cdc.gov/Details.aspx?pid=11693",
+    "title": "Red cells with the sickle gene and persistent fetal haemoglobin (CDC PHIL 11693)",
+    "nature": "real",
+    "shows": "Scanning electron micrograph of red blood cells from a 6-year-old patient who has the sickle mutation together with hereditary persistence of fetal haemoglobin. The cells are the usual biconcave discs: the fetal haemoglobin keeps them from sickling. Scale bar 10 micrometres.",
+    "license": "Public domain (CDC Public Health Image Library: \"None - This image is in the public domain and thus free of any copyright restrictions.\")",
+    "credit": "CDC / Sickle Cell Foundation of Georgia: Jackie George, Beverly Sinclair. Photo by Janice Haney Carr, 2009.",
+    "topics": [
+      "l9-case-sickle"
+    ],
+    "verified": "2026-12-12 page and image opened"
   }
 ]

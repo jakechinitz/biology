@@ -96,6 +96,11 @@ haemoglobin is deoxygenated at a given moment), why dehydration and infection pr
 mutant haemoglobin matters more than its presence: polymerisation is a concentration-dependent, cooperative process.`,
     },
     {
+      kind: 'media',
+      id: 'sickle-cell-sem-cdc',
+      caption: 'This is the second row of the table, photographed. One red cell from a patient with sickle cell anaemia: stiff, pointed, nothing like a disc.',
+    },
+    {
       kind: 'callout',
       tone: 'key',
       md: `Carriers with one copy of the mutation are essentially well, because half their haemoglobin is normal and
@@ -182,6 +187,13 @@ episodes this topic opened with. It treated **44** patients, with a median follo
 patients with enough follow-up to assess, **29 (96.7%)** were free of severe vaso-occlusive crises for at least 12
 consecutive months. The US prescribing information, assessing 31 patients, reports **93.5%**. All treated patients
 engrafted, with no graft failure or rejection.`,
+    },
+    {
+      kind: 'media',
+      id: 'sickle-hpfh-sem-cdc',
+      caption: `Nature ran the experiment first. These cells carry the sickle mutation, but their owner also inherited a
+condition that leaves the fetal programme switched on for life, and they are ordinary discs. That is the result the
+therapy is trying to copy.`,
     },
     {
       kind: 'callout',
