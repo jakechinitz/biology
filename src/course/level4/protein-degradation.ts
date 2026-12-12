@@ -135,7 +135,7 @@ Sakamoto, Crews and Deshaies in 2001) is two binders joined by a linker: one end
 surface, the other grabs an E3 ligase. The E3 ubiquitinates the target, the proteasome destroys it, and the PROTAC is
 released to do it again. It acts as a catalyst, so it can remove far more target molecules than it has drug molecules.
 
-As of 2026 the first PROTAC is on the market: the FDA approved **vepdegestrant** on 1 May 2026 for breast cancers
+As of 2026 the first PROTAC is on the market: the FDA approved **vepdegestrant** in May 2026 for breast cancers
 driven by a mutated estrogen receptor (ESR1; the receptor is a transcription factor switched on by the hormone estrogen),
 which it degrades. In its phase 3 trial (the large comparison trial that precedes approval; 270 patients) the median time before
 the cancer grew again, the *progression-free survival*, was 5 months against 2.1 months on fulvestrant, the standard
@@ -394,7 +394,7 @@ cycle avoids slipping backwards.`,
     {
       title: 'AACR, "First-in-class protein degrader approved for ESR1-mutated breast cancer" (2026)',
       url: 'https://www.aacr.org/patients-caregivers/progress-against-cancer/first-in-class-protein-degrader-approved-for-esr1-mutated-breast-cancer/',
-      detail: 'FDA approval 1 May 2026 ("the first PROTAC approved for any cancer indication"); degrades the estrogen receptor; VERITAC-2, 270 patients, median PFS 5 vs 2.1 months vs fulvestrant; first PROTAC approved by the FDA.',
+      detail: 'FDA approval announced 1 May 2026 ("the first PROTAC approved for any cancer indication"; secondary reports give the day variously as 1, 4 or 7 May); degrades the estrogen receptor; VERITAC-2, median progression-free survival 5.0 vs 2.1 months against fulvestrant in the 270 patients with ESR1 mutations, and 3.8 vs 3.6 months overall, which was not significant.',
     },
     {
       title: 'Nishimura et al. (2009), "An auxin-based degron system for the rapid depletion of proteins in nonplant cells", Nature Methods 6',
