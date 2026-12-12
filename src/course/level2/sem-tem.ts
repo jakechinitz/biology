@@ -17,20 +17,27 @@ export const semTem: Topic = {
   prereqs: ['l2-em-samples'],
   minutes: 18,
   why: `Almost every picture of the inside of a cell you have ever seen, from the folded inner membrane of a mitochondrion to
-ribosomes studding the endoplasmic reticulum, was made with an electron microscope. There are two basic designs, and
+ribosomes studding the endoplasmic reticulum (a maze of membrane sheets and tubes where many proteins are made), was
+made with an electron microscope. There are two basic designs, and
 they answer different questions: one shows a projection through a thin slice, the other a surface lit from the side.
 Reading either kind of image correctly depends on knowing which one made it, and both become 3D methods in the next topics.`,
   body: [
     {
       kind: 'text',
-      md: `The previous topics gave electrons a wavelength of a few picometres and showed how to fix, stain and embed a cell
+      md: `Two famous kinds of electron picture look nothing alike. One is a flat grey slice through a cell, like an X-ray
+of a loaf, with dark lines tracing the membranes inside. The other is a ghostly three-dimensional landscape, like a
+photograph of a moonscape: bacteria lying like sausages on a plate, every bump in sharp relief. They come from two
+different machines.
+
+The previous topics gave electrons a wavelength of a few picometres and showed how to fix, stain and embed a cell
 so that it survives a vacuum. There are two ways to turn a beam of those electrons into a picture.
 
 - The **transmission electron microscope (TEM)** works like a slide projector. A broad beam, accelerated through
   typically 100-300 kV, passes *through* a specimen thinner than 100 nm. Magnetic lenses below the specimen form a
   magnified image on a camera, all pixels at once.
-- The **scanning electron microscope (SEM)** works like a sweeping torch. Lenses focus the beam to a spot under 10 nm
-  wide, at 0.1-30 kV, and coils sweep it across the specimen line by line. At each point a detector counts the electrons
+- The **scanning electron microscope (SEM)** works like a torch swept across a dark room. Lenses focus the beam to a spot under 10 nm
+  wide, at 0.1-30 kV, and coils sweep it across the specimen line by line (a **raster**, as an old television painted
+its picture). At each point a detector counts the electrons
   that come back out, and the image is assembled one pixel at a time.`,
     },
     {
@@ -58,11 +65,16 @@ So a conventional TEM picture of a cell is really a map of where the stain went.
 so everything in a 70 nm thick section is flattened onto one plane. Features smaller than the section thickness overlap,
 and the image cannot tell you which one is on top. Depth information is simply gone.`,
     },
-    { kind: 'media', id: 'mitochondria-tem-howard' },
+    {
+      kind: 'media',
+      id: 'mitochondria-tem-howard',
+      caption: 'A real TEM micrograph: a stained thin section of lung tissue with two mitochondria. It is a flat projection through the slice. The dark lines are stained membranes; notice the folded inner membranes.',
+    },
     {
       kind: 'text',
       md: `The micrograph above is the classic case: thin sections through mitochondria, each showing the outer membrane
-and the folded inner membranes, the **cristae**, as dark lines. George Palade's sections in the early 1950s gave the
+and the folded inner membranes, the **cristae**, as dark lines. (A mitochondrion has two membranes: a smooth outer skin
+and an inner one folded inward many times, where the cell's fuel is burned.) George Palade's sections in the early 1950s gave the
 "baffle" picture of cristae as broad folds open to the space between the membranes, and that picture filled textbooks for
 decades. When electron tomography (3D reconstruction from tilted views, covered later in this level) was applied in the
 mid-1990s, it showed that cristae connect to the inner boundary membrane through narrow tubes, the **crista
@@ -74,7 +86,7 @@ Nobel Prize in Physiology or Medicine for it.`,
     {
       kind: 'text',
       md: `**What an SEM measures.** When the focused beam enters a solid, its electrons scatter through an *interaction volume*
-reaching about a micrometre deep. Two signals come back out:
+reaching about a micrometre deep, a pear-shaped region where the beam's electrons bounce around. Two signals come back out:
 
 | Signal | Energy | Comes from | Image shows |
 |---|---|---|---|
@@ -83,14 +95,20 @@ reaching about a micrometre deep. Two signals come back out:
 
 Because only the top few nanometres can release secondary electrons, a secondary-electron image is a map of the
 **surface**, shaded as if lit from one side. That is why SEM pictures look like landscapes. Backscattered imaging picks
-out heavy atoms instead, for example colloidal gold labels 5 or 10 nm across bound to antibodies.`,
+out heavy atoms instead, for example **colloidal gold** labels (tiny gold particles) 5 or 10 nm across bound to
+**antibodies**, immune-system proteins that each grip one particular target, so the gold marks where that target sits.`,
     },
-    { kind: 'media', id: 'ecoli-sem-niaid' },
+    {
+      kind: 'media',
+      id: 'ecoli-sem-niaid',
+      caption: 'A real scanning electron micrograph of E. coli on a glass surface. This is a surface image: the rods look solid and lit from one side because edges facing the detector release more electrons. Any colour is added afterwards.',
+    },
     {
       kind: 'text',
       md: `For surface imaging, cells are fixed, dehydrated, dried by *critical point drying* (removing liquid carbon dioxide
-above its critical point so that no surface tension crushes them) and sputter-coated with a thin film of gold or
-gold-palladium. The coating conducts away the charge that would otherwise build up and distort the image.
+above its critical point so that no surface tension crushes them) and **sputter-coated**, sprayed with a thin film of
+metal atoms (gold, or gold mixed with palladium) knocked off a metal target. The coating conducts away the electric charge
+that the beam would otherwise pile up on the sample, which would deflect the beam and distort the image.
 
 An SEM also keeps a tall specimen in focus. The beam is a very narrow cone, so its spot stays nearly the same size over a
 large height range: a cone of half-angle $\\alpha$ widens by about $2\\alpha z$ over a height $z$, so a spot of width
@@ -111,13 +129,17 @@ micrometre (the diffraction-limit topic). That is why whole bacteria in an SEM i
 
 For a stained plastic section, the sample sets the limit long before the lenses do: the stain coats structures in
 grains rather than outlining atoms, the section is 50-100 nm thick, and the beam damages organic material. Thick-section
-tomograms of mitotic spindles reach about 2.3 nm, enough to count individual microtubules. Seeing proteins themselves
+**tomograms** (3D reconstructions, covered later in this level) of **mitotic spindles**, the scaffold of protein tubes
+(**microtubules**) that pulls the cell's copied DNA, packed into chromosomes, apart when a cell divides, reach about 2.3 nm,
+enough to count individual microtubules. Seeing proteins themselves
 needs the cryo methods at the end of this level.`,
     },
     {
       kind: 'text',
       md: `**An SEM image is a grid of measurements.** Its pixel size is the field width divided by the number of pixels per
-line, and it must be at most half the size of the smallest detail you want (the sampling rule from signal processing).
+line, and it must be at most half the size of the smallest detail you want (the **sampling rule**, or Nyquist
+criterion, from signal processing: to capture a wave you need at least two samples per cycle, one on a crest and one in
+a trough).
 Every pixel costs a *dwell time* while the beam sits there collecting electrons, so
 
 $$t_{\\text{image}} = N_{\\text{pixels}} \\times t_{\\text{dwell}}$$
@@ -240,7 +262,7 @@ $\\approx d/\\alpha$, over roughly how many µm of height does the specimen stay
       make(rng) {
         const cases = [
           {
-            q: 'You want to see how the cristae inside a mitochondrion are arranged in a fixed liver cell.',
+            q: 'You want to see how the cristae inside a mitochondrion are arranged in a fixed (chemically preserved) liver cell.',
             options: [
               'TEM of a thin stained section, because the cristae are inside the organelle',
               'SEM with secondary electrons, because it shows surfaces in sharp relief',
@@ -251,7 +273,7 @@ $\\approx d/\\alpha$, over roughly how many µm of height does the specimen stay
             why: 'Cristae are internal membranes. Only a thin section imaged in transmission shows them; SEM of an intact coated cell sees the outside.',
           },
           {
-            q: 'You want to see the shape of bacteria and the pili on their surface as they sit on a glass slip.',
+            q: 'You want to see the shape of bacteria and the pili (fine hair-like fibres) on their surface as they sit on a glass slip.',
             options: [
               'SEM with secondary electrons of the dried, coated sample',
               'TEM of a thin section cut across the bacteria',

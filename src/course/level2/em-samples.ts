@@ -37,70 +37,99 @@ and the cryo route described here is what made single-particle cryo-EM and cryo-
   body: [
     {
       kind: 'text',
-      md: `Four obstacles stand between a cell and a sharp electron image:
+      md: `Take a drop of pond water with some living cells in it and put it into an electron microscope. The pumps suck
+the air out of the column; the water boils away in the vacuum within seconds, the cells shrivel, and the beam then
+cooks whatever is left. Getting a cell into an electron microscope without destroying what you want to see is a craft
+of its own, and it shapes every electron picture in biology.
+
+Four obstacles stand between a cell and a sharp electron image:
 
 | Obstacle | Why | Consequence |
 |---|---|---|
 | Vacuum | Electrons scatter off gas molecules, so the column is pumped out | Liquid water evaporates; the cell must be dried or frozen |
 | Thickness | Electrons interact strongly with matter | At 50 to 125 kV, biological material much thicker than 150 nm is opaque; sections are cut 30 to 100 nm thick |
 | Contrast | Carbon, nitrogen, oxygen and hydrogen scatter electrons weakly | Unstained biology is nearly invisible |
-| Damage | Each scattered electron can break bonds and make radicals | Fine detail fades as the image is taken |
+| Damage | Each scattered electron can break bonds and make **radicals** (molecular fragments with an unpaired electron, which react with anything nearby) | Fine detail fades as the image is taken |
 
 Two routes deal with them: the classical one, which replaces water with plastic and stains with heavy metals, and the cryo
-route, which keeps the water and freezes it as a glass.`,
+route, which keeps the water and freezes it as a glass. (A **section** is a thin slice; a **micrograph** is a photograph
+taken through a microscope.)`,
     },
     {
       kind: 'text',
-      md: `**The classical route** gives the familiar black-and-white pictures of organelles:
+      md: `**The classical route** gives the familiar black-and-white pictures of **organelles**, the membrane-wrapped
+compartments inside our cells, such as the nucleus and mitochondria:
 
-1. **Fix.** Glutaraldehyde, a five-carbon chain with an aldehyde group at each end, reacts with amine groups such as lysine
-   side chains and crosslinks proteins to one another, killing the cell quickly and locking its proteins in place.
-2. **Post-fix and stain membranes.** Osmium tetroxide reacts with lipids, fixing membranes and loading them with a heavy
-   metal, so membranes appear black.
-3. **Dehydrate and embed.** Water is replaced stepwise by ethanol or acetone, then by liquid epoxy resin, which is hardened
-   into a plastic block.
-4. **Section.** An ultramicrotome with a diamond knife cuts slices 50 to 100 nm thick (30 to 60 nm for the best resolution),
-   like splitting a 0.1 mm hair into 2000 slices.
-5. **Stain the sections** with uranyl acetate and lead citrate, which bind to proteins, nucleic acids and membranes.`,
+1. **Fix.** **Glutaraldehyde**, a small molecule with a reactive group (an aldehyde) at each end, grabs nitrogen-containing
+   groups on proteins with each end and so **crosslinks** proteins to one another, like stitching. It kills the cell
+   quickly and locks its proteins in place.
+2. **Post-fix and stain membranes.** Osmium tetroxide, a compound of the heavy metal osmium, reacts with lipids (the
+   oily molecules of membranes), fixing membranes and loading them with metal, so membranes appear black.
+3. **Dehydrate and embed.** Water is replaced stepwise by alcohol (ethanol) or acetone, then by liquid epoxy resin, the
+   same family as two-part epoxy glue, which is hardened into a plastic block.
+4. **Section.** An **ultramicrotome**, a slicing machine with a diamond knife that advances the block a few tens of
+   nanometres per stroke, cuts slices 50 to 100 nm thick (30 to 60 nm for the best resolution), like splitting a 0.1 mm
+   hair into 2000 slices.
+5. **Stain the sections** with uranyl acetate and lead citrate, salts of the heavy metals uranium and lead, which bind to
+   proteins, **nucleic acids** (DNA and RNA) and membranes.`,
     },
     {
       kind: 'text',
-      md: `Why heavy metals? An electron passing near a nucleus is deflected by its charge. Rutherford's scattering law, checked by
-Geiger and Marsden in 1913, makes the rate of large-angle scattering grow as the **square of the nuclear charge** $Z$. An osmium
+      md: `Why heavy metals? Every atom has a tiny, positively charged **nucleus** at its centre (not to be confused with a
+cell's nucleus), surrounded by a cloud of electrons. Its charge is $Z$ units, where $Z$, the **atomic number**, counts its
+protons. An electron flying past a nucleus is pulled off course by that charge, like a comet swinging past the Sun.
+
+Ernest
+Rutherford worked out how often such near misses bend a charged particle through a large angle (**Rutherford
+scattering**); checked by Geiger and Marsden in 1913, his law makes the rate of large-angle scattering grow as the
+**square of the nuclear charge** $Z$.
+
+An osmium
 atom ($Z = 76$) therefore scatters roughly $(76/6)^2 \\approx 160$ times more strongly than a carbon atom ($Z = 6$) by this
-estimate; the atom's own electrons screen the nucleus and soften the real dependence, but the gap stays large. Electrons
-deflected to high angles are blocked by an aperture below the specimen, so stained regions look dark. What you see is where
-the metal went.`,
+estimate; the atom's own electrons screen the nucleus and soften the real dependence, but the gap stays large.
+
+Electrons
+deflected to high angles are blocked by an **aperture** (a small hole in a metal plate) below the specimen, so stained
+regions look dark. What you see is where the metal went.`,
     },
-    { kind: 'media', id: 'mitochondria-tem-howard' },
+    {
+      kind: 'media',
+      id: 'mitochondria-tem-howard',
+      caption: 'A real transmission electron micrograph of a stained plastic section of lung tissue, showing two mitochondria. The dark lines are membranes loaded with osmium; what you are seeing is metal stain, not the molecules themselves.',
+    },
     {
       kind: 'text',
-      md: `For isolated particles such as viruses or purified proteins there is a shortcut, **negative staining**: dry them in a
-1 to 5% uranyl acetate solution. The stain fills the space around each particle and the particle appears as a light shape
+      md: `For isolated particles such as viruses or **purified** proteins (one kind of protein separated from everything else
+in the cell) there is a shortcut, **negative staining**: dry them in a 1 to 5% uranyl acetate solution. The stain fills the space around each particle and the particle appears as a light shape
 on a dark background, ready to image within minutes, at the cost of flattening and of seeing only the stain's outline.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `Chemical fixation can create structures. In the 1950s and 1960s, electron micrographs of bacteria showed folded
-membrane pockets, named **mesosomes** in 1960 and credited with roles in respiration and cell division. By the late 1970s
-they were found only in chemically fixed cells, and once cryofixation arrived in the 1980s they were generally agreed to be
-artefacts of the preparation. Every EM structure should be checked by a second preparation method.`,
+membrane pockets, named **mesosomes** in 1960 and credited with roles in **respiration** (burning food with oxygen) and
+cell division. By the late 1970s they were found only in chemically fixed cells, and once **cryofixation** (fixing by
+ultra-fast freezing, described next) arrived in the 1980s they were generally agreed to be **artefacts**, structures made by
+the preparation rather than present in the living cell. Every EM structure should be checked by a second preparation method.`,
     },
     {
       kind: 'text',
       md: `**The cryo route** keeps the water. Freezing water slowly makes ice crystals, which push molecules aside and wreck
 fine structure. But crystals take time to organise. Cool water fast enough and its molecules are trapped in the
-disordered arrangement of the liquid: a glass, **vitreous ice**. Jacques Dubochet and colleagues at EMBL made this work in
-the early 1980s by plunging thin films of sample into liquid ethane cooled by liquid nitrogen, and showed vitrified viruses in
-1984.`,
+disordered arrangement of the liquid: a glass, **vitreous ice** (window glass is likewise a liquid frozen before it could
+crystallise). Turning water into this glass is **vitrification**.
+
+Jacques Dubochet and colleagues at EMBL, the European
+Molecular Biology Laboratory in Heidelberg, made this work in the early 1980s by plunging thin films of sample into liquid
+ethane (the gas in camping stoves, liquefied by cold) cooled by liquid nitrogen, and showed vitrified viruses in 1984.`,
     },
     {
       kind: 'callout',
       tone: 'number',
       md: `Vitrification needs cooling at roughly **$10^4$ to $10^6$ kelvin per second**. At $10^5$ K/s the 135 K drop from 0 °C
 to the −135 °C below which vitreous ice stays glassy takes about 1.4 ms. Plunge freezing achieves this only for specimens a few micrometres thick (at
-most tens); **high-pressure freezing** vitrifies samples up to a few hundred micrometres.`,
+most tens); **high-pressure freezing**, which squeezes the sample to about two thousand atmospheres as it is cooled so that
+ice crystals form less readily, vitrifies samples up to a few hundred micrometres.`,
     },
     {
       kind: 'text',
@@ -108,16 +137,21 @@ most tens); **high-pressure freezing** vitrifies samples up to a few hundred mic
 is wrapped in a film of nitrogen gas that insulates it (the Leidenfrost effect, as with water skittering on a hot pan).
 Liquid ethane, held well below its boiling point, wets the sample and pulls the heat out. Frozen thin films (under about
 500 nm) go straight into the microscope at liquid-nitrogen temperature; thicker vitrified samples are cut into 40 to 200 nm
-sections below −135 °C, or thinned with an ion beam (the cryo-tomography topic). Dubochet, Joachim Frank and Richard Henderson
+sections below −135 °C, or thinned with an **ion beam** (a beam of charged atoms that sandblasts material away; the
+cryo-tomography topic). Dubochet, Joachim Frank and Richard Henderson
 shared the 2017 Nobel Prize in Chemistry "for developing cryo-electron microscopy for the high-resolution structure
-determination of biomolecules in solution".`,
+determination of biomolecules in solution" (that is, molecules imaged in their own water rather than dried or
+crystallised).`,
     },
     {
       kind: 'text',
       md: `**The dose budget.** The electron beam was long thought to make EM suitable only for dead matter, because it destroys
 biological material. Damage is measured by the exposure, in **electrons per square ångström** (e⁻/Å²): $1$ e⁻/Å² is $10^8$
-electrons on every square micrometre. In energy terms it is brutal. Each e⁻/Å² of 300 kV electrons deposits about 3.8 MGy
-(megagrays) in water, and slower electrons deposit more (6.6 MGy at 100 kV). A whole-body dose above about 8 Gy is almost
+electrons on every square micrometre. In energy terms it is brutal. Absorbed radiation **dose** is measured in **grays**
+(Gy): one gray is one joule of energy absorbed per kilogram of material. Each e⁻/Å² of 300 kV electrons deposits about
+3.8 MGy (megagrays, millions of grays) in water, and slower electrons deposit more (6.6 MGy at 100 kV).
+
+A whole-body dose above about 8 Gy is almost
 always lethal to a person, so a single 40 e⁻/Å² cryo-EM exposure, about 150 MGy, deposits some twenty million lethal doses.`,
     },
     {
@@ -131,14 +165,17 @@ Typical exposures in practice:
 | Recent single-particle examples, such as apoferritin | Up to about 40 e⁻/Å² and beyond |
 | Cryo-tomography tilt series for subtomogram averaging | About 100 to 180 e⁻/Å², spread over all tilts |
 
-Modern cameras record the exposure as a movie of many frames, so the first, least-damaged frames carry the finest detail
+(Cryo-tomography, later in this level, images one sample many times while tilting it, to build a 3D picture.) Modern
+cameras record the exposure as a movie of many frames, so the first, least-damaged frames carry the finest detail
 and later frames, already damaged, are down-weighted.`,
     },
     {
       kind: 'callout',
       tone: 'key',
-      md: `A dose limit is also a noise limit. At 20 e⁻/Å², a 1 Å² patch of image receives about 20 electrons, and Poisson
-counting noise is $1/\\sqrt{20} \\approx 22\\%$ of the signal. Light atoms barely change the beam, so their imprint is buried in that
+      md: `A dose limit is also a noise limit. At 20 e⁻/Å², a 1 Å² patch of image receives about 20 electrons. Electrons
+arrive at random, like raindrops on paving stones, so the count in each patch scatters around its average; for random
+arrivals averaging $N$ (**Poisson** counting), that scatter is $\\sqrt{N}$, so the noise is $1/\\sqrt{20} \\approx 22\\%$
+of the signal. Light atoms barely change the beam, so their imprint is buried in that
 noise. A single image of a single protein is far too noisy to show its atoms; the cure is to average thousands of copies, the
 subject of single-particle cryo-EM.`,
     },
@@ -150,8 +187,8 @@ subject of single-particle cryo-EM.`,
 |---|---|---|
 | What is imaged | Heavy-metal stain bound to structures | The molecules themselves, in their own water |
 | Contrast | Strong | Weak, noisy |
-| Artefacts | Shrinkage, extraction, aggregation (mesosomes) | Ice crystals if cooled too slowly; thickness limits |
-| Best for | Cell and tissue ultrastructure, volume EM of brains | Molecular structures, molecules inside cells |
+| Artefacts | Shrinkage, extraction (molecules washed out), aggregation (molecules clumped) (mesosomes) | Ice crystals if cooled too slowly; thickness limits |
+| Best for | Cell and tissue **ultrastructure** (detail finer than a light microscope shows), volume EM of brains | Molecular structures, molecules inside cells |
 
 The next topic follows the classical route to whole-cell pictures and serial sections; the structures unit follows the cryo
 route to atomic models.`,
@@ -165,7 +202,7 @@ If the exposure is split into 40 movie frames, how many electrons per Å² does 
       'Projected area: a disk of radius 125 Å, $\\pi \\times 125^2 \\approx 4.9 \\times 10^4$ Å².',
       'Electrons: $4.9 \\times 10^4 \\times 40 \\approx 2.0 \\times 10^6$.',
       'Dose: $40 \\times 3.8 \\approx 150$ MGy, which is $152 \\times 10^6 / 8 \\approx 1.9 \\times 10^7$ times a lethal whole-body dose.',
-      'Per frame: $40/40 = 1$ e⁻/Å². Each frame is extremely noisy; the frames are aligned to undo beam-induced motion and summed, weighting early frames most.',
+      'Per frame: $40/40 = 1$ e⁻/Å². Each frame is extremely noisy; the frames are aligned to undo the jiggling the beam itself causes and summed, weighting early frames most.',
     ],
     answer: `About two million electrons and about 150 MGy, some twenty million lethal doses, delivered to a molecule we want to see
 atom by atom. That paradox is why cryo-EM had to be built on averaging many molecules.`,
@@ -346,7 +383,7 @@ substitution: an artefact that had been given functions. The same caution applie
       make() {
         return {
           kind: 'choice',
-          prompt: 'Why are cryo-EM grids plunged into liquid ethane rather than straight into liquid nitrogen?',
+          prompt: 'Why are cryo-EM grids (the small metal-mesh discs, a few millimetres across, that carry the thin film of sample) plunged into liquid ethane rather than straight into liquid nitrogen?',
           options: [
             'Nitrogen at its boiling point forms an insulating gas layer around the sample (Leidenfrost effect); ethane wets it and cools it far faster.',
             'Liquid nitrogen is not cold enough to freeze water.',
@@ -361,6 +398,11 @@ formation. Ethane, cooled by nitrogen and far from its own boiling point, stays 
     },
   ],
   sources: [
+    {
+      title: 'Weizmann Institute, Electron Microscopy Unit, "High Pressure Freezing (HPF)"',
+      url: 'https://www.weizmann.ac.il/ChemicalResearchSupport/units/electron-microscopy/methods/high-pressure-freezing-hpf',
+      detail: 'Samples frozen at 2,100 bar (about 2,000 atmospheres); the pressure slows ice crystallisation; samples must be thinner than about 200 µm.',
+    },
     {
       title: 'Wikipedia, "Ultramicrotomy"',
       url: 'https://en.wikipedia.org/wiki/Ultramicrotomy',

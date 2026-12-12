@@ -25,17 +25,23 @@ export const massSpec: Topic = {
   minutes: 20,
   why: `Microscopes show where things are; a mass spectrometer tells you what they are and how much of each there is. It weighs
 molecules to a few parts per million, reads protein sequences from fragment masses, and measures thousands of proteins or
-metabolites at once. Nearly every protein copy number quoted in this course, and much of the biomarker and drug-metabolism
-work in Level 9, rests on it.`,
+metabolites at once. Nearly every protein copy number quoted in this course, and much of the work in Level 9 on
+**biomarkers** (molecules in blood or tissue that signal a disease) and on how the body breaks down drugs, rests on it.`,
   body: [
     {
       kind: 'text',
-      md: `A mass spectrometer does three things in a vacuum:
+      md: `No balance can weigh a single protein: it is about $10^{-19}$ of a gram. But you can tell heavy from light by how they
+move. Give a ping-pong ball and a golf ball the same push and the ping-pong ball flies off faster; give them both the
+same electric charge in an electric field and the same is true of molecules. A **mass spectrometer** weighs molecules this way, by charging them and timing or steering their flight.
+
+It does three things in a vacuum (so the flying molecules do not bump into air):
 
 1. **Ionise**: give each molecule an electric charge.
 2. **Analyse**: separate the ions by how they move in electric or magnetic fields, which depends on their
    **mass-to-charge ratio**, $m/z$ (mass in daltons divided by the number of charges).
 3. **Detect**: count the ions arriving at each $m/z$.
+
+An **ion** is a molecule (or atom) carrying an electric charge, here usually because it has gained or lost protons.
 
 The output is a **spectrum**: ion counts plotted against $m/z$. A dalton (Da) is one twelfth of the mass of a carbon-12
 atom, close to the mass of a proton, so a protein of 300 residues weighs about 33 kDa (Level 1).`,
@@ -48,11 +54,15 @@ spectrometry possible, and John Fenn and Koichi Tanaka shared half of the
 2002 Nobel Prize in Chemistry for them:
 
 - **Electrospray ionisation (ESI)**: the sample solution is sprayed from a fine needle at high voltage into tiny charged
-  droplets; as the solvent evaporates, the charge is left on the molecules. Malcolm Dole first coupled electrospray to
-  mass spectrometry in 1968; Yamashita and Fenn's 1984 work made it practical. It couples naturally to liquid
-  chromatography.
-- **Matrix-assisted laser desorption/ionisation (MALDI)**: the sample is mixed into a matrix that absorbs laser light,
-  and a laser pulse blasts matrix and sample into the gas phase as ions, mostly singly charged at reduced pressure. In
+  droplets; as the **solvent** (the liquid the sample is dissolved in) evaporates, the charge is left on the molecules.
+  Malcolm Dole first coupled electrospray to mass spectrometry in 1968; Yamashita and Fenn's 1984 work made it
+  practical. It couples naturally to **liquid chromatography**, in which the sample is pumped through a thin column
+  packed with fine beads: different molecules cling to the beads more or less strongly and so come out at different
+  times, like runners of different speeds spreading out along a race, and the spray carries each into the machine as it
+  emerges.
+- **Matrix-assisted laser desorption/ionisation (MALDI)**: the sample is mixed into a **matrix**, a crystalline chemical
+  that absorbs laser light (a laser makes an intense beam of one pure colour), and a laser pulse blasts matrix and sample
+  into the gas phase as ions, mostly singly charged at reduced pressure. In
   1987 Tanaka's group used a related laser method to ionise a 34,472 Da protein intact.`,
     },
     {
@@ -75,35 +85,45 @@ $$z = \\frac{m_2 - m_p}{m_1 - m_2}, \\qquad M = z\\,(m_1 - m_p)$$`,
   lighter ions fly faster. Over a tube of length $L$ the flight time is
   $$t = L\\sqrt{\\frac{m}{2zeU}} \\;\\propto\\; \\sqrt{m/z}$$
   Four times the $m/z$ takes twice as long.
-- **Orbitrap.** Ions orbit a spindle-shaped electrode and oscillate along it at a frequency that depends on $m/z$. The
-  oscillating image current is recorded and Fourier-transformed into a spectrum, like hearing several notes in a chord.
+- **Orbitrap.** Ions orbit a spindle-shaped electrode and oscillate along it at a frequency that depends on $m/z$. As
+  they swing to and fro they pull charge back and forth in nearby metal plates, a tiny alternating current (the
+  **image current**). That signal is a mixture of many frequencies at once, and a **Fourier transform**, the mathematical
+  step that splits a mixed signal into its separate frequencies, turns it into a spectrum, like an ear picking out
+  the separate notes in a chord.
   Long recordings give very sharp frequency peaks, hence very precise masses.`,
     },
     {
       kind: 'text',
-      md: `**Isotopes as a built-in ruler.** About 1.1% of carbon atoms are carbon-13, one dalton heavier. A peptide with $n$
+      md: `**Isotopes as a built-in ruler.** Atoms of one element can come in slightly different weights, called
+**isotopes**: they have the same number of protons (so the same chemistry) but different numbers of neutrons, the
+uncharged particles in the nucleus. Most carbon is carbon-12 (6 protons, 6 neutrons). About 1.1% of carbon atoms are
+carbon-13, with one extra neutron, so one dalton heavier.
+
+A peptide with $n$
 carbons therefore has an "M+1" peak about $1.1\\% \\times n$ the height of its main peak (for modest $n$), followed by
 smaller M+2, M+3 peaks. The isotope peaks of an ion with charge $z$ are spaced $1/z$ apart in $m/z$, so their spacing
-reads off the charge directly. Separating them needs a **resolving power** $R = m/\\Delta m$ larger than the $m/z$
-divided by the spacing.`,
+reads off the charge directly. Separating them needs a **resolving power** $R = m/\\Delta m$ (how finely the instrument
+can tell two close masses apart: an $R$ of 10,000 separates masses differing by one part in 10,000) larger than the
+$m/z$ divided by the spacing.`,
     },
     {
       kind: 'callout',
       tone: 'key',
-      md: `A mass spectrometer measures $m/z$, never mass alone. Charge state, isotopes and adducts all shift where a molecule
-appears, and the first job in reading any spectrum is to work out which peaks belong together.`,
+      md: `A mass spectrometer measures $m/z$, never mass alone. Charge state, isotopes and **adducts** (extra ions, such as
+sodium, that stick to a molecule) all shift where a molecule appears, and the first job in reading any spectrum is to work out which peaks belong together.`,
     },
     {
       kind: 'text',
       md: `**Reading sequence: tandem MS.** In *tandem* mass spectrometry (MS/MS) the instrument selects ions of one $m/z$,
 breaks them by collisions with gas, and measures the fragments. Peptides tend to break at the peptide bonds, giving a
 ladder of fragments; the mass differences between rungs are residue masses, so the ladder spells out the sequence.
-Software matches each fragment spectrum against the peptides predicted from the genome.`,
+Software matches each fragment spectrum against the peptides predicted from the **genome** (the organism's complete DNA,
+which spells out every protein it can make).`,
     },
     {
       kind: 'text',
-      md: `**Bottom-up proteomics.** Whole proteins are hard to fragment and identify, so cells are lysed and their proteins
-digested with **trypsin**, which cuts after lysine (K) and arginine (R) unless the next residue is proline. Most of the
+      md: `**Bottom-up proteomics.** Whole proteins are hard to fragment and identify, so cells are **lysed** (burst open) and
+their proteins digested with **trypsin**, a protein-cutting enzyme from the gut (the pancreas makes it to digest food), which cuts after lysine (K) and arginine (R) unless the next residue is proline. Most of the
 resulting peptides end in one of these basic residues (Level 1), which readily carries a proton. Liquid chromatography spreads hundreds of
 thousands of peptides out over time, the mass spectrometer surveys them (MS1) and fragments as many as it can (MS/MS),
 and software assembles the identified peptides back into proteins.
@@ -114,30 +134,36 @@ The depth this reaches has grown fast:
 |---|---|---|
 | 2011 | HeLa cells, many hours of measurement | 166,420 peptides identifying 10,255 proteins |
 | 2017 | HeLa, extensive peptide fractionation | about 584,000 peptides, about 14,200 protein isoforms from about 12,200 genes |
-| 2024 | human cells, one run with a fast Orbitrap Astral instrument | about 10,000 protein groups in 30 minutes, about 7,000 in 5 minutes; 48 proteomes per day |`,
+| 2024 | human cells, one run with a fast Orbitrap Astral instrument | about 10,000 protein groups in 30 minutes, about 7,000 in 5 minutes; 48 proteomes per day |
+
+**Fractionation** means splitting the sample into many portions and running each separately, to dig deeper. One gene can
+give several slightly different versions of a protein, its **isoforms**. A **protein group** is a set of proteins that
+the detected peptides cannot tell apart, counted as one. A **proteome** is the full set of proteins in a sample.`,
     },
     {
       kind: 'text',
       md: `**The dynamic range problem.** Abundances in a cell are wildly unequal. In a human cell line the quantified proteins
-span seven orders of magnitude, up to about 20 million copies per cell; in blood plasma, more than ten orders of magnitude
-separate albumin from the rarest proteins measured clinically. In the classic mode the instrument chooses the most intense
+span seven orders of magnitude, up to about 20 million copies per cell; in **blood plasma** (the liquid part of blood,
+with the cells removed), more than ten orders of magnitude separate **albumin**, the most abundant plasma protein, from
+the rarest proteins measured clinically. In the classic mode the instrument chooses the most intense
 peptides for fragmentation, so rare peptides are drowned out by common ones. Fractionating the sample,
 removing the abundant proteins, or targeting known peptides are the usual remedies.`,
     },
     {
       kind: 'text',
       md: `**Counting copies.** Calibrated against known amounts, the summed peptide signal of a protein gives its copies per
-cell. Such measurements (Beck et al. and Nagaraj et al., 2011) found at least 10,000 proteins expressed in a single human
-cell line, with more than 90% of them within a factor of 60 of the median abundance. These numbers carry real
-uncertainty: totals for yeast and mammalian cells from mass spectrometry come out up to tenfold lower than estimates from
-cell volume and protein density, possibly from calibration issues.`,
+cell. Such measurements (Beck et al. and Nagaraj et al., 2011) found at least 10,000 proteins **expressed** (actually
+made from their genes) in a single human cell line, with more than 90% of them within a factor of 60 of the median abundance. These numbers carry real
+uncertainty: totals for yeast (the single-celled fungus of baking and brewing) and mammalian cells from mass spectrometry
+come out up to tenfold lower than estimates from cell volume and protein density, possibly from calibration issues.`,
     },
     {
       kind: 'text',
       md: `**Metabolomics** applies the same machines to small molecules: sugars, amino acids, lipids, drugs. It is harder in
 one way, because there is no sequence ladder to read and different molecules (isomers) can have identical masses, so
-identification leans on retention time, fragment patterns and reference libraries. The first draft of the human
-metabolome database (2007) listed about 2,500 metabolites. Level 3's metabolite pools and Level 9's drug metabolism both
+identification leans on **retention time** (when the molecule comes out of the chromatography column), fragment patterns
+and reference libraries of measured standards. The first draft of the human **metabolome** database (the catalogue of
+all small molecules in the body, 2007) listed about 2,500 metabolites. Level 3's metabolite pools and Level 9's drug metabolism both
 rest on such measurements.`,
     },
     {
@@ -294,7 +320,7 @@ ${k + r - kp} + 1 = ${peptides} peptides.`,
         const orders = Math.log10(high / low)
         return {
           kind: 'numeric',
-          prompt: `The most abundant protein in a cell line has ${num(high)} copies per cell and a rare signalling protein has
+          prompt: `The most abundant protein in a cell line has ${num(high)} copies per cell and a rare signalling protein (one that relays messages inside the cell) has
 ${low}. How many orders of magnitude separate them?`,
           answer: orders,
           unit: 'orders',
@@ -307,7 +333,7 @@ ${low}. How many orders of magnitude separate them?`,
       make() {
         return {
           kind: 'choice',
-          prompt: 'A transcription factor known from genetics to be expressed is missing from a deep proteomics run of the same cells. What is the most likely explanation?',
+          prompt: 'A transcription factor (a protein that switches genes on or off) known from genetics to be expressed is missing from a deep proteomics run of the same cells. What is the most likely explanation?',
           options: [
             'Its peptides were too rare to be selected among far more abundant peptides, or ionised poorly: absence of evidence, not evidence of absence.',
             'Mass spectrometers can only detect enzymes, not DNA-binding proteins.',
@@ -339,6 +365,11 @@ fragments the most intense peptides first, so rare ones are easily missed.`,
     },
   ],
   sources: [
+    {
+      title: 'Wikipedia, "Human serum albumin"',
+      url: 'https://en.wikipedia.org/wiki/Human_serum_albumin',
+      detail: 'The most abundant protein in human blood plasma; about half of serum protein.',
+    },
     {
       title: 'Nobel Prize in Chemistry 2002, summary',
       url: 'https://www.nobelprize.org/prizes/chemistry/2002/summary/',
@@ -377,7 +408,7 @@ fragments the most intense peptides first, so rare ones are easily missed.`,
     {
       title: 'Wikipedia, "Trypsin"',
       url: 'https://en.wikipedia.org/wiki/Trypsin',
-      detail: 'Cleaves at the carboxyl side of lysine and arginine, except when followed by proline.',
+      detail: 'Cleaves at the carboxyl side of lysine and arginine, except when followed by proline; a protease of the vertebrate digestive system, made in the pancreas and active in the small intestine.',
     },
     {
       title: 'Nagaraj et al. (2011), "Deep proteome and transcriptome mapping of a human cancer cell line", Mol. Syst. Biol. 7:548',

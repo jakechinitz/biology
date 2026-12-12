@@ -20,19 +20,26 @@ export const superResolution: Topic = {
   minutes: 22,
   why: `For a century the diffraction limit looked like a law of nature: nothing closer than about 200 nm could be told
 apart with light. Around 2000 to 2006 it was beaten, not by better lenses but by controlling which molecules glow, and
-fluorescence images reached 20 nm, the scale of synapses, pores and filaments. The trick (switch molecules on and off)
-and the statistics behind it (a centre located to $\\sigma/\\sqrt{N}$) recur in expansion microscopy, single-molecule
-tracking and the averaging of cryo-EM.`,
+fluorescence images reached 20 nm, the scale of the junctions between nerve cells, the pores in the nucleus's
+membrane and the cell's protein filaments. The trick (switch molecules on and off) and the statistics behind it (a
+centre located to $\\sigma/\\sqrt{N}$) recur in expansion microscopy, single-molecule tracking and the averaging of
+cryo-electron microscopy later in this level.`,
   body: [
     {
       kind: 'text',
-      md: `Read the diffraction limit carefully. It says that two molecules glowing **at the same time** within about
+      md: `Picture a stadium at night, photographed from a helicopter, with every one of fifty thousand fans holding up
+a lit phone. The photo shows a smooth glowing bowl: no single phone can be picked out. Now ask the fans to switch their
+phones on a few at a time, at random, and take thousands of photos. In each one a handful of isolated dots shine, each
+easy to pinpoint, and adding up the dot positions from all the photos maps every seat. That is the idea of this topic.
+
+Read the diffraction limit carefully. It says that two molecules glowing **at the same time** within about
 200 nm blur into one spot. It says nothing against two other things:
 
 1. Locating a **single, isolated** molecule far more precisely than the width of its spot.
 2. Telling neighbours apart if they are made to **differ**, for example if one is dark while the other glows.
 
-Every far-field super-resolution method uses both: it switches fluorophores between a bright state and a dark state so
+Every **far-field** super-resolution method (one that, like an ordinary microscope, collects light with a lens from
+a distance, rather than poking a probe right up against the sample) uses both: it switches fluorophores between a bright state and a dark state so
 that, within any diffraction-limited region, only one is bright at the moment it is measured. The 2014 Nobel Prize in
 Chemistry went to Eric Betzig, Stefan Hell and W. E. Moerner "for the development of super-resolved fluorescence
 microscopy".`,
@@ -46,13 +53,14 @@ microscopy".`,
     {
       kind: 'text',
       md: `**How precisely can one molecule be located?** Each detected photon lands on the camera at a random position
-drawn from the spot's intensity profile, roughly a Gaussian of standard deviation $s$. The best estimate of the molecule's
+drawn from the spot's intensity profile, roughly a **Gaussian** (a bell curve) of standard deviation $s$. The best estimate of the molecule's
 position is the average of the $N$ photon positions. The average of $N$ independent draws has a standard deviation
 $\\sqrt{N}$ times smaller than one draw, so
 
 $$\\sigma_\\text{loc} \\approx \\frac{s}{\\sqrt{N}}$$
 
-A diffraction-limited spot has a full width at half maximum near Abbe's $\\lambda/(2\\,\\text{NA})$, and a Gaussian's full width
+A diffraction-limited spot has a **full width at half maximum** (its width measured where the brightness is half the
+peak) near Abbe's $\\lambda/(2\\,\\text{NA})$, and a Gaussian's full width
 is $2.355\\,s$. For 670 nm light and NA 1.4, the width is 239 nm and $s \\approx 102$ nm. With 100 photons
 $\\sigma_\\text{loc} \\approx 10$ nm; with 1000 photons, about 3 nm.`,
     },
@@ -60,8 +68,8 @@ $\\sigma_\\text{loc} \\approx 10$ nm; with 1000 photons, about 3 nm.`,
       kind: 'callout',
       tone: 'key',
       md: `Precision improves only as the **square root** of the photon count: ten times more photons buys about three
-times finer localisation. That is why super-resolution is a contest for photons, and why the brightness and photostability
-of the label decide what is possible.`,
+times finer localisation. That is why super-resolution is a contest for photons, and why the brightness and **photostability** (how many photons
+it gives before bleaching) of the label decide what is possible.`,
     },
     {
       kind: 'text',
@@ -78,12 +86,15 @@ molecules on a bright background lose precision fast.`,
       kind: 'text',
       md: `**PALM and STORM** turn localisation into an image. The history runs through single molecules:
 
-- 1989: Moerner, at IBM, measures the light absorption of a single molecule, the first time anyone had.
+- 1989: Moerner, at the computer company IBM's research lab, measures the light absorption of a single molecule, the
+  first time anyone had.
 - 1997: Moerner shows a GFP variant can be switched: 488 nm light makes it glow until it goes dark, and 405 nm light
   brings it back.
-- 2006: Betzig and colleagues image lysosome membranes with photoactivatable fluorescent proteins (**PALM**); Hess and
-  colleagues publish the same idea (**FPALM**); Rust, Bates and Zhuang do it with switchable cyanine dye pairs
-  (**STORM**).
+- 2006: Betzig and colleagues image the membranes of lysosomes (small bags inside the cell that break down worn-out
+  material) with **photoactivatable** fluorescent proteins, ones that stay dark until a flash of violet light switches
+  them on (**PALM**, photoactivated localisation microscopy); Hess and colleagues publish the same idea (**FPALM**);
+  Rust, Bates and Zhuang do it with pairs of switchable synthetic dyes called cyanines (**STORM**, stochastic optical
+  reconstruction microscopy, "stochastic" meaning random).
 
 The recipe: keep almost every label dark; switch on a sparse random subset; image it until each molecule switches off
 or bleaches (typically 10 to 100 ms); fit each spot to find its centre; repeat for thousands of frames. The final picture
@@ -93,29 +104,37 @@ is a map of all the centres, a pointillist drawing made of molecules.`,
       kind: 'callout',
       tone: 'number',
       md: `Switchable fluorescent proteins and common switchable dyes typically give **on the order of $10^3$ detected
-photons per switching event**; organic dyes are generally brighter than fluorescent proteins. Localisation precision is
+photons per switching event**; synthetic (organic) dyes are generally brighter than fluorescent proteins. Localisation precision is
 typically **a few to tens of nanometres**, and 3D STORM has reached **about 20 nm laterally and 50 nm in depth**.`,
     },
     {
       kind: 'text',
-      md: `Precision is not yet resolution. A structure is only drawn where there are labels, and the sampling theorem says
-features of size $d$ need samples no farther apart than $d/2$. In a plane that means at least $(2/d)^2$ labels per unit area:
+      md: `Precision is not yet resolution. A structure is only drawn where there are labels, like a picture drawn by
+joining dots, and the **sampling theorem** (also called the Nyquist criterion, the same rule that sets how often a
+music recording must sample sound) says features of size $d$ need samples no farther apart than $d/2$. In a plane that means at least $(2/d)^2$ labels per unit area:
 for 20 nm resolution, one label every 10 nm, or $10^4$ per µm². Sparse labelling gives a dotted outline however precise
-each dot is. The label itself also counts: a dye attached through antibodies sits some nanometres away from the protein
-it marks.`,
+each dot is. The label itself also counts: a dye attached through **antibodies** (Y-shaped immune-system proteins
+that grip one target protein; the dye rides on the antibody) sits some nanometres away from the protein it
+marks.`,
     },
     {
       kind: 'text',
       md: `**STED** (stimulated emission depletion) uses the dark state differently. Hell proposed it with Jan Wichmann in
 1994 and demonstrated it with Thomas Klar in 1999; in 2000 his group imaged *E. coli* about three times sharper than a
-conventional microscope. A focused excitation spot excites molecules as usual. Right after it, a second, red-shifted beam
-shaped like a doughnut, dark only at its very centre, forces excited molecules back to the ground state by stimulated
-emission before they can fluoresce.`,
+conventional microscope.
+
+A focused excitation spot excites molecules as usual. Right after it, a second, red-shifted beam
+(of a longer, redder wavelength) shaped like a doughnut, dark only at its very centre, forces excited molecules back to the
+ground state before they can fluoresce.
+
+It does so by **stimulated emission**: a passing photon of the right colour
+makes an excited molecule shed its energy at once as an identical photon, the process that powers lasers. Those
+photons have the doughnut's colour, so a filter throws them away.`,
     },
     {
       kind: 'text',
-      md: `The depletion **saturates**: once the doughnut's intensity $I$ is well above a saturation intensity $I_s$, nearly
-every molecule it touches is switched off. Turning up the power widens the region that is "off" and shrinks the central
+      md: `The depletion **saturates**: once the doughnut's intensity $I$ is well above a **saturation intensity** $I_s$
+(the intensity that switches off half the molecules it reaches), nearly every molecule it touches is switched off. Turning up the power widens the region that is "off" and shrinks the central
 region still allowed to glow:
 
 $$\\Delta r \\approx \\frac{\\Delta}{\\sqrt{1 + I/I_s}}$$
@@ -123,19 +142,23 @@ $$\\Delta r \\approx \\frac{\\Delta}{\\sqrt{1 + I/I_s}}$$
 where $\\Delta$ is the ordinary diffraction-limited width. For $\\Delta = 250$ nm, $I = 24\\,I_s$ gives 50 nm. Scanning this
 shrunken spot across the sample builds the image directly, with no fitting. Typical STED images reach 30 to 80 nm laterally,
 about 100 nm in depth, and small fields have been recorded at 80 frames per second. The cost is intensity: the depletion
-beam is strong, which bleaches dyes and can harm live cells.`,
+beam is strong, which bleaches dyes and can harm live cells. (In the table below, **fixed** samples are cells killed and
+preserved with chemicals, so nothing moves during a long recording.)`,
     },
     {
       kind: 'text',
       md: `The two families compared, with structured illumination (SIM), which only doubles resolution but is gentle and
-fast, for reference:
+fast, for reference. SIM lights the sample with a fine pattern of stripes; the stripes beat against fine detail in the
+sample to make coarser **moiré** fringes (the shimmering pattern you see when two fine fabrics overlap), which the lens
+can pass, and a computer works back to the detail.
+
 
 | Method | How neighbours are kept apart | Typical resolution | Best for |
 |---|---|---|---|
 | SIM | Patterned light, no switching | Up to about 2× better than diffraction | Live cells, many colours |
 | STED | Doughnut forces all but the centre off | 30 to 80 nm | Scanning live or fixed samples, small fields fast |
 | PALM / STORM | Random sparse switching, then fitting | About 20 nm | Fixed samples, nanoscale architecture |
-| MINFLUX | Doughnut zero walked onto one molecule | About 1 nm precision; molecules 6 nm apart resolved | Positions within single complexes |`,
+| MINFLUX | Doughnut zero walked onto one molecule | About 1 nm precision; molecules 6 nm apart resolved | Positions within single **complexes** (several proteins bound together into one machine) |`,
     },
     {
       kind: 'text',
@@ -155,7 +178,8 @@ it. A fluorescence image also shows only what was labelled: everything else in t
     {
       kind: 'text',
       md: `The next topic gets super-resolution a different way, by physically swelling the specimen. Later, cryo-electron
-microscopy uses the same $1/\\sqrt{N}$ statistics in reverse: averaging thousands of noisy images of identical molecules.`,
+microscopy (imaging frozen molecules with a beam of electrons) uses the same $1/\\sqrt{N}$ statistics in reverse:
+averaging thousands of noisy images of identical molecules.`,
     },
   ],
   worked: {
@@ -218,7 +242,7 @@ many photons must you detect from a molecule to locate it to ${target} nm?`,
         const answer = delta / Math.sqrt(1 + ratio)
         return {
           kind: 'numeric',
-          prompt: `A confocal spot is ${delta} nm wide. The STED doughnut's peak intensity is ${ratio} times the saturation intensity.
+          prompt: `A laser focused to a diffraction-limited spot gives a glowing region ${delta} nm wide. The STED doughnut's peak intensity is ${ratio} times the saturation intensity.
 Using $\\Delta r \\approx \\Delta/\\sqrt{1 + I/I_s}$, how wide is the effective spot, in nm?`,
           answer,
           unit: 'nm',

@@ -29,14 +29,20 @@ export const crystallography: Topic = {
     'A crystal turns trillions of identical molecules into one diffraction pattern; Bragg\'s law converts spot angles into spacings, but the detector loses the phases, and solving that phase problem is what turns spots into an atomic model.',
   prereqs: ['l2-electron-optics', 'l1-protein-structure'],
   minutes: 20,
-  why: `Most of what we know about the shapes of proteins, from the first myoglobin model to the drug-binding pockets used in
-Level 8 and 9, came from shining X-rays at crystals. The method rests on one line of wave physics (Bragg's law), one deep
+  why: `Most of what we know about the shapes of proteins, from the first model of myoglobin (the oxygen-storing protein
+of muscle) to the pockets on proteins where drugs bind, used in Level 8 and 9, came from shining X-rays at crystals. The method rests on one line of wave physics (Bragg's law), one deep
 obstacle (detectors measure intensity, not phase) and a set of clever ways around it. Understanding resolution in
 ångströms lets you read any structure paper and know what its picture can and cannot show.`,
   body: [
     {
       kind: 'text',
-      md: `X-rays have wavelengths around an ångström (1 Å = 0.1 nm), comparable to the spacing between bonded atoms, so in
+      md: `Shine a laser pointer through a fine mesh, such as a net curtain or the fabric of an umbrella, onto a far wall.
+You do not see a magnified mesh; you see a neat grid of bright dots. The spacing of the dots tells you the spacing of the
+threads (finer mesh, wider-spaced dots), and their pattern tells you how the threads are woven. X-ray crystallography is
+this experiment with X-rays in place of the laser and a crystal of protein in place of the curtain.
+
+X-rays are light whose photons carry thousands of electron volts (keV) rather than visible light's two or three. They
+have wavelengths around an ångström (1 Å = 0.1 nm), comparable to the spacing between bonded atoms, so in
 principle they can resolve atoms. The wavelength follows from the photon energy, $\\lambda = hc/E$, which in convenient
 units is
 
@@ -44,13 +50,15 @@ $$\\lambda\\,[\\text{in Å}] \\approx \\frac{12.4}{E\\,[\\text{in keV}]}$$
 
 so a 12.4 keV beam has $\\lambda \\approx 1$ Å. There is no lens for X-rays good enough to
 form an image of a molecule, and one molecule scatters far too weakly to measure. X-rays are also harsh: for every
-useful elastic scattering event they deposit several hundred times more damage than electrons do. A single protein
+useful **elastic** scattering event (one in which the X-ray bounces off without losing energy, the kind that carries
+information) they deposit several hundred times more damage than electrons do. A single protein
 would be destroyed long before it scattered enough photons to be seen.`,
     },
     {
       kind: 'text',
       md: `A **crystal** solves the weakness. It is the same unit, the *unit cell* containing one or a few molecules,
-repeated in three dimensions; a hypothetical crystal 0.1 mm across built from 5 nm cells holds $(10^5/5)^3 = 8 \\times
+repeated in three dimensions like bricks in a wall or the pattern on wallpaper. Proteins can be coaxed to form such
+crystals, usually tiny, by slowly concentrating a pure protein solution until the molecules stack up in order; a hypothetical crystal 0.1 mm across built from 5 nm cells holds $(10^5/5)^3 = 8 \\times
 10^{12}$ of them. Waves scattered by all those copies add up in phase only in a few sharp directions and cancel
 everywhere else. Instead of a faint, smooth haze, the detector records a lattice of bright **spots** (reflections), each
 the sum of trillions of identical contributions.`,
@@ -81,8 +89,17 @@ the fine detail.`,
     },
     {
       kind: 'text',
-      md: `**The phase problem.** Each spot is a wave with an amplitude and a phase (how far its crests are shifted). The
-electron density of the molecule is the sum of all these waves, a Fourier series, so both are needed to rebuild it. A
+      md: `**The phase problem.** Each spot is a wave with an **amplitude** (how strong it is) and a **phase** (how far its
+crests are shifted along, measured as an angle where a full wavelength is 360°). What X-rays actually see is the
+molecule's **electron density**, a 3D map of where its electrons are, which is high on atoms and low between them.
+
+Here is the key idea, a **Fourier series**. Any repeating pattern, however complicated, can be built by adding up plain
+regular ripples (sine waves) of different spacings, strengths and offsets, the way a chord is built from pure notes.
+
+The
+crystal repeats, so its electron density is exactly such a sum, and each spot measures one ripple: the spot's position
+gives the ripple's spacing and direction, its brightness gives the ripple's strength. To rebuild the molecule you add the
+ripples back up, and for that you need to know where each ripple's crests sit, its phase, as well as its strength. A
 detector counts photons, which measures intensity, the *square* of the amplitude. The phases are lost. Wrong phases do not
 just blur the map: combined with the right amplitudes they give a confident-looking map of the wrong thing, and a model
 built into it tends to reinforce itself (phase bias).
@@ -90,10 +107,13 @@ built into it tends to reinforce itself (phase bias).
 Crystallographers recover phases in a few ways:
 
 - **Heavy atoms (isomorphous replacement).** Soak crystals in solutions of heavy-metal compounds so a few electron-dense
-  metal atoms bind at fixed sites; the small changes in the spot intensities locate them and give starting phases.
+  metal atoms bind at fixed sites without disturbing the crystal ("isomorphous" means same shape); the small changes in
+  the spot intensities locate them and give starting phases, like finding your bearings from a few bright landmarks.
   Max Perutz showed this works for proteins in 1953.
-- **Anomalous scattering (MAD and SAD).** Tune the X-ray wavelength near an absorption edge of an atom in the crystal,
-  and the intensities shift in a phase-revealing way.
+- **Anomalous scattering (MAD and SAD).** Every element strongly absorbs X-rays just above a particular energy, its
+  **absorption edge**. Tune the X-ray wavelength near the edge of an atom in the crystal (usually a heavier atom built
+  into or soaked into the protein), and that atom scatters slightly out of step, shifting the intensities in a
+  phase-revealing way. MAD and SAD use measurements at several or a single wavelength.
 - **Molecular replacement.** If a related structure is already known, place it in the cell to compute starting phases.
 - **Direct methods.** For small molecules, or proteins with data better than about 1.4 Å, statistical relations between
   the spots fix the phases directly.`,
@@ -111,13 +131,17 @@ inferred:
 | better than about 1.5-1.7 Å | individual atoms begin to separate; bound water molecules visible | |
 | about 1 Å | every atom stands out | the best-ordered crystals |
 
-A useful check on a deposited model is $R_{free}$, how well it predicts the ~10% of spots left out of the fitting; as a
+A useful check on a model deposited in the Protein Data Bank (PDB, the public archive of structures) is $R_{free}$, how
+badly it predicts the ~10% of spots set aside and never used in building it (like testing a forecast on data it was
+not fitted to; lower is better); as a
 rule of thumb it should be about the resolution in Å divided by 10, so 0.2 at 2 Å.`,
     },
     {
       kind: 'text',
-      md: `Higher resolution is expensive in a precise way. Each spot corresponds to a point of the *reciprocal lattice*, a grid
-with one point per $V$ of reciprocal volume, where $V$ is the volume of the unit cell. Measuring to resolution $d$ means
+      md: `Higher resolution is expensive in a precise way. The spots themselves form a regular 3D grid, the *reciprocal
+lattice*: just as a finer curtain mesh gives wider-spaced dots, a bigger unit cell gives more closely packed spots.
+Measuring a spot at distance $1/d$ from the centre of this grid means measuring detail of spacing $d$. The grid has one
+point per $1/V$ of its volume, where $V$ is the volume of the unit cell. Measuring to resolution $d$ means
 measuring every point inside a sphere of radius $1/d$, so the number of spots is about
 
 $$N \\approx \\frac{4\\pi}{3}\\,\\frac{V}{d^3}$$
@@ -128,17 +152,21 @@ spots, each fainter than the last.`,
     {
       kind: 'text',
       md: `**History in three images.** In May 1952 Rosalind Franklin and her student Raymond Gosling recorded *Photo 51*, a
-fibre diffraction pattern of DNA that James Watson recognised as the pattern of a helix; it was among the evidence he and
-Francis Crick used for the double helix in 1953. In 1957-1959 John Kendrew's group solved sperm whale myoglobin, first
+**fibre diffraction** pattern of DNA (taken from a stretched fibre of many parallel DNA molecules rather than a true
+crystal) that James Watson recognised as the pattern of a helix; it was among the evidence he and
+Francis Crick used for the double helix in 1953. In 1957-1959 John Kendrew's group solved myoglobin from sperm whale
+muscle, first
 at 6 Å and then at 2 Å, using Perutz's heavy-atom phasing; Kendrew and Perutz shared the 1962 Nobel Prize in Chemistry.
-Dorothy Hodgkin solved penicillin (1946) and vitamin B12 (1956), won the 1964 prize, and solved insulin in 1969.`,
+Dorothy Hodgkin solved the antibiotic penicillin (1946) and vitamin B12 (1956), won the 1964 prize, and solved insulin
+(the hormone that controls blood sugar) in 1969.`,
     },
     {
       kind: 'callout',
       tone: 'number',
       md: `**The PDB as of 11 December 2026:** ${count(PDB.total)} experimentally determined structures, of which
 ${count(PDB.xray)} (about 80%) were solved by X-ray crystallography, ${count(PDB.em)} by electron microscopy and
-${count(PDB.nmr)} by solution NMR. But the flow has changed: structures released in 2015 were about 2% EM; in 2025,
+${count(PDB.nmr)} by solution NMR (nuclear magnetic resonance, which works out structures from how atomic nuclei in a
+dissolved protein respond to radio waves in a strong magnet). But the flow has changed: structures released in 2015 were about 2% EM; in 2025,
 ${count(RELEASED_2025.em)} EM structures were released against ${count(RELEASED_2025.xray)} from crystals, about 41%
 of the three methods combined.`,
     },
@@ -146,8 +174,9 @@ of the three methods combined.`,
       kind: 'callout',
       tone: 'caution',
       md: `A crystal structure is one well-ordered snapshot. Parts that move are blurred or missing, neighbouring molecules in
-the crystal can push loops into unnatural positions, and membrane proteins are hard to crystallise at all because the
-detergents that dissolve them interfere. Those limits are exactly what single-particle cryo-EM, the next topic, gets
+the crystal can push **loops** (the floppy stretches of chain between helices and strands) into unnatural positions, and
+**membrane proteins** (those that sit in a cell's oily membrane) are hard to crystallise at all because the detergents
+needed to pull them out of the membrane and dissolve them interfere. Those limits are exactly what single-particle cryo-EM, the next topic, gets
 around.`,
     },
   ],
@@ -205,7 +234,7 @@ Finer spacings give larger angles.`,
         const lambda = HC / keV
         return {
           kind: 'numeric',
-          prompt: `A beamline delivers X-ray photons of ${keV} keV. What is their wavelength in Å? (Use $\\lambda = hc/E$, with
+          prompt: `A beamline (an experimental station at a synchrotron, a ring-shaped particle accelerator built to make intense X-rays) delivers X-ray photons of ${keV} keV. What is their wavelength in Å? (Use $\\lambda = hc/E$, with
 $hc \\approx ${HC}$ keV·Å.)`,
           answer: lambda,
           unit: 'Å',

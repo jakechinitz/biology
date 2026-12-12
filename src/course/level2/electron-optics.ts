@@ -30,17 +30,27 @@ export const electronOptics: Topic = {
   minutes: 18,
   why: `The diffraction limit ties resolution to wavelength, and visible light's wavelength is hundreds of nanometres. Electrons
 are also waves, with wavelengths a hundred thousand times shorter, which is why electron microscopes show membranes,
-ribosomes and, with cryo-EM, individual atoms in proteins. This topic computes the electron's wavelength properly (it needs
+ribosomes and, with cryo-EM (electron microscopy of frozen samples, later in this level), individual atoms in proteins. This topic computes the electron's wavelength properly (it needs
 relativity) and explains why real instruments fall short of it, which sets up everything in electron microscopy and
 structural biology that follows.`,
   body: [
     {
       kind: 'text',
-      md: `In 1924 Louis de Broglie proposed that every particle has a wavelength set by its momentum $p$:
+      md: `An electron microscope looks nothing like a light microscope. It is a metal column taller than a person,
+pumped empty of air, with a source of electrons at the top: a hot or sharply pointed tip, like the filament of a light
+bulb, from which a high voltage pulls electrons and hurls them down the column.
+
+Rings of electromagnets along the column
+steer and focus the beam through a very thin sample, and at the bottom the electrons hit a detector that turns them
+into an image. In the commonest kind, the **transmission electron microscope** (TEM), the beam passes *through* the
+sample, as light passes through a slide. Why go to this trouble? Because electrons are waves too, and very short ones.
+
+In 1924 Louis de Broglie proposed that every particle has a wavelength set by its momentum $p$:
 
 $$\\lambda = \\frac{h}{p}$$
 
-An electron accelerated from rest through a voltage $V$ gains kinetic energy $eV$. If it stays slow compared with light,
+An electron (charge $e$, mass $m$) accelerated from rest through a voltage $V$ gains kinetic energy $eV$, which is
+$V$ electron volts (the light topic's unit). If it stays slow compared with light,
 $eV = p^2/2m$, so
 
 $$\\lambda = \\frac{h}{\\sqrt{2m e V}} \\approx \\frac{1.23\\ \\text{nm}}{\\sqrt{V/\\text{volt}}}$$
@@ -49,8 +59,10 @@ One volt already gives 1.23 nm, shorter than any visible light. Ten thousand vol
     },
     {
       kind: 'text',
-      md: `Electron microscopes accelerate electrons through 100 to 300 kV, and then the electrons are not slow. The electron's
-rest energy is $m_0c^2 = 511$ keV, comparable to the energy they gain. Using the relativistic relation between energy and
+      md: `Electron microscopes accelerate electrons through 100 to 300 kV (kilovolts, thousands of volts), and then the
+electrons are not slow. Einstein's relativity says that near light speed, momentum grows faster than the simple formula
+allows. The electron's **rest energy**, the energy locked in its mass, is $m_0c^2 = 511$ keV (thousand electron volts),
+comparable to the energy they gain. Using the relativistic relation between energy and
 momentum, $E^2 = p^2c^2 + m_0^2c^4$, with total energy $E = m_0c^2 + eV$, gives
 
 $$p = \\sqrt{2m_0 eV\\left(1 + \\frac{eV}{2m_0c^2}\\right)} \\qquad \\lambda = \\frac{h}{\\sqrt{2m_0 eV\\left(1 + \\frac{eV}{2m_0c^2}\\right)}}$$
@@ -72,13 +84,18 @@ non-relativistic formula says.`,
       kind: 'callout',
       tone: 'number',
       md: `At 300 kV an electron's wavelength is **1.97 pm**, about 0.02 Å: 250,000 times shorter than 500 nm light, and about
-55 times smaller than the finest detail cryo-EM has resolved in a protein (about 1.1 Å). Abbe's formula alone would promise far more.`,
+55 times smaller than the finest detail cryo-EM has resolved in a protein (about 1.1 Å). An ångström (Å) is
+$10^{-10}$ m, a tenth of a nanometre, roughly the size of an atom; structural biology, the study of molecules' 3D shapes,
+works in this unit. Abbe's formula alone would promise far more.`,
     },
     {
       kind: 'text',
-      md: `**Lenses made of magnetic field.** Glass is useless for electrons. Instead, a coil wrapped in an iron yoke concentrates
-a rotationally symmetric magnetic field across a small gap between pole pieces. An electron moving through it feels the
-Lorentz force $\\mathbf{F} = -e\\,\\mathbf{v} \\times \\mathbf{B}$, which is always sideways to its motion. In a uniform field it would
+      md: `**Lenses made of magnetic field.** Glass is useless for electrons: they cannot pass through it. Instead, an
+electromagnet does the job, a coil of wire wrapped in an iron casing (the **yoke**) that squeezes a rotationally
+symmetric magnetic field into a small gap between two shaped iron tips (the **pole pieces**).
+
+An electron moving
+through it feels the **Lorentz force**, the sideways push a magnetic field gives a moving charge, $\\mathbf{F} = -e\\,\\mathbf{v} \\times \\mathbf{B}$, which is always sideways to its motion. In a uniform field it would
 circle with radius $r = p/(eB)$; in the lens's shaped field, off-axis electrons spiral and are turned back toward the axis,
 the more so the farther out they are. That is a converging lens, and its focal length changes with the coil current, so
 focusing means turning a knob, not moving glass. Max Knoll and Ernst Ruska built the first transmission electron microscope
@@ -87,7 +104,8 @@ in 1931 and surpassed the light microscope in 1933; Ruska was awarded the 1986 N
     {
       kind: 'text',
       md: `**Why the wavelength is not the limit.** In 1936 Otto Scherzer proved that any static, rotationally symmetric electron
-lens free of space charge has unavoidable **spherical aberration** (rays far from the axis focus too strongly) and
+lens has unavoidable **aberrations**, built-in focusing errors. (The proof also assumes no stray charge sits in the beam's
+path, which is true in practice.) There are two: **spherical aberration** (rays far from the axis focus too strongly) and
 **chromatic aberration** (electrons of slightly different energy focus at different points). Glass optics cancel these by
 combining converging and diverging lenses, but a round magnetic lens cannot diverge. Uncorrected, the aberrations degrade
 resolution to up to about a hundred times the wavelength.`,
@@ -103,35 +121,46 @@ $C_s^{1/4}\\lambda^{3/4}$. A full wave treatment gives
 $$d \\approx 0.67\\,(C_s\\lambda^3)^{1/4}$$
 
 For a 200 kV microscope ($\\lambda = 2.51$ pm) with $C_s = 0.5$ mm that is about **200 pm** (2 Å), 80 times the wavelength.
-The angles are tiny: even 2 Å with 300 kV electrons needs a cone of only about 6 milliradians, a third of a degree, where
+The angles are tiny: even 2 Å with 300 kV electrons needs a cone of only about 6 milliradians (thousandths of a radian),
+a third of a degree, where
 an oil objective in light microscopy accepts about 67°.`,
     },
     {
       kind: 'text',
       md: `That 2 Å is the **point resolution**: the finest detail a single image shows directly. Aberrations do not destroy finer
-detail; they scramble it in a known way, described by the *contrast transfer function*. Recording images at several focus
-settings and undoing that function by computation recovers detail out to the **information limit**, set by the spread of
+detail; they scramble it in a known way, described by the *contrast transfer function*. Think of it as a known
+distortion, like a recording played through a speaker that boosts some notes, mutes others and turns some upside down:
+details of some sizes come through strongly, some faintly, some with their contrast reversed (dark printed as light).
+Because the distortion is known, recording images at several focus settings and undoing it by computation recovers
+detail out to the **information limit**, set by the spread of
 electron energies and the instabilities of the microscope, below 1 Å on current instruments. Cryo-EM relies on exactly this correction.`,
     },
     {
       kind: 'text',
       md: `Scherzer's theorem assumed round, static lenses, so the escape is to break the symmetry. **Aberration correctors**,
-stacks of multipole lenses that are not rotationally symmetric, cancel the spherical aberration. Correcting $C_s$ to about
+stacks of **multipole** lenses (rings of four, six or eight magnet poles, whose fields are not round) that can act as
+diverging lenses, cancel the spherical aberration. Correcting $C_s$ to about
 1 µm in the same 200 kV microscope moves the limit to about 42 pm, and corrected instruments now resolve below 50 pm in
-materials science, separating individual atomic columns.`,
+materials science (the study of metals, crystals and other non-living materials), separating individual columns of atoms
+in a crystal.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `Biological electron microscopy does not reach that. As of December 2026 the best cryo-EM maps, of the protein
-apoferritin, are at about 1.1 Å, about 55 times the 300 kV wavelength, and the typical single-particle map is between 3 and 4 Å. The limits are the specimen, not the optics: proteins
-are made of light atoms that scatter weakly, they must sit in a vacuum, they move, and above all the beam destroys them, so
+apoferritin (the empty form of ferritin, a hollow ball of 24 protein chains that stores iron in cells, and a standard
+test sample), are at
+about 1.1 Å, about 55 times the 300 kV wavelength, and the typical single-particle map (a 3D structure built by averaging
+images of many copies of one molecule) is between 3 and 4 Å. The limits are the specimen, not the optics: proteins
+are made of light atoms (carbon, nitrogen, oxygen, hydrogen) that scatter weakly, they must sit in a vacuum (the
+electrons would be stopped by air), they move, and above all the beam destroys them, so
 each molecule can only be imaged with very few electrons. The next topic is about those problems.`,
     },
     {
       kind: 'text',
-      md: `Short wavelengths have a second use: diffraction. X-rays and electrons, with wavelengths no longer than the spacing
-between atoms, both diffract from the regular rows of atoms in a crystal, the basis of X-ray crystallography later in this unit.`,
+      md: `Short wavelengths have a second use: diffraction. X-rays (light with photons thousands of times more energetic
+than visible ones) and electrons, with wavelengths no longer than the spacing between atoms, both diffract from the
+regular rows of atoms in a crystal, the basis of X-ray crystallography later in this unit.`,
     },
   ],
   worked: {
@@ -280,7 +309,7 @@ ${fmt((answer / 1000) * (180 / Math.PI), 2)}°. Electron lenses work with tiny c
         const answer = (p / (ELEMENTARY_CHARGE * B)) * 1000
         return {
           kind: 'numeric',
-          prompt: `An electron of wavelength ${lam} pm (${kV} kV) moves at right angles to a uniform magnetic field of ${B} T. What is the
+          prompt: `An electron of wavelength ${lam} pm (${kV} kV) moves at right angles to a uniform magnetic field of ${B} T (tesla, the unit of magnetic field strength). What is the
 radius of its circular path, $r = p/(eB)$ with $p = h/\\lambda$, in mm?`,
           answer,
           unit: 'mm',
@@ -346,6 +375,11 @@ the assumptions, with non-round multipole correctors.`,
     },
   ],
   sources: [
+    {
+      title: 'Wikipedia, "Ferritin"',
+      url: 'https://en.wikipedia.org/wiki/Ferritin',
+      detail: 'Primary intracellular iron-storage protein; 24 subunits forming a hollow spherical nanocage; ferritin with iron removed is called apoferritin.',
+    },
     {
       title: 'Wikipedia, "Transmission electron microscopy"',
       url: 'https://en.wikipedia.org/wiki/Transmission_electron_microscopy',

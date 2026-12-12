@@ -30,13 +30,21 @@ way around it.`,
   body: [
     {
       kind: 'text',
-      md: `A wave passing through an opening does not travel on as a sharp-edged beam. Each point of the opening acts as a
-new source of wavelets, and in most directions those wavelets cancel only partly. This spreading is **diffraction**,
-and it is why the previous topic could not promise a perfect point focus.`,
+      md: `Look at a distant street lamp through a fine net curtain, or at a star through a telescope at full
+magnification: the light is not a perfect point but a small soft disk, sometimes with faint rings or a cross of
+streaks. Turn up the magnification and the disk simply grows. That blur comes from the light itself, not from bad
+glass.
+
+The reason is that light is a wave, as the topic on light showed. Think of ripples on a pond reaching a gap in a harbour wall: beyond
+the gap they do not travel on as a sharp-edged strip but fan out in arcs. Each point of the opening acts as a new source
+of small ripples (**wavelets**), and where crests from different points meet crests they reinforce, where crests meet
+troughs they cancel. In most directions they cancel only partly. This spreading is **diffraction**, and it is why the
+previous topic could not promise a perfect point focus.`,
     },
     {
       kind: 'text',
-      md: `Take a slit of width $D$ lit by a plane wave of wavelength $\\lambda$, and look at light leaving at angle
+      md: `Take a slit of width $D$ lit by a **plane wave** (a wave whose crests are straight, parallel lines, like light
+from a very distant source) of wavelength $\\lambda$, and look at light leaving at angle
 $\\theta$. Wavelets from the two edges differ in path by $D \\sin\\theta$. Split the slit into a top half and a bottom half:
 when $D\\sin\\theta = \\lambda$, every wavelet in the top half has a partner in the bottom half exactly half a wavelength
 behind, and the pairs cancel. So the first dark direction is
@@ -51,7 +59,7 @@ gives $\\sin\\theta = 1.22\\,\\lambda/D$.`,
       md: `A lens is a circular opening, so the image of a single point is not a point but a bright central spot surrounded by
 faint rings: the **Airy pattern** (George Airy worked it out in 1835). About 84% of the light falls inside the first dark
 ring. In a microscope, what matters is how wide a cone of light the objective accepts from the specimen. If the cone has
-half-angle $\\alpha$ and the space between specimen and lens has refractive index $n$, the radius of the central spot, measured in
+**half-angle** $\\alpha$ (the angle between its central line and its edge) and the space between specimen and lens has refractive index $n$, the radius of the central spot, measured in
 the specimen, is
 
 $$r = \\frac{0.61\\,\\lambda}{n \\sin\\alpha} = \\frac{0.61\\,\\lambda}{\\text{NA}}$$
@@ -64,6 +72,8 @@ $\\lambda/n$: a denser medium lets the lens work with shorter waves.`,
       md: `Two point sources of light each make their own Airy pattern, and their intensities add. **Rayleigh's criterion**
 calls them resolved when the peak of one falls on the first dark ring of the other, a separation of exactly $r$. At that
 spacing the brightness midway between them dips to about 74% of a peak, a dip the eye or a camera can just pick out.
+(Research microscopes record onto a digital camera: a chip covered in a grid of light-sensitive squares, the
+**pixels**, each a few micrometres wide, each counting the light that lands on it.)
 Closer than that, the two blur into one elongated spot.`,
     },
     {
@@ -76,8 +86,8 @@ Closer than that, the two blur into one elongated spot.`,
       kind: 'text',
       md: `Ernst Abbe reached almost the same answer in 1873 by another route.
 
-Think of the specimen as a grating
-of lines spaced $d$ apart. Lit head-on, it sends light out in a straight-through beam plus diffracted beams at
+Think of the specimen as a **grating**, a
+row of fine parallel lines like the grooves on a CD, spaced $d$ apart. Lit head-on, it sends light out in a straight-through beam plus diffracted beams at
 $n\\sin\\theta = \\lambda/d$. An image of the lines needs at least the straight beam and one diffracted beam to get into the
 objective, so $\\lambda/d \\le \\text{NA}$. Tilt the illumination so the straight beam enters at one edge of the cone and
 the diffracted beam at the opposite edge, and the best case becomes
@@ -106,12 +116,19 @@ glass-to-air surface (above 41°, as in the last topic) now pass straight into t
       kind: 'callout',
       tone: 'number',
       md: `With visible light and the best oil objective, a light microscope resolves about **200 to 250 nm** across the
-image. Along the optical axis it is worse: a widefield microscope's focal spot is stretched to roughly $2n\\lambda/\\text{NA}^2$,
+image. Along the **optical axis** (the line from specimen up through the lens, so this is depth) it is worse: a
+**widefield** microscope's focal spot (the ordinary kind, which lights the whole field of view at once) is stretched to roughly $2n\\lambda/\\text{NA}^2$,
 about **500 to 800 nm** depending on wavelength and how the width is defined.`,
     },
     {
       kind: 'text',
-      md: `What does 200 nm buy? Set it against real objects:
+      md: `What does 200 nm buy? Set it against real objects. Three are new here.
+
+A **microtubule** is a hollow protein
+tube, one of the girders that give a cell its shape and serve as tracks for transport. A **eukaryotic ribosome** is
+the protein-building machine of first-look, in the larger version our own cells carry. **GFP**, green fluorescent
+protein, is a jellyfish protein that glows green when lit with blue light; biologists attach it to other molecules to
+make them glow, which is what **labelled** means in the table (a later topic covers it).
 
 | Object | Size | Through a light microscope |
 |---|---|---|
@@ -124,20 +141,22 @@ about **500 to 800 nm** depending on wavelength and how the width is defined.`,
     {
       kind: 'callout',
       tone: 'caution',
-      md: `Resolution is not detection. A single fluorescent molecule 4 nm across is easily seen against a dark background:
+      md: `Resolution is not detection. A single **fluorescent** molecule (one that absorbs light of one colour and gives
+out light of another, as GFP does) 4 nm across is easily seen against a dark background:
 it appears as an Airy spot a few hundred nanometres across. What you cannot do is tell it from a second molecule 50 nm away. And because
-the spot is symmetric, its *centre* can be located far more precisely than its width, a loophole that super-resolution
-microscopy exploits later in this level.`,
+the spot is symmetric, its *centre* can be located far more precisely than its width, a loophole that **super-resolution**
+microscopy (methods that beat this limit) exploits later in this level.`,
     },
     {
       kind: 'text',
       md: `The two escape routes follow from the formula. Shrink $\\lambda$: fast electrons behave as waves far shorter than
-visible light's, the subject of the electron microscopy unit. Or keep visible light and cheat the
+visible light's, the subject of the electron microscopy unit (an electron microscope uses a beam of electrons in
+place of light). Or keep visible light and cheat the
 criterion, by switching neighbouring molecules on at different times so that each blur is alone when it is measured.`,
     },
   ],
   worked: {
-    problem: `Microtubules in a cell are tagged with EGFP, which emits at about 507 nm, and imaged with an NA 1.40 oil
+    problem: `Microtubules in a cell are tagged with EGFP (an improved, brighter GFP), which glows green at about 507 nm, and imaged with an NA 1.40 oil
 objective ($n = 1.515$). Find the Rayleigh and Abbe lateral limits and the widefield axial extent $2n\\lambda/\\text{NA}^2$.
 Two microtubules run side by side 150 nm apart. Are they resolved?`,
     steps: [
@@ -242,7 +261,7 @@ Rayleigh width (${num(lateral)} nm). Depth is always the blurrier direction.`,
         const answer = long / short
         return {
           kind: 'numeric',
-          prompt: `Switching a sample from a red label emitting at ${long} nm to a blue one at ${short} nm, with the same objective,
+          prompt: `Switching a sample from a red fluorescent label (a glowing tag) emitting at ${long} nm to a blue one at ${short} nm, with the same objective,
 by what factor does the resolvable distance shrink?`,
           answer,
           unit: '×',
@@ -286,7 +305,7 @@ ${answer < 2 ? 'Fewer than about two pixels per resolution width, so the camera,
         const correct = sep >= r ? 0 : 1
         return {
           kind: 'choice',
-          prompt: `Two fluorescent beads ${sep} nm apart emit at ${nm} nm and are imaged with an objective of NA ${NA}. By Rayleigh's
+          prompt: `Two fluorescent beads (tiny plastic spheres soaked in glowing dye, much smaller than the resolution limit) ${sep} nm apart emit at ${nm} nm and are imaged with an objective of NA ${NA}. By Rayleigh's
 criterion, what do you see?`,
           options: [
             'Two spots with a visible dip between them: they are resolved.',

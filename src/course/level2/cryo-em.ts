@@ -14,23 +14,29 @@ export const cryoEm: Topic = {
     'Freeze copies of a molecule in thin ice, image them with the few electrons they can survive, and average tens of thousands of aligned images: noise falls as the square root of their number, and since 2013 the result routinely reaches side-chain detail without any crystal.',
   prereqs: ['l2-em-samples', 'l2-crystallography'],
   minutes: 20,
-  why: `Crystallography needs a crystal, and many of the most interesting molecules (membrane channels, huge flexible
-machines, complexes that only form transiently) will not crystallise. Single-particle cryo-EM images the molecules one
+  why: `Crystallography needs a crystal, and many of the most interesting molecules (channels that let ions through
+membranes, huge flexible machines, groups of proteins that only stick together briefly) will not crystallise. Single-particle cryo-EM images the molecules one
 by one instead and recovers their structure by averaging. Since about 2013 it has gone from blobs to atoms, won the 2017
 Nobel Prize in Chemistry, and now supplies a large share of new structures, including many drug targets in Levels 8 and 9.`,
   body: [
     {
       kind: 'text',
-      md: `The previous topics set the constraints. Vitrified in a thin film of ice, a protein keeps its native shape
-in the vacuum, but it can only take a limited dose of electrons before the beam breaks its bonds. A typical exposure is a
-few tens of electrons per Å²: the 2013 structure of the TRPV1 ion channel used 41 electrons per Å² in total. The protein
+      md: `Take a photograph of a face in near darkness and you get a grainy, speckled mess. Take a thousand such photos of
+a thousand identical faces, line them up eye to eye, and average them, and a clean portrait emerges: the speckle is
+different in every photo and cancels, while the face is the same in every photo and adds. Single-particle cryo-EM does
+exactly this with protein molecules, which, unlike faces, really are identical copies.
+
+The previous topics set the constraints. Vitrified in a thin film of ice, a protein keeps its **native** shape (the shape
+it has in the living cell) in the vacuum, but it can only take a limited dose of electrons before the beam breaks its bonds. A typical exposure is a
+few tens of electrons per Å²: the 2013 structure of the TRPV1 ion channel (the protein in pain-sensing nerves that opens in
+response to heat and to capsaicin, the hot chemical in chilli peppers) used 41 electrons per Å² in total. The protein
 is made of light atoms embedded in ice, so its contrast against the surroundings is weak. A single image of a single
 molecule is therefore mostly noise.`,
     },
     {
       kind: 'text',
       md: `Part of that noise is pure counting. Electrons arrive at random, so the count $N_e$ in any pixel fluctuates by about
-$\\sqrt{N_e}$ (Poisson statistics, Level 0). At 41 electrons per Å², a pixel 1.2 Å across (1.44 Å²) catches about 59
+$\\sqrt{N_e}$ (Poisson statistics, met in the previous topic on dose). At 41 electrons per Å², a pixel 1.2 Å across (1.44 Å²) catches about 59
 electrons, give or take $\\sqrt{59} \\approx 7.7$: a 13% flicker from pixel to pixel, on top of the protein's faint
 contrast. Turning up the dose is not allowed, so the only way forward is to use many molecules.`,
     },
@@ -56,39 +62,60 @@ must work out, from the noisy image alone, how each particle is turned. Big part
 small ones do not. In practice proteins smaller than about 50 kDa remain hard, though haemoglobin at 64 kDa was solved
 to 3.2 Å in 2017.
 
+Two ideas are needed for the pipeline.
+
+The first is the **Fourier transform**, the continuous cousin of the Fourier
+series from the crystallography topic. Any image can be broken down into a sum of plain stripe patterns (waves) of
+different spacings, directions, strengths and offsets, just as a sound can be broken into pure notes.
+
+Coarse stripes
+carry the overall shape, fine stripes the fine detail. The **spatial frequency** of a stripe pattern is how many stripes
+fit per unit length (one over its spacing), and **Fourier space** is the map that lists every stripe pattern by its
+spacing and direction, with its strength and offset. A crystal's spots are samples of this map; a single molecule's
+Fourier transform is a continuous smear rather than spots.
+
+The second is that an electron image is a **projection**: the beam passes all the way through, so each image is like a
+shadow or an X-ray of the molecule seen from one direction, with depth flattened.
+
 The pipeline runs:
 
 1. Record **movies** of many fields of particles.
 2. **Correct motion**: the beam makes the ice bulge and drift, so frames are shifted back into register.
-3. Estimate the **contrast transfer function** of each image (the lens and defocus imprint a known pattern of
-   reinforced and cancelled spatial frequencies) and correct for it.
+3. Estimate the **contrast transfer function** of each image (the lens and the deliberate slight defocus imprint a known
+   pattern of reinforced, weakened and reversed spatial frequencies; see the electron-optics topic) and correct for it.
 4. **Pick particles**, tens of thousands to millions.
 5. **Classify in 2D**: sort particles by view, average each class, and discard junk.
-6. **Reconstruct in 3D**: each 2D image is a projection, and the Fourier transform of a projection is a central slice
-   through the 3D Fourier transform of the molecule (the *projection-slice theorem*). Enough views at known angles fill
-   3D Fourier space, and an inverse transform gives the map.
+6. **Reconstruct in 3D**: each 2D image is a projection, and the Fourier transform of a projection is a flat slice
+   through the centre of the 3D Fourier transform of the molecule (the *projection-slice theorem*). Picture the 3D
+   Fourier space as a ball: each view of the molecule fills in one flat disc through the middle of the ball, tilted the
+   same way as the view. Enough views at known angles fill the whole ball, like the segments of an orange, and an
+   inverse transform (adding the stripe patterns back up) gives the 3D map.
 7. **Refine** orientations against the map and iterate; then build an atomic model into the density.`,
     },
     {
       kind: 'text',
       md: `**How resolution is measured.** The particles are split into two halves, each refined independently into its own map
-("gold standard"). The two maps are compared shell by shell in Fourier space: the *Fourier shell correlation* (FSC) is
-near 1 at coarse detail, where both maps agree, and falls toward 0 at fine detail, where each is mostly noise. The
+("gold standard"), as two people might independently copy a faded manuscript and then compare where they agree. The two
+maps are compared shell by shell in Fourier space, each shell holding the stripe patterns of one spacing: the *Fourier
+shell correlation* (FSC), a correlation coefficient between the two maps at that spacing, is near 1 at coarse detail,
+where both maps agree, and falls toward 0 at fine detail, where each is mostly noise. The
 reported resolution is where the FSC drops to 0.143. Because a camera pixel cannot record detail finer than two pixels
 (the sampling limit), the pixel size $p$ caps the resolution at $2p$.`,
     },
     {
       kind: 'text',
-      md: `**The resolution revolution.** For decades most single-particle maps showed shapes rather than atoms (a kinase complex at
-24 Å in 2007, for example), and near-atomic detail came first for highly symmetric viruses. What changed around 2012-2013
+      md: `**The resolution revolution.** For decades most single-particle maps showed shapes rather than atoms (a kinase complex,
+a group of proteins built around an enzyme that adds phosphate groups to other proteins, at 24 Å in 2007, for example),
+and near-atomic detail came first for highly symmetric viruses (whose shells are built of many identical copies of one
+protein, so each image already contains many copies to average). What changed around 2012-2013
 was mainly the camera, together with better software. **Direct electron detectors** register each electron directly, with far less added noise than film or
-the scintillators that convert electrons to light, and they read out fast enough to record an exposure as a movie.
+the **scintillators** (coatings that turn each electron into a flash of light for an ordinary camera chip to see), and they read out fast enough to record an exposure as a movie.
 
 The TRPV1 channel (Liao, Cao, Julius and Cheng, 2013) shows the change in one paper:
 
 | | Older setup | Direct detector |
 |---|---|---|
-| Camera | scintillator-based CMOS, 200 kV microscope | K2 direct detector, 300 kV |
+| Camera | scintillator in front of a CMOS chip (the same kind of light sensor as in a phone camera), 200 kV microscope | K2 direct detector, 300 kV |
 | Particles | 10,357 | 35,645 |
 | Exposure | single image | 41 e⁻/Å² split into 30 frames of 0.2 s |
 | Resolution | 8.8 Å: helices visible | 3.4 Å: side chains resolved |
@@ -96,7 +123,11 @@ The TRPV1 channel (Liao, Cao, Julius and Cheng, 2013) shows the change in one pa
 Dropping the first two frames (most beam-induced motion) and the last ones (most damage) and keeping frames 3-16 improved
 the map from 3.6 to 3.4 Å. It was the first membrane protein solved to side-chain detail without a crystal.`,
     },
-    { kind: 'media', id: 'henderson-cryo-em-serious-science' },
+    {
+      kind: 'media',
+      id: 'henderson-cryo-em-serious-science',
+      caption: 'A lecture (talking-head explainer): Richard Henderson, one of the method\'s founders, explains electron cryomicroscopy and how its resolution improved.',
+    },
     {
       kind: 'text',
       md: `The 2017 Nobel Prize in Chemistry went to the three people whose work made this possible: **Jacques Dubochet**, who
@@ -115,17 +146,19 @@ In the PDB, ${fmtPlain(7197)} EM structures were released in 2025, against ${fmt
     {
       kind: 'text',
       md: `**What it is good at.** No crystal is needed, so membrane proteins can be imaged in detergent or small membrane
-patches, and very large complexes (ribosomes, spliceosomes, viruses) are actually easier than small proteins, because big
-particles align well. A sample that is a mixture of states is not a failure but an opportunity: **3D classification**
-sorts particles into several maps, and newer methods such as cryoDRGN (2021) use neural networks to recover a continuous
-range of shapes, for example large-scale motions of the spliceosome and assembly intermediates of the ribosome. Crystals,
+patches, and very large complexes (ribosomes; spliceosomes, the RNA-and-protein machines that cut and rejoin RNA
+messages; viruses) are actually easier than small proteins, because big particles align well. A sample that is a mixture of states is not a failure but an opportunity: **3D classification**
+sorts particles into several maps, and newer methods such as cryoDRGN (2021) use neural networks (machine-learning
+software) to recover a continuous range of shapes, for example large-scale motions of the spliceosome and half-built
+ribosomes caught partway through assembly. Crystals,
 by contrast, select one packing and one state.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
-      md: `A reported resolution is a global number. Rigid cores are usually sharper than the headline figure; flexible loops,
-outer domains and bound partners at partial occupancy can be far worse. Look at the *local* resolution map before trusting
+      md: `A reported resolution is a global number, an average over the whole map. Rigid cores are usually sharper than the
+headline figure; flexible loops, outer domains and bound partners present on only some of the particles (**partial
+occupancy**) can be far worse. Look at the *local* resolution map before trusting
 a side chain at the edge of a structure.`,
     },
     {
@@ -288,7 +321,7 @@ is not the issue; the dose budget and weak contrast are.`,
           prompt: 'Put the steps of a single-particle cryo-EM project in order.',
           items: [
             'Purify the protein and vitrify it in a thin film of ice',
-            'Record dose-fractionated movies with a direct electron detector',
+            'Record dose-fractionated movies (the exposure split across many frames) with a direct electron detector',
             'Correct beam-induced motion and estimate the contrast transfer function',
             'Pick particles and sort them by 2D classification',
             'Reconstruct and refine a 3D map, splitting the data into half-sets',
@@ -321,6 +354,11 @@ lattice, and flexible molecules may not crystallise at all.`,
   ],
   media: ['henderson-nobel-lecture'],
   sources: [
+    {
+      title: 'Wikipedia, "TRPV1"',
+      url: 'https://en.wikipedia.org/wiki/TRPV1',
+      detail: 'Nonselective cation channel found mainly in pain-sensing (nociceptive) neurons; best-known activators are temperatures above 43 °C, acidic conditions and capsaicin.',
+    },
     {
       title: 'Nobel Prize in Chemistry 2017, press release',
       url: 'https://www.nobelprize.org/prizes/chemistry/2017/press-release/',

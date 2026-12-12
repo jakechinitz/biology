@@ -14,29 +14,37 @@ export const expansion: Topic = {
   minutes: 18,
   why: `Super-resolution microscopes beat diffraction with clever photophysics and expensive optics. Expansion microscopy
 leaves the microscope alone and makes the specimen bigger instead, pulling labelled molecules apart until an ordinary
-confocal can resolve them. It has become one of the main routes to nanoscale images of whole tissues, and now a candidate
-for tracing every wire in a piece of brain, the connectomics problem of Levels 2 and 7.`,
+microscope can resolve them. It has become one of the main routes to nanoscale images of whole tissues, and now a
+candidate for tracing every wire in a piece of brain, the **connectomics** problem (mapping every connection between
+nerve cells) of Levels 2 and 7.`,
   body: [
     {
       kind: 'text',
-      md: `The diffraction limit is a limit on the *spacing* of things in the specimen. If two molecules 60 nm apart could be
+      md: `Draw two dots close together on a deflated balloon with a felt pen, then blow the balloon up: the dots move apart,
+and a pattern too fine to make out becomes easy to read. Expansion microscopy does this to a piece of tissue.
+
+The diffraction limit is a limit on the *spacing* of things in the specimen. If two molecules 60 nm apart could be
 moved 270 nm apart without changing anything else, a conventional microscope would show them as two. In 2015 Fei Chen,
-Paul Tillberg and Edward Boyden at MIT did exactly that, by building a swellable polymer inside a fixed specimen and
-letting it swell.`,
+Paul Tillberg and Edward Boyden at MIT did exactly that, by building a swellable polymer inside a fixed (chemically
+preserved) specimen and letting it swell. The polymer is a **gel**: a sparse net of long chains holding a great deal of
+water, like the absorbent crystals in a disposable nappy, which swell to many times their size when wet.`,
     },
     {
       kind: 'text',
       md: `The recipe has four steps:
 
 1. **Label.** Stain the fixed cells or tissue with fluorescent antibodies or dyes, as for any fluorescence image.
-2. **Link.** Soak the specimen in monomers (sodium acrylate, with acrylamide and a crosslinker) and polymerise them into a
-   dense gel that fills every space, with the labels chemically anchored to the polymer chains.
+2. **Link.** Soak the specimen in monomers (sodium acrylate, the water-loving salt in nappy gel, with acrylamide and a
+   **crosslinker**, a molecule that ties neighbouring chains together into a net) and polymerise them (join them into long
+   chains) into a dense gel that fills every space, with the labels chemically anchored to the polymer chains.
 3. **Digest.** Break down the tissue with a protease, so it no longer holds itself together.
 4. **Expand.** Put the gel in pure water. It swells evenly in all directions, carrying the anchored labels apart.
 
 The gel swells because it is a **polyelectrolyte**: each acrylate unit carries a negative charge balanced by a sodium ion.
 In pure water electrical neutrality keeps those ions inside with the fixed charges, so the gel holds far more dissolved
-particles than the water around it, and water flows in by osmosis until the stretched network pushes back.`,
+particles than the water around it, and water flows in by **osmosis** (water's net movement across a barrier toward the
+side with more dissolved particles, the same entropy-driven spreading as in Level 0) until the stretched network pushes
+back.`,
     },
     {
       kind: 'text',
@@ -45,8 +53,11 @@ optics are unchanged, so the resolution referred back to the original specimen i
 
 $$d_\\text{effective} = \\frac{d_\\text{optical}}{\\text{expansion factor}}$$
 
-With a conventional confocal the 2015 paper reported about **70 nm** lateral resolution, and imaged a slab of mouse
-hippocampus in three colours, resolving pre- and postsynaptic proteins on either side of synapses.`,
+With a **confocal** microscope (a standard fluorescence microscope that uses a pinhole to block out-of-focus light, so it
+gives sharp slices of thick samples) the 2015 paper reported about **70 nm** lateral resolution. It imaged a slab of mouse
+**hippocampus** (a brain region needed for forming memories) in three colours and resolved the proteins on the two sides
+of **synapses**, the junctions where one nerve cell passes a signal to the next: the sending (presynaptic) side and the
+receiving (postsynaptic) side, either side of a gap about 20 nm wide.`,
     },
     {
       kind: 'text',
@@ -61,9 +72,10 @@ expands about 20-fold.`,
       kind: 'callout',
       tone: 'number',
       md: `Linear expansion $x$ multiplies volume by $x^3$: about **90-fold** for 4.5×, **8000-fold** for 20×. Every
-consequence follows from that cube. The same cells fill $x^3$ times more voxels to image and store, and the labels are spread
+consequence follows from that cube. The same cells fill $x^3$ times more **voxels** (the 3D pixels of an image stack) to
+image and store, and the labels are spread
 through $x^3$ times more water, so each voxel is dimmer. Polymerisation also bleaches some dyes, and even those that survive
-it well, such as Alexa 488 and Atto 565, can lose about half their brightness.`,
+it well, such as the commercial dyes Alexa 488 and Atto 565, can lose about half their brightness.`,
     },
     {
       kind: 'text',
@@ -73,7 +85,7 @@ then find the smooth deformation that best maps one onto the other and measure w
 
 | Expansion | Root-mean-square length error |
 |---|---|
-| About 4.5×, cultured cells | Less than 1% of the distance measured |
+| About 4.5×, cultured cells (cells grown in a dish) | Less than 1% of the distance measured |
 | About 4×, brain slices | 2 to 4% |
 | Iterative, about 20× | About 2.5% over several micrometres; about 9 nm (cells) and 13 nm (tissue) at the nanoscale |
 
@@ -89,26 +101,29 @@ which gives uneven expansion and cracks: the distortion check is not optional.`,
     },
     {
       kind: 'text',
-      md: `**Connectomics.** Mapping a neural circuit means following every axon and dendrite through tissue and finding every
-synapse. Thin neurites and synaptic vesicles (40 to 50 nm across) are far below the light-microscope limit, so complete wiring
-diagrams have so far come from electron microscopy (later in this level). In 2025 Tavakoli, Danzl and
-colleagues reported **LICONN**: about 16-fold expansion with a three-gel scheme, imaged on a standard spinning-disk
-confocal. The optics alone resolved about 280 nm laterally and 730 nm in depth; after expansion that became about **20 nm
+      md: `**Connectomics.** A nerve cell (neuron) has a body, many short branching input wires called **dendrites**, and
+one long output wire, the **axon**; together these branches are its **neurites**. Mapping a neural circuit means
+following every axon and dendrite through tissue and finding every synapse. Thin neurites and **synaptic vesicles** (the
+tiny bubbles of signalling chemical waiting at a synapse, 40 to 50 nm across) are far below the light-microscope limit, so complete wiring
+diagrams have so far come from electron microscopy (EM, which images with a beam of electrons; later in this level).
+In 2025 Tavakoli, Danzl and colleagues reported **LICONN**: about 16-fold expansion with a three-gel scheme, imaged on a
+standard **spinning-disk confocal** (a confocal that uses thousands of pinholes at once, so it is fast). The optics alone resolved about 280 nm laterally and 730 nm in depth; after expansion that became about **20 nm
 and 50 nm**.`,
     },
     {
       kind: 'text',
       md: `They imaged about $10^6$ µm³ of mouse brain tissue (396 × 109 × 22 µm) in about 6.5 hours, with effective voxels of
 about 10 × 10 × 26 nm, and traced neurites densely; in tests against independently labelled neurons, one axon in 37 was
-misrouted and 90% of spines were assigned correctly. Unlike EM, the same sample carries antibody labels, so each synapse
+misrouted and 90% of **spines** (the tiny knobs on dendrites where most synapses on them sit) were assigned correctly. Unlike EM, the same sample carries antibody labels, so each synapse
 can be typed by its proteins. The authors still describe EM as the only technology for dense connectomics at present, and
 the largest EM volumes span a full cubic millimetre, far deeper than this one.`,
     },
     {
       kind: 'text',
-      md: `The method keeps moving. A June 2026 bioRxiv preprint from the Boyden, Rizzoli and Shaib labs reports about
-**1000-fold** expansion in four rounds and the shape of GFP at 1.16 nm (11.6 Å) resolution, far from atomic detail; as of
-December 2026 it is not yet peer reviewed, and the claims should be treated as provisional. Expansion also combines
+      md: `The method keeps moving. A June 2026 **preprint** (a paper posted publicly on the bioRxiv server before other
+scientists have checked it) from the Boyden, Rizzoli and Shaib labs reports about **1000-fold** expansion in four rounds
+and the shape of GFP at 1.16 nm (11.6 Å, where an ångström is a tenth of a nanometre) resolution, far from atomic detail;
+as of December 2026 it is not yet **peer reviewed** (checked by independent experts for a journal), and the claims should be treated as provisional. Expansion also combines
 with the methods of the previous topic: an expanded sample can be imaged by STED or STORM, multiplying the two gains.`,
     },
   ],
@@ -289,6 +304,11 @@ the optics are unchanged, and the labels are dimmer per voxel, not brighter.`,
     },
   ],
   sources: [
+    {
+      title: 'BioNumbers BNID 100721: typical synaptic cleft distance',
+      url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100721',
+      detail: '20-40 nm; about 20 nm at central synapses (the gap between the two sides of a synapse).',
+    },
     {
       title: 'Chen, Tillberg & Boyden, "Expansion microscopy", Science 347, 543 (2015)',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4312537',

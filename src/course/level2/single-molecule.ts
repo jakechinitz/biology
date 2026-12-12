@@ -24,25 +24,32 @@ export const singleMolecule: Topic = {
   minutes: 20,
   why: `Molecular machines push with a few piconewtons and move in steps of nanometres, both buried in thermal noise of
 about 4 pN·nm. Optical tweezers made those forces and steps measurable one molecule at a time, and they are how we know
-that kinesin takes 8 nm steps and RNA polymerase moves one base pair at a time. The calibration trick, reading a spring's
+that kinesin (a motor protein that walks along the cell's tracks) takes 8 nm steps and RNA polymerase (the machine
+that copies DNA into RNA) moves one DNA letter at a time. The calibration trick, reading a spring's
 stiffness from its Brownian motion, is equipartition from Level 0 turned into an instrument.`,
   body: [
     {
       kind: 'text',
-      md: `The energy scale of a molecule is $k_BT$. At 25 °C that is $4.1 \\times 10^{-21}$ J, which in the units of molecular
+      md: `Inside your cells, protein motors haul cargo along tracks, step by step, like porters on a rope bridge. Each
+motor is far too small to see. To learn how hard one pulls and how far each step goes, biologists glue a glass
+or plastic bead about a micrometre across onto a single motor, grab the bead with a beam of laser light, and watch the
+motor tug against it. The beam acts as a pair of tweezers made of light.
+
+The energy scale of a molecule is $k_BT$. At 25 °C that is $4.1 \\times 10^{-21}$ J, which in the units of molecular
 mechanics is
 
 $$k_BT \\approx 4.1\\ \\text{pN·nm}$$
 
-A force of a few piconewtons ($10^{-12}$ N) acting over a few nanometres does a few $k_BT$ of work. ATP hydrolysis in a cell
-releases about 20 $k_BT$, roughly 80 pN·nm, so a motor converting it into a step of 8 nm can push with at most about 10 pN.
+A force of a few piconewtons ($10^{-12}$ N) acting over a few nanometres does a few $k_BT$ of work. ATP hydrolysis (the
+cell's standard energy payment, splitting a phosphate off its fuel molecule ATP) in a cell releases about 20 $k_BT$, roughly 80 pN·nm, so a motor converting it into a step of 8 nm can push with at most about 10 pN.
 To watch such a machine work, you need a handle that can apply and read piconewtons, and a ruler for nanometres.`,
     },
     {
       kind: 'text',
       md: `**Holding a bead with light.** Light carries momentum: a beam of power $P$ delivers momentum $P/c$ per second. A
 transparent bead whose refractive index is higher than water's bends the rays that pass through it, and by Newton's third law
-the bead is pushed the other way. In a beam focused through a high-NA objective (1.2 to 1.4), the steep rays dominate and the
+the bead is pushed the other way. In a beam focused through a microscope objective with a high numerical aperture (NA
+1.2 to 1.4, meaning it brings light in at steep angles; see the fluorescence topic), the steep rays dominate and the
 net force points toward the focus from every direction. Close to the focus the restoring force grows in proportion to the
 displacement:
 
@@ -52,22 +59,23 @@ The trap is a spring of stiffness $\\kappa$.`,
     },
     {
       kind: 'text',
-      md: `Arthur Ashkin at Bell Labs reported the forces of light on micrometre particles in 1970, built the single-beam trap
+      md: `Arthur Ashkin at Bell Labs (the research arm of the American telephone company) reported the forces of light on micrometre particles in 1970, built the single-beam trap
 in 1986, and in 1987 held living bacteria without harming them; he shared the 2018 Nobel Prize in Physics "for the optical
-tweezers and their application to biological systems". Biological traps usually use infrared lasers near 1064 nm, inside a
-near-infrared window (about 750 to 1200 nm) that lies between the visible light proteins and pigments absorb and the longer
+tweezers and their application to biological systems". Biological traps usually use **infrared** lasers (light just
+beyond red, invisible to the eye) near 1064 nm, inside a near-infrared window (about 750 to 1200 nm) that lies between the visible light proteins and pigments absorb and the longer
 wavelengths where water's absorption climbs.
 
-How strong is it? Ten milliwatts carry a momentum flux of $0.01/(3 \\times 10^8) = 3.3 \\times 10^{-11}$ N, about 33 pN.
+How strong is it? Ten milliwatts carry a momentum flux (momentum delivered per second, which is a force) of $0.01/(3 \\times 10^8) = 3.3 \\times 10^{-11}$ N, about 33 pN.
 Measured traps give about 1 pN per 10 mW for micrometre beads, so only a few percent of the light's momentum ends up as
 restoring force. Stiffness is about 0.16 pN/nm per watt for a 0.5 µm bead, so traps of tens to hundreds of milliwatts give about
 **0.01 to 0.1 pN/nm**.`,
     },
     {
       kind: 'text',
-      md: `**Calibrating the spring with heat.** A trapped bead is never still. Its potential energy is $\\tfrac12\\kappa x^2$,
-and the Boltzmann distribution makes its position a Gaussian with variance $k_BT/\\kappa$. Equivalently, by equipartition,
-each quadratic term in the energy holds $\\tfrac12 k_BT$ on average:
+      md: `**Calibrating the spring with heat.** A trapped bead is never still: water molecules batter it from every side,
+the Brownian motion of Level 0. Its potential energy is $\\tfrac12\\kappa x^2$, and its position spreads out in a
+**Gaussian** (bell-curve) distribution with variance $k_BT/\\kappa$. That follows from equipartition (Level 0): each
+quadratic term in the energy holds $\\tfrac12 k_BT$ on average:
 
 $$\\tfrac12\\kappa\\langle x^2\\rangle = \\tfrac12 k_BT \\quad\\Rightarrow\\quad \\kappa = \\frac{k_BT}{\\langle x^2\\rangle}$$
 
@@ -76,19 +84,28 @@ wander about $\\sqrt{4.1/0.1} \\approx 6.4$ nm root-mean-square. The method need
 liquid's viscosity; it does need a position detector calibrated in nanometres, and anything that adds apparent motion
 (drift, electronic noise) inflates the variance and makes the trap look softer than it is.`,
     },
-    { kind: 'media', id: 'brownian-beads-pritchard' },
+    {
+      kind: 'media',
+      id: 'brownian-beads-pritchard',
+      caption: 'Real footage of fluorescent micrometre beads jiggling in water, with no trap. A trapped bead does the same dance, but held in a small region whose size reveals the trap\'s stiffness.',
+    },
     {
       kind: 'text',
-      md: `**A second calibration: how fast it jiggles.** At the low Reynolds number of a micrometre bead in water (Level 0),
-inertia is irrelevant: the bead's velocity is set by the balance of drag, spring and random thermal kicks,
-$\\gamma\\,\\dot x = -\\kappa x + \\xi(t)$, with Stokes drag $\\gamma = 6\\pi\\eta a$ for a bead of radius $a$ in liquid of viscosity $\\eta$.
+      md: `**A second calibration: how fast it jiggles.** For something as small as a micrometre bead, water is as thick as
+honey is to us: the bead stops dead the instant nothing pushes it, so its momentum (inertia) is irrelevant. Its
+velocity is set by the balance of drag, spring and random thermal kicks $\\xi(t)$,
+$\\gamma\\,\\dot x = -\\kappa x + \\xi(t)$. Here $\\gamma$ is the **drag coefficient** (drag force per unit speed);
+for a sphere it is $\\gamma = 6\\pi\\eta a$ (**Stokes drag**) for a bead of radius $a$ in liquid of viscosity $\\eta$.
 A displacement relaxes back in a time $\\tau = \\gamma/\\kappa$, so the bead's motion has a **corner frequency**
 
 $$f_c = \\frac{\\kappa}{2\\pi\\gamma}$$
 
-Below $f_c$ its power spectrum is flat; above it, it falls as $1/f^2$ (a Lorentzian). For a 0.5 µm bead in water ($\\eta =
+Split the bead's wobble into fast and slow components, as a sound can be split into high and low notes: the **power
+spectrum** says how much of the motion sits at each frequency $f$. Below $f_c$ it is flat; above it, it falls as $1/f^2$
+(a curve called a Lorentzian). For a 0.5 µm bead in water ($\\eta =
 0.89$ mPa·s at 25 °C), $\\gamma = 4.2 \\times 10^{-9}$ N·s/m and a 0.08 pN/nm trap gives $f_c \\approx 3$ kHz: the bead
-forgets where it was within about 50 µs. In Neuman and Block's example a bead 1.2 µm above the coverslip, where the surface
+forgets where it was within about 50 µs. In Neuman and Block's example a bead 1.2 µm above the **coverslip** (the thin
+glass floor of the sample chamber), where the surface
 adds drag, showed 2.43 kHz for about 0.08 pN/nm. The detector must record well above $f_c$, typically more than ten times.`,
     },
     {
@@ -111,7 +128,10 @@ For the trap above, averaging over 10 ms cuts 6.4 nm to about 0.6 nm. That is ho
     {
       kind: 'text',
       md: `**What the traps found.** Attach a single motor to the bead, let it walk along its track fixed to the coverslip, and
-record the bead:
+record the bead. The tracks are the cell's protein filaments: **microtubules** (hollow protein tubes) for kinesin, and
+**actin** filaments (thinner twisted strands) for **myosin**, the motor family that also drives muscle. RNA
+polymerase's track is DNA itself, whose letters are paired across the double helix, so DNA length is counted in **base
+pairs**; in the usual form of DNA (B-DNA) each base pair adds 3.4 Å (an ångström is $10^{-10}$ m) to the length:
 
 | Molecule | Who, or what | Result |
 |---|---|---|
@@ -120,23 +140,33 @@ record the bead:
 | RNA polymerase on DNA | Abbondanzieri, Greenleaf, Shaevitz, Landick and Block, 2005 | Steps of **3.7 ± 0.6 Å**, one base pair (B-DNA rises 3.4 Å per base) |
 
 The polymerase experiment needed two traps holding the DNA and the enzyme between them, a sealed helium-filled enclosure to
-remove air-density fluctuations in the beam path, and an assisting load of 18 pN: an ångström resolved on a molecule in water.
-In a **force clamp**, feedback moves the trap to keep the force constant, so the motor's speed can be measured as a function
+remove air-density fluctuations in the beam path (air currents bend light, as heat shimmer above a road does), and an
+assisting load of 18 pN: an ångström resolved on a molecule in water. In a **force clamp**, feedback (a computer that
+continually measures the bead and nudges the trap, like a thermostat) moves the trap to keep the force constant, so the motor's speed can be measured as a function
 of load.`,
     },
     {
       kind: 'text',
-      md: `Two relatives cover other ranges. **Magnetic tweezers** pull on a magnetic bead with a field gradient, from piconewtons
-to nanonewtons, and can twist it with torques above 1000 pN·nm, enough to supercoil a DNA molecule. **Atomic force microscopy**
-pulls with a stiffer cantilever and suits larger forces, such as unfolding protein domains one at a time. Combining traps with
-single-molecule fluorescence (the previous unit) shows which molecule is doing the stepping.`,
+      md: `Two relatives cover other ranges. **Magnetic tweezers** pull on a magnetic bead with a magnet, from piconewtons
+to nanonewtons, and can twist it with torques above 1000 pN·nm, enough to **supercoil** a DNA molecule (overtwist it until
+it coils on itself, like a wrung-out phone cord). **Atomic force microscopy** pulls with a stiffer **cantilever**, a
+microscopic diving board with a sharp tip, and suits larger forces, such as unfolding a protein's **domains** (its
+separately folded sections) one at a time. Combining traps with single-molecule fluorescence (the previous unit) shows
+which molecule is doing the stepping.
+
+Beads are also used without a trap, simply as visible flags on a molecule too small to see. In the clip below a pair of
+beads is stuck to the spindle of F₁, part of the enzyme that makes the cell's ATP, which turns like a rotor.`,
     },
-    { kind: 'media', id: 'f1-rotation-twin-beads' },
+    {
+      kind: 'media',
+      id: 'f1-rotation-twin-beads',
+      caption: 'Real footage. Single F₁ motor molecules are fixed to glass, each with a pair of beads on its central spindle. When ATP is added the bead pairs spin: one molecule\'s rotation made visible.',
+    },
     {
       kind: 'callout',
       tone: 'caution',
-      md: `The bead measures the whole chain between trap and track: linkers, DNA handles and the protein all stretch. A
-compliant linker smears a step and shifts the force the motor actually feels, and laser heating can warm the sample. Careful
+      md: `The bead measures the whole chain between trap and track: linkers (the tethers joining bead to protein), DNA
+handles (stretches of DNA used as tethers) and the protein all stretch. A compliant (stretchy) linker smears a step and shifts the force the motor actually feels, and laser heating can warm the sample. Careful
 experiments measure these, so read the methods before trusting a step size.`,
     },
     {
@@ -293,7 +323,7 @@ ${rmsShown} × that ≈ ${num(answer)} nm. ${answer < 8 ? 'Small enough to see a
       make() {
         return {
           kind: 'choice',
-          prompt: `During an equipartition calibration the stage drifts slowly, adding apparent motion to the bead's recorded position.
+          prompt: `During an equipartition calibration the stage (the platform holding the sample) drifts slowly, adding apparent motion to the bead's recorded position.
 What happens to the stiffness you compute, and to forces calculated with it?`,
           options: [
             'The variance is inflated, so the stiffness comes out too low and every force $F = \\kappa x$ is underestimated.',

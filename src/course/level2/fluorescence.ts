@@ -29,22 +29,30 @@ export const fluorescence: Topic = {
   summary: 'A molecule absorbs a photon, loses a little energy in picoseconds, and re-emits a redder photon nanoseconds later; filters keep only that glow, so labelled molecules shine on black.',
   prereqs: ['l0-light', 'l0-energy-scales'],
   minutes: 18,
-  why: `Phase contrast shows where matter is; fluorescence shows where one particular kind of molecule is. Because the
+  why: `An ordinary microscope shows where matter is; fluorescence shows where one particular kind of molecule is. Because the
 emitted light has a different colour from the light that excites it, a filter can remove everything else and leave
 labelled molecules glowing against black. Nearly all of modern cell biology's images, and every method in the rest of
 this unit, are built on that one trick and limited by its photon budget.`,
   body: [
     {
       kind: 'text',
-      md: `A molecule can absorb a photon only if the photon's energy matches a jump between two of its electronic states.
-For the dyes and proteins used in microscopy the jump is from the ground state $S_0$ to the first excited singlet state
-$S_1$, worth about 2 to 3 eV: blue or green light, roughly 75 to 110 $k_BT$ (Level 0). Absorption itself is
-over in **femtoseconds** ($10^{-15}$ s), far too fast for the atoms to move.`,
+      md: `Shine an ultraviolet "black light" on a highlighter pen, or on a glass of tonic water, and they glow: the
+highlighter a vivid yellow-green, the tonic a ghostly blue. The lamp itself looks dim violet, yet the glow is a
+different colour from the light going in. That is **fluorescence**: a molecule soaks up a photon of one colour and
+shortly afterwards gives out a photon of a redder colour. A molecule that does this is a **fluorophore**; small
+synthetic ones are called **dyes**.
+
+The electrons in a molecule can only hold certain energies, like rungs on a ladder; each arrangement is an
+**electronic state**. A molecule can absorb a photon only if the photon's energy matches a jump between two of these
+states. For the dyes and proteins used in microscopy the jump is from the lowest rung, the **ground state** $S_0$, to the
+first **excited** state $S_1$ (the S stands for "singlet", a detail about the electrons' spins that matters below), worth
+about 2 to 3 eV: blue or green light, roughly 75 to 110 $k_BT$ (Level 0). Absorption itself is over in
+**femtoseconds** ($10^{-15}$ s), far too fast for the atoms to move.`,
     },
     {
       kind: 'text',
-      md: `The molecule usually lands in a vibrationally excited version of $S_1$, a state with its bonds stretched
-because the electrons rearranged faster than the nuclei could follow. Within **picoseconds** ($10^{-12}$ s) collisions
+      md: `The molecule usually lands in a vibrationally excited version of $S_1$: its atoms are left jiggling, with its
+bonds stretched, because the electrons rearranged faster than the atoms' heavy nuclei could follow. Within **picoseconds** ($10^{-12}$ s) collisions
 with water carry that vibrational energy away as heat, leaving the molecule at the bottom of $S_1$. There it waits,
 typically for **nanoseconds**, before dropping back to $S_0$ and emitting a photon.`,
     },
@@ -53,7 +61,8 @@ typically for **nanoseconds**, before dropping back to $S_0$ and emitting a phot
       tone: 'key',
       md: `Because some energy is lost as heat before emission, the emitted photon has less energy, so a longer
 wavelength, than the absorbed one. This red shift is the **Stokes shift**: about 20 nm for fluorescein, 19 nm for EGFP
-(488 nm in, 507 nm out), over 100 nm for some dyes. It is what lets a filter separate the glow from the light that
+(488 nm in, 507 nm out), over 100 nm for some dyes. (Fluorescein is a classic yellow-green dye; EGFP is a glowing
+protein from a jellyfish, the subject of the next topic.) It is what lets a filter separate the glow from the light that
 caused it.`,
     },
     {
@@ -62,25 +71,33 @@ caused it.`,
 photons, wavy arrows for energy lost as heat. It also shows the other ways out of $S_1$:
 
 - **Internal conversion:** the molecule drops to $S_0$ without a photon, its energy turned to heat.
-- **Intersystem crossing:** an electron flips its spin and the molecule enters a **triplet** state $T_1$. Returning from
+- **Intersystem crossing:** an electron flips its **spin** (a built-in property of an electron, like a tiny magnet that
+  can point up or down) and the molecule enters a **triplet** state $T_1$. Returning from
   there is "forbidden" and slow, microseconds to a second (that slow glow is **phosphorescence**). A molecule stuck in
   a triplet state is dark, and it is chemically reactive.`,
     },
     {
       kind: 'text',
-      md: `The excited state decays like any random first-order process (Level 0's exponentials): the chance a molecule is
-still excited after time $t$ is $e^{-t/\\tau}$. The **fluorescence lifetime** $\\tau$ is 0.5 to 20 ns for common
-fluorophores: 2.6 ns for EGFP, 1.4 ns for mCherry. The **quantum yield** $\\Phi$ is the fraction of excited molecules
+      md: `The excited state decays like radioactive atoms: each excited molecule has the same small chance per instant of
+emptying, whatever its history, so the chance a molecule is still excited after time $t$ is $e^{-t/\\tau}$. The
+**fluorescence lifetime** $\\tau$ is 0.5 to 20 ns for common fluorophores: 2.6 ns for EGFP, 1.4 ns for mCherry (a red
+glowing protein engineered from one found in *Discosoma*, a coral-like reef animal). The **quantum yield** $\\Phi$ is the fraction of excited molecules
 that leave by emitting a photon, $\\Phi = k_f / \\sum k_i$, the emission rate over the total rate of all exits. It runs from
 below 0.05 to nearly 1: 0.60 for EGFP, 0.22 for mCherry.`,
     },
     {
       kind: 'text',
-      md: `How strongly a molecule absorbs is given by its molar **extinction coefficient** $\\varepsilon$ (in
-M⁻¹ cm⁻¹, from the Beer-Lambert law). Converted to a single molecule, it is an effective target area, the
+      md: `How strongly a molecule absorbs is given by its molar **extinction coefficient** $\\varepsilon$, in
+M⁻¹ cm⁻¹. It comes from the **Beer-Lambert law**: shine light through a solution and the fraction transmitted falls
+by a factor of 10 for every $1/\\varepsilon$ of (concentration in M) × (path length in cm), where 1 M, one **molar**,
+is a mole of molecules per litre. Converted to a single molecule, it is an effective target area, the
 **absorption cross-section** $\\sigma = 1000 \\ln 10\\,\\varepsilon / N_A \\approx 3.8 \\times 10^{-21}\\,\\varepsilon$ cm².
-For EGFP ($\\varepsilon = 55{,}900$) that is $2.1 \\times 10^{-16}$ cm², about 2 Å². A fluorophore's practical
+For EGFP ($\\varepsilon = 55{,}900$) that is $2.1 \\times 10^{-16}$ cm², about 2 Å² (an ångström, Å, is
+$10^{-10}$ m, a tenth of a nanometre, about the size of an atom). A fluorophore's practical
 **brightness** is $\\varepsilon \\times \\Phi$: absorb well and emit efficiently.
+
+ECFP and EYFP are cyan and yellow variants of the jellyfish protein. The **excitation peak** is the colour absorbed
+best; the **emission peak** is the colour given out most.
 
 | Fluorophore | Excitation peak | Emission peak | $\\varepsilon$ (M⁻¹ cm⁻¹) | $\\Phi$ | Brightness $\\varepsilon\\Phi$ |
 |---|---|---|---|---|---|
@@ -96,47 +113,66 @@ $\\Phi/\\tau$ photons per second, a few hundred million for EGFP. Second, it can
 
 Each cycle carries a
 small chance of an irreversible reaction, often through the triplet state reacting with oxygen, after which the molecule
-is permanently dark. This is **photobleaching**, and the reactive oxygen it makes also harms the cell (**phototoxicity**).`,
+is permanently dark. This is **photobleaching**, the same fading that bleaches curtains in a sunny window. The reaction
+also makes **reactive oxygen**, forms of oxygen that attack nearby molecules, so it harms the cell too
+(**phototoxicity**).`,
     },
     {
       kind: 'callout',
       tone: 'number',
       md: `A fluorophore's lifetime **photon budget**: roughly $10^4$ to $10^5$ photons for GFP, $10^5$ to $10^6$ for a
-typical organic dye, about $3 \\times 10^4$ excitation cycles for fluorescein (FITC). Spend them fast or slowly, but
+typical organic (carbon-based, synthetic) dye, about $3 \\times 10^4$ excitation cycles for fluorescein (FITC, the
+form of fluorescein used to label proteins). Spend them fast or slowly, but
 you spend them once.`,
     },
     {
       kind: 'text',
-      md: `Only some of those photons are caught. A molecule emits in all directions, and an objective collects a cone of
-half-angle $\\alpha$, a fraction $(1 - \\cos\\alpha)/2$ of all directions. For an NA 1.4 oil objective
-($\\sin\\alpha = 1.4/1.515$) that is about 31%, and no single lens can catch more than half. Filters and detectors lose more.`,
+      md: `Only some of those photons are caught. A molecule emits in all directions, and a microscope's **objective**,
+the lens nearest the specimen, collects a cone of half-angle $\\alpha$ (the angle from the cone's centre line to its
+edge), a fraction $(1 - \\cos\\alpha)/2$ of all directions.
+
+Lenses are rated by their **numerical aperture**,
+$\\text{NA} = n\\sin\\alpha$, where $n$ is the refractive index (how much the material slows light) of what fills the
+gap between specimen and lens. The best objectives are bathed in **immersion oil**, $n = 1.515$, and reach NA 1.4,
+so $\\sin\\alpha = 1.4/1.515$ and the fraction is about 31%. No single lens can catch more than half. Filters and detectors lose more.`,
     },
     {
       kind: 'text',
-      md: `A fluorescence microscope is built around the Stokes shift. In the usual **epi-illumination** layout, the
-excitation light comes down through the objective itself:
+      md: `A fluorescence microscope is built around the Stokes shift. In the usual **epi-illumination** layout ("epi"
+meaning from above), the excitation light comes down through the objective itself:
 
 1. An **excitation filter** passes only a band the fluorophore absorbs (around 488 nm for EGFP).
 2. A **dichroic mirror** reflects that band down into the objective but transmits longer wavelengths.
 3. Emitted light travels back up through the same objective, passes the dichroic, and an **emission filter** removes any
    remaining excitation light before the camera.
 
-What reaches the camera is light from labelled molecules only, on a nearly black background. That is why a single
-fluorescent molecule, 50 times smaller than the diffraction limit, can be seen at all: it appears as a lone Airy spot in
-the dark.`,
+A **dichroic** ("two-coloured") mirror is a glass plate coated so that it reflects some colours and lets others
+through. What reaches the camera is light from **labelled** molecules only (molecules carrying a fluorophore as a
+tag), on a nearly black background.
+
+That is why a single fluorescent molecule can be seen at all. Because light is a wave, no lens can focus it to a spot
+smaller than about 200 nm (the **diffraction limit**, covered in the light-microscopy unit), so each glowing molecule,
+50 times smaller than that, appears as a soft spot of light about 200 nm across, alone in the dark: a star in a night
+sky, too small to see its shape but easy to see that it is there.`,
+    },
+    {
+      kind: 'media',
+      id: 'kinesin-gfp-tirf',
+      caption: 'Real fluorescence footage. Each moving dot is a single motor protein carrying a glowing GFP tag, walking along a track; everything unlabelled is black. Notice that every dot is the same soft size, far bigger than the molecule itself.',
     },
     {
       kind: 'callout',
       tone: 'caution',
-      md: `Out-of-focus light is still there. A widefield fluorescence microscope excites the whole depth of the
-specimen, and the glow from above and below the focal plane adds haze, which becomes a real problem in specimens more
+      md: `Out-of-focus light is still there. A **widefield** fluorescence microscope (one that floods the whole field
+of view with light at once) excites the whole depth of the specimen, and the glow from above and below the **focal
+plane** (the one layer of the specimen that is in sharp focus) adds haze, which becomes a real problem in specimens more
 than a few micrometres thick. Optical sectioning, two topics on, removes it.`,
     },
     {
       kind: 'text',
       md: `Next comes the label that changed biology: a protein that makes its own fluorophore, so a cell can be made to
-tag any of its proteins genetically. Later topics use the same physics to measure distances (FRET) and to watch neurons
-fire.`,
+tag any of its proteins by editing its genes. Later topics use the same physics to measure distances between
+molecules (FRET) and to watch **neurons** (nerve cells) fire.`,
     },
   ],
   worked: {
@@ -212,12 +248,12 @@ $k_BT = 0.0267$ eV is ${num(answer)} $k_BT$.`,
         const answer = Math.exp(-t / tau) * 100
         return {
           kind: 'numeric',
-          prompt: `${dye.name} has a fluorescence lifetime of ${tau} ns. After a very short laser pulse excites a population of
-molecules, what percentage is still in the excited state ${t} ns later?`,
+          prompt: `${dye.name} has a fluorescence lifetime of ${tau} ns. After a very short flash of laser light (a laser makes an
+intense, single-colour beam) excites a population of molecules, what percentage is still in the excited state ${t} ns later?`,
           answer,
           unit: '%',
           solution: `$e^{-t/\\tau} = e^{-${t}/${tau}} \\approx$ ${num(answer)}%. Fluorescence-lifetime imaging measures exactly
-this decay, photon by photon.`,
+this decay, photon by photon, timing each photon's arrival after the flash.`,
         }
       },
     },
@@ -288,7 +324,7 @@ ${num(answer)}.`,
         const answer = sigma * flux
         return {
           kind: 'numeric',
-          prompt: `${dye.name} ($\\varepsilon = ${fmt(dye.epsilon, 5)}$ M⁻¹ cm⁻¹) is lit at ${dye.ex} nm with ${intensity} W/cm².
+          prompt: `${dye.name} ($\\varepsilon = ${fmt(dye.epsilon, 5)}$ M⁻¹ cm⁻¹) is lit at ${dye.ex} nm with an intensity of ${intensity} W/cm² (watts of light power per square centimetre).
 Using $\\sigma = 1000\\ln 10\\,\\varepsilon/N_A$, how many times per second is one molecule excited?`,
           answer,
           unit: 'per s',
@@ -312,7 +348,7 @@ $= ${intensity} / ${fmt(photonJ(dye.ex))}\\ \\text{J} = ${fmt(flux)}$ photons/cm
             'The emitted light is brighter than the excitation light, so it dominates without any filtering.',
           ],
           correct: 0,
-          solution: `Energy lost to vibration before emission makes every emitted photon redder than the absorbed one. A dichroic
+          solution: `Energy lost to vibration before emission makes every emitted photon redder than the absorbed one. A dichroic mirror
 reflects the short excitation wavelengths toward the sample and transmits the longer emitted ones to the camera.`,
         }
       },
@@ -386,7 +422,7 @@ budget faster: the same total photons in less time.`,
     {
       title: 'FPbase, "mCherry"',
       url: 'https://www.fpbase.org/protein/mcherry/',
-      detail: 'Ex 587 nm, em 610 nm, ε 72,000 M⁻¹ cm⁻¹, QY 0.22, brightness 15.84, lifetime 1.4 ns.',
+      detail: 'Ex 587 nm, em 610 nm, ε 72,000 M⁻¹ cm⁻¹, QY 0.22, brightness 15.84, lifetime 1.4 ns; derived from Discosoma sp. red fluorescent protein.',
     },
     {
       title: 'FPbase, "EYFP"',

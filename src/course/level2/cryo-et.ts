@@ -20,19 +20,28 @@ export const cryoEt: Topic = {
 cell, what it is touching or what state it is in at that moment. Cryo-electron tomography images the frozen cell itself
 in 3D, so molecules are seen in their native neighbourhood: Wolfgang Baumeister's "molecular sociology". It is the closest
 thing yet to the dream of looking inside a living cell at molecular resolution, and its pictures underlie many later
-topics, from flagellar motors to synapses.`,
+topics, from the rotary motors that spin bacterial tails (flagella) to the junctions between nerve cells.`,
   body: [
     {
       kind: 'text',
-      md: `A single image of a frozen cell is a projection, with every molecule along the beam piled on top of the others. The
-fix is the one medicine uses in CT scanning: look from many directions and compute the 3D object. In **cryo-electron
-tomography (cryo-ET)** the stage tilts the frozen specimen, typically in steps of 2-3° from about −60° to +60°, and an
-image is recorded at each angle. Aligning the images and back-projecting them gives a 3D volume, the **tomogram**.
+      md: `A single image of a frozen cell is a projection, with every molecule along the beam piled on top of the others, like
+a chest X-ray in which ribs, heart and spine overlap. The fix is the one hospitals use in a CT scanner, which X-rays a
+patient from many angles around the body and computes a 3D picture from the set. In **cryo-electron tomography
+(cryo-ET)** the **stage** (the holder that carries the sample in the microscope) tilts the frozen specimen, typically in steps of 2-3° from about −60° to +60°, and an
+image is recorded at each angle. Aligning the images and **back-projecting** them (smearing each image back through
+the volume along the direction it was taken from, so that where the smears from all angles cross, the object builds
+up) gives a 3D volume, the **tomogram**.
 
-In 2002 Baumeister's group used this on whole, unstained *Dictyostelium* amoebae and saw individual actin filaments,
-their branches and membrane attachments, and single 26S proteasomes in the cytoplasm, at 5-6 nm resolution.`,
+In 2002 Baumeister's group used this on whole, unstained *Dictyostelium* amoebae (single-celled organisms that live in
+soil) and saw individual **actin filaments** (the thin protein cables that shape and move cells),
+their branches and membrane attachments, and single 26S proteasomes (the barrel-shaped machines that shred unwanted
+proteins) in the cytoplasm, the cell's interior fluid, at 5-6 nm resolution.`,
     },
-    { kind: 'media', id: 'cryo-et-explainer-jensen-atlas' },
+    {
+      kind: 'media',
+      id: 'cryo-et-explainer-jensen-atlas',
+      caption: 'An animated explainer: watch the frozen sample tilt step by step under the beam, and the set of 2D images combine into a 3D tomogram.',
+    },
     {
       kind: 'text',
       md: `**The dose is split many ways.** The whole tilt series must fit within the damage budget of one specimen. A modern
@@ -42,30 +51,36 @@ later averaging pools many molecules.`,
     },
     {
       kind: 'text',
-      md: `**Thickness is the hard limit.** Electrons that scatter inelastically lose energy and blur the image, and the
-thicker the ice, the more of them there are. Above about 250-300 nm an energy filter is needed to remove them; at 300 kV
+      md: `**Thickness is the hard limit.** Electrons that scatter **inelastically** (losing some energy to the sample, as
+opposed to bouncing off cleanly) blur the image, because the lenses focus slower electrons differently, and the thicker
+the ice, the more of them there are. Above about 250-300 nm an **energy filter**, a device that sorts electrons by
+energy and lets only the undamaged-energy ones through, is needed to remove them; at 300 kV
 the practical limit is around 400-500 nm, and nothing thicker than about 1 µm can be imaged at all. Tilting makes it
 worse, because the beam crosses a slab of thickness $t$ along a path of length
 
 $$t_{\\text{eff}} = \\frac{t}{\\cos\\theta}$$
 
-which doubles at 60°. Small bacteria such as *Mycoplasma pneumoniae*, about 160 nm thick, can be imaged whole. Most
-eukaryotic cells are micrometres thick.`,
+which doubles at 60°. Small bacteria such as *Mycoplasma pneumoniae* (a tiny bacterium with no cell wall, a cause of
+pneumonia), about 160 nm thick, can be imaged whole. Most eukaryotic cells are micrometres thick.`,
     },
     {
       kind: 'text',
-      md: `**Milling a window.** The answer is **cryo-focused ion beam (FIB) milling**: inside a cold SEM, a gallium ion beam
-focused to 5-10 nm and accelerated at 30 kV sputters away the cell above and below a chosen region, leaving a thin
-**lamella**, typically 85-250 nm and usually under 200 nm thick, that extends over tens of micrometres. Ion-beam
+      md: `**Milling a window.** The answer is **cryo-focused ion beam (FIB) milling**. Inside a cold **scanning electron
+microscope** (SEM, one that sweeps a fine electron beam over a surface to image it, used here to watch the work), a beam
+of gallium ions (charged gallium atoms) focused to 5-10 nm and accelerated at 30 kV **sputters** away (knocks atoms off,
+like microscopic sandblasting) the cell above and below a chosen region, leaving a thin **lamella** (a thin sheet, like a
+slice of ham), typically 85-250 nm and usually under 200 nm thick, that extends over tens of micrometres. Ion-beam
 alterations are expected only within about 5-20 nm of each milled face. Milling one lamella takes on the order of an hour and a half of beam
 time plus preparation, so throughput, not resolution, is often the bottleneck.`,
     },
     {
       kind: 'callout',
       tone: 'key',
-      md: `**Two geometric limits.** The stage cannot tilt to ±90°, so views beyond about ±60-70° are missing; in Fourier space
-this leaves an unsampled **missing wedge** that stretches features along the beam direction. And a finite number of views
-leaves gaps between them. Crowther's criterion says that to reconstruct an object of diameter $D$ to resolution $d$
+      md: `**Two geometric limits.** The stage cannot tilt to ±90° (the slab would be edge-on, and its holder gets in the
+way), so views beyond about ±60-70° are missing. Recall from the cryo-EM topic that each view fills one slice through
+3D Fourier space. Slices tilted only up to ±60° leave two empty wedge-shaped regions, the **missing wedge**, and the
+lost information stretches features along the beam direction. And a finite number of views
+leaves gaps between them. Crowther's criterion (from Crowther, DeRosier and Klug's 1970 paper on 3D reconstruction from projections) says that to reconstruct an object of diameter $D$ to resolution $d$
 without such gaps, you need about
 
 $$m = \\frac{\\pi D}{d}$$
@@ -73,25 +88,36 @@ $$m = \\frac{\\pi D}{d}$$
 evenly spaced views. For a ribosome-sized object about 32 nm across at 3 nm, $m \\approx 34$; at 3 Å (0.3 nm) it would be
 about 335, eight times more than a tilt series records. Detail at that level has to come from averaging many copies.`,
     },
-    { kind: 'media', id: 'chlamydomonas-cryo-et-foerster' },
+    {
+      kind: 'media',
+      id: 'chlamydomonas-cryo-et-foerster',
+      caption: 'A real cryo-electron tomogram of a Chlamydomonas cell (a single-celled green alga), stepped slice by slice. The small dark dots lined up along membranes are individual ribosomes; notice how crowded the cell is.',
+    },
     {
       kind: 'text',
       md: `**Subtomogram averaging.** A raw tomogram resolves roughly 1-4 nm: enough to see the shapes of ribosomes, proteasomes
-and filaments, not their atoms. But a cell holds thousands of copies of its big machines. Software (template matching or
-neural networks such as DeepFinder) finds them, cuts out a small subvolume around each, and aligns and averages them in
-3D, as single-particle analysis does in 2D. Because the copies lie at different orientations, their missing wedges point
+and filaments, not their atoms. But a cell holds thousands of copies of its big machines. Software finds them, either
+by **template matching** (sliding a known 3D shape through the tomogram and scoring how well it fits at every position
+and angle) or by neural networks (machine-learning software) such as DeepFinder. It then cuts out a small subvolume around each, and aligns and averages them in
+3D, as single-particle analysis does in 2D.
+
+Because the copies lie at different orientations, their missing wedges point
 different ways and fill each other in. Classification then splits them into states.`,
     },
     {
       kind: 'text',
       md: `The current showcase is *Mycoplasma pneumoniae*, a tiny bacterium thin enough to image without milling:
 
-- In 2021, tilt series of intact cells (±60° in 3° steps, 120 e⁻/Å²) gave a 3.5 Å map of the 70S ribosome with an
-  antibiotic bound to it, a drug seen on its target inside a cell.
+- In 2021, tilt series of intact cells (±60° in 3° steps, 120 e⁻/Å²) gave a 3.5 Å map of the **70S ribosome** (the
+  bacterial ribosome; "70S" is a measure of its size, from how fast it sinks in a centrifuge) with an antibiotic bound
+  to it, a drug seen on its target inside a cell.
 - In 2022, 101,696 ribosomes from 356 tomograms were sorted into 13 structural states that match the steps of
-  translation elongation, so the cycle of protein synthesis could be animated from snapshots taken inside cells. Mapping
-  where each ribosome sat showed how neighbours in a polysome coordinate, through the ribosomal protein L9.
-- As of December 2026 the EMDB holds an in-cell 70S ribosome map at 3.0 Å from chloramphenicol-treated cells.`,
+  **translation elongation**, the repeating cycle in which a ribosome adds one amino acid to the growing protein chain,
+  so the cycle of protein synthesis could be animated from snapshots taken inside cells. Mapping where each ribosome sat
+  showed how neighbours in a **polysome** (a string of ribosomes reading the same RNA message one behind another)
+  coordinate, through one of the ribosome's own proteins, L9.
+- As of December 2026 the EMDB (the Electron Microscopy Data Bank, the public archive of cryo-EM maps) holds an in-cell
+  70S ribosome map at 3.0 Å from cells treated with chloramphenicol, an antibiotic that jams ribosomes.`,
     },
     {
       kind: 'callout',
@@ -104,18 +130,22 @@ on the same specimen, so the gap in cells comes mainly from the specimens (thick
     {
       kind: 'text',
       md: `**Molecular sociology.** Baumeister and colleagues used the phrase in a 2007 review for the next goal after listing a
-cell's proteins: knowing how they are arranged and who works next to whom. Cryo-ET delivers it directly. Tomograms of the HeLa
-cell nuclear periphery (2016) showed the native structure and organisation of cytoplasmic ribosomes, variation between
-individual nuclear pore complexes, chains of nucleosomes and the filaments of the nuclear lamina, all in place. The tomogram above shows
-ribosomes lining the endoplasmic reticulum and nuclear envelope of the alga *Chlamydomonas*.`,
+cell's proteins: knowing how they are arranged and who works next to whom. Cryo-ET delivers it directly. Tomograms of the
+edge of the nucleus in HeLa cells (a human cell line grown in labs since 1951) in 2016 showed, all in place: ribosomes
+in the cytoplasm; variation between individual **nuclear pore complexes** (the large gateways through the nucleus's
+double membrane, the **nuclear envelope**); chains of **nucleosomes** (the spools of protein around which DNA is
+wound); and the filaments of the **nuclear lamina**, a protein mesh lining the inside of the envelope. The tomogram above
+shows ribosomes lining the endoplasmic reticulum (a network of membrane sheets where many proteins are made) and the
+nuclear envelope of the alga *Chlamydomonas*.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `Cryo-ET sees what is big and abundant. Smaller molecules are hard to pick out of a noisy, crowded tomogram; finding
-them is an active research problem (one neural network, DeepFinder, located ribosomes of about 3.2 MDa and complexes of
-about 550 kDa). A tomogram is also a single frozen moment of one small region: time comes only from comparing many
-snapshots, and choosing *where* to mill often relies on correlated fluorescence imaging of the same frozen cell.`,
+them is an active research problem (one neural network, DeepFinder, located ribosomes of about 3.2 MDa, megadaltons,
+and complexes of about 550 kDa). A tomogram is also a single frozen moment of one small region: time comes only from comparing many
+snapshots, and choosing *where* to mill often relies on correlated fluorescence imaging of the same frozen cell (tagging
+the molecule of interest with a glowing protein and finding it with a light microscope first).`,
     },
   ],
   worked: {
@@ -282,6 +312,26 @@ particle, and molecules in cells sit in many states. On purified samples subtomo
   ],
   media: ['baumeister-kendrew-lecture-cryo-et', 'bdellovibrio-cryo-et-jensen', 'flagellar-motor-ecT-jensen-2006', 'henderson-nobel-lecture'],
   sources: [
+    {
+      title: 'Wikipedia, "Mycoplasma pneumoniae"',
+      url: 'https://en.wikipedia.org/wiki/Mycoplasma_pneumoniae',
+      detail: 'Very small-cell bacteria that lack a cell wall; a human pathogen that causes Mycoplasma pneumonia.',
+    },
+    {
+      title: 'Wikipedia, "Svedberg"',
+      url: 'https://en.wikipedia.org/wiki/Svedberg',
+      detail: 'A measure of particle size based on sedimentation rate under acceleration (centrifugation); intact bacterial ribosomes are 70S.',
+    },
+    {
+      title: 'Wikipedia, "Chloramphenicol"',
+      url: 'https://en.wikipedia.org/wiki/Chloramphenicol',
+      detail: 'Broad-spectrum antibiotic; inhibits the peptidyl transferase activity of the bacterial 70S ribosome, stopping chain elongation.',
+    },
+    {
+      title: 'Wikipedia, "Dictyostelium discoideum"',
+      url: 'https://en.wikipedia.org/wiki/Dictyostelium_discoideum',
+      detail: 'A soil-dwelling amoeba; unicellular in its vegetative stage.',
+    },
     {
       title: 'Wikipedia, "Cryogenic electron tomography"',
       url: 'https://en.wikipedia.org/wiki/Cryogenic_electron_tomography',

@@ -27,13 +27,21 @@ divide unlabelled, and their modern descendants weigh a cell's dry mass from the
   body: [
     {
       kind: 'text',
-      md: `In a **brightfield** microscope, light passes through the specimen and what you see is how much each part
-absorbs. A stained tissue section works well. A living cell in medium does not: Chinese hamster ovary cells in growth
-medium, a standard lab line, look transparent. Yet the cell does act on the light: it delays it.`,
+      md: `Put a drop of pond water or a dish of living cells under an ordinary microscope and you mostly see nothing:
+faint ghostly outlines, as hard to make out as a clean glass marble at the bottom of a bath. In this plain
+**brightfield** microscope, light passes up through the specimen and what you see is how much each part absorbs.
+
+A **stained tissue section** works well: a slice of preserved tissue a few micrometres thick, soaked in coloured
+dyes that stick to particular parts and absorb light. But staining kills cells. A living cell sitting in
+**medium** (the nutrient broth cells are grown in) absorbs almost nothing. Chinese hamster ovary (CHO) cells, a line
+of cells first taken from a hamster and grown in labs for decades, look transparent. Yet the cell does act on the
+light: it delays it.`,
     },
     {
       kind: 'text',
-      md: `Cells are denser than their surroundings. Measured refractive indices:
+      md: `Cells are denser than their surroundings, because they are packed with protein. Measured refractive indices
+are below. **HeLa** cells are a human cell line grown in labs since 1951; the **cytoplasm** is everything inside the
+cell outside the nucleus; **nucleoli** are dense spots inside the nucleus where ribosomes are assembled.
 
 | Material | Refractive index |
 |---|---|
@@ -44,11 +52,15 @@ medium, a standard lab line, look transparent. Yet the cell does act on the ligh
 | Nucleoli | 1.375 to 1.385 |
 | A whole *E. coli* cell | 1.386 |
 
-The HeLa values come from tomographic phase imaging of living cells. Older work held that the nucleus is denser than the
+The HeLa values come from tomographic phase imaging of living cells (measuring the light's delay from many angles
+and combining the views into a 3D map, as a hospital CT scanner does with X-rays). Older work held that the nucleus is denser than the
 cytoplasm; these measurements put it slightly lower, so the ordering should not be taken as settled.
 
 Light crossing a thickness $t$ of cell with index $n_c$, in a medium of index $n_m$, falls behind light that went around by an
-**optical path difference** $\\text{OPD} = (n_c - n_m)\\,t$, which is a **phase** lag of
+**optical path difference** $\\text{OPD} = (n_c - n_m)\\,t$. Picture two runners side by side, one of whom has to wade
+through a shallow pool: they come out with the same stride, but one is a little behind. The **phase** of a wave says
+where it is in its cycle (crest, trough or in between), measured as an angle with a full wavelength as 360° or $2\\pi$
+radians, so the delay is a phase lag of
 
 $$\\varphi = 2\\pi \\frac{(n_c - n_m)\\,t}{\\lambda}$$
 
@@ -57,26 +69,32 @@ A cell 5 µm thick with $n_c = 1.36$ in medium of 1.335 delays the light by 125 
     {
       kind: 'callout',
       tone: 'key',
-      md: `Eyes and cameras record **intensity**, the square of the wave's amplitude. A pure phase shift changes when the
+      md: `Eyes and cameras record **intensity** (brightness), the square of the wave's **amplitude** (the height of its
+crests). A pure phase shift changes when the
 crests arrive, not how tall they are, so it is invisible. Every contrast method for transparent cells is a way to convert
 phase into amplitude.`,
     },
     {
       kind: 'text',
-      md: `Frits Zernike's insight (1930s) is clearest for a thin, weak region where $\\varphi$ is small. Write the light that
-passed through it as the unchanged wave plus a correction:
+      md: `Frits Zernike's insight (1930s) is clearest for a thin, weak region where $\\varphi$ is small. A convenient
+picture of a wave is an arrow (its length is the amplitude, its angle is the phase) and adding two waves means adding
+their arrows tip to tail. In that picture a phase shift $\\varphi$ is written $e^{i\\varphi}$, an arrow of length 1
+turned by $\\varphi$, and multiplying by $i$ means turning an arrow by 90°. Write the light that passed through the
+region as the unchanged wave plus a correction:
 
 $$e^{i\\varphi} \\approx 1 + i\\varphi$$
 
 The "1" is the **background** wave, which goes straight through as if the cell were absent. The $i\\varphi$ is a weak
 **scattered** wave, and the factor $i$ means it is a quarter cycle (90°) out of step with the background. Waves 90° apart
-add in quadrature, so to first order in $\\varphi$ the intensity does not change at all; carried to every order it is exactly
+add **in quadrature**, like perpendicular arrows: a short arrow at right angles to a long one barely changes the long
+one's length (Pythagoras), so to first order in $\\varphi$ the intensity does not change at all; carried to every order it is exactly
 $|e^{i\\varphi}|^2 = 1$. What little contrast an unstained cell shows in brightfield is second order, of size about $\\varphi^2$
-(it comes from slight defocus or scattered light missing the objective): for $\\varphi = 0.1$, at most about 1%.`,
+(it comes from slight defocus or scattered light missing the objective): for $\\varphi = 0.1$, at most about 1%.
+(Here $\\varphi$ is in radians: 0.1 rad is about 6°.)`,
     },
     {
       kind: 'text',
-      md: `Now shift the background wave by a quarter cycle, so it is exactly opposed to the scattered one. The sum becomes
+      md: `Now shift the background wave by a quarter cycle, so its arrow points exactly opposite the scattered one. The sum becomes
 $1 - \\varphi$ (up to an overall phase), and the intensity $(1-\\varphi)^2 \\approx 1 - 2\\varphi$: for $\\varphi = 0.1$, a 19% darkening instead of 1%.
 The contrast is now proportional to $\\varphi$, not $\\varphi^2$. Dimming the background as well, to amplitude $a$, gives
 intensity relative to background $(1 - \\varphi/a)^2$, so a dimmer background boosts contrast further.`,
@@ -85,9 +103,11 @@ intensity relative to background $(1 - \\varphi/a)^2$, so a dimmer background bo
       kind: 'text',
       md: `How do you shift only the background? The background and scattered waves travel by different routes.
 
-The condenser
-lights the specimen through a ring-shaped opening (an **annulus**). Unscattered light from that ring is focused by the
-objective into a matching ring in its back focal plane, while scattered light spreads across the whole plane. A **phase
+Below the specimen sits the **condenser**, a lens that gathers the lamp's light onto the specimen. In phase
+contrast it lights the specimen through a ring-shaped opening (an **annulus**). Unscattered light from that ring is
+focused by the objective into a matching ring in its **back focal plane** (a plane inside the objective, a few
+millimetres behind its front lens, where light that left the specimen at the same angle comes together at the same
+point), while scattered light spreads across the whole plane. A **phase
 plate** there carries a ring that shifts the light passing through it by a quarter wavelength and usually transmits only
 about 25% of its intensity.
 
@@ -104,10 +124,15 @@ thickness or density.`,
     },
     {
       kind: 'text',
-      md: `**Differential interference contrast (DIC)**, also called Nomarski microscopy, takes another route. Polarised
-light is split by a birefringent prism (a Nomarski-modified Wollaston prism) into two beams polarised at right angles and
-displaced sideways by about 0.2 µm, close to the resolution limit. Each passes through a neighbouring point of the
-specimen; a second prism recombines them so they interfere. The brightness then depends on the **difference** in optical
+      md: `**Differential interference contrast (DIC)**, also called Nomarski microscopy, takes another route. It uses
+**polarised** light, light whose waves all vibrate in one plane (the kind polarising sunglasses pass or block). A
+**birefringent** crystal is one whose refractive index depends on that plane of vibration, so it can split one beam into
+two.
+
+A prism of such crystal (a Nomarski-modified Wollaston prism) splits the light into two beams polarised at right
+angles and displaced sideways (**sheared**) by about 0.2 µm, close to the smallest detail a light microscope can
+resolve (the topic on the diffraction limit explains why). Each passes through a neighbouring point of the specimen; a second prism recombines them so
+they **interfere**: where their crests line up they reinforce into brightness, where crest meets trough they cancel. The brightness then depends on the **difference** in optical
 path between neighbouring points: DIC images the *slope* of the OPD along the shear direction.`,
     },
     {
@@ -116,8 +141,9 @@ path between neighbouring points: DIC images the *slope* of the OPD along the sh
 optical, not a true height map, and an edge running parallel to the shear gives no difference and vanishes. 
 
 DIC uses the
-full condenser aperture, so it has no halo, handles thick specimens, and gives a thin optical section that can be focused
-through a cell. Its weakness is practical: plastic culture dishes are themselves birefringent and scramble the
+full condenser aperture (the whole width of the condenser lens, not a ring), so it has no halo, handles thick
+specimens, and gives a thin **optical section**, a sharp image of just one thin layer of the specimen, which can be
+moved up and down through a cell by focusing. Its weakness is practical: plastic culture dishes are themselves birefringent and scramble the
 polarisation, so living cells in them cannot be imaged well by DIC; phase contrast is the standard there. The method was
 invented by Francis Smith and developed by Georges Nomarski in 1952.
 
@@ -131,8 +157,9 @@ invented by Francis Smith and developed by Georges Nomarski in 1952.
     {
       kind: 'text',
       md: `Measure the phase properly, rather than just converting it to contrast, and it becomes a balance. Refractive
-index rises in proportion to the concentration of dissolved protein, by about $\\alpha = 0.18$ mL/g (0.0018 per 1% w/v).
-So the OPD integrated over a cell's area gives its **dry mass**, $m = \\frac{1}{\\alpha}\\int \\text{OPD}\\,dA$. Conveniently,
+index rises in proportion to the concentration of dissolved protein, by about $\\alpha = 0.18$ mL/g (0.0018 per 1% w/v,
+where 1% w/v means 1 g of protein per 100 mL).
+So the OPD integrated over a cell's area gives its **dry mass** (everything but the water), $m = \\frac{1}{\\alpha}\\int \\text{OPD}\\,dA$. Conveniently,
 0.1845 mL/g is 0.1845 µm³ per picogram, so an OPD in µm times an area in µm² divided by 0.1845 gives picograms. 
 
 This
@@ -257,7 +284,7 @@ what concentration of dry matter (mostly protein) does that imply, in mg/mL?`,
           prompt: 'Why is an unstained living cell nearly invisible in brightfield, even though light passing through it is delayed by a quarter wavelength?',
           options: [
             'Detectors record intensity, and a pure phase delay leaves the wave\'s amplitude, and so its intensity, almost unchanged.',
-            'The cell is smaller than the diffraction limit, so it blurs into the background.',
+            'The cell is smaller than the finest detail the microscope can resolve, so it blurs into the background.',
             'The delay is far too small to matter: a quarter wavelength is negligible compared with the cell\'s thickness.',
             'The cell absorbs light at exactly the same rate as water because it is mostly water.',
           ],
@@ -272,13 +299,13 @@ optical trick (a phase plate, or interference between neighbouring beams) turns 
       make(rng) {
         const scenarios = [
           {
-            prompt: 'You want to watch living fibroblasts crawl in a standard plastic culture flask. Which method suits best?',
+            prompt: 'You want to watch living fibroblasts (the flat, crawling cells of connective tissue) crawl in a standard plastic culture flask. Which method suits best?',
             correct: 0,
             why: 'Plastic is birefringent and ruins the polarisation DIC depends on; phase contrast does not use polarised light.',
           },
           {
             prompt:
-              'You want to focus through a thick living embryo and see a thin optical section without halos. Which method suits best?',
+              'You want to focus through a thick living embryo (an animal in its earliest stage of development, a ball of cells) and see a thin optical section without halos. Which method suits best?',
             correct: 1,
             why: 'DIC uses the full condenser aperture, so its depth of field is shallow, and it does not produce phase halos; phase contrast performs poorly on thick specimens.',
           },
@@ -306,7 +333,7 @@ optical trick (a phase plate, or interference between neighbouring beams) turns 
           prompt: 'In a DIC image, one long straight edge of a cell is invisible while the others show strong relief. What is the most likely reason?',
           options: [
             'The edge runs parallel to the shear direction, so neighbouring sheared beams see no path difference across it.',
-            'The edge is thinner than the diffraction limit, so it cannot be resolved.',
+            'The edge is thinner than the finest detail the microscope can resolve, so it cannot be seen.',
             'DIC only shows the cell\'s top surface, and that edge lies underneath.',
             'The cell has the same refractive index as the medium along that edge only.',
           ],

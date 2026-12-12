@@ -36,31 +36,46 @@ are bound, and when two molecules touch, the raw material for every later topic 
   body: [
     {
       kind: 'text',
-      md: `With a fluorescent protein fused to a gene (the previous topic), a cell will light up its own molecules. Three
+      md: `Film a living cell whose proteins carry a glowing tag and you see a field of faint dots that jitter, drift,
+vanish and reappear, like dust motes in a sunbeam. Each dot is a molecule (or a small cluster) being knocked about by
+water. The question is how to turn that flicker into numbers.
+
+With a fluorescent protein fused to a gene (the previous topic), a cell will light up its own molecules. Three
 questions can then be asked of a living cell, each with its own method:
 
 | Question | Method | Scale it reads |
 |---|---|---|
 | How does one molecule move? | Single-particle tracking | Tens of nm to µm, ms to s |
 | How fast does a population exchange? | FRAP (bleach a spot, watch it refill) | About 1 µm and up, ms to minutes |
-| Are two molecules touching? | FRET (energy transfer) | 1 to 10 nm, below the diffraction limit |`,
+| Are two molecules touching? | FRET (energy transfer) | 1 to 10 nm, below the diffraction limit |
+
+Recall from the fluorescence topic that no light microscope can focus light finer than the **diffraction limit**,
+about 200 nm, so each glowing molecule appears as a blurry spot about that wide.`,
     },
     {
       kind: 'text',
       md: `**Single-particle tracking** records a movie of molecules sparse enough that each appears as its own
 diffraction-limited spot, finds the centre of each spot in every frame, and links the centres into a trajectory. The
-centre can be found far more precisely than the spot's width, typically to tens of nanometres; the super-resolution
-topic derives how precisely.
+centre can be found far more precisely than the spot's width, typically to tens of nanometres, just as you can point to
+the middle of a fuzzy streetlight more precisely than its glow is wide. Finding that centre is called **localisation**;
+the super-resolution topic derives how precisely it can be done.
 
-One requirement is easy to miss: the molecule must not smear during the exposure. In a time $t$ a molecule in a plane
-wanders a root-mean-square distance $\\sqrt{4Dt}$. Johan Elf and colleagues, tracking the *lac* repressor tagged with a
-yellow fluorescent protein in living *E. coli* (2007), found a 1 s exposure showed no individual molecules, while a
-10 ms exposure showed spots. Taking $D \\approx 3$ µm²/s (their value for repressor unable to bind DNA), one second of wandering is $\\sqrt{4 \\times 3 \\times 1} \\approx 3.5$ µm, more
+One requirement is easy to miss: the molecule must not smear during the **exposure** (the time the camera collects
+light for one frame), as a fast runner blurs in a slow photograph.
+
+In a time $t$ a molecule in a plane wanders a
+root-mean-square distance $\\sqrt{4Dt}$ (Level 0's random walk). Johan Elf and colleagues tracked the ***lac*
+repressor**, a protein that switches off *E. coli*'s lactose-digesting genes by sitting on their DNA. They tagged it
+with a yellow fluorescent protein in living *E. coli* (2007), and found a 1 s exposure showed no individual molecules, while a
+10 ms exposure showed spots.
+
+Taking $D \\approx 3$ µm²/s (their value for repressor unable to bind DNA), one second of wandering is $\\sqrt{4 \\times 3 \\times 1} \\approx 3.5$ µm, more
 than the whole cell; one millisecond is about 110 nm, well inside a spot. They therefore used 1 ms laser pulses.`,
     },
     {
       kind: 'text',
-      md: `A trajectory is read through its **mean-square displacement** (MSD). For each lag time $\\tau$, take every pair of
+      md: `A trajectory is read through its **mean-square displacement** (MSD). For each **lag time** $\\tau$ (a time gap
+between two frames), take every pair of
 positions $\\tau$ apart along the track, square the distance between them, and average. Level 0 showed that for free
 diffusion in a plane
 
@@ -82,26 +97,32 @@ overestimate $D$ at short lags.`,
 |---|---|---|
 | Straight line, $4D\\tau$ | Free diffusion | A protein in cytoplasm |
 | Bends down, $\\propto \\tau^{\\alpha}$ with $\\alpha < 1$ | Hindered (subdiffusion): obstacles, transient binding | Crowded or tethered molecules |
-| Rises then flattens | Confined to a region | A protein fenced into a membrane domain |
-| Bends up, $4D\\tau + v^2\\tau^2$ | Directed transport plus diffusion | Cargo on a motor protein |
+| Rises then flattens | Confined to a region | A protein fenced into a small patch of membrane |
+| Bends up, $4D\\tau + v^2\\tau^2$ | Directed transport plus diffusion | Cargo on a motor protein (a protein that walks along a track, carrying a load) |
 
 The plateau of confined motion has a size: for two points dropped at random in a box of width $L$, the mean square
-gap is $L^2/6$ along each axis, so a square corral of side $L$ flattens at $\\text{MSD} \\approx L^2/3$. The directed term
+gap is $L^2/6$ along each axis, so a square **corral** (a fenced pen) of side $L$ flattens at $\\text{MSD} \\approx L^2/3$. The directed term
 wins over diffusion once $v^2\\tau^2 > 4D\\tau$, at lags longer than $4D/v^2$.`,
     },
-    { kind: 'media', id: 'kinesin-gfp-tirf' },
+    {
+      kind: 'media',
+      id: 'kinesin-gfp-tirf',
+      caption: 'Real fluorescence footage of directed transport. Each dot is a single GFP-tagged kinesin, a motor protein, walking along a microtubule track. Notice the steady straight runs: their MSD would bend upward, unlike a jittering free molecule.',
+    },
     {
       kind: 'callout',
       tone: 'number',
       md: `In Elf's measurements the *lac* repressor moved with an apparent $D \\approx 0.4$ µm²/s, while the same protein
 stripped of its DNA-binding part moved at about 3 µm²/s. The difference is the time spent sliding along and
 hopping between stretches of DNA: about 90% of its time. A single number, $D$, measured in a living cell,
-told how a transcription factor searches the genome.`,
+told how a **transcription factor** (a protein that turns genes on or off by binding DNA) searches the **genome**
+(the cell's whole DNA) for its one target site.`,
     },
     {
       kind: 'text',
       md: `**FRAP** (fluorescence recovery after photobleaching, Axelrod and colleagues, 1976) asks about many molecules at
-once. A brief intense pulse destroys the fluorescence in a small region. Unbleached molecules diffuse in from around it
+once. A brief intense laser pulse destroys the fluorescence in a small region, deliberately photobleaching it (the
+fading described in the fluorescence topic). Unbleached molecules diffuse in from around it
 and bleached ones diffuse out, so the region brightens again. The time this takes is set by the diffusion time across
 the spot: for a disk of radius $w$, the characteristic time is $\\tau_D = w^2/4D$. Solving Soumpasis' exact recovery curve
 for a disk shows it is half complete at $t_{1/2} \\approx 0.89\\,\\tau_D$, which rearranges to
@@ -115,11 +136,12 @@ $$D \\approx \\frac{0.224\\,w^2}{t_{1/2}}$$`,
 - **Mobile fraction.** If the brightness levels off below its starting value, some of the molecules in the spot are not
   moving at all (bound to something fixed) on the time of the experiment.
 - **Diffusion or binding?** If recovery is limited by molecules unbinding and rebinding rather than by travel, it is
-  roughly exponential with the off-rate, $1 - e^{-k_\\text{off}t}$, and does not depend on spot size. Diffusion-limited
+  roughly exponential with the **off-rate** $k_\\text{off}$ (the chance per second that a bound molecule lets go),
+  $1 - e^{-k_\\text{off}t}$, and does not depend on spot size. Diffusion-limited
   recovery slows as $w^2$. So bleach a small and a large spot and compare.
 
-Measured this way, GFP diffuses at 87 µm²/s in water, about 27 µm²/s in the cytoplasm of hamster ovary cells (3.2 times
-slower), and 7.7 µm²/s in *E. coli*, about 11 times slower than in water. A typical protein inside a cell sits near
+Measured this way, GFP diffuses at 87 µm²/s in water, about 27 µm²/s in the cytoplasm (the cell's interior fluid) of
+Chinese hamster ovary cells, a standard lab cell line (3.2 times slower), and 7.7 µm²/s in *E. coli*, about 11 times slower than in water. A typical protein inside a cell sits near
 10 µm²/s.`,
     },
     {
@@ -131,9 +153,11 @@ prove the assumptions hold. Treat a FRAP $D$ as an estimate to be checked by cha
     },
     {
       kind: 'text',
-      md: `**FRET** (Förster resonance energy transfer) measures distances no microscope can resolve. An excited donor
-fluorophore can hand its energy to a nearby acceptor without emitting a photon, through the interaction of the two
-molecules' oscillating dipoles. Theodor Förster worked out that the transfer rate falls as the sixth power of distance,
+      md: `**FRET** (Förster resonance energy transfer) measures distances no microscope can resolve. An excited
+**donor** fluorophore can hand its energy to a nearby **acceptor** fluorophore without emitting a photon, the way one
+tuning fork can set a neighbouring one ringing without touching it. The coupling is between the two molecules'
+oscillating **dipoles** (the separated plus and minus charge that sloshes back and forth as the excited electron
+moves). Theodor Förster worked out that the transfer rate falls as the sixth power of distance,
 so the fraction of excitations transferred, the **FRET efficiency**, is
 
 $$E = \\frac{1}{1 + (r/R_0)^6}$$
@@ -144,7 +168,8 @@ emission overlaps the acceptor's absorption and on their orientations. Stryer an
     },
     {
       kind: 'text',
-      md: `Typical Förster radii:
+      md: `Typical Förster radii (mTurquoise2, mVenus, mCerulean, Clover and mRuby2 are improved cyan, yellow, green and
+red relatives of GFP):
 
 | Pair | $R_0$ |
 |---|---|
@@ -152,7 +177,7 @@ emission overlaps the acceptor's absorption and on their orientations. Stryer an
 | EGFP to mCherry | 5.3 nm |
 | mTurquoise2 to mVenus | 5.9 nm |
 | Fluorescent protein pairs, overall | about 4.6 to 6.7 nm |
-| Alexa Fluor dye pairs | about 4.7 to 8.5 nm |
+| Alexa Fluor dye pairs (a commercial family of bright synthetic dyes) | about 4.7 to 8.5 nm |
 
 Because of the sixth power, $E$ drops from 0.9 to 0.1 as $r$ goes from $0.69 R_0$ to $1.44 R_0$, roughly 3.5 to 7.2 nm for
 $R_0 = 5$ nm. FRET is close to a switch: near 1 when two proteins are bound together, near 0 when they are apart.`,
@@ -161,8 +186,9 @@ $R_0 = 5$ nm. FRET is close to a switch: near 1 when two proteins are bound toge
       kind: 'text',
       md: `Efficiency is measured from the donor. The acceptor opens an extra exit from the donor's excited state, with rate
 $k_\\text{ET} = (R_0/r)^6/\\tau_D$, where $\\tau_D$ is the donor's lifetime alone. That shortens the donor's lifetime and dims it,
-so $E = 1 - \\tau'_D/\\tau_D = 1 - F'_D/F_D$, comparing lifetimes or intensities with and without the acceptor. A biosensor
-joins a donor and acceptor by a linker that changes shape when it binds calcium, or that a protease cuts; the colour
+so $E = 1 - \\tau'_D/\\tau_D = 1 - F'_D/F_D$, comparing lifetimes or intensities ($F$, the brightness) with and without
+the acceptor. A **biosensor** (a molecule built to report a chemical event as a change of light) joins a donor and
+acceptor by a linker that changes shape when it binds calcium, or that a protease (a protein-cutting enzyme) cuts; the colour
 of the emitted light then reports the event in each part of the cell.`,
     },
     {
@@ -175,12 +201,13 @@ measured, so their orientation is rarely random. A rise in $E$ means the pair ca
     {
       kind: 'text',
       md: `These measurements return throughout the course: how long a transcription factor takes to find its site (Level
-4), how far a motor steps (Level 5), and how far apart synaptic proteins sit. The next unit asks the harder question: how
+4), how far a motor steps (Level 5), and how far apart the proteins sit at a synapse (the junction where one nerve
+cell signals to the next). The next unit asks the harder question: how
 to make an *image* finer than the diffraction limit.`,
     },
   ],
   worked: {
-    problem: `A GFP-tagged nuclear protein is bleached in a disk of radius 1.0 µm. Fluorescence returns to half its final level
+    problem: `A GFP-tagged protein that lives in the cell's nucleus is bleached in a disk of radius 1.0 µm. Fluorescence returns to half its final level
 in 20 ms and levels off at 80% of the pre-bleach value. Estimate $D$, compare it with free GFP in cytoplasm (27 µm²/s),
 give the immobile fraction, and predict $t_{1/2}$ for a 2.0 µm disk if recovery is limited by diffusion.`,
     steps: [
@@ -384,7 +411,7 @@ below 1 means hindrance; an added $v^2\\tau^2$ term bends the curve upward for d
           prompt: `FRAP on a GFP-tagged transcription factor gives a half-time of about 4 s both with a 0.5 µm spot and with a
 2 µm spot. What does that tell you?`,
           options: [
-            'Recovery is limited by unbinding from chromatin, not by diffusion: the 4 s mostly reflects the off-rate.',
+            'Recovery is limited by unbinding from chromatin (the DNA and its packing proteins), not by diffusion: the 4 s mostly reflects the off-rate.',
             'The protein diffuses at the same speed in both spots, so $D = 0.224\\,w^2/t_{1/2}$ applies to either.',
             'The bleach failed in the larger spot, so the second measurement should be discarded.',
             'The protein is immobile, since its recovery time does not change.',

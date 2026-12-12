@@ -18,23 +18,35 @@ export const volumeEm: Topic = {
     'Cut or mill a stained block into thousands of slices 5-50 nm thick, image each with an electron beam, and stack them: a cubic millimetre of brain becomes about a petabyte of images, from which networks and humans trace every neuron and synapse.',
   prereqs: ['l2-sem-tem'],
   minutes: 20,
-  why: `A neuron's axon can wander through thousands of thin sections, and a single TEM image shows only cross-sections of
-it. Volume electron microscopy images a block slice by slice and stacks the pictures into a 3D volume fine enough to
+  why: `A neuron's axon (its long output wire) can wander through thousands of thin sections, and a single TEM image shows
+only cross-sections of it. Volume electron microscopy images a block slice by slice and stacks the pictures into a 3D volume fine enough to
 follow every wire. It has produced the complete wiring diagram of an adult fly brain and of a cubic millimetre of mouse
-and human cortex, and its main limits are not optics but data, time and human proofreading.`,
+and human cortex (the brain's wrinkled outer layer), and its main limits are not optics but data, time and human
+proofreading (people checking and correcting the computer's tracing).`,
   body: [
     {
       kind: 'text',
-      md: `The previous topic ended on the problem: a TEM image is one projection through one slice. Cells, and above all
+      md: `Imagine a bowl of cold spaghetti set in jelly, sliced like a loaf into thousands of thin slices. Each slice shows
+only small round cross-sections of noodles. To follow one noodle from end to end you must line up the slices in order and
+match each round section to the one directly above it, slice after slice, without jumping to a neighbouring noodle. That
+is the job of volume EM, and the noodles are nerve fibres.
+
+The brain's wiring is made of **neurons** (nerve cells). Each has a cell body, many short branching input wires
+(**dendrites**) and one long output wire (the **axon**); these branches together are its **neurites**. One neuron passes
+a signal to the next at a **synapse**, a tiny junction where the two touch. The full wiring diagram of a piece of brain,
+every neuron and every synapse between them, is a **connectome**.
+
+The previous topic ended on the problem: a TEM image is one projection through one slice. Cells, and above all
 neurons, are three-dimensional and long. To follow a neurite you need the slice above and the slice below, aligned, for
-thousands of slices. Four families of method do this, all on heavily stained, resin-embedded tissue:
+thousands of slices. Four families of method do this, all on heavily stained, resin-embedded tissue (the **grids** and
+**tape** in the table are the supports that carry the slices into the microscope):
 
 | Method | How the next slice is made | Imaged by | Slice (z) | Notes |
 |---|---|---|---|---|
 | Serial-section TEM (ssTEM) | ultramicrotome cuts a ribbon of sections onto grids or tape | TEM camera, many pixels at once | 50-100 nm (40 nm in big projects) | fast imaging; sections can fold or be lost |
 | Array tomography | sections laid out on a solid support | SEM | 30 nm or more | sections kept, can be re-imaged |
 | Serial block-face SEM (SBF-SEM) | a diamond knife inside the SEM shaves the block face | SEM, backscattered electrons | typically 50 nm | automatic, no sections to handle (Denk and Horstmann, 2004) |
-| Focused ion beam SEM (FIB-SEM) | a gallium ion beam mills away the face | SEM | about 5 nm | isotropic voxels (4-10 nm cubes); slow, small volumes |`,
+| Focused ion beam SEM (FIB-SEM) | a beam of gallium ions (charged gallium atoms) sandblasts away the face | SEM | about 5 nm | isotropic voxels (4-10 nm cubes); slow, small volumes |`,
     },
     {
       kind: 'text',
@@ -51,13 +63,14 @@ surface a few nanometres at a time covers small volumes.`,
 
 $$\\frac{10^{18}}{640} \\approx 1.6 \\times 10^{15} \\text{ voxels}$$
 
-At one byte of grey level per voxel, about 1.6 petabytes, before any overlap between tiles. Halving the pixel size in x
+At one byte of grey level per voxel, about 1.6 petabytes (PB, $10^{15}$ bytes; a terabyte, TB, is $10^{12}$), before
+any overlap between the separate image tiles that are stitched together to cover each slice. Halving the pixel size in x
 and y alone quadruples it.`,
     },
     {
       kind: 'text',
       md: `Why such fine voxels? In brain tissue, neurites are packed membrane against membrane, and a membrane is only about
-4 nm thick (Level 1). A tracer, human or machine, must see each membrane as a continuous line in every slice, or two
+4 nm thick (a double layer of oily lipid molecules; Level 1). A tracer, human or machine, must see each membrane as a continuous line in every slice, or two
 neighbouring axons merge into one. By the sampling rule of the previous topic, that pushes pixels down to a few
 nanometres, and the arithmetic above turns those pixels into petabytes.`,
     },
@@ -73,17 +86,22 @@ advance in volume EM:
 | MICrONS (2025) | mouse visual cortex, 1.3 × 0.87 × 0.82 mm | ssTEM; 27,972 sections at 40 nm, 5 TEMs for about 6 months, about 4 nm pixels | about 2 PB raw | more than 200,000 cells, 0.5 billion synapses, matched to calcium imaging of about 75,000 neurons |
 | H01 (2024) | human temporal cortex removed in epilepsy surgery, 1.05 mm³ | 61-beam SEM; 5,019 sections about 34 nm thick, 4 nm pixels, 326 days | 1.8 PB raw, 1.4 PB aligned | about 57,000 cells (16,087 neurons, 32,315 glia), about 150 million synapses |
 
-The fly brain, about a twelfth of a cubic millimetre, took 106 TB; the mouse and human cubes are each more than ten times
+*C. elegans* is a transparent worm about a millimetre long used as a standard lab animal; the fly is the fruit fly
+*Drosophila*; **glia** are the brain's support cells, which are not neurons; and **calcium imaging** records which
+neurons are active, using a protein that glows brighter when a neuron fires (the GFP topic), so MICrONS could compare
+what the cells did with how they were wired. The fly brain, about a twelfth of a cubic millimetre, took 106 TB; the mouse and human cubes are each more than ten times
 bigger, and their datasets are petabytes, as the voxel arithmetic predicts.`,
     },
     {
       kind: 'text',
       md: `**From pixels to a wiring diagram.** The images are stitched within each slice, aligned between slices, and then
-segmented: convolutional neural networks predict, for each voxel, whether it is membrane or whether neighbouring voxels
-belong to the same cell. Voxels are grouped into fragments, fragments into cells, and a second network marks synapses.
+**segmented** (divided up into the separate cells it contains): convolutional neural networks, the same kind of
+image-recognition software that finds faces in photographs, predict, for each voxel, whether it is membrane or whether
+neighbouring voxels belong to the same cell. Voxels are grouped into fragments, fragments into cells, and a second network marks synapses.
 The machines make two kinds of error: **merges**, where two cells are fused, and **splits**, where one cell is broken in
-pieces. People fix them by hand. FlyWire's proofreading took about 33 person-years at an average of 79 seconds per edit,
-compared with 50 person-years for the earlier "hemibrain" FIB-SEM reconstruction of only part of a fly brain.`,
+pieces. People fix them by hand. FlyWire's proofreading took about 33 person-years (a person-year is one person working
+full time for a year) at an average of 79 seconds per edit, compared with 50 person-years for the earlier "hemibrain"
+FIB-SEM reconstruction of only part of a fly brain.`,
     },
     {
       kind: 'text',
@@ -98,7 +116,7 @@ developed for the same reason.`,
       kind: 'callout',
       tone: 'caution',
       md: `A connectome is the anatomy of one animal at one moment. It shows which cells touch and how many synapses they share,
-not how strong each synapse is, which chemicals modulate it, or what the circuit does. Level 7 returns to these datasets
+not how strong each synapse is, which chemicals turn it up or down, or what the circuit does. Level 7 returns to these datasets
 and to what wiring does and does not explain.`,
     },
   ],
@@ -231,7 +249,7 @@ vanish, so neighbouring cells merge. Equal resolution in x, y and z keeps bounda
       make(rng) {
         const cases = [
           {
-            q: 'You need the complete 3D shape of every organelle in one cultured cell, with equal sharpness in all directions.',
+            q: 'You need the complete 3D shape of every organelle in one cultured cell (a cell grown in a dish), with equal sharpness in all directions.',
             options: [
               'FIB-SEM with a few-nanometre isotropic voxels',
               'Serial-section TEM at 4 × 4 × 40 nm on tape',
@@ -280,6 +298,11 @@ trade z-resolution for speed and size. A single image or a surface view gives no
     },
   ],
   sources: [
+    {
+      title: 'Wikipedia, "Caenorhabditis elegans"',
+      url: 'https://en.wikipedia.org/wiki/Caenorhabditis_elegans',
+      detail: 'A free-living transparent nematode about 1 mm in length.',
+    },
     {
       title: 'Peddie et al. (2022), "Volume electron microscopy", Nature Reviews Methods Primers 2:51',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7614724/',

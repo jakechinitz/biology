@@ -44,8 +44,15 @@ for every microscope that follows, from phase contrast to light sheets.`,
   body: [
     {
       kind: 'text',
-      md: `Light travels more slowly in matter than in vacuum. The ratio is the **refractive index**, $n = c/v$: about
-1.000 for air, 1.333 for water, 1.52 for ordinary glass and 1.515 for the immersion oil used with microscope objectives.
+      md: `Picture a school microscope on a bench. At the bottom a lamp shines up through a glass slide carrying the
+specimen, usually covered by a **coverslip** (a glass square thinner than a fingernail). Just above the slide is a
+short metal barrel with a tiny lens at its tip, the **objective**, which does the real magnifying. At the top you look
+into a second lens, the **eyepiece**. Everything a microscope does starts with one fact: glass bends light.
+
+A straw in a glass of water looks broken at the surface for the same reason. Light travels more slowly in matter than
+in vacuum. The ratio is the **refractive index**, $n = c/v$: about 1.000 for air, 1.333 for water, 1.52 for ordinary
+glass and 1.515 for **immersion oil**, a drop of clear oil placed between the coverslip and the best objectives so
+the light never has to pass through air (the next topic shows why that helps).
 The frequency of the wave cannot change at a boundary (each crest arriving must leave), so a slower wave has a shorter
 wavelength inside the material: $\\lambda_{\\text{medium}} = \\lambda_0 / n$.`,
     },
@@ -75,14 +82,17 @@ closer.`,
 
 $$\\frac{1}{f} = \\frac{1}{s_o} + \\frac{1}{s_i}, \\qquad m = -\\frac{s_i}{s_o} = -\\frac{f}{s_o - f}$$
 
-The image is real (it can be caught on a screen) and inverted, hence the minus sign. The second form of $m$ shows the trick
+Here $m$ is the **magnification**, the image's size divided by the object's. The image is real (it can be caught on
+a screen, as a slide projector does) and upside down, hence the minus sign. The second form of $m$ shows the trick
 of a microscope objective: put the specimen just outside the focus, so $s_o - f$ is tiny, and the image is enormous and
 far away. A lens of focal length 2 mm with the specimen 2.02 mm away gives a 100× image 202 mm behind it.`,
     },
     {
       kind: 'callout',
       tone: 'number',
-      md: `The naked eye resolves about **1 arcminute** (0.0003 rad). At the comfortable viewing distance of 25 cm that
+      md: `To **resolve** a detail is to see it as separate from its neighbours rather than as part of a smudge. The
+naked eye resolves about **1 arcminute** (a sixtieth of a degree, 0.0003 rad), the angle a coin subtends from about
+80 m away. At the comfortable viewing distance of 25 cm that
 is roughly **70 µm**, about the width of a hair. A bacterium 2 µm long is 35 times too small to see.`,
     },
     {
@@ -92,7 +102,7 @@ closer than 25 cm and still focus, so the object fills a larger angle. The gain 
 
 Antonie van Leeuwenhoek pushed this to the limit in the 1670s. His microscopes were single tiny lenses mounted in metal
 plates, and the surviving ones magnify up to **275×**, which means a focal length of about 0.9 mm. With them he was
-watching moving "little animals" by 1674, reported single-celled organisms to the Royal Society in a letter of October
+watching moving "little animals" by 1674, reported single-celled organisms to the Royal Society (London's academy of science) in a letter of October
 1676, and described bacteria from teeth in 1683. A decade earlier, Robert Hooke's *Micrographia*
 (1665) showed the honeycomb of empty boxes in a slice of cork and called them **cells**.`,
     },
@@ -185,7 +195,7 @@ angle from the normal is it totally reflected, in degrees?`,
           unit: '°',
           solution: `At the critical angle the ray leaves along the surface ($\\theta_2 = 90°$): $\\sin\\theta_c = 1.00 / ${inside.n} =
 ${fmt(1 / inside.n)}$, so $\\theta_c \\approx$ ${num(answer)}°. Steeper rays stay trapped, which is why a dry objective
-cannot collect the widest-angle light leaving a glass coverslip.`,
+cannot collect the widest-angle light leaving a glass coverslip. (A *dry* objective is one used with air, not oil, between it and the coverslip.)`,
         }
       },
     },
@@ -261,7 +271,7 @@ what is the focal length of its lens, in mm?`,
         const { name, um } = rng.pick([
           { name: 'a bacterium 2 µm long', um: 2 },
           { name: 'a red blood cell 8 µm across', um: 8 },
-          { name: 'a yeast cell 5 µm across', um: 5 },
+          { name: 'a yeast cell (the single-celled fungus used in baking) 5 µm across', um: 5 },
           { name: 'a detail 0.2 µm across', um: 0.2 },
           { name: 'a detail 0.5 µm across', um: 0.5 },
         ])

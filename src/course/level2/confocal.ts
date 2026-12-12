@@ -18,12 +18,17 @@ export const confocal: Topic = {
   minutes: 18,
   why: `A widefield fluorescence image of anything thicker than a few micrometres is a sharp slice buried in haze from all
 the other slices. Confocal and two-photon microscopes remove that haze, so you can take clean optical sections through a
-cell, an embryo or a living brain and stack them into three dimensions. They are the workhorses of tissue and
+cell, an embryo (a young animal still developing from a single egg cell) or a living brain and stack them into three dimensions. They are the workhorses of tissue and
 neuroscience imaging, and their trade-offs between speed, depth and light dose set up the next topic.`,
   body: [
     {
       kind: 'text',
-      md: `Why does widefield fluorescence have no depth discrimination? Follow the excitation light as it converges to a
+      md: `Put a slice of mouse brain 100 µm thick, with some of its neurons (nerve cells) glowing green, under an
+ordinary widefield fluorescence microscope. Focus on one layer and you see a few sharp cells floating in a bright green
+fog: the glow of every other layer, out of focus, laid on top. It is like trying to read one page of a book held up to
+a window with all the other pages behind it.
+
+Why does widefield fluorescence have no depth discrimination? Follow the excitation light as it converges to a
 focus and spreads out again. Ignoring absorption, the full beam power crosses every plane: above the focus it is spread
 over a wider disc, at the focus over a tiny one, but the total is the same. With ordinary (one-photon) excitation, the
 number of molecules excited in a plane is proportional to the power crossing it, so **every plane glows equally in
@@ -31,14 +36,16 @@ total**, the out-of-focus ones merely blurred, and all of it adds to the image.`
     },
     {
       kind: 'text',
-      md: `The **confocal** microscope fixes this at the detector. A laser is focused to a diffraction-limited spot in the
-specimen. The emitted light goes back through the objective and is focused onto a small **pinhole** placed where the
-image of that spot lands (the two foci are "con-focal").
+      md: `The **confocal** microscope fixes this at the detector. A **laser** (a source that makes a narrow, intense beam
+of a single pure colour) is focused to a diffraction-limited spot in the specimen. The emitted light goes back through
+the objective and is focused onto a small **pinhole**, a hole in a metal plate, placed where the image of that spot lands
+(the two foci are "con-focal"). Behind the pinhole a sensitive light detector counts the photons that get through.
 
 Light from the focal spot passes through. Light from a plane a
 distance $z$ above or below arrives at the pinhole as a defocused disc whose area grows roughly as $z^2$, so only a
-fraction falling roughly as $1/z^2$ gets through. The image is built one point at a time by scanning the spot across
-the sample with mirrors.`,
+fraction falling roughly as $1/z^2$ gets through. The image is built one point (one pixel) at a time by scanning the
+spot across the sample with two small tilting mirrors, one sweeping left to right and one stepping down, as an old
+television tube painted its picture line by line.`,
     },
     {
       kind: 'text',
@@ -49,9 +56,10 @@ for in bleaching. In practice confocal optical sections reach about 0.5 to 0.8 �
     },
     {
       kind: 'text',
-      md: `Marvin Minsky built the first confocal scanning microscope in 1955 and filed a patent in 1957; it moved the stage,
-not the beam, and took about ten seconds per image. Laser scanning came in 1969 to 1971, and in the mid-1980s William Amos
-and John White at the MRC Laboratory of Molecular Biology in Cambridge built a beam-scanning version that took four
+      md: `Marvin Minsky built the first confocal scanning microscope in 1955 and filed a patent in 1957; it moved the
+**stage** (the platform holding the slide), not the beam, and took about ten seconds per image. Laser scanning came in
+1969 to 1971, and in the mid-1980s William Amos and John White at the MRC Laboratory of Molecular Biology in Cambridge,
+a British government-funded research institute, built a beam-scanning version that took four
 512-line images a second. A single scanned spot still limits speed: about one frame per second is typical, faster with
 special scanners. **Spinning-disk** confocals scan thousands of pinholes in parallel onto a camera, gentler on living
 cells and faster, at the cost of crosstalk between pinholes in thick samples.`,
@@ -65,8 +73,9 @@ Recording a 3D stack of 50 planes illuminates the rest of the sample about 50 ti
     },
     {
       kind: 'text',
-      md: `Depth is the other limit. Tissue **scatters** light: in brain grey matter a visible photon travels on average only
-50 to 100 µm before being deflected. Scattered excitation no longer reaches the focus, and scattered emission no longer
+      md: `Depth is the other limit. Tissue **scatters** light, as fog or milk does: it is white and cloudy because light
+bounces off its countless small structures. In brain **grey matter** (the outer layer of the brain, packed with nerve
+cell bodies) a visible photon travels on average only 50 to 100 µm before being deflected. Scattered excitation no longer reaches the focus, and scattered emission no longer
 reaches the pinhole. High-resolution confocal imaging of tissue is therefore restricted to less than about 100 µm below
 the surface.`,
     },
@@ -74,7 +83,8 @@ the surface.`,
       kind: 'text',
       md: `**Two-photon excitation** moves the sectioning from the detector to the excitation. Maria Göppert Mayer showed in
 her 1931 doctoral thesis that a molecule can absorb two photons at the same instant, each carrying half the needed
-energy. Two 920 nm infrared photons together deliver the energy of one 460 nm blue photon, so a green fluorophore can be
+energy. Two 920 nm **infrared** photons (just beyond red, invisible to the eye) together deliver the energy of one
+460 nm blue photon, so a green fluorophore can be
 excited by light it cannot absorb one photon at a time. Winfried Denk, James Strickler and Watt Webb built the first
 two-photon microscope at Cornell in 1990.`,
     },
@@ -87,7 +97,7 @@ two-photon excitation summed over the plane is
 $$\\int I^2\\, dA \\approx \\left(\\frac{P}{A}\\right)^2 A = \\frac{P^2}{A}$$
 
 Away from the focus, $A$ grows as $z^2$, so the excitation per plane falls as $1/z^2$. Almost all excitation happens in a
-focal volume of about one femtolitre. There is nothing out of focus to reject, so **no pinhole is needed**, and every
+focal volume of about one femtolitre ($10^{-15}$ litre, a cube about 1 µm on a side). There is nothing out of focus to reject, so **no pinhole is needed**, and every
 emitted photon that reaches the detector, scattered or not, belongs to the focal spot.`,
     },
     {
@@ -99,8 +109,10 @@ the focus, because the signal goes as intensity squared, and collect everything.
     {
       kind: 'text',
       md: `Two-photon absorption is extremely improbable at ordinary intensities, so the light is concentrated in time as well
-as space. A titanium-sapphire laser, tunable over about 700 to 1100 nm, emits pulses about 100 fs long at 80 to 100 MHz.
-The light is on only a fraction $\\tau f \\approx 10^{-5}$ of the time, so for the same average power the peak intensity is
+as space. A titanium-sapphire laser (a laser whose light is made in a sapphire crystal laced with titanium), tunable
+over about 700 to 1100 nm, emits **pulses** (brief flashes) about 100 fs long at 80 to 100 MHz (80 to 100 million
+flashes per second). Each pulse lasts $\\tau$ and they repeat at frequency $f$, so the light is on only a fraction
+$\\tau f \\approx 10^{-5}$ of the time (the **duty cycle**), so for the same average power the peak intensity is
 about $10^5$ times higher, and since the signal goes as intensity squared, the time-averaged two-photon signal is about
 $10^5$ times what a continuous beam would give.`,
     },
@@ -108,13 +120,14 @@ $10^5$ times what a continuous beam would give.`,
       kind: 'callout',
       tone: 'number',
       md: `Infrared light scatters less: in living brain the scattering length at 800 nm is about **200 µm**, against 50 to
-100 µm for red-visible light. Two-photon microscopes image **600 to 800 µm** into mouse neocortex with about 1 W of
-laser power, and up to about 1 mm with amplified lasers, versus under 100 µm for high-resolution confocal imaging.`,
+100 µm for red-visible light. Two-photon microscopes image **600 to 800 µm** into mouse **neocortex** (the wrinkled
+outer sheet of the mammalian brain; also just "cortex") with about 1 W of laser power, and
+up to about 1 mm with amplified lasers (which pack more energy into each pulse), versus under 100 µm for high-resolution confocal imaging.`,
     },
     {
       kind: 'text',
       md: `The signal still fades with depth. Only unscattered ("ballistic") excitation light reaches the focus, a fraction
-$e^{-z/\\ell_s}$ at depth $z$, and the two-photon signal goes as its square, $e^{-2z/\\ell_s}$. Raising the laser power
+$e^{-z/\\ell_s}$ at depth $z$, where $\\ell_s$ is the scattering length, and the two-photon signal goes as its square, $e^{-2z/\\ell_s}$. Raising the laser power
 compensates until heating, or fluorescence excited near the surface, takes over.
 
 | | Widefield | Point-scanning confocal | Spinning disk | Two-photon |
@@ -128,8 +141,8 @@ compensates until heating, or fluorescence excited near the surface, takes over.
     {
       kind: 'text',
       md: `Two-photon has costs too. Bleaching and damage at the focus also rise as the square (or faster) of the power. The
-longer excitation wavelength gives a larger focal spot, so for thin cells on a coverslip a confocal resolves slightly
-better, and the lasers are expensive.
+longer excitation wavelength gives a larger focal spot, so for thin cells on a coverslip (the thin glass square the
+sample sits under) a confocal resolves slightly better, and the lasers are expensive.
 
 The next topic takes a third route: light only the focal plane, from the side, and
 record the whole plane at once.`,
@@ -207,7 +220,7 @@ ${answer} nm. ${
         return {
           kind: 'numeric',
           prompt: `In a ${twoPhoton ? 'two-photon' : 'one-photon confocal'} microscope, the laser power is multiplied by ${factor}. Below
-saturation, by what factor does the fluorescence from the focus change?`,
+saturation (the point where the fluorophores are excited so often they cannot keep up), by what factor does the fluorescence from the focus change?`,
           answer,
           unit: '×',
           solution: twoPhoton
@@ -223,7 +236,8 @@ saturation, by what factor does the fluorescence from the focus change?`,
         const answer = (1 / (1 + k * k)) * 100
         return {
           kind: 'numeric',
-          prompt: `A focused beam's area grows with distance $z$ from the focus as $A(z) = A_0[1 + (z/z_R)^2]$. In a plane at
+          prompt: `A focused beam's area grows with distance $z$ from the focus as $A(z) = A_0[1 + (z/z_R)^2]$, where $z_R$ is the
+distance over which the area doubles. In a plane at
 $z = ${k}\\,z_R$, what is the total two-photon excitation in that plane, as a percentage of that in the focal plane? (One-photon
 excitation would be 100%.)`,
           answer,
@@ -312,7 +326,7 @@ is the same in every plane. With nothing excited out of focus, even scattered em
       make() {
         return {
           kind: 'choice',
-          prompt: 'A researcher records a 60-plane confocal stack of a living embryo and finds the deepest planes dim and bleached before they were imaged. Why?',
+          prompt: 'A researcher records a 60-plane confocal stack of a living embryo (a young animal developing from an egg, here a ball of cells) and finds the deepest planes dim and bleached before they were imaged. Why?',
           options: [
             'Each scan excites the whole cone above and below the focus, so every plane takes a dose from all 60 scans though it is detected only once.',
             'The pinhole focuses laser light onto the deep planes, concentrating the dose there.',

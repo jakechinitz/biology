@@ -44,14 +44,16 @@ protein is **green fluorescent protein**, GFP.`,
       kind: 'text',
       md: `GFP is 238 amino acids long, about 27 kDa. It folds into a **β-barrel**: eleven β-strands forming a nearly
 perfect cylinder 4.2 nm long and 2.4 nm across, with a helix running down the middle. On that helix, three consecutive
-residues, **serine 65, tyrosine 66 and glycine 67**, react with each other once the protein has folded: the chain closes
-into a ring (cyclisation), loses water, and is oxidised by molecular oxygen. The product is the **chromophore**, the part
+residues, **serine 65, tyrosine 66 and glycine 67** (numbered from the chain's start), react with each other once the
+protein has folded: the chain closes into a ring (cyclisation), loses water, and is **oxidised** by molecular oxygen
+(the $\\text{O}_2$ dissolved in the cell strips off two hydrogen atoms). The product is the **chromophore**, the part
 that absorbs and emits light.`,
     },
     {
       kind: 'callout',
       tone: 'key',
-      md: `GFP makes its own fluorophore. It needs no enzyme, cofactor or substrate other than oxygen, so its gene alone,
+      md: `GFP makes its own fluorophore. It needs no enzyme, no **cofactor** (a helper molecule some proteins must bind
+to work) and no raw material other than oxygen, so its gene alone,
 put into almost any organism, yields a glowing protein. The barrel is essential: it positions the three residues for the
 reaction and shields the finished chromophore from water. Unfolded GFP, or the chromophore on its own, does not
 fluoresce: protein folding (Level 1) doing chemistry.`,
@@ -67,19 +69,28 @@ minutes ago is still dark, which matters when you follow fast events such as a g
       kind: 'text',
       md: `For thirty years GFP was a curiosity. Then:
 
-- **1992:** Douglas Prasher cloned and sequenced the GFP gene.
-- **1994:** Martin Chalfie's lab expressed it in *E. coli* and in the worm *C. elegans*, where it lit up six touch-sensing
-  neurons. It folded and glowed with no jellyfish factors.
-- **1996:** The first crystal structures showed the barrel and the buried chromophore.
+- **1992:** Douglas Prasher **cloned** the GFP gene (isolated a copy of it that can be grown in bacteria) and
+  **sequenced** it (read its DNA letters).
+- **1994:** Martin Chalfie's lab put the gene into *E. coli* and into *C. elegans*, a transparent worm 1 mm long that
+  is a standard lab animal, and the cells **expressed** it (made the protein from the gene). In the worm it lit up six
+  touch-sensing neurons (nerve cells). It folded and glowed with no jellyfish factors.
+- **1996:** The first crystal structures (atom-by-atom maps, made by X-ray crystallography later in this level) showed
+  the barrel and the buried chromophore.
 - **Roger Tsien** worked out how the chromophore forms and fluoresces, and extended the palette beyond green.
 - **2008:** Shimomura, Chalfie and Tsien shared the Nobel Prize in Chemistry "for the discovery and development of the
   green fluorescent protein, GFP".`,
     },
     {
       kind: 'text',
-      md: `Wild-type GFP has drawbacks for imaging: it absorbs best in the near-ultraviolet (395 nm, with a minor peak at 475 nm),
-is sensitive to pH, bleaches readily and folds poorly at 37 °C. Single amino-acid changes near the chromophore fix this or shift its
-colour, because they change the chromophore's chemistry or its electrical surroundings:
+      md: `**Wild-type** GFP (the natural form, as the jellyfish makes it) has drawbacks for imaging: it absorbs best in the
+near-ultraviolet (395 nm, with a minor peak at 475 nm), is sensitive to pH, bleaches readily and folds poorly at 37 °C.
+Single amino-acid changes (mutations) near the chromophore fix this or shift its colour, because they change the
+chromophore's chemistry or its electrical surroundings.
+
+Mutations are written as old letter, position, new letter in the one-letter amino-acid code: **S65T** means serine 65
+became threonine, **Y66H** tyrosine 66 became histidine. In the table, the **laser line** is the colour of a standard
+laser (a lamp that makes an intense beam of one pure colour), and a **monomer** works as a single chain rather than
+sticking to copies of itself:
 
 | Protein | Key change | Excitation | Emission | Notes |
 |---|---|---|---|---|
@@ -90,40 +101,63 @@ colour, because they change the chromophore's chemistry or its electrical surrou
 | Yellow (EYFP) | T203Y and others | 513 nm | 527 nm | Tyrosine 203 stacks against the chromophore |
 | mCherry | from a *Discosoma* coral protein | 587 nm | 610 nm | Monomer; $\\Phi$ 0.22 |
 
-Red proteins came from corals, not jellyfish: GFP-like proteins turn out to be widespread in corals, sea anemones and
+Tyrosine, tryptophan and histidine all carry flat rings of atoms in their side chains (phenol and indole are the
+names of the tyrosine and tryptophan rings), and swapping one ring for another changes the colour the chromophore
+absorbs. Red proteins came from corals, not jellyfish: GFP-like proteins turn out to be widespread in corals, sea anemones and
 other animals.`,
     },
     {
       kind: 'text',
-      md: `To **tag** a protein, you join the GFP coding sequence to the gene of interest, in frame, usually with a short
-flexible linker. The cell then makes one chain: your protein with a GFP barrel on one end. The commercial GFP gene is about
-730 base pairs. The tag adds 27 kDa, which is a large fraction of a small protein, and can change where the protein goes or
+      md: `To **tag** a protein, you join the GFP **coding sequence** (the stretch of DNA that spells out its amino acids)
+to the gene of interest, usually with a short flexible **linker** (a few extra amino acids that act as a hinge). The
+DNA code is read three letters at a time, each three-letter word (a **codon**) naming one amino acid, and a **stop
+codon** marking the end. So the join must keep the count in step, **in frame**, or everything after it is read as
+nonsense.
+
+The cell then makes one chain, a **fusion protein**: your protein with a GFP barrel on one end. DNA length is
+counted in **base pairs** (bp), one per DNA letter; the commercial GFP gene is about 730 bp. The tag adds 27 kDa, which is a large fraction of a small protein, and can change where the protein goes or
 how it works, so tagged proteins have to be checked against untagged ones.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `A fluorescent protein shows where the *tag* is. If the fusion misfolds, is clipped off, or crowds a binding
-site, the glow can sit in the wrong place. Controls (a tag on the other end, an antibody against the untagged protein,
-rescue of a mutant) are what make a GFP image evidence.`,
+site, the glow can sit in the wrong place. **Controls** are what make a GFP image evidence: a tag on the other end of
+the protein; an **antibody** (an immune-system protein that sticks tightly to one target, here used carrying a dye to
+find the untagged protein); or **rescue** of a mutant, showing that the tagged protein can stand in for the
+missing natural one in a cell that lacks it.`,
     },
     {
       kind: 'text',
-      md: `The barrel can also be made into a **sensor**. **GCaMP** (first made in 2001) joins a circularly permuted GFP, its
+      md: `The barrel can also be made into a **sensor**. Cells use calcium ions ($\\text{Ca}^{2+}$) as a signal: when a
+nerve cell fires, channels (gated pores) in its membrane open and calcium floods in. **GCaMP** (first made in 2001) is a
+**calcium indicator**, a protein that glows brighter when calcium is around. It joins a circularly permuted GFP, its
 original ends fused and new ends opened elsewhere, to calmodulin, a calcium-binding protein, and to M13, a short peptide
-calmodulin grips when it holds calcium. Calcium binding pulls the pieces together, changes the chromophore's surroundings,
+(a short chain of amino acids) that calmodulin grips when it holds calcium. Calcium binding pulls the pieces together, changes the chromophore's surroundings,
 and the protein becomes much brighter (excitation about 480 nm, emission 510 nm).`,
     },
     {
       kind: 'text',
-      md: `Why does that report neural activity? Cytoplasmic free calcium rests near **100 nM** and rises about tenfold, to
-around 1 µM, when a neuron fires and calcium channels open. GCaMP6s binds calcium with $K_d \\approx 144$ nM and a Hill
-coefficient of 3.5 (measured without magnesium; with 1 mM Mg²⁺ the $K_d$ rises to about 227 nM). Its fraction bound,
+      md: `Why does that report neural activity? Free calcium in the **cytoplasm** (the cell's interior fluid, outside
+the nucleus) rests near **100 nM** and rises about tenfold, to around 1 µM, when a neuron fires and calcium channels
+open.
+
+How tightly a sensor grabs calcium is summed up by its **dissociation constant** $K_d$: the calcium concentration at
+which half the sensor molecules hold calcium. Its **Hill coefficient** $n$ measures how steep the switch is: with
+$n = 1$ the bound fraction creeps up gradually, and with larger $n$ (several calcium ions binding together, each
+helping the next) it flips from mostly empty to mostly full over a narrow range. GCaMP6s binds calcium with
+$K_d \\approx 144$ nM and a Hill coefficient of 3.5 (measured **in vitro**, in a test tube, without magnesium; with
+1 mM magnesium, $\\text{Mg}^{2+}$, present as it is in cells, the $K_d$ rises to about 227 nM). Its fraction bound,
 $\\theta = c^n / (K_d^n + c^n)$, therefore swings steeply across exactly the range calcium moves through.
 
 Level 1's binding
 topics explain why a steep Hill curve makes a sharp switch, and Level 7 uses these sensors to watch thousands of neurons at
 once.`,
+    },
+    {
+      kind: 'media',
+      id: 'hydra-neural-activity-yuste',
+      caption: 'Real footage of calcium imaging: a living Hydra (a tiny freshwater animal) whose neurons make a GCaMP-type sensor. Each flash is a neuron firing, its calcium rising and the sensor brightening.',
     },
   ],
   worked: {
@@ -144,10 +178,10 @@ is what a calcium image records.`,
       id: 'fusion-mass',
       make(rng) {
         const { name, kda } = rng.pick([
-          { name: 'a 15 kDa signalling protein', kda: 15 },
+          { name: 'a 15 kDa signalling protein (one that passes on a message inside the cell)', kda: 15 },
           { name: 'a 30 kDa enzyme', kda: 30 },
-          { name: 'a 55 kDa tubulin subunit', kda: 55 },
-          { name: 'a 120 kDa motor protein', kda: 120 },
+          { name: 'a 55 kDa tubulin subunit (one building block of the cell\'s tube-shaped girders)', kda: 55 },
+          { name: 'a 120 kDa motor protein (one that walks along tracks carrying cargo)', kda: 120 },
         ])
         const answer = (GFP_KDA / (kda + GFP_KDA)) * 100
         return {
@@ -170,7 +204,7 @@ is what a calcium image records.`,
         return {
           kind: 'numeric',
           prompt: `You build a gene for a ${aa}-amino-acid protein, a ${linker}-residue linker and GFP (${GFP_AA} amino acids), with
-one stop codon at the end. How many base pairs long is the coding sequence?`,
+one stop codon at the end. Each amino acid takes one three-base codon. How many base pairs long is the coding sequence?`,
           answer,
           unit: 'bp',
           // Exact count: 0.05% rejects a missing stop codon (3 bp) for every case (largest answer 3162 bp).
@@ -232,8 +266,8 @@ $\\theta \\approx ${fmt((c / kd) ** GCAMP.n)}/(1 + ${fmt((c / kd) ** GCAMP.n)}) 
           ],
           correct: 0,
           solution: `No enzymes or cofactors: the barrel positions Ser65, Tyr66 and Gly67 so they cyclise and dehydrate, and oxygen
-completes the chromophore by oxidation. That self-sufficiency is why GFP works in nearly every organism (anaerobic cells are
-the exception).`,
+completes the chromophore by oxidation. That self-sufficiency is why GFP works in nearly every organism (cells living
+without oxygen are the exception).`,
         }
       },
     },
@@ -304,6 +338,11 @@ fluorescence must be modelled or a faster-maturing protein chosen.`,
       title: 'The Nobel Prize in Chemistry 2008, press release (nobelprize.org)',
       url: 'https://www.nobelprize.org/prizes/chemistry/2008/press-release/',
       detail: 'GFP first observed in Aequorea victoria in 1962; Shimomura isolated it; Chalfie coloured six cells in C. elegans; Tsien explained how GFP fluoresces and extended the palette; motivation "for the discovery and development of the green fluorescent protein, GFP".',
+    },
+    {
+      title: 'Wikipedia, "Caenorhabditis elegans"',
+      url: 'https://en.wikipedia.org/wiki/Caenorhabditis_elegans',
+      detail: 'A free-living transparent nematode about 1 mm in length.',
     },
     {
       title: 'Wikipedia, "Aequorea victoria"',

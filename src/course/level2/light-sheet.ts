@@ -22,16 +22,31 @@ export const lightSheet: Topic = {
   minutes: 16,
   why: `Confocal microscopes bleach the whole sample to image one plane, and record it one point at a time. A light sheet
 excites only the plane in focus and captures all of it in one camera frame, so it is both faster and far gentler. That
-combination made it possible to film whole embryos from a single cell to a body plan, tracking every cell, and it now
+combination made it possible to film whole embryos from a single cell to a body plan (the basic layout of head, tail,
+back and belly), tracking every cell, and it now
 underpins most of the large developmental and whole-brain datasets later levels draw on.`,
   body: [
+    {
+      kind: 'text',
+      md: `A zebrafish, a small striped aquarium fish, starts life as a single cell in a transparent egg. Over its first
+day that cell divides again and again, and the growing ball of cells spreads, moves and folds into the outline of a
+fish. Biologists would like to film every cell of that day. A confocal microscope would bleach and cook the embryo long before the end. The trick that works is to
+light the embryo the way sunlight through a gap in the curtains lights a sliver of dust in a dark room: from the side,
+in a thin flat sheet.`,
+    },
+    {
+      kind: 'media',
+      id: 'zebrafish-digital-embryo-embl',
+      caption: 'Real light-sheet footage of a zebrafish embryo developing, assembled from hundreds of thousands of images. Each bright dot is the glowing nucleus of one cell. Notice how the cells move and multiply, and that the embryo survives being watched.',
+    },
     {
       kind: 'text',
       md: `A thin **sheet** of laser light enters the specimen from the side, and a detection objective
 looks at it from above, at right angles. The sheet is placed exactly in the objective's focal plane. Only molecules in that
 plane are excited, so everything that glows is in focus: the optical sectioning comes from the illumination, as in
 two-photon microscopy, but with ordinary one-photon excitation. A camera records the whole plane at once, and the sample
-is stepped through the sheet to build a 3D stack.`,
+is stepped through the sheet to build a 3D stack. Each tiny box of that stack, the 3D version of a pixel, is a
+**voxel**.`,
     },
     {
       kind: 'callout',
@@ -47,14 +62,16 @@ sunlight shaped by a slit, and watched them from the side: their **ultramicrosco
 resolution limit by the light they scattered, and Zsigmondy received a Nobel Prize in 1925. 
 
 Fluorescence came
-much later. In 1993 Voie and colleagues imaged the inner ear (cochlea) with a sheet from a cylindrical lens, at about 10 µm
-resolution. In 2004 Huisken and colleagues introduced **selective plane illumination microscopy (SPIM)**,
-imaging living medaka fish and fruit-fly embryos about 500 µm deep.`,
+much later. In 1993 Voie and colleagues imaged the inner ear (cochlea) with a sheet from a **cylindrical lens** (one
+curved in only one direction, like a slice of a glass rod, so it squeezes a beam into a line rather than a point), at
+about 10 µm resolution. In 2004 Huisken and colleagues introduced **selective plane illumination microscopy (SPIM)**,
+imaging living embryos of medaka (a small Japanese rice fish) and of the fruit fly *Drosophila* about 500 µm deep.`,
     },
     {
       kind: 'text',
-      md: `How thin can the sheet be? A focused laser beam is a **Gaussian beam**: its narrowest half-width $w_0$ (the
-**waist**) is reached at the focus, and it widens by a factor $\\sqrt{2}$ within a distance
+      md: `How thin can the sheet be? A focused laser beam is a **Gaussian beam**: across the beam its brightness falls off
+from the centre in a bell curve (a Gaussian). Like an hourglass, it narrows to its thinnest at the focus and widens
+again on either side. Its narrowest half-width $w_0$ (the **waist**) is reached at the focus, and it widens by a factor $\\sqrt{2}$ within a distance
 
 $$z_R = \\frac{\\pi w_0^2 n}{\\lambda}$$
 
@@ -75,22 +92,30 @@ times worse, unless several views from different angles are combined.`,
       md: `Two inventions loosened the trade-off. **Digital scanned light-sheet microscopy (DSLM)** builds the sheet by sweeping
 a thin beam rapidly up and down. In 2008 Keller and colleagues used it to record entire zebrafish embryos over the
 first 24 hours of development at 1.5 billion voxels per minute, and reconstructed "digital embryos" with 55 million
-entries of nuclear positions, divisions and tracks. Scanning also allows non-Gaussian beams, such as **Bessel beams**, which
-stay narrow over long distances but carry side lobes that excite out-of-focus light.`,
+entries recording where each cell's nucleus was, when it divided and where it moved. Scanning also allows non-Gaussian
+beams, such as **Bessel beams** (a beam shaped by a ring-shaped opening, with a needle-like bright core), which stay
+narrow over long distances but carry **side lobes**, fainter rings around the core that excite out-of-focus light.`,
     },
-    { kind: 'media', id: 'zebrafish-digital-embryo-tracking-embl' },
+    {
+      kind: 'media',
+      id: 'zebrafish-digital-embryo-tracking-embl',
+      caption: 'The digital embryo: a computer reconstruction from real light-sheet data, in which every cell is found and followed in 3D as it moves and divides. The colours mark tracked cells, not real dyes.',
+    },
     {
       kind: 'text',
       md: `**Lattice light-sheet microscopy** (Chen and colleagues, 2014) builds the sheet from a two-dimensional optical
-lattice, a pattern of interfering beams whose side lobes largely cancel. Dithered, it gives a sheet about 1 µm thick (full
-width at half maximum) across a 50 µm field, about half the thickness a Gaussian sheet can hold over that length. It reached 200 planes
+lattice, a pattern of interfering beams, like the criss-cross ripples of several overlapping pond waves, whose side
+lobes largely cancel. **Dithered** (jiggled rapidly sideways so the pattern smooths into an even sheet), it gives a sheet
+about 1 µm thick (full width at half maximum, the width measured where the brightness is half its peak) across a 50 µm
+field, about half the thickness a Gaussian sheet can hold over that length. It reached 200 planes
 per second in several colours (1000 in one), resolution of about 230 nm across and 370 nm in depth, and hundreds to
 thousands of 3D volumes of single living cells.`,
     },
     {
       kind: 'callout',
       tone: 'number',
-      md: `Confocal and lattice light-sheet microscopes put similar power, about 1 to 100 µW, onto the sample, but the sheet
+      md: `Confocal and lattice light-sheet microscopes put similar power, about 1 to 100 µW (microwatts, millionths of a
+watt), onto the sample, but the sheet
 spreads it over an area $10^4$ to $10^5$ times larger. The lattice study collected nearly a hundred times more images per
 specimen than typical confocal datasets. An earlier light-sheet design bleached about 100 times less than a laser-scanning
 confocal.`,
@@ -98,16 +123,19 @@ confocal.`,
     {
       kind: 'text',
       md: `Gentle, fast imaging makes long experiments possible: 3D stacks every 10 seconds to 10 minutes, for days. It also
-makes data. At Keller's 1.5 billion voxels per minute, stored at 2 bytes per voxel, one day of recording is about 4 TB.
-Turning that into cell tracks and lineage trees is now as much a computational problem as an optical one.`,
+makes data. At Keller's 1.5 billion voxels per minute, stored at 2 bytes per voxel, one day of recording is about 4 TB
+(terabytes, $10^{12}$ bytes, the capacity of a large laptop drive several times over). Turning that into cell tracks and
+**lineage trees** (family trees showing which cell came from which by division) is now as much a computational problem as
+an optical one.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `Light sheets need clear samples. The sheet must cross the specimen sideways, so anything that scatters or absorbs
 casts dark and bright **stripes** behind it, partly cured by pivoting the sheet through a few degrees or lighting from two
-sides. Opaque tissue such as an adult mouse brain must be fixed and chemically **cleared** (methods such as CLARITY, CUBIC and
-3DISCO) first. And the side-on geometry needs special mounting, often embedding the sample in a gel cylinder.`,
+sides. Opaque tissue such as an adult mouse brain must be **fixed** (killed and preserved with chemicals that lock its
+molecules in place) and chemically **cleared** (its fats washed out and its refractive index evened, so it turns glassy
+and transparent; methods such as CLARITY, CUBIC and 3DISCO) first. And the side-on geometry needs special mounting, often embedding the sample in a gel cylinder.`,
     },
     {
       kind: 'text',
@@ -307,5 +335,5 @@ escape this trade-off.`,
       detail: 'Water 1.333.',
     },
   ],
-  media: ['zebrafish-digital-embryo-embl', 'isoview-drosophila-time-lapse', 'drosophila-embryogenesis-keller'],
+  media: ['isoview-drosophila-time-lapse', 'drosophila-embryogenesis-keller'],
 }
