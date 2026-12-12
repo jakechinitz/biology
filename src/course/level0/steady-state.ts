@@ -17,8 +17,8 @@ This single equation underlies gene regulation, drug dosing and signalling, and 
       kind: 'text',
       md: `Picture a bathtub with the tap running at a fixed rate and a drain that empties faster the fuller the tub
 is. The level rises until outflow matches inflow, then stays there. Molecules in a cell behave the same way. A
-protein is made at a constant rate $k_{make}$ (molecules per unit time), and each copy has the same chance per unit
-time, $k_{decay}$, of being removed:
+protein is made at a constant rate $k_{make}$ (molecules per unit time) while its gene is switched on (being
+copied), and each copy has the same chance per unit time, $k_{decay}$, of being broken down or otherwise removed:
 
 $$\\frac{dN}{dt} = k_{make} - k_{decay} \\, N$$
 
@@ -57,7 +57,8 @@ destroy molecules quickly.`,
     },
     {
       kind: 'text',
-      md: `**Dilution counts as removal.** A growing cell doubles its volume every cell cycle, so even a protein that is
+      md: `**Dilution counts as removal.** A growing cell doubles its volume every cell cycle (the time from one
+division to the next), so even a protein that is
 never destroyed has its concentration halved each generation. Growth at doubling time $T_d$ dilutes at rate
 $\\mu = \\ln 2 / T_d$, and the two removal routes add:
 
@@ -91,7 +92,8 @@ after the gene switches on does the protein reach 90% of it?`,
       'Approach: $1 - e^{-k t} = 0.9$ gives $e^{-kt} = 0.1$, so $t = \\ln 10 / k = 2.303 / 0.1 = 23$ hours.',
     ],
     answer: `60,000 copies, reached to 90% after about 23 hours. Nearly a day to settle, entirely because each copy
-lasts about 10 hours on average; a faster promoter would raise the level but not shorten that wait.`,
+lasts about 10 hours on average. A stronger promoter (the stretch of DNA in front of a gene that sets how often the
+gene is copied) would raise the level but not shorten that wait.`,
   },
   problems: [
     {
@@ -103,7 +105,7 @@ lasts about 10 hours on average; a faster promoter would raise the level but not
         const nss = make / k
         return {
           kind: 'numeric',
-          prompt: `An mRNA is transcribed at ${make} molecules per minute and decays with a half-life of ${half} minutes.
+          prompt: `An mRNA is transcribed (copied from its gene) at ${make} molecules per minute and decays with a half-life of ${half} minutes.
 What is its steady-state copy number? Ignore dilution.`,
           answer: nss,
           unit: 'molecules',
@@ -204,8 +206,8 @@ switched off completely. How many copies remain ${t} h later?`,
           prompt: 'In two or three sentences, explain why a fast-growing bacterium cannot quickly lower the level of a stable protein by switching off its gene, and what it could do instead.',
           modelAnswer: `The response time of a level is set by the removal rate, not the production rate. A stable protein
 is removed only by dilution as the cell grows, so after its gene is switched off it only halves each cell cycle. To
-lower it quickly the cell must actively degrade it (for example by tagging it for a protease) or inactivate it
-directly.`,
+lower it quickly the cell must actively degrade it (for example by tagging it for a protease, a protein-cutting
+machine) or inactivate it directly.`,
           rubric: [
             'States that response time depends on removal, not production',
             'Identifies dilution by growth as the only removal for a stable protein, halving per division',

@@ -31,7 +31,10 @@ have shapes, and Level 1 builds directly on it.`,
   body: [
     {
       kind: 'text',
-      md: `A **nonpolar** molecule, such as a hydrocarbon chain of carbons and hydrogens, has no significant partial
+      md: `Shake oil and vinegar into a salad dressing and within minutes the oil has gathered back into a layer. Why
+do oily things clump together in water?
+
+A **nonpolar** molecule, such as a hydrocarbon chain of carbons and hydrogens, has no significant partial
 charges, so it cannot hydrogen-bond. **Hydrophobic** ("water-fearing") describes such molecules, but the name misleads:
 oil and water do attract each other, through van der Waals contacts. There is no
 repulsion. Yet oil and water separate firmly. Something else must be going on.`,
@@ -50,7 +53,8 @@ surface and that water is set free.`,
       kind: 'text',
       md: `This gives a quick estimate. About 10 water molecules touch each square nanometre of surface (each is about
 0.3 nm across). Suppose each keeps only about half of its orientations, say 3 of 6. Each then loses entropy
-$k_B \\ln 2$, and the free energy cost is $T\\Delta S$:
+$k_B \\ln 2$, and the free energy cost (the cost that decides what happens on its own, energy minus $T$ times
+entropy; the Free energy lesson develops it) is $T\\Delta S$:
 
 $$\\Delta G \\approx 10 \\times k_BT \\ln 2 \\approx 7\\ k_BT \\text{ per nm}^2$$
 
@@ -86,13 +90,20 @@ that hides oily surface from water wins. Some sizes:
 - **Membranes.** A lipid has a water-loving head and one or two hydrocarbon tails. In water the tails hide from water
   by packing against each other, forming sheets (bilayers) with the heads facing out. The cost of an exposed lipid
   grows in step with the number of carbons in its tails, so the tendency to assemble grows exponentially with tail length.
-- **Micelles.** Single-tailed detergents form small spheres above a threshold, the **critical micelle concentration**
-  (CMC). For sodium alkyl sulfates it is 0.13 M with 8 carbons, 0.0083 M with 12 (the detergent SDS) and 0.0021 M with
+- **Micelles.** **Detergents** are soap-like molecules with a water-loving head and a single oily tail. Above a
+  threshold, the **critical micelle concentration** (CMC), they gather into small balls (micelles) with the tails
+  hidden inside. For sodium alkyl sulfates, a family of detergents that differ only in tail length, it is 0.13 M with
+  8 carbons, 0.0083 M with 12 (the lab detergent SDS) and 0.0021 M with
   14: about 2-fold lower per extra carbon. For these charged detergents part of each CH₂'s drive is offset by the
-  counter-ions the micelle must bind; uncharged detergents show the full effect, about a 3-fold drop per CH₂, which is
+  oppositely charged ions (counter-ions) the micelle must bind; uncharged detergents show the full effect, about a 3-fold drop per CH₂, which is
   $\\ln 3 \\approx 1.1\\ k_BT$ per group, close to 4 $k_BT$/nm² times the 0.3 nm² a CH₂ group exposes.
 - **Proteins.** A chain with oily side chains folds so that most of them end up inside, away from water. Hiding
   them is the main driving force of folding.`,
+    },
+    {
+      kind: 'media',
+      id: 'goodsell-ecoli-2021',
+      caption: 'The painting of E. coli from the first look, an illustration drawn to scale. The layered band at its edge is two membranes (lipid bilayers, with the thin cell wall between them): sheets that hold together because their oily tails hide from water.',
     },
     {
       kind: 'callout',
@@ -109,8 +120,8 @@ transferring a hydrocarbon into water shrinks as the water warms and falls to ze
 nonpolar molecules put the peak of the cost around 400 K (about 130 °C).
 
 Run it the other way and the hydrophobic effect weakens on cooling, faster than the simple $-T\\Delta S$ picture
-suggests, because hydrating nonpolar groups has a large heat capacity: both its enthalpy and its entropy change
-steeply with temperature. A protein's stability therefore peaks at some temperature and falls on either side, so
+suggests, because hydrating nonpolar groups has a large heat capacity (its heat content changes a lot per degree):
+both its enthalpy and its entropy change steeply with temperature. A protein's stability therefore peaks at some temperature and falls on either side, so
 some proteins unfold when chilled well below their normal temperature, which is called **cold denaturation**.`,
     },
     {
@@ -132,7 +143,8 @@ the bound state is favoured (counting only the hydrophobic effect).`,
       'Boltzmann factor: $e^{16} \\approx 8.9 \\times 10^{6}$.',
     ],
     answer: `About 16 $k_BT$ (41 kJ/mol), favouring contact by roughly ten million-fold before other costs. That is
-why exposed hydrophobic patches are rare on soluble proteins and common at the faces where proteins bind each other.`,
+why exposed hydrophobic patches are rare on soluble proteins (those floating free in the cell's water) and common at
+the faces where proteins bind each other.`,
   },
   problems: [
     {

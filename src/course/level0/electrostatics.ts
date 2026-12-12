@@ -28,14 +28,17 @@ which shapes how molecules recognise each other in Level 1 and why ions need cha
   body: [
     {
       kind: 'text',
-      md: `**Coulomb's law** gives the energy of two charges $q_1$ and $q_2$ a distance $r$ apart:
+      md: `A grain of table salt is a lattice of Na⁺ and Cl⁻ ions held together by electric attraction, yet it falls
+apart in water (previous topic). Inside a cell, how far does one charge's pull actually reach?
+
+**Coulomb's law** gives the energy of two charges $q_1$ and $q_2$ a distance $r$ apart:
 
 $$U = \\frac{q_1 q_2}{4\\pi\\varepsilon_0 \\varepsilon_r\\, r}$$
 
 $\\varepsilon_0$ is the vacuum permittivity, a constant, and $\\varepsilon_r$ the dielectric constant of the medium
 (previous topic). Like charges give positive $U$ (repulsion); opposite charges give negative $U$ (attraction).
-Biological charges come in whole units of the proton charge $e$: a lysine side chain carries $+e$, a phosphate in
-DNA carries $-e$, a magnesium ion $+2e$.`,
+Biological charges come in whole units of the proton charge $e$: a lysine side chain carries $+e$, each phosphate
+group in DNA's backbone (the chain running along each strand) carries $-e$, a magnesium ion (Mg²⁺) $+2e$.`,
     },
     {
       kind: 'text',
@@ -90,11 +93,11 @@ $$\\frac{U}{k_BT} = z_1 z_2 \\frac{\\ell_B}{r}\\, e^{-r/\\lambda_D}$$`,
 |---|---|
 | 1.5 mM | 8 nm |
 | 15 mM | 2.6 nm |
-| 150 mM (cytoplasm, blood) | 0.8 nm |
+| 150 mM (inside cells, and in blood) | 0.8 nm |
 
 Ten times more salt shrinks the Debye length by $\\sqrt{10} \\approx 3.2$.
 
-Now combine the two effects for two unit charges in cytoplasm:
+Now combine the two effects for two unit charges in the cytoplasm, the salty fluid that fills a cell:
 
 | Distance | In vacuum | Water, unscreened | Water + 150 mM salt |
 |---|---|---|---|

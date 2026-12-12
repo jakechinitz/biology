@@ -49,8 +49,9 @@ way, which is the job of enzymes.`,
 
 $$\\Delta G = \\Delta G^\\circ + RT \\ln Q, \\qquad Q = \\frac{[B]}{[A]}$$
 
-$\\Delta G^\\circ$ is the **standard free energy change**, the value with everything at 1 M (biochemists' version,
-$\\Delta G^{\\circ\\prime}$, also fixes pH 7). $Q$ is the **reaction quotient**, products over reactants with
+$\\Delta G^\\circ$ is the **standard free energy change**, the value with everything at 1 M (one mole per litre;
+biochemists' version, $\\Delta G^{\\circ\\prime}$, also fixes the acidity at pH 7, neutral, a scale the pH lesson
+explains). $Q$ is the **reaction quotient**, products over reactants with
 concentrations in M, each raised to its count in the reaction. The $RT \\ln Q$ term is the dilution entropy of the
 last lesson: every tenfold change in $Q$ shifts $\\Delta G$ by $RT \\ln 10 = 5.9$ kJ/mol at 37 °C. So a reaction
 that is uphill under standard conditions can run downhill if its products are kept scarce.`,
@@ -73,8 +74,11 @@ The last form is the cleanest: **$\\Delta G$ measures how far, logarithmically, 
     },
     {
       kind: 'text',
-      md: `**ATP shows how far from equilibrium a cell lives.** For ATP → ADP + phosphate,
-$\\Delta G^{\\circ\\prime}$ is about −28 to −34 kJ/mol depending on magnesium; take −30. Then $K \\approx 10^5$ M:
+      md: `**ATP shows how far from equilibrium a cell lives.** ATP (adenosine triphosphate) carries a tail of three
+phosphate groups. Hydrolysis uses a water molecule to snip off the last one, leaving ADP (adenosine diphosphate) and
+a free phosphate, written $P_i$. For ATP → ADP + phosphate,
+$\\Delta G^{\\circ\\prime}$ is about −28 to −34 kJ/mol depending on how much magnesium (which binds ATP) is
+present; take −30. Then $K \\approx 10^5$ M:
 left alone, essentially all ATP would be hydrolysed. Inside a cell the measured $\\Delta G$ is far more negative,
 about −47 kJ/mol in growing *E. coli* and up to about −70 kJ/mol in recovering human muscle. With −47 kJ/mol,
 $Q/K = e^{-47/2.58} \\approx 10^{-8}$: the cell holds its ATP pool about a hundred-million-fold away from
@@ -98,13 +102,14 @@ keep it from getting there.`,
       tone: 'caution',
       md: `A positive $\\Delta G^\\circ$ does not mean a reaction cannot happen in a cell. It describes standard
 conditions that cells almost never have. What decides direction is $\\Delta G$ under the actual concentrations, and
-several steps of glycolysis have positive $\\Delta G^{\\circ\\prime}$ yet run forward because their products are
-removed as fast as they form.`,
+several steps of glycolysis (the chain of reactions that begins breaking down sugar, Level 3) have positive
+$\\Delta G^{\\circ\\prime}$ yet run forward because their products are removed as fast as they form.`,
     },
   ],
   worked: {
     problem: `Take $\\Delta G^{\\circ\\prime} = -30$ kJ/mol for ATP hydrolysis. In a cell where ATP is ten times as
-concentrated as ADP (as in liver cytosol during active glycolysis) and phosphate is 10 mM, what is the actual
+concentrated as ADP (as in the fluid inside liver cells, the cytosol, while they break down sugar fast) and
+phosphate is 10 mM (millimolar, 0.01 mol per litre), what is the actual
 $\\Delta G$ at 37 °C?`,
     steps: [
       'Reaction quotient: $Q = [ADP][P_i]/[ATP] = (1/10) \\times 0.01 = 10^{-3}$ (in M, since the ratio [ADP]/[ATP] is unitless).',
@@ -220,7 +225,7 @@ what is the ratio $Q/K$?`,
       make() {
         return {
           kind: 'choice',
-          prompt: 'A step in a metabolic pathway has $\\Delta G^{\\circ\\prime} = +8$ kJ/mol, yet it runs forward steadily in the cell. How?',
+          prompt: 'A step in a metabolic pathway (a chain of enzyme reactions) has $\\Delta G^{\\circ\\prime} = +8$ kJ/mol, yet it runs forward steadily in the cell. How?',
           options: [
             'The next step removes its product quickly, keeping $Q$ so low that $RT \\ln Q$ makes $\\Delta G$ negative.',
             'Enzymes make $\\Delta G$ negative by lowering the energy barrier of the reaction.',

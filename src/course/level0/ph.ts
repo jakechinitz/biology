@@ -23,13 +23,19 @@ export const ph: Topic = {
   summary: 'pH is a logarithm of a tiny number: a bacterium at pH 7 holds about 60 free protons, a mitochondrion about two, while buffers hold millions in reserve.',
   prereqs: ['l0-water', 'l0-exponentials', 'l0-counting'],
   minutes: 18,
-  why: `Protons (hydrogen ions) switch the charge of proteins on and off, set which reactions run in which
+  why: `Protons (hydrogen ions: a hydrogen atom stripped of its one electron, leaving a bare nucleus with a positive
+charge) switch the charge of proteins on and off, set which reactions run in which
 compartment, and, pumped across a membrane, store the energy that makes most of a cell's ATP. pH is how biologists
-count them. Counting them literally, in a real cell, gives a surprising answer that Level 3 (chemiosmosis) builds on.`,
+count them. Counting them literally, in a real cell, gives a surprising answer that Level 3 builds on when it shows
+how mitochondria use a proton gradient to make ATP (chemiosmosis).`,
   body: [
     {
       kind: 'text',
-      md: `Water splits very slightly into a proton and a hydroxide ion: $\\text{H}_2\\text{O} \\rightleftharpoons
+      md: `Lemon juice, coffee and blood differ in one chemical respect that matters enormously to cells: how many free
+protons they hold. Where do free protons come from in the first place? From water itself.
+
+Water splits very slightly into a proton and a hydroxide ion (OH⁻, an oxygen and a hydrogen carrying a spare
+electron): $\\text{H}_2\\text{O} \\rightleftharpoons
 \\text{H}^+ + \\text{OH}^-$. A bare proton never sits alone in water; it rides on a water molecule as
 $\\text{H}_3\\text{O}^+$ and hops from one water to the next about once a picosecond. Biologists still write $\\text{H}^+$.
 
@@ -43,6 +49,14 @@ water the two are equal, so each is $10^{-7}$ M (at 37 °C the product is larger
 $$\\text{pH} = -\\log_{10} [\\text{H}^+] \\qquad (\\text{with } [\\text{H}^+] \\text{ in mol/L})$$
 
 Pure water is pH 7. Lower pH means more protons (acidic); higher means fewer (basic). Each unit is a factor of ten.
+
+Different parts of a cell are held at different pH. The table names four you have not met:
+
+- the **cytoplasm**, the fluid that fills the cell around its compartments;
+- the **Golgi**, a stack of membrane sacs that finishes and packages proteins for export;
+- a **lysosome**, a small compartment that digests worn-out parts and swallowed material;
+- a **vacuole**, a large storage compartment in plant cells and in **yeast**, the single-celled fungus of baking
+  and brewing.
 
 | Compartment | pH |
 |---|---|
@@ -82,7 +96,7 @@ Take the log of $K_a$ and rearrange to get the **Henderson–Hasselbalch equatio
 
 $$\\text{pH} = \\text{p}K_a + \\log_{10} \\frac{[\\text{A}^-]}{[\\text{HA}]}$$
 
-When pH equals pKa, the acid is half protonated. Each unit of pH away from the pKa shifts the ratio tenfold. The
+When pH equals pKa, the acid is half protonated (half its molecules are carrying their proton). Each unit of pH away from the pKa shifts the ratio tenfold. The
 fraction still holding its proton is
 
 $$f_{\\text{protonated}} = \\frac{1}{1 + 10^{\\,\\text{pH} - \\text{p}K_a}}$$`,
@@ -95,7 +109,8 @@ $$f_{\\text{protonated}} = \\frac{1}{1 + 10^{\\,\\text{pH} - \\text{p}K_a}}$$`,
 | Histidine side chain | about 6.0 | 5% |
 | Phosphate (H₂PO₄⁻ ⇌ HPO₄²⁻) | 7.20 | 44% |
 
-Histidine's side chain sits close to its switching point at cellular pH, so a small local shift flips its charge. That is why it appears so often in enzyme active sites, passing protons back and forth.`,
+Histidine's side chain sits close to its switching point at cellular pH, so a small local shift flips its charge. That is why it appears so often in the active sites of enzymes (the pocket where the chemistry happens), passing
+protons back and forth.`,
     },
     {
       kind: 'text',
@@ -106,14 +121,16 @@ Cells are heavily buffered, by phosphates, by metabolites and by the side chains
 capacities are 10 to 100 mM per pH unit, meaning about 6 to 60 million protons must be added to a cubic micron to shift
 its pH by one unit, against about 60 free ones at pH 7. For every free proton, a hundred thousand to a million are held
 in reserve.
-Without buffering, the acid a cell makes in glycolysis would drive its pH toward 3.`,
+Without buffering, the acid a cell makes in glycolysis (the first stage of breaking down sugar) would drive its pH
+toward 3.`,
     },
     {
       kind: 'callout',
       tone: 'key',
       md: `A factor of ten in concentration is worth $k_BT \\ln 10 \\approx 2.3\\ k_BT$, about 6 kJ/mol. So a one-unit pH
-difference across a membrane stores about 2.3 $k_BT$ per proton, the same as about 60 mV of voltage. Level 3 shows
-mitochondria using exactly this proton gradient, plus a voltage, to drive ATP synthase.`,
+difference across a membrane stores about 2.3 $k_BT$ per proton, the same as about 60 mV of voltage (the electricity
+lessons explain this equivalence). Level 3 shows mitochondria using exactly this proton gradient, plus a voltage, to
+drive ATP synthase, the rotary machine that makes ATP.`,
     },
     {
       kind: 'callout',
@@ -123,7 +140,8 @@ proton concentration. And averaging pH values is wrong: average the concentratio
     },
   ],
   worked: {
-    problem: `Treat a HeLa mitochondrion as a 0.29 µm³ compartment at pH 8.0 (an overestimate of the matrix, which is only
+    problem: `Treat a HeLa mitochondrion as a 0.29 µm³ compartment at pH 8.0 (an overestimate of the matrix, the
+mitochondrion's innermost space, which is only
 part of the volume). (a) How many free protons does it hold? (b) With a buffering capacity of 10 mM per pH unit, how
 many protons must be added to lower its pH by just 0.1?`,
     steps: [
@@ -235,7 +253,7 @@ proton concentration in the first?`,
         const answer = asKJ ? kTs * RT_KJ : kTs
         return {
           kind: 'numeric',
-          prompt: `A membrane separates two solutions whose pH differs by ${dpH} units. Ignoring any voltage, how much free energy is
+          prompt: `A membrane separates two solutions whose pH differs by ${dpH} units. Ignoring any voltage, how much free energy (usable energy) is
 released when one proton moves from the acidic side to the basic side? Answer in ${asKJ ? `kJ/mol at 37 °C ($RT = ${RT_KJ.toFixed(3)}$ kJ/mol)` : '$k_BT$'}.`,
           answer,
           unit: asKJ ? 'kJ/mol' : 'kT',

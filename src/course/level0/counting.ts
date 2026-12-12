@@ -5,8 +5,8 @@ import type { Topic } from '../types'
 /** Cells with a sourced volume (see sources), in femtolitres (µm³). */
 const CELLS = [
   { name: 'an *E. coli* cell', volume: 1 },
-  { name: 'a budding yeast cell', volume: 40 },
-  { name: 'a HeLa cell', volume: 2000 },
+  { name: 'a budding yeast cell (baker\'s yeast, a single-celled fungus)', volume: 40 },
+  { name: 'a HeLa cell (the standard human lab cell line)', volume: 2000 },
 ]
 
 /** Concentrations to try, as [value, unit, molar factor]. */
@@ -34,10 +34,13 @@ randomness and noise enter biology. It is the same conversion every time, and it
   body: [
     {
       kind: 'text',
-      md: `Molecules are counted in **moles**. One mole is $N_A = 6.022 \\times 10^{23}$ things, Avogadro's number.
+      md: `A biochemist says a protein is present "at 10 nanomolar" in a cell. Is that millions of molecules, or a
+handful? This lesson turns such statements into counts.
+
+Molecules are counted in **moles**. One mole is $N_A = 6.022 \\times 10^{23}$ things, Avogadro's number.
 It is chosen so that a molecule weighing $M$ **daltons** (Da, the mass unit of one hydrogen atom, near enough)
 weighs $M$ grams per mole. Water is 18 Da, glucose 180 Da, and an amino acid in a protein about 100 Da, so a
-300-residue protein is about 30,000 Da, or 30 kDa.
+protein of 300 amino acids (each one in the chain is called a **residue**) is about 30,000 Da, or 30 kDa.
 
 **Concentration** is moles per litre, written M (molar). Biology mostly lives at millimolar (mM, $10^{-3}$ M),
 micromolar (µM, $10^{-6}$ M) and nanomolar (nM, $10^{-9}$ M).`,
@@ -69,12 +72,15 @@ multiply by about 2000: 1 nM is about 1200 molecules.`,
     },
     {
       kind: 'text',
-      md: `With that one rule, here is what an *E. coli* cell contains:
+      md: `With that one rule, here is what an *E. coli* cell contains. Two kinds of molecule in the table are new.
+**Metabolites** are the small molecules a cell is building, breaking down or burning: sugars, amino acids and the
+like. A **transcription factor** is a protein that switches a gene on or off by sitting on the DNA next to it; LacI,
+for example, keeps *E. coli*'s genes for digesting milk sugar (lactose) switched off until lactose appears.
 
 | Molecule | Concentration | Copies per cell |
 |---|---|---|
 | Water | about 70% of the cell's mass | about $2 \\times 10^{10}$ |
-| Glutamate (the most abundant metabolite) | about 100 mM | about $6 \\times 10^7$ |
+| Glutamate (an amino acid, the most abundant metabolite) | about 100 mM | about $6 \\times 10^7$ |
 | All free metabolites together | about 250 mM | about $1.5 \\times 10^8$ |
 | All proteins together | about 5 mM | about $3 \\times 10^6$ |
 | A transcription factor such as LacI | about 10-20 nM | about 10 |
@@ -87,7 +93,8 @@ abundant. And the proteins that switch genes on and off are often present at a f
       kind: 'text',
       md: `You can check the protein count against the cell's mass. Three million proteins at 30 kDa is
 $3 \\times 10^6 \\times 3 \\times 10^4 = 9 \\times 10^{10}$ Da, and dividing by $N_A$ gives
-$1.5 \\times 10^{-13}$ g, or 150 fg. The cell weighs about 1 pg, 30% of which is dry mass, and protein is about
+$1.5 \\times 10^{-13}$ g, or 150 fg (femtograms, $10^{-15}$ g). The cell weighs about 1 pg (a picogram,
+$10^{-12}$ g), 30% of which is dry mass, and protein is about
 55% of that: about 165 fg. Two independent routes agree to within 10%, which is as good as such estimates get.`,
     },
     {
@@ -95,11 +102,13 @@ $1.5 \\times 10^{-13}$ g, or 150 fg. The cell weighs about 1 pg, 30% of which is
       tone: 'caution',
       md: `A concentration of 0.1 nM in a bacterium does not mean each cell holds a tenth of a molecule. It means
 most cells have none at a given moment and a few have one. At low copy number, concentration is an average over
-many cells, and the cell-to-cell variation is large. Level 4 builds this into the study of gene-expression noise.`,
+many cells, and the cell-to-cell variation is large. Level 4 builds this into the study of gene-expression noise:
+the random differences between genetically identical cells in how much of each protein they make.`,
     },
   ],
   worked: {
-    problem: `*E. coli* typically carries about 10 copies of the LacI repressor. What concentration is that, in nM?
+    problem: `*E. coli* typically carries about 10 copies of the LacI repressor (a transcription factor that switches
+genes off). What concentration is that, in nM?
 What would the same 10 copies amount to in a HeLa cell of 2000 µm³?`,
     steps: [
       'Moles in the cell: $10 / N_A = 10 / 6.022 \\times 10^{23} = 1.66 \\times 10^{-23}$ mol.',
@@ -108,7 +117,8 @@ What would the same 10 copies amount to in a HeLa cell of 2000 µm³?`,
       'HeLa cell: $2000 \\text{ µm}^3 = 2 \\times 10^{-12}$ L, so $1.66 \\times 10^{-23} / 2 \\times 10^{-12} = 8.3 \\times 10^{-12}$ M, about 8 pM.',
     ],
     answer: `About 17 nM in the bacterium, consistent with the "1 nM per copy" rule. The same ten molecules in a human
-cell are 2000 times more dilute, about 8 pM, far too little to find a binding site quickly. Human transcription factors
+cell are 2000 times more dilute, about 8 pM (picomolar, $10^{-12}$ M), far too little to find their spot on the DNA
+quickly. Human transcription factors
 are in fact present at thousands to millions of copies.`,
   },
   problems: [
@@ -217,6 +227,11 @@ same number of copies. What is the concentration there, in nM?`,
     },
   ],
   sources: [
+    {
+      title: 'Wikipedia: Lac repressor',
+      url: 'https://en.wikipedia.org/wiki/Lac_repressor',
+      detail: 'LacI binds DNA and keeps the lactose-digesting genes off when lactose is absent; allolactose (from lactose) releases it.',
+    },
     {
       title: 'BioNumbers BNID 102068: rule of thumb for one molecule per E. coli cell',
       url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102068',

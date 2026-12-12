@@ -19,7 +19,9 @@ this level: it governs binding, folding, channel opening, reaction rates and the
   body: [
     {
       kind: 'text',
-      md: `Take a molecule with two possible states: a protein in two shapes, or an ion channel open or closed. Call
+      md: `Take a molecule with two possible states: a protein in two shapes, or an **ion channel** open or closed. (An
+ion channel is a protein pore in a cell's membrane that, when open, lets **ions** through: atoms that carry an
+electric charge because they have lost or gained electrons, such as sodium, Na⁺.) Call
 them A and B, with B higher in energy by $\\Delta E$. Thermal kicks keep pushing the molecule back and forth. Watched
 for long enough, what fraction of the time does it spend in each?
 
@@ -122,7 +124,7 @@ the higher state, switching back and forth continuously.`,
         const p = 1 / (1 + Math.exp(x))
         return {
           kind: 'numeric',
-          prompt: `An ion channel's open state is ${kj} kJ/mol higher in energy than its closed state. At 37 °C ($RT = 2.58$
+          prompt: `An ion channel (a membrane pore that lets charged atoms through) has an open state ${kj} kJ/mol higher in energy than its closed state. At 37 °C ($RT = 2.58$
 kJ/mol), what percentage of the time is it open, treating it as a two-state system?`,
           answer: 100 * p,
           unit: '%',

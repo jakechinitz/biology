@@ -24,7 +24,10 @@ energy in the next lesson, which way every reaction runs.`,
   body: [
     {
       kind: 'text',
-      md: `Start by separating two descriptions of a system. A **microstate** is a complete specification: where every
+      md: `Drop a little dye into a glass of still water. It spreads until the whole glass is evenly tinted, and it
+never gathers back into a drop, although no law of energy forbids that. Explaining why takes some counting.
+
+Start by separating two descriptions of a system. A **microstate** is a complete specification: where every
 molecule is and how it is moving. A **macrostate** is what we can actually observe: a pressure, a concentration, how
 many molecules are in the left half of a box. Many microstates look identical from outside, and the number of them
 behind a given macrostate is its **multiplicity**, $W$.`,
@@ -68,7 +71,8 @@ happens.`,
       kind: 'text',
       md: `**Mixing and dilution.** Put two different gases in the two halves of a box and remove the partition. Each
 gas doubles its volume, so the entropy rises by $Nk \\ln 2$ for each, and they never spontaneously unmix. The same
-counting applies to molecules dissolved in water: diluting a solute by a factor $f$ gives each molecule $f$ times
+counting applies to molecules dissolved in water: diluting a dissolved substance (a **solute**) by a factor $f$
+gives each molecule $f$ times
 the room, raising its entropy by $k \\ln f$. Multiplied by temperature, a tenfold dilution is worth
 $kT \\ln 10 = 2.3$ kT per molecule, or 5.9 kJ/mol at 37 °C. That is exactly the "every 2.3 kT is a factor of ten"
 rule from the Boltzmann lesson, now seen from the side of entropy.`,
@@ -91,8 +95,9 @@ builds order inside itself by exporting a larger amount of entropy, as heat, to 
     },
   ],
   worked: {
-    problem: `Suppose a drug binds to a protein and, in doing so, locks four flexible side chains that could each
-previously sit in three different positions into one position each. What is the entropy change of the side chains,
+    problem: `Suppose a drug binds to a protein and, in doing so, locks four flexible side chains (the small chemical
+groups that stick out from each amino acid along a protein's chain) that could each previously sit in three
+different positions into one position each. What is the entropy change of the side chains,
 and what is $T\\Delta S$ at 37 °C in kT and kJ/mol?`,
     steps: [
       'Before binding: $W = 3^4 = 81$ arrangements. After: $W = 1$.',

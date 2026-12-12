@@ -35,10 +35,10 @@ every reaction. The next three topics (the hydrophobic effect, pH and electrosta
       md: `A water molecule is an oxygen with two hydrogens, bent at an angle of about 104.5°. Oxygen is strongly
 electronegative, so it pulls the shared electrons toward itself: the oxygen side is partly negative and the two
 hydrogens partly positive. The molecule is a small **dipole**, a separated pair of charges, with a dipole moment of
-1.85 debye, large for so small a molecule.
+1.85 debye (the unit chemists use for dipole strength), large for so small a molecule.
 
-Each water molecule can make up to four hydrogen bonds: two through its own hydrogens and two through the lone
-electron pairs on its oxygen. In the liquid, each molecule averages somewhere between about 2.4 and 3.6 of them,
+Each water molecule can make up to four hydrogen bonds: two through its own hydrogens and two through the two pairs
+of outer electrons on its oxygen that are not used in bonds (its lone pairs). In the liquid, each molecule averages somewhere between about 2.4 and 3.6 of them,
 depending on how a "bond" is defined.`,
     },
     {
@@ -47,8 +47,8 @@ depending on how a "bond" is defined.`,
 neighbours. It is not a fixed lattice. Each bond lasts about 10 picoseconds before thermal motion breaks it and a new
 one forms elsewhere, so the network reshapes itself about $10^{11}$ times a second.
 
-That web is why water is so odd for its size. It boils at 100 °C, while the similar molecule H₂S is a gas at room
-temperature. Pulling one molecule out of the liquid at the boiling point costs 40.7 kJ/mol, about 13 $k_BT$ at
+That web is why water is so odd for its size. It boils at 100 °C, while the similar molecule hydrogen sulfide (H₂S,
+the rotten-egg gas, with sulfur in place of oxygen) is a gas at room temperature. Pulling one molecule out of the liquid at the boiling point costs 40.7 kJ/mol, about 13 $k_BT$ at
 100 °C, which is several hydrogen bonds' worth.`,
     },
     {
@@ -59,7 +59,7 @@ outnumbers salt about 370 to 1, and most proteins sit at nanomolar to micromolar
 
 A cell is about 70% water by mass. But it is not a dilute soup: large molecules fill 20 to 30% of its volume, and on
 average only about ten water molecules separate one protein from the next. Water is the crowded medium every other
-molecule is jostled in, and it is often a reactant too, as in the hydrolysis reactions of the last topic.`,
+molecule is jostled in, and it is often a reactant too, as in the hydrolysis reactions of the atoms-and-bonds topic.`,
     },
     {
       kind: 'callout',
@@ -70,8 +70,8 @@ $55.3 \\times 6.02 \\times 10^{23} \\times 10^{-15} \\approx 3 \\times 10^{10}$ 
     {
       kind: 'text',
       md: `Water's polarity has one more consequence, perhaps the most important. When a charge sits in water, the
-nearby water dipoles swing round to face it: their negative oxygen ends toward a positive ion, their positive
-hydrogens toward a negative one. This cloud of oriented dipoles cancels most of the ion's field.
+nearby water dipoles swing round to face it: their negative oxygen ends toward a positive **ion** (an atom that has
+lost or gained electrons and so carries a net charge), their positive hydrogens toward a negative one. This cloud of oriented dipoles cancels most of the ion's field.
 
 The factor by which a medium weakens the force between charges is its **dielectric constant** (relative
 permittivity), $\\varepsilon_r$. Vacuum is 1 by definition.
@@ -89,8 +89,8 @@ value 80.`,
     },
     {
       kind: 'text',
-      md: `Now dissolve table salt. In the crystal, Na⁺ and Cl⁻ touch at about 0.28 nm (the sum of their ionic radii,
-116 and 167 pm). In vacuum the attraction at that distance is worth about 190 $k_BT$: they would never come apart.
+      md: `Now dissolve table salt. In the crystal, sodium ions (Na⁺) and chloride ions (Cl⁻) touch at about 0.28 nm
+(the sum of their ionic radii, 116 and 167 pm, picometres, thousandths of a nanometre). In vacuum the attraction at that distance is worth about 190 $k_BT$: they would never come apart.
 In water it is divided by 80, leaving about 2.4 $k_BT$, which thermal kicks overcome easily. And each separated ion is
 then surrounded by water dipoles that stabilise it.
 
@@ -154,7 +154,7 @@ concentration of water molecules in pure water, in mol/L?`,
         return {
           kind: 'numeric',
           prompt: `Take water as ${WATER_MOLAR.toFixed(1)} M. In a solution of ${shown} ${what}, how many water molecules
-are there for each solute molecule (or formula unit)?`,
+are there for each dissolved molecule (or, for salt, each Na⁺Cl⁻ pair)?`,
           answer,
           unit: 'waters per solute',
           solution: `Ratio of concentrations: ${WATER_MOLAR.toFixed(1)} / ${num(molar)} ≈ ${num(answer)}.`,

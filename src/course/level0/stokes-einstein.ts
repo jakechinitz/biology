@@ -20,7 +20,7 @@ than small ones.`,
   body: [
     {
       kind: 'text',
-      md: `Drag a small object slowly through a liquid and the liquid pushes back. At the low speeds that matter in
+      md: `Drag a small object slowly through a liquid, like a spoon through honey, and the liquid pushes back. At the low speeds that matter in
 cells, the resisting force is simply proportional to the speed:
 
 $$F_{\\text{drag}} = \\gamma\\,v.$$
@@ -36,7 +36,9 @@ runnier). Air is about fifty times less viscous than water.`,
     },
     {
       kind: 'text',
-      md: `The forces involved are minute. A green fluorescent protein (GFP) has an effective radius of about 2.8 nm.
+      md: `The forces involved are minute. Take **green fluorescent protein** (GFP), a jellyfish protein that glows
+green when lit with blue or ultraviolet light. Biologists attach it to other proteins to watch them move inside
+living cells, which is why its motion has been measured so carefully. GFP has an effective radius of about 2.8 nm.
 Dragging it through 37 °C water at 1 µm/s takes
 
 $$F = 6\\pi \\times (0.69 \\times 10^{-3}) \\times (2.82 \\times 10^{-9}) \\times (10^{-6}) \\approx 3.7 \\times 10^{-17}\\ \\text{N},$$
@@ -73,7 +75,7 @@ or bigger means slower; the mass does not appear.`,
     },
     {
       kind: 'text',
-      md: `**A test.** GFP's Stokes radius is 2.82 nm. At 25 °C ($kT = 4.12 \\times 10^{-21}$ J, $\\eta = 0.89$ mPa·s),
+      md: `**A test.** GFP's Stokes radius (the radius of the sphere that would feel the same drag) is 2.82 nm. At 25 °C ($kT = 4.12 \\times 10^{-21}$ J, $\\eta = 0.89$ mPa·s),
 Stokes–Einstein predicts $D \\approx 87$ µm²/s, and the measured value in dilute solution is 87 µm²/s. Agreement
 this exact is partly built in, because a Stokes radius is itself often inferred from how fast a molecule moves, but
 the relation holds across a huge range of sizes. At 37 °C the same protein would have $D \\approx 117$ µm²/s.
@@ -100,15 +102,22 @@ times heavier is twice as wide and diffuses half as fast.`,
     },
     {
       kind: 'text',
-      md: `**Inside a cell.** The cytoplasm is not water. GFP measured in the cytoplasm of hamster ovary (CHO)
-cells moves at about 27 µm²/s, as if the liquid were 3.2 times more viscous than water; in *E. coli* it manages
+      md: `**Inside a cell.** The cytoplasm, the fluid that fills a cell, is not water. GFP measured in the cytoplasm
+of CHO cells (a cell line from Chinese hamster ovary, a workhorse of labs and of the drug industry) moves at about
+27 µm²/s, as if the liquid were 3.2 times more viscous than water; in *E. coli* it manages
 only about 6-7 µm²/s, some 12-14 times slower than in water. The slowdown also depends on what is moving: small
-metabolites are slowed about 4-fold, typical proteins about 10-fold, and DNA tens to hundreds of times.
+metabolites (small molecules such as sugars and amino acids) are slowed about 4-fold, typical proteins about 10-fold, and DNA tens to hundreds of times.
 
-The reason is crowding. An *E. coli* cell holds roughly 300-400 g of macromolecules per litre (estimates range from about 200 g/L upward). Between them is water of
+The reason is crowding. An *E. coli* cell holds roughly 300-400 g of macromolecules (large molecules: proteins,
+RNA and DNA) per litre (estimates range from about 200 g/L upward). Between them is water of
 nearly ordinary viscosity, which a small molecule slips through. A large object cannot fit through the gaps and has
 to shoulder the crowd aside, so it feels a far thicker medium, the way a cat crosses a packed station faster than
 a person with a suitcase.`,
+    },
+    {
+      kind: 'media',
+      id: 'goodsell-biosites-cytoplasm',
+      caption: 'An illustration, drawn to scale from real data: a patch of cytoplasm in one of our cells, with protein filaments, ribosomes and other proteins packed close together. Imagine a small sugar slipping through the gaps, and then a large complex trying to push through.',
     },
     {
       kind: 'callout',
@@ -119,8 +128,8 @@ and lower again for bigger objects.`,
     },
   ],
   worked: {
-    problem: `Estimate the diffusion coefficient of a globular protein of radius 2.5 nm in water at 37 °C, and then
-inside a mammalian cell where it behaves as if the cytoplasm were 3.2 times more viscous than water.`,
+    problem: `Estimate the diffusion coefficient of a globular protein (one folded into a compact ball) of radius
+2.5 nm in water at 37 °C, and then inside a mammalian cell (such as ours) where it behaves as if the cytoplasm were 3.2 times more viscous than water.`,
     steps: [
       'Thermal energy at 37 °C: $kT = 1.38 \\times 10^{-23} \\times 310 \\approx 4.28 \\times 10^{-21}$ J.',
       'Friction: $\\gamma = 6\\pi\\eta r = 6\\pi \\times (0.69 \\times 10^{-3}\\ \\text{Pa·s}) \\times (2.5 \\times 10^{-9}\\ \\text{m}) \\approx 3.25 \\times 10^{-11}$ kg/s.',
@@ -156,7 +165,7 @@ $D = kT/\\gamma = ${fmt(D * 1e-12)}$ m²/s $=$ ${num(D)} µm²/s.`,
         const r = KT37 / (6 * Math.PI * ETA * D * 1e-12) * 1e9
         return {
           kind: 'numeric',
-          prompt: `A protein's diffusion coefficient in dilute buffer at 37 °C is measured as ${D} µm²/s. Treating it
+          prompt: `A protein's diffusion coefficient in dilute buffer (a weak salt solution, as used in labs) at 37 °C is measured as ${D} µm²/s. Treating it
 as a sphere, what radius (its Stokes radius) does Stokes–Einstein imply, in nm? Take $kT = ${fmt(KT37)}$ J and
 $\\eta = 0.69$ mPa·s.`,
           answer: r,
@@ -301,6 +310,16 @@ because the cell is packed with roughly 300-400 g/L of macromolecules. The liqui
       title: 'Milo & Phillips, Cell Biology by the Numbers: "How much energy is released in ATP hydrolysis?"',
       url: 'https://book.bionumbers.org/how-much-energy-is-released-in-atp-hydrolysis/',
       detail: 'Molecular motors exert about 5 pN.',
+    },
+    {
+      title: 'Wikipedia: Green fluorescent protein',
+      url: 'https://en.wikipedia.org/wiki/Green_fluorescent_protein',
+      detail: 'From the jellyfish Aequorea victoria; excited by ultraviolet and blue light, emits green (peak 509 nm); fused to proteins to follow them in living cells.',
+    },
+    {
+      title: 'Wikipedia: Chinese hamster ovary cell',
+      url: 'https://en.wikipedia.org/wiki/Chinese_hamster_ovary_cell',
+      detail: 'Immortalised cell line from Chinese hamster ovary; used widely in research and the most common mammalian host for producing protein drugs.',
     },
     {
       title: 'Wikipedia: Viscosity',

@@ -31,8 +31,8 @@ export const atomsBonds: Topic = {
   why: `Every molecule in a cell is a set of atoms held together by covalent bonds. Those bonds are worth more than
 a hundred times the thermal energy, so at body temperature they essentially never break on their own. That single
 fact explains why a cell's molecular skeletons are stable, and why almost every chemical change a cell wants has to
-be made by an enzyme. The uncatalysed reactions that do happen, such as the spontaneous loss of a few thousand DNA bases per human cell per day, are
-mostly damage that the cell must repair.`,
+be made by an enzyme. The reactions that do happen without one, such as the spontaneous loss of a few thousand DNA
+"letters" (bases) per human cell per day, are mostly damage that the cell must repair.`,
   body: [
     {
       kind: 'text',
@@ -59,7 +59,8 @@ time between the two nuclei, where they are attracted by both at once, and that 
 
 Chemists quote bond energies per mole of bonds, in kJ/mol. To compare with thermal energy, divide by $RT$, the
 thermal energy per mole: $RT = N_A k_B T \\approx 2.58$ kJ/mol at 37 °C. One $k_BT$ per molecule is the same thing as
-$RT$ per mole.`,
+$RT$ per mole. ($k_BT$ is the same $kT$ as in earlier lessons; the subscript B, for Boltzmann, just labels the
+constant.)`,
     },
     {
       kind: 'text',
@@ -85,7 +86,8 @@ Weak interactions (next topic) are **a few $k_BT$**.`,
       kind: 'text',
       md: `How often would heat alone snap a C–C bond? The Boltzmann factor says the chance that a given attempt carries
 enough energy is $e^{-134} \\approx 8 \\times 10^{-59}$. A bond "attempts" to break each time it vibrates, which is
-about $10^{13}$ times a second (molecular vibrations run at $10^{13}$ to $10^{14}$ Hz; transition-state theory uses
+about $10^{13}$ times a second (molecular vibrations run at $10^{13}$ to $10^{14}$ Hz; transition-state theory, the
+standard theory of reaction rates, uses
 $k_BT/h \\approx 6.5 \\times 10^{12}$ per second; measured values for bond breaking are higher still, but no plausible
 prefactor rescues a factor of $10^{-58}$). So the rate is about $6.5 \\times 10^{12} \\times 8 \\times 10^{-59} \\approx
 5 \\times 10^{-46}$ per second.
@@ -114,7 +116,8 @@ Downhill and fast are different questions.`,
       kind: 'text',
       md: `An **enzyme** is a catalyst, almost always a protein, that lowers the barrier by holding the reactants in just
 the right geometry and charge environment. Lowering a barrier by $\\Delta$ speeds the reaction by $e^{\\Delta}$, with
-$\\Delta$ in units of $k_BT$. The record holder, orotidine 5'-phosphate decarboxylase, turns a reaction with an
+$\\Delta$ in units of $k_BT$. The record holder, orotidine 5'-phosphate decarboxylase (an enzyme on the route that
+makes some of the building blocks of DNA and RNA), turns a reaction with an
 uncatalysed half-life of 78 million years into one finished in 18 milliseconds, a factor of $10^{17}$: the barrier
 drops by $\\ln 10^{17} \\approx 39\\ k_BT$.
 
@@ -130,7 +133,8 @@ reaction can go is set by the start and end energies; how fast it goes is set by
     },
   ],
   worked: {
-    problem: `A disulfide bond (S–S) links two cysteines in many secreted proteins. Its bond energy is about
+    problem: `A disulfide bond (S–S) links two cysteines (an amino acid with a sulfur atom in its side chain) in many
+proteins that cells export. Its bond energy is about
 215 kJ/mol. At 37 °C, how many $k_BT$ is that, and roughly how long would one wait for heat alone to break it,
 taking about $6.5 \\times 10^{12}$ attempts per second?`,
     steps: [
@@ -141,8 +145,8 @@ taking about $6.5 \\times 10^{12}$ attempts per second?`,
       'Mean wait $\\approx 1 / (4 \\times 10^{-24}) \\approx 2.5 \\times 10^{23}$ s, about $8 \\times 10^{15}$ years.',
     ],
     answer: `About 83 $k_BT$, and a wait of order $10^{16}$ years: far longer than the age of the universe, even though
-S–S is one of the weakest covalent bonds in proteins. Cells open disulfides with enzymes and reducing agents, which
-swap electrons instead of pulling the atoms apart.`,
+S–S is one of the weakest covalent bonds in proteins. Cells open disulfides with enzymes and reducing agents
+(molecules that hand over electrons), which swap electrons instead of pulling the atoms apart.`,
   },
   problems: [
     {
@@ -249,7 +253,7 @@ second, against once in $10^{38}$ years for a C–C bond.`,
       make() {
         return {
           kind: 'choice',
-          prompt: 'Breaking a peptide bond with water releases energy. Why do cells still need protease enzymes to do it?',
+          prompt: 'Breaking a peptide bond (the link between amino acids) with water releases energy. Why do cells still need protease (protein-cutting) enzymes to do it?',
           options: [
             'The reaction is downhill, but its activation barrier is tens of $k_BT$, so uncatalysed it takes centuries.',
             'The reaction needs an input of energy, which the enzyme supplies by burning ATP.',

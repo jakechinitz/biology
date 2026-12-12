@@ -20,7 +20,11 @@ what a microscope can resolve.`,
   body: [
     {
       kind: 'text',
-      md: `Light is an electromagnetic wave: oscillating electric and magnetic fields travelling at
+      md: `Sunlight on your skin feels warm, but an hour of it can also burn you, and that burn is not caused by heat.
+It is ultraviolet light damaging the DNA in skin cells. Understanding why needs both faces of light: a wave, and a
+stream of packets.
+
+Light is an electromagnetic wave: oscillating electric and magnetic fields travelling at
 $c \\approx 3.00 \\times 10^8$ m/s. Its **wavelength** $\\lambda$ (distance between crests) and **frequency** $f$
 (crests passing per second) are tied together by
 
@@ -39,13 +43,17 @@ $$E = hf = \\frac{hc}{\\lambda}$$
 
 with $h$ Planck's constant ($6.63 \\times 10^{-34}$ J·s). Shorter wavelength means more energy per photon. A handy
 form is $E \\approx 1240 / \\lambda$, with $E$ in electron volts (eV) and $\\lambda$ in nm. One eV is the energy an
-electron gains crossing one volt, $1.6 \\times 10^{-19}$ J. Thermal energy at 37 °C is $k_BT \\approx 0.027$ eV.`,
+electron gains crossing one volt, $1.6 \\times 10^{-19}$ J. Thermal energy at 37 °C is $k_BT \\approx 0.027$ eV
+($k_BT$ is the same $kT$ as before; the B, for Boltzmann, just labels the constant).
+
+Ultraviolet is divided into bands by wavelength: UVA (315 to 400 nm, the least energetic), UVB (280 to 315 nm) and
+UVC (100 to 280 nm).`,
     },
     {
       kind: 'text',
       md: `| Light | Wavelength | Photon energy | In $k_BT$ at 37 °C | Per mole of photons |
 |---|---|---|---|---|
-| Deep red (chlorophyll's limit) | 700 nm | 1.77 eV | 66 | 171 kJ/mol |
+| Deep red (the limit for chlorophyll, the green pigment plants use to catch light) | 700 nm | 1.77 eV | 66 | 171 kJ/mol |
 | Green | 550 nm | 2.25 eV | 84 | 218 kJ/mol |
 | Blue | 450 nm | 2.76 eV | 103 | 266 kJ/mol |
 | UVB | 300 nm | 4.13 eV | 155 | 399 kJ/mol |
@@ -65,19 +73,22 @@ several ATPs' worth, but below the energy of most single covalent bonds.`,
 Boltzmann factor for a thermal kick of 84 $k_BT$ is $e^{-84} \\approx 3 \\times 10^{-37}$. A photon delivers that energy
 in one event, to one molecule, if the molecule can absorb at that wavelength.
 
-- **Vision.** Rhodopsin in the eye absorbs most strongly near 500 nm. The photon twists its attached retinal molecule
-  from a bent (11-cis) to a straight (all-trans) shape within 200 femtoseconds, and the protein's change of shape
+- **Vision.** **Rhodopsin**, the light-sensing protein in the retina at the back of the eye, absorbs most strongly
+  near 500 nm. The photon twists its attached **retinal** molecule (a small pigment made from vitamin A) from a bent
+  (11-cis) to a straight (all-trans) shape within 200 femtoseconds (a femtosecond is $10^{-15}$ s), and the protein's change of shape
   starts the signal to the brain.
-- **Photosynthesis.** Chlorophyll is excited by photons of 700 nm or shorter. Each delivers about 66 $k_BT$ or more,
+- **Photosynthesis**, the way plants turn light into chemical energy. Chlorophyll is excited (one of its electrons
+  is kicked into a higher-energy state) by photons of 700 nm or shorter. Each delivers about 66 $k_BT$ or more,
   and the plant passes the excited electron down a chain that stores part of that energy in chemical form. Level 3
   follows that chain.`,
     },
     {
       kind: 'text',
       md: `Ultraviolet photons go further. UVB (280 to 315 nm) and UVC (100 to 280 nm) carry about 4 to 12 eV, comparable
-to or above the energy of single covalent bonds (C–C is 3.6 eV). DNA's bases absorb strongly near 260 nm, and an absorbed UV photon can join two
-neighbouring pyrimidine bases (T or C) with new covalent bonds, kinking the DNA. Cells spend real effort repairing
-these lesions. Almost no UVC reaches the ground, because ozone absorbs it, and over 95% of the UV that does arrive is
+to or above the energy of single covalent bonds (C–C is 3.6 eV). DNA's bases (its four "letters", A, T, G and C)
+absorb strongly near 260 nm, and an absorbed UV photon can join two neighbouring bases of the kind called
+pyrimidines (T or C) with new covalent bonds, kinking the DNA. Cells spend real effort repairing these damage spots
+(lesions). Almost no UVC reaches the ground, because ozone high in the atmosphere absorbs it, and over 95% of the UV that does arrive is
 the less energetic UVA.`,
     },
     {

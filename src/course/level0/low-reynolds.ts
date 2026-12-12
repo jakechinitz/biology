@@ -21,7 +21,20 @@ flapping fins.`,
   body: [
     {
       kind: 'text',
-      md: `An object of size $L$ moving at speed $v$ through a fluid meets two kinds of resistance.
+      md: `*E. coli* swims. It spins a few long, thin corkscrew tails called **flagella**, each turned by a tiny
+rotary motor built into the cell's surface layers, and it covers many body lengths a second. Here are real swimming paths:`,
+    },
+    {
+      kind: 'media',
+      id: 'ecoli-run-tumble-wilson',
+      caption: 'Real measurements, drawn as tracks: the 3D paths of swimming E. coli recorded by holographic microscopy. Straight runs are broken by tumbles, where the cell changes direction. Notice that the paths turn sharply, with no gliding or curving round as a fish or a boat would.',
+    },
+    {
+      kind: 'text',
+      md: `Why corkscrews, and why no gliding? Because at this size water behaves completely differently from the water
+you swim in.
+
+An object of size $L$ moving at speed $v$ through a fluid meets two kinds of resistance.
 
 - **Inertial:** it must shove fluid out of the way, and that fluid has mass and keeps moving. This scales as
   $\\rho v^2 L^2$, where $\\rho$ (rho) is the fluid's density.
@@ -66,7 +79,7 @@ Model the cell as a sphere of radius 1 µm with the density of water. Then
 - coasting distance: $30\\ \\text{µm/s} \\times 3.2 \\times 10^{-7}\\ \\text{s} \\approx 10^{-11}$ m $= 0.1$ Å.
 
 A tenth of an ångström is smaller than any atom. (This is a simplified estimate: including the inertia of the water
-dragged along changes the answer by a small factor, still far below an atom.) Purcell, who made this estimate famous in 1977, got the same
+dragged along changes the answer by a small factor, still far below an atom.) The physicist Edward Purcell, who made this estimate famous in 1977, got the same
 0.1 Å. Writing the ratio out for a sphere shows why: the coasting distance in units of the cell's own size is
 $v_0\\tau / r = \\tfrac29\\,\\rho v_0 r / \\eta$, which is a Reynolds number. At Re $\\sim 10^{-4}$, the cell glides
 about $10^{-4}$ of its own size, or less.`,
@@ -91,8 +104,14 @@ stroke gives back, however fast or slow either is. A stroke that looks the same 
 motion, gets nowhere. Purcell called this the scallop theorem.
 
 To swim, a microorganism needs a stroke that runs through a loop of shapes. Bacteria spin rigid helical flagella like
-corkscrews, which never retrace their path. Cilia beat with a stiff power stroke and a different, bent recovery
-stroke, and sperm send waves down their tails. Level 5 shows the rotary motor that turns a bacterial flagellum.`,
+corkscrews, which never retrace their path. **Cilia**, the short beating hairs on cells such as ciliates, beat with a
+stiff power stroke and a different, bent recovery stroke, and sperm send waves down their tails. Level 5 shows the
+rotary motor that turns a bacterial flagellum.`,
+    },
+    {
+      kind: 'media',
+      id: 'taylor-low-re-reversibility-excerpt',
+      caption: 'Real footage from G. I. Taylor\'s 1967 film. Dye in a very thick syrup is stirred, then stirred back, and returns almost exactly to its starting shape. In a fluid where viscosity wins, running a motion backwards undoes it, which is why a scallop-like stroke goes nowhere.',
     },
     {
       kind: 'callout',

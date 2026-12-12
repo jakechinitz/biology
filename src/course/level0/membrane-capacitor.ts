@@ -20,19 +20,23 @@ separate dials in every later topic.`,
   body: [
     {
       kind: 'text',
-      md: `A **capacitor** is two conductors separated by an insulator. Put a voltage across it and equal and
-opposite charges gather on the two sides; the amount of charge per volt is its **capacitance** $C$:
+      md: `A **capacitor** is two conductors (materials that let charge flow) separated by an insulator (one that does
+not). Put a voltage across it and equal and opposite charges gather on the two sides; the amount of charge per volt
+is its **capacitance** $C$, measured in farads (F, coulombs per volt). Cells deal in microfarads (µF, $10^{-6}$ F),
+picofarads (pF, $10^{-12}$ F) and femtofarads (fF, $10^{-15}$ F):
 
 $$Q = C\\,V.$$
 
-A cell membrane is exactly this. The salty water inside and outside conducts; the oily core of the lipid bilayer
-insulates. When the inside is at −70 mV, a thin film of extra negative ions hugs the inner face of the membrane, and a
-matching film of extra positive ions hugs the outer face. The bulk of the cytoplasm stays neutral.`,
+A cell membrane is exactly this. The salty water inside and outside conducts. The membrane itself is a **lipid
+bilayer**: a sheet two lipid molecules thick, with their oily tails pointing inward, and that oily core insulates. When the inside is at −70 mV, a thin film of extra negative ions hugs the inner face of the membrane, and a
+matching film of extra positive ions hugs the outer face. The bulk of the cytoplasm (the fluid inside the cell)
+stays neutral.`,
     },
     {
       kind: 'text',
       md: `For two flat plates of area $A$ a distance $d$ apart, filled with a material of relative permittivity
-$\\varepsilon_r$, the capacitance per area is
+$\\varepsilon_r$ (how many times the material weakens electric forces compared with empty space), the capacitance
+per area is
 
 $$\\frac{C}{A} = \\frac{\\varepsilon_r\\,\\varepsilon_0}{d},$$
 
@@ -60,7 +64,7 @@ Compare that with what is in the cell. One cubic micron of a 1 mM solution holds
 so 130 mM of K⁺ is about $8 \\times 10^{7}$ ions per µm³. A single cubic micron of cytoplasm holds over ten
 thousand times more potassium than it takes to charge a square micron of membrane to 100 mV.
 
-For a spherical cell 20 µm across, roughly the size of a cultured human cell:
+For a spherical cell 20 µm across, roughly the size of a human cell grown in a dish:
 
 | Quantity | Value |
 |---|---|
@@ -87,7 +91,8 @@ equilibrium voltages (next topic), while a handful of ions crossing sets the act
       kind: 'text',
       md: `The flip side is that the capacitor holds very little energy, and it charges and discharges fast. An open
 channel passes about $10^{7}$ ions per second, so a thousand open channels move the $7.8 \\times 10^{6}$ ions of the
-table in under a millisecond: that is the time scale of a nerve impulse (Level 7). In *E. coli*, whose membrane
+table in under a millisecond: that is the time scale of a nerve impulse, the brief voltage spike a neuron fires
+(Level 7). In *E. coli*, whose membrane
 voltage drives much of its ATP production, the charge on the membrane is enough for fewer than $10^{4}$ ATP and would
 be spent in about a millisecond if the cell stopped pumping. A membrane voltage is a flow kept topped up, not a store.`,
     },

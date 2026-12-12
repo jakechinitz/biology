@@ -14,8 +14,8 @@ const MOLECULES = [
   { name: 'a glucose molecule', da: 180 },
   { name: 'ATP', da: 507 },
   { name: 'a 30 kDa protein', da: 30000 },
-  { name: 'a 55 kDa Rubisco subunit', da: 55000 },
-  { name: 'an *E. coli* ribosome (2.5 MDa)', da: 2.5e6 },
+  { name: 'a 55 kDa subunit of Rubisco (the enzyme plants use to capture CO₂)', da: 55000 },
+  { name: 'an *E. coli* ribosome (2.5 MDa, million daltons)', da: 2.5e6 },
 ]
 
 export const thermalMotion: Topic = {
@@ -33,10 +33,20 @@ are real.`,
   body: [
     {
       kind: 'text',
+      md: `Put a drop of milk under a microscope and the tiny fat droplets in it never sit still. They jitter
+endlessly, with nothing visible pushing them. Here is that jitter on film:`,
+    },
+    {
+      kind: 'media',
+      id: 'brownian-milk-graphite-de-podesta',
+      caption: 'Real footage through a home microscope: fat droplets in milk and specks of graphite in water. Each speck is far larger than a molecule, yet it is shoved about because water molecules hit it unevenly from different sides. This lesson explains how hard and how often.',
+    },
+    {
+      kind: 'text',
       md: `Heat is the random motion of molecules, and **temperature** measures how energetic that motion is. The
 precise statement is the **equipartition theorem**: in thermal equilibrium, every way a molecule can store energy
 that enters the energy as a square (a velocity component in $\\tfrac{1}{2}mv_x^2$, a spring stretch in
-$\\tfrac{1}{2}\\kappa x^2$) holds, on average,
+$\\tfrac{1}{2}\\kappa x^2$, with $\\kappa$ the spring's stiffness) holds, on average,
 
 $$\\langle E \\rangle = \\tfrac{1}{2} kT$$
 
@@ -72,10 +82,11 @@ Water molecules move at hundreds of metres per second, and even a protein moves 
       kind: 'text',
       md: `So why does a protein take seconds to cross a cell 20 µm wide? Because it never keeps going. It is packed
 in water and struck from all sides, and its velocity is randomised in about a picosecond ($10^{-12}$ s, a figure
-that follows from water's viscosity and is derived in a later lesson; it is an order-of-magnitude estimate, since
+that follows from water's **viscosity**, its resistance to flowing, the property that makes honey thick; it is
+derived in a later lesson; it is an order-of-magnitude estimate, since
 the surrounding water also has to get moving, so the real velocity memory fades over one to a few picoseconds with a
 long, weak tail). In that time the protein, moving at about 9 m/s along any one axis, travels about 0.01 nm, a tenth
-of an ångström, far smaller than an atom. Then it heads off in a new random direction. Fast motion with no memory
+of an ångström (1 Å $= 0.1$ nm), far smaller than an atom. Then it heads off in a new random direction. Fast motion with no memory
 is a random walk, and that is what diffusion is.`,
     },
     {
@@ -83,7 +94,8 @@ is a random walk, and that is what diffusion is.`,
       md: `**Brownian motion** is this jiggling made visible. In 1827 the botanist Robert Brown watched tiny particles
 from inside pollen grains dance ceaselessly in water, then saw the same dance in specks of glass and rock dust,
 so it was not a sign of life. In 1905 Einstein explained it as the visible result of molecular kicks and predicted
-that the mean-square displacement should grow in proportion to time, in a way that would reveal Avogadro's number.
+that the mean-square displacement (the average of the squared distance a particle has strayed) should grow in
+proportion to time, in a way that would reveal Avogadro's number.
 Jean Perrin's measurements around 1908-1909 confirmed the prediction and ended the debate over whether atoms exist;
 he received the 1926 Nobel Prize in Physics.`,
     },

@@ -21,7 +21,8 @@ time** is $T_d$, then after time $t$ the population is
 
 $$N(t) = N_0 \\, 2^{t/T_d}$$
 
-*E. coli* in ideal conditions can divide about every 20 minutes. Ten hours is 30 doublings, and
+*E. coli*, the gut bacterium biology uses as its standard cell, can divide about every 20 minutes in ideal
+conditions. Ten hours is 30 doublings, and
 $2^{30} \\approx 1.07 \\times 10^9$: one cell becomes a billion overnight. A handy fact: $2^{10} = 1024 \\approx 10^3$,
 so every ten doublings is roughly a factor of a thousand.`,
     },
@@ -43,13 +44,18 @@ $$T_d = \\frac{\\ln 2}{r} \\approx \\frac{0.693}{r}$$`,
 destroyed, $dN/dt = -kN$, so $N(t) = N_0 e^{-kt}$, and the **half-life** is $T_{1/2} = \\ln 2 / k$. After one
 half-life 50% remains, after two 25%, after three 12.5%, after ten about 0.1%.
 
+Drugs in the body decay this way as the liver and kidneys remove them, and so do molecules inside cells, which
+are constantly broken down and replaced. The table mixes both. An **mRNA** (messenger RNA) is the short-lived working
+copy of a gene that a ribosome reads to build a protein; **histones** are the proteins that DNA winds around, like
+thread on spools.
+
 | What decays | Half-life |
 |---|---|
-| Noradrenaline (norepinephrine) in the body | about 2 minutes |
+| Noradrenaline (norepinephrine), a hormone and nerve signal, in the body | about 2 minutes |
 | A typical mRNA in *E. coli* | about 3.5 minutes (the measured mean *lifetime* is about 5 min, most 3-8 min; a half-life is 0.69 of a lifetime) |
-| Morphine in the body | 1.5-4.5 hours |
-| Average protein in a human cell line (H1299) | about 7 hours, overall removal |
-| Diazepam in the body | 20-50 hours |
+| Morphine (a painkiller) in the body | 1.5-4.5 hours |
+| Average protein in human lung-cancer cells grown in the lab (the H1299 cell line) | about 7 hours, overall removal |
+| Diazepam (Valium, a sedative) in the body | 20-50 hours |
 | Histone proteins in mouse | about 200 days |
 
 The spread runs from minutes to months, and the half-life is what you need to know about each one.`,
@@ -151,8 +157,8 @@ how many cells are there after ${hours} hours?`,
         const pct = 100 * 0.5 ** (t / half)
         return {
           kind: 'numeric',
-          prompt: `A drug is cleared with first-order kinetics and a half-life of ${half} hours. What percentage of the
-dose remains ${t} hours after it was given?`,
+          prompt: `A drug is cleared with first-order kinetics (a fixed fraction removed per unit time, so it decays
+exponentially) and a half-life of ${half} hours. What percentage of the dose remains ${t} hours after it was given?`,
           answer: pct,
           unit: '%',
           solution: `$100\\% \\times (1/2)^{${t}/${half}} = 100\\% \\times 0.5^{${fmt(t / half)}} \\approx$ ${num(pct)}%.`,
@@ -239,6 +245,11 @@ protein's half-life from its removal rate.`,
       title: 'Wikipedia: Biological half-life',
       url: 'https://en.wikipedia.org/wiki/Biological_half-life',
       detail: 'Norepinephrine ≈ 2 min; morphine 1.5-4.5 h; diazepam 20-50 h; 50%, 25%, 12.5% remaining after 1, 2, 3 half-lives.',
+    },
+    {
+      title: 'Cellosaurus: NCI-H1299 (CVCL_0060)',
+      url: 'https://www.cellosaurus.org/CVCL_0060',
+      detail: 'Human cell line from a lung large cell carcinoma (non-small cell lung cancer).',
     },
   ],
 }

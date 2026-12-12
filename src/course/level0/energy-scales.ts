@@ -23,10 +23,14 @@ units that biologists, chemists and physicists all use.`,
   body: [
     {
       kind: 'text',
-      md: `Every molecule in a cell is constantly being struck by its neighbours. The typical energy involved in
+      md: `Some links between molecules break and re-form thousands of times a second; others last for years. What
+decides which? The answer is a comparison between two energies: the energy of the link, and the energy of heat.
+
+Every molecule in a cell is constantly being struck by its neighbours. The typical energy involved in
 those collisions is of order $kT$: Boltzmann's constant $k = 1.381 \\times 10^{-23}$ J/K
-times the absolute temperature $T$ in kelvin. The next lessons show exactly why kT is the right yardstick; here we
-get to know its size.
+times the absolute temperature $T$ in kelvin (degrees Celsius plus 273.15, counted from absolute zero, so body
+temperature, 37 °C, is 310 K). The next lessons show exactly why kT is the right yardstick; here we get to know its
+size.
 
 Any energy you meet can then be asked one question: how many kT is it? A few kT and thermal motion overwhelms it.
 Tens of kT and it holds against heat for a long time.`,
@@ -41,13 +45,16 @@ Tens of kT and it holds against heat for a long time.`,
 | pN·nm per molecule | 4.28 | 4.12 | single-molecule mechanics |
 | kJ/mol | 2.58 | 2.48 | biochemists |
 | kcal/mol | 0.616 | 0.592 | older biochemistry, structural biology |
-| meV per molecule | 26.7 | 25.7 | redox chemistry, photons |
+| meV per molecule | 26.7 | 25.7 | electron-transfer chemistry, light |
 
 The conversions behind the table:
 
-- **Per molecule to per mole:** multiply by Avogadro's number. $k N_A = R = 8.314$ J/(mol·K), the gas constant, so
+- **Per molecule to per mole:** a **mole** is a fixed, huge count, $N_A = 6.022 \\times 10^{23}$ (Avogadro's number),
+  used by chemists because molecules are too many to count singly; the Counting lesson works with it. To go from per
+  molecule to per mole, multiply by $N_A$. $k N_A = R = 8.314$ J/(mol·K), the gas constant, so
   "kT per molecule" becomes "RT per mole".
-- **pN·nm:** $1 \\text{ pN} \\times 1 \\text{ nm} = 10^{-12} \\times 10^{-9} = 10^{-21}$ J. Energy is force times
+- **pN·nm:** a piconewton (pN) is $10^{-12}$ newtons, the scale of forces on single molecules.
+  $1 \\text{ pN} \\times 1 \\text{ nm} = 10^{-12} \\times 10^{-9} = 10^{-21}$ J. Energy is force times
   distance, so kT ≈ 4 pN·nm says a force of 4 piconewtons acting over 1 nm does about one kT of work.
 - **eV:** the energy one electron gains crossing 1 volt, $1.602 \\times 10^{-19}$ J, which is 96.5 kJ/mol.
 - **kcal:** 1 kcal = 4.184 kJ exactly.`,
@@ -60,20 +67,33 @@ about 4% smaller (4.1 pN·nm, 2.5 kJ/mol).`,
     },
     {
       kind: 'text',
-      md: `Now the ladder of biological energies, each in kT at 37 °C:
+      md: `Now the ladder of biological energies. Four of its rungs may be new:
+
+- A **covalent bond** is the strong link that holds atoms together inside a molecule, made by sharing electrons
+  (the Atoms and bonds lesson).
+- A **hydrogen bond** is a much weaker attraction between a hydrogen atom on one molecule and an oxygen or nitrogen
+  atom on another (the Weak bonds lesson).
+- **ATP** is the small molecule cells use as an energy currency, like a charged battery. Snipping off its last
+  phosphate group with a water molecule (**hydrolysis**) releases energy that pays for other work, and the cell then
+  recharges it. "Standard conditions" means every ingredient at a fixed reference concentration; inside a cell the
+  concentrations differ, and the Free energy lesson shows why that makes ATP worth more.
+- A **photon** is a single packet of light energy (the Light lesson).
+
+Each in kT at 37 °C:
 
 | Energy | Value | In kT |
 |---|---|---|
 | Thermal energy | 2.6 kJ/mol | 1 |
 | A hydrogen bond (depends strongly on its surroundings) | 6-30 kJ/mol | 2-12 |
 | ATP hydrolysis, standard conditions | 28-34 kJ/mol | 11-13 |
-| ATP hydrolysis inside a cell | 47 kJ/mol (*E. coli*) to 70 kJ/mol (recovering muscle) | 18-27 |
+| ATP hydrolysis inside a cell | 47 kJ/mol (*E. coli*) to 70 kJ/mol (muscle recovering from exercise) | 18-27 |
 | A photon of green light (550 nm) | 2.25 eV, about 218 kJ/mol | about 84 |
 | A carbon-carbon single bond | 347-377 kJ/mol | 135-146 |
 
-Three regimes stand out. **Weak bonds, a few kT**, break and re-form constantly, which is why molecular
-recognition in cells is reversible and dynamic. **Covalent bonds, over 100 kT**, hold the molecules' skeletons
-together and are essentially never broken by heat; cells need enzymes to rearrange them. **ATP, about 20 kT**, sits
+Three regimes stand out. **Weak bonds, a few kT**, break and re-form constantly, which is why molecules in cells
+stick to their partners only for a while and then let go. **Covalent bonds, over 100 kT**, hold the molecules'
+skeletons together and are essentially never broken by heat; cells need **enzymes** (protein machines that speed up
+particular chemical reactions) to rearrange them. **ATP, about 20 kT**, sits
 in between: big enough to push a reaction decisively one way, small enough to be made and spent in small change.`,
     },
     {
@@ -85,13 +105,15 @@ kJ and kcal (a factor of 4.2) often is not.`,
     },
     {
       kind: 'text',
-      md: `Later levels lean on this yardstick constantly: ATP's 20 kT is what molecular motors convert into work in
-Level 5, and the gap between a few kT and a hundred kT is why DNA's two strands can be unzipped while its backbone
-stays intact.`,
+      md: `Later levels lean on this yardstick constantly. ATP's 20 kT is what molecular motors (proteins that walk
+along filaments, one step per ATP) convert into work in Level 5. And DNA is two strands held to each other by weak
+bonds, each strand a chain of covalent bonds: the gap between a few kT and a hundred kT is why the two strands can be
+unzipped while each strand's backbone stays intact.`,
     },
   ],
   worked: {
-    problem: `Inside a growing *E. coli* cell, hydrolysing one ATP releases a free energy of about 47 kJ/mol. Express this
+    problem: `Inside a growing *E. coli* cell, hydrolysing one ATP releases a free energy (the usable energy, defined in
+the Free energy lesson) of about 47 kJ/mol. Express this
 per molecule in joules, in pN·nm, in kT at 37 °C and in eV.`,
     steps: [
       'Per molecule: $47{,}000 \\text{ J/mol} / 6.022 \\times 10^{23} \\text{ mol}^{-1} = 7.80 \\times 10^{-20}$ J.',
@@ -190,7 +212,7 @@ $RT = 2.58$ kJ/mol at 310 K).`,
         const answer = (kts * kT_pNnm()) / step
         return {
           kind: 'numeric',
-          prompt: `Suppose a molecular motor converts ${kts} kT of energy (at 37 °C, kT = 4.28 pN·nm) into work during each
+          prompt: `Suppose a molecular motor (a protein that walks along a filament) converts ${kts} kT of energy (at 37 °C, kT = 4.28 pN·nm) into work during each
 step of ${step} nm. What is the largest constant force it could pull against, in pN?`,
           answer,
           unit: 'pN',

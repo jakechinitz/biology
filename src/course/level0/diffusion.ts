@@ -14,8 +14,8 @@ export const diffusion: Topic = {
   minutes: 15,
   why: `Almost nothing inside a cell is carried anywhere on purpose. Molecules find their partners by being knocked
 about at random, and that random spreading is diffusion. It is astonishingly fast over the size of a bacterium
-and impossibly slow over the length of an arm, and that one contrast explains why cells are small, why neurons
-need motor proteins, and why animals need hearts.`,
+and impossibly slow over the length of an arm, and that one contrast explains why cells are small, why nerve
+cells need molecular motors to carry their cargo, and why animals need hearts.`,
   body: [
     {
       kind: 'text',
@@ -44,9 +44,11 @@ ten times as far takes a hundred times as long.`,
 
 - A small molecule such as glucose in water: several hundred µm²/s.
 - A typical protein of about 30 kDa: around 100 µm²/s in water, but about 10 µm²/s inside a cell, where it is
-  slowed by the crowd of other molecules. Large proteins and complexes are slower again, around 1 µm²/s.
+  slowed by the crowd of other molecules. Large proteins and complexes (several molecules bound together) are slower again, around 1 µm²/s.
 
-Put a protein with $D \\approx 10$ µm²/s into a few sizes:
+Put a protein with $D \\approx 10$ µm²/s into a few sizes. Two of them belong to **neurons**, nerve cells. A neuron
+sends signals along an **axon**, a thin cable that grows out of the cell body; the longest axons run from the base
+of the spine to the toes.
 
 | Distance | Example | Time, $L^2/6D$ |
 |---|---|---|
@@ -56,8 +58,14 @@ Put a protein with $D \\approx 10$ µm²/s into a few sizes:
 | 1 m | along the longest axons | about 500 years |
 
 Over the size of a bacterium, diffusion delivers a protein anywhere in a hundredth of a second, and no transport
-system is needed. Over the length of a nerve cell it would never arrive, which is why neurons carry cargo on motor
-proteins walking along tracks at about 1 µm/s: one centimetre in a few hours instead of weeks.`,
+system is needed. Over the length of a nerve cell it would never arrive. Instead, neurons carry cargo on **motor
+proteins**, molecules that walk step by step along protein filaments (tracks), spending ATP, at about 1 µm/s: one
+centimetre in a few hours instead of weeks.`,
+    },
+    {
+      kind: 'media',
+      id: 'kinesin-walking-graham-johnson',
+      caption: 'An animation, not real footage: kinesin, a motor protein, walking along a microtubule, one of the protein tracks that run through a cell. The real molecule is jostled constantly by water; Level 5 measures its steps and its pull.',
     },
     {
       kind: 'callout',
@@ -68,8 +76,10 @@ Always ask "how long to go how far?"`,
     },
   ],
   worked: {
-    problem: `A neurotransmitter is released into a synapse and must cross the 20 nm gap to the receptors on the
-far side. Its diffusion coefficient in the cleft is about 330 µm²/s. Roughly how long does the crossing take?`,
+    problem: `Nerve cells pass signals to each other at a **synapse**, a junction where one cell releases a small
+signalling molecule, a **neurotransmitter**, into a gap about 20 nm wide (the synaptic cleft). **Receptor** proteins
+on the far side detect it. The transmitter's diffusion coefficient in the cleft is about 330 µm²/s. Roughly how long
+does the crossing take?`,
     steps: [
       'The gap is crossed in one direction, so use the one-dimensional form: $t \\approx L^2 / 2D$.',
       'Put everything in µm: $L = 20$ nm $= 0.02$ µm, so $L^2 = 4 \\times 10^{-4}$ µm².',
@@ -88,7 +98,7 @@ machinery that releases the transmitter, not from the trip across the gap.`,
         return {
           kind: 'numeric',
           prompt: `A protein with diffusion coefficient $D = ${D}$ µm²/s must travel ${L} µm through the
-cytoplasm. Using $\\langle r^2 \\rangle = 6Dt$ with $L$ as the root-mean-square distance, about how many seconds
+cytoplasm (the fluid filling a cell). Using $\\langle r^2 \\rangle = 6Dt$ with $L$ as the root-mean-square distance, about how many seconds
 does that take?`,
           answer: t,
           unit: 's',

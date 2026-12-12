@@ -7,7 +7,7 @@ const LADDER = [
   'a glucose molecule (about 1 nm)',
   'a typical protein (about 5 nm)',
   'a ribosome (about 20-30 nm)',
-  'a bacteriophage (about 70 nm)',
+  'a bacteriophage, a virus that infects bacteria (about 70 nm)',
   'an E. coli cell (about 2 µm long)',
   'a red blood cell (about 7-8 µm across)',
   'a human egg cell (about 120 µm across)',
@@ -27,13 +27,20 @@ head, with the right powers of ten, is the single most useful habit in quantitat
   body: [
     {
       kind: 'text',
-      md: `Biology spans a huge range of lengths, so we count in **powers of ten**. The two units you need most:
+      md: `In the first look you met *E. coli*, a rod a couple of thousandths of a millimetre long, and inside it
+ribosomes and proteins far too small to see. This lesson puts a number on each of them.
+
+Biology spans a huge range of lengths, so we count in **powers of ten**. The two units you need most:
 
 - the **nanometre**, $1 \\text{ nm} = 10^{-9}$ m, the scale of molecules;
 - the **micrometre** (micron), $1 \\text{ µm} = 10^{-6}$ m $= 1000$ nm, the scale of cells.
 
 Almost everything in this lesson is invisible to the naked eye, and the smaller half of it is too small even
-for an ordinary light microscope (Level 2 explains why).`,
+for an ordinary light microscope (Level 2 explains why).
+
+Molecules are also weighed, in **daltons** (Da). One dalton is very nearly the mass of a single hydrogen atom, the
+lightest atom (precisely, a twelfth of a carbon atom). A water molecule is 18 Da. Big molecules are counted in
+kilodaltons (kDa, a thousand daltons) and megadaltons (MDa, a million).`,
     },
     {
       kind: 'text',
@@ -44,13 +51,17 @@ for an ordinary light microscope (Level 2 explains why).`,
 | Bonded atoms | 0.1-0.15 nm apart | an O–H bond in water is about 0.1 nm, a C–C bond about 0.15 nm |
 | Water molecule | about 0.3 nm spacing | molecules in liquid water sit roughly 0.3 nm apart |
 | Small molecule (glucose, an amino acid) | about 1 nm | building blocks of a few hundred daltons |
-| Typical protein | 3-6 nm across | about 300 amino acids in bacteria, 400 in eukaryotes |
+| Typical protein | 3-6 nm across | about 300 amino acids in bacteria, 400 in eukaryotic cells like ours |
 | Ribosome | 20-30 nm | the protein-making machine; about 2.5 million daltons in *E. coli* |
-| Virus | tens to hundreds of nm | about 100 nm is typical; a common bacteriophage is about 70 nm |
+| Virus | tens to hundreds of nm | about 100 nm is typical; a common bacteriophage (a virus that infects bacteria) is about 70 nm |
 | Bacterium (*E. coli*) | about 1 µm wide, 2 µm long | volume about 1 µm³ |
-| Red blood cell | 7-8 µm across | volume about 100 µm³ |
-| Typical human cell (HeLa) | about 20 µm (spread flat on a dish) | volume about 2000 µm³, varying several-fold |
+| Red blood cell | 7-8 µm across | the disc-shaped cells that carry oxygen in blood; volume about 100 µm³ |
+| Typical human cell (HeLa, the standard lab human cell, explained below) | about 20 µm (spread flat on a dish) | volume about 2000 µm³, varying several-fold |
 | Human egg cell | about 120 µm | one of the largest human cells |
+
+**HeLa** cells are the standard human cell of the laboratory: a **cell line** (cells that keep dividing in a dish
+indefinitely) grown from a cervical cancer taken from Henrietta Lacks in 1951. When biologists need "a typical human
+cell", they often mean one of these.
 
 Notice the steps: an atom to a protein is about a factor of 30, a protein to a bacterium a factor of a few
 hundred, a bacterium to a human cell a factor of 10-20. From 0.1 nm to 20 µm is a factor of 200,000: between five and
@@ -93,6 +104,11 @@ $1 \\text{ µm}^3 = 10^9 \\text{ nm}^3$ and holds about 3 million proteins. A pr
 65 nm³, so those proteins fill about $3 \\times 10^6 \\times 65 \\approx 2 \\times 10^8$ nm³: a fifth of the cell.
 The interior of a cell is not a dilute soup; it is crowded, a fact that later shapes diffusion and binding.`,
     },
+    {
+      kind: 'media',
+      id: 'goodsell-ecoli-2021',
+      caption: 'The painting from the first look again, now with numbers in mind. It is an illustration drawn to scale, not a photograph. Each blob is a protein about 5 nm across or a ribosome about 25 nm across; together they fill a large share of the space.',
+    },
   ],
   worked: {
     problem: `Treat a typical protein as a sphere 5 nm in diameter and *E. coli* as a container of volume 1 µm³.
@@ -106,7 +122,7 @@ roughly 3 million proteins it actually contains?`,
     ],
     answer: `About 15 million protein-sized spheres would fill the cell, so its 3 million proteins take up roughly 20%
 of the volume. Proteins make up about half the dry mass, and the rest of the space holds water, RNA, DNA,
-metabolites and membranes.`,
+metabolites (the sugars, amino acids and other small molecules the cell is using or building) and membranes.`,
   },
   problems: [
     {
@@ -208,6 +224,16 @@ grew ${factor * factor}-fold but volume ${factor ** 3}-fold.`,
     },
   ],
   sources: [
+    {
+      title: 'Wikipedia: Dalton (unit)',
+      url: 'https://en.wikipedia.org/wiki/Dalton_(unit)',
+      detail: '1 Da = 1/12 of the mass of a carbon-12 atom, 1.66 × 10⁻²⁷ kg; a hydrogen-1 atom is 1.008 Da; kDa and MDa used for proteins and other large molecules.',
+    },
+    {
+      title: 'Wikipedia: HeLa',
+      url: 'https://en.wikipedia.org/wiki/HeLa',
+      detail: 'Immortal cell line derived from cervical cancer cells taken from Henrietta Lacks on 8 February 1951.',
+    },
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "How big are biochemical nuts and bolts?"',
       url: 'https://book.bionumbers.org/how-big-are-biochemical-nuts-and-bolts/',

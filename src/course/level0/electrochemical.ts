@@ -59,7 +59,8 @@ force gives an **outward current** (positive charge leaving or negative charge e
 | Ca²⁺ | +123 mV | −193 mV | in, very strongly (and $z = 2$ doubles the energy) |
 
 Sodium entering releases $F \\times 0.130$ V $\\approx 12.5$ kJ/mol, about $4.9\\,kT$ per ion. That stored energy is
-used: many transporters let Na⁺ in only if it brings a sugar or amino acid along.`,
+used: many **transporters** (membrane proteins that carry molecules across) let Na⁺ in only if it brings a sugar or
+amino acid along.`,
     },
     {
       kind: 'text',
@@ -94,7 +95,8 @@ $$V_m = 61.5\\,\\log_{10}\\frac{4.5 + 0.03 \\times 140}{130 + 0.03 \\times 15} \
 | 20 | +50 mV |
 
 The last row is the idea of the nerve impulse: open enough sodium channels and the voltage swings toward $E_{Na}$. In
-their classic work on the squid giant axon, Hodgkin and Katz used $P_K : P_{Na} : P_{Cl} = 1 : 0.04 : 0.45$ at rest.`,
+their classic work on the squid giant axon, a nerve fibre so thick that wires could be pushed inside it, Hodgkin and
+Katz used $P_K : P_{Na} : P_{Cl} = 1 : 0.04 : 0.45$ at rest.`,
     },
     {
       kind: 'callout',
@@ -102,6 +104,11 @@ their classic work on the squid giant axon, Hodgkin and Katz used $P_K : P_{Na} 
       md: `The resting potential is a **steady state, not an equilibrium**. Neither K⁺ nor Na⁺ is at its Nernst
 potential, so both leak all the time; the voltage holds only because the pump keeps putting them back, at a steady
 cost in ATP. Stop the pump and the gradients, and with them the voltage, slowly run down.`,
+    },
+    {
+      kind: 'media',
+      id: 'mitochondria-tem-howard',
+      caption: 'A real electron micrograph of two mitochondria in a thin slice of lung tissue. The folded inner membrane encloses the matrix; protons are pumped out across it and flow back in through ATP synthase. That flow is what the proton-motive force measures.',
     },
     {
       kind: 'text',
@@ -116,13 +123,14 @@ $$\\Delta p = \\Delta\\psi - 2.303\\,\\frac{kT}{e}\\,\\Delta\\text{pH} \\approx 
 Here $\\Delta\\psi$ is the membrane voltage (inside minus outside) and a negative $\\Delta p$ means protons release
 energy by flowing in. Each pH unit is worth about 60 mV.
 
-For a mitochondrion, "inside" is the matrix. Its voltage is about −160 mV. In one set of measurements on human cells
+For a mitochondrion, "inside" is the matrix, the innermost space, enclosed by the folded inner membrane. Its
+voltage is about −160 mV. In one set of measurements on human cells
 the matrix was at pH 7.78 and the space just outside the inner membrane at 6.88, a $\\Delta\\text{pH}$ of about 0.9.
 Then $\\Delta p \\approx -160 - 61.5 \\times 0.9 \\approx -215$ mV. Both terms push protons in. Estimates vary with
 tissue and state; a measurement on rat liver mitochondria gave a total of about 172 mV in magnitude, so think of
 150-220 mV. At −215 mV each proton entering releases about $8\\,kT$, and with roughly 4 protons used per ATP that is
 about 83 kJ/mol available for each ATP made, comfortably more than the 47-70 kJ/mol ATP is worth. Level 3 follows
-the protons through ATP synthase.`,
+the protons through ATP synthase, the rotary machine in the inner membrane that makes ATP.`,
     },
   ],
   worked: {

@@ -35,8 +35,8 @@ mitochondria.`,
     {
       kind: 'text',
       md: `Imagine a membrane that lets only K⁺ through, with K⁺ concentrated inside. Potassium diffuses out, down its
-gradient. Each K⁺ that leaves takes a positive charge with it and leaves an unpaired negative charge behind (the large
-anions inside cannot follow). The inside turns negative, and that negative voltage starts pulling K⁺ back in.
+gradient. Each K⁺ that leaves takes a positive charge with it and leaves an unpaired negative charge behind (the
+cell's **anions**, negatively charged molecules such as proteins, are too big to follow). The inside turns negative, and that negative voltage starts pulling K⁺ back in.
 
 The outward push of the concentration gradient and the inward pull of the voltage come into balance at one particular
 voltage. At that voltage K⁺ still crosses both ways, but the flows cancel. From the previous topic, getting there
@@ -70,7 +70,8 @@ electrical energy difference, $zeE$, exactly cancels the concentration's $kT \\l
     },
     {
       kind: 'text',
-      md: `**Typical mammalian numbers** (they vary between cell types, most of all for Cl⁻), at 37 °C:
+      md: `**Typical numbers for mammalian cells** such as ours (they vary between cell types, most of all for Cl⁻),
+at 37 °C, in millimolar (mM, thousandths of a mole per litre):
 
 | Ion | Inside (mM) | Outside (mM) | Ratio out/in | $E_{\\text{ion}}$ |
 |---|---|---|---|---|
@@ -87,7 +88,7 @@ than out, so even divided by $z = 2$ its equilibrium voltage is large and positi
     {
       kind: 'text',
       md: `Real resting potentials, −60 to −70 mV in neurons, sit near $E_K$ but not on it, and far from $E_{Na}$. That
-says a resting membrane is mainly permeable to K⁺ with a small leak of Na⁺, and the next topic makes that precise. When
+says a resting membrane is mainly permeable to K⁺ (lets it through) with a small leak of Na⁺, and the next topic makes that precise. When
 a neuron fires (Level 7), sodium channels open and the voltage races up toward $E_{Na}$.`,
     },
     {

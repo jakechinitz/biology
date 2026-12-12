@@ -19,10 +19,13 @@ energy) and one conversion that ties them to the thermal energy kT.`,
     {
       kind: 'text',
       md: `**Charge** comes in whole multiples of the elementary charge $e = 1.602 \\times 10^{-19}$ coulombs (C), the
-charge of a proton. An ion's **valence** $z$ says how many: Na⁺ and K⁺ have $z = +1$, Ca²⁺ has $z = +2$, Cl⁻ has
+charge of a proton (the positive particle in an atom's nucleus). In cells the charges that move are carried by **ions**: atoms that have lost or gained electrons
+and so carry a net charge. The main ones are sodium (Na⁺), potassium (K⁺), calcium (Ca²⁺) and chloride (Cl⁻).
+An ion's **valence** $z$ says how many charges it carries: Na⁺ and K⁺ have $z = +1$, Ca²⁺ has $z = +2$, Cl⁻ has
 $z = -1$. A mole of unit charges is the **Faraday constant**, $F = e N_A \\approx 96{,}485$ C/mol.
 
-**Current** is charge flowing per second: one ampere (A) is one coulomb per second. An open ion channel passes about
+**Current** is charge flowing per second: one ampere (A) is one coulomb per second. An open **ion channel** (a
+protein pore in the membrane that lets ions through) passes about
 ten million ions a second, which is a current of about a picoampere (1 pA $= 10^{-12}$ A, or $6.2 \\times 10^{6}$
 unit charges per second).`,
     },
@@ -45,7 +48,7 @@ or 26.7 meV.`,
       tone: 'number',
       md: `**The thermal voltage** $kT/e \\approx 26.7$ mV at 37 °C (25.7 mV at 25 °C). A unit charge crossing this
 voltage gains or loses exactly $1\\,kT$. Biological voltages are a few times this: 100 mV is about $3.7\\,kT$ for a
-monovalent ion, and twice that for Ca²⁺. Big enough to push ions decisively, small enough that thermal motion still
+monovalent ion (one with a single charge, such as Na⁺), and twice that for Ca²⁺. Big enough to push ions decisively, small enough that thermal motion still
 matters.`,
     },
     {
@@ -58,13 +61,18 @@ A negative $V_m$ means the inside is negative relative to the outside. Measured 
 
 | Membrane | Typical voltage |
 |---|---|
-| Neurons | −60 to −70 mV |
-| Skeletal muscle | about −95 mV |
+| Neurons (nerve cells) | −60 to −70 mV |
+| Skeletal muscle (the muscles that move bones) | about −95 mV |
 | Red blood cells | about −8 mV |
-| *E. coli* inner membrane | about −120 mV |
-| Mitochondrial inner membrane (matrix relative to outside) | about −160 mV (150-180) |
+| *E. coli* inner membrane (it has two membranes) | about −120 mV |
+| Mitochondrial inner membrane (the matrix, its innermost space, relative to outside) | about −160 mV (150-180) |
 
 The scale to remember is 100 mV.`,
+    },
+    {
+      kind: 'media',
+      id: 'action-potential-harvard',
+      caption: 'An animation, not real footage: a neuron resting with its inside negative, then firing a nerve impulse as ions rush across its membrane. Level 7 explains the firing. For now, notice that the voltage lives at the membrane and is made by ions sitting on its two sides.',
     },
     {
       kind: 'text',
@@ -84,7 +92,8 @@ channels whose charged segments move when it changes, which is how a neuron sens
       tone: 'caution',
       md: `Always say "relative to what". A "membrane potential of −70 mV" means inside minus outside. Making it less
 negative (say to −50 mV) is called **depolarisation**; making it more negative is **hyperpolarisation**. When an ion
-moves from outside to inside, its energy changes by $z e V_m$: negative (downhill) for a cation entering a cell that
+moves from outside to inside, its energy changes by $z e V_m$: negative (downhill) for a cation (positive ion)
+entering a cell that
 is negative inside.`,
     },
   ],

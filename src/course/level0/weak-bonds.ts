@@ -14,13 +14,17 @@ export const weakBonds: Topic = {
   prereqs: ['l0-atoms-bonds', 'l0-boltzmann'],
   minutes: 15,
   why: `Covalent bonds fix what a molecule *is*. Weak, non-covalent interactions decide what it *does*: which
-partner it binds, what shape it folds into, how long a complex lasts. Each one is only a few $k_BT$, so it forms and
+partner it binds, what shape it folds into, how long a complex (two or more molecules stuck together) lasts. Each one is only a few $k_BT$, so it forms and
 breaks many times a second, and biological strength and specificity come from adding many of them up. Binding,
 folding and recognition in Level 1 are all built on this.`,
   body: [
     {
       kind: 'text',
-      md: `Atoms differ in how hard they pull on shared electrons, a property called **electronegativity**. Oxygen and
+      md: `A protein grabs its partner, holds it for a moment and lets go. DNA's two strands stay zipped together, yet
+the cell can unzip a few letters at a time to read them. Neither trick would work with covalent bonds, which heat
+cannot break. Both use weak bonds.
+
+Atoms differ in how hard they pull on shared electrons, a property called **electronegativity**. Oxygen and
 nitrogen pull hard; carbon and hydrogen much less. So in an O–H or N–H bond the electrons sit closer to the O or N,
 leaving it slightly negative and the hydrogen slightly positive. These **partial charges** are the raw material of
 almost every weak interaction in biology.
@@ -35,9 +39,11 @@ partial charges or fluctuating charges on molecules that touch, and it is worth 
 - A **hydrogen bond** forms when a hydrogen on O or N (the *donor*) points at an O or N on another group (the
   *acceptor*). The donor and acceptor atoms end up about 0.3 nm apart. It is directional: bend it and it weakens.
 - An **ionic interaction**, called a **salt bridge** in proteins, pairs a full negative charge with a full positive
-  one, such as the carboxylate of aspartate or glutamate with the amine of lysine or arginine, closer than 0.4 nm.
+  one, closer than 0.4 nm. In proteins the charges sit on **side chains**, the small chemical group that sticks out
+  from each amino acid in the chain and differs from one kind of amino acid to the next: negative on aspartate or
+  glutamate, positive on lysine or arginine.
 - **Van der Waals** attraction comes from the electron clouds of neighbouring atoms jiggling in step, creating
-  brief matching dipoles. Every pair of touching atoms has it, but it fades quickly beyond contact (0.3 to 0.5 nm).`,
+  brief matching **dipoles** (a slightly positive end next to a slightly negative end). Every pair of touching atoms has it, but it fades quickly beyond contact (0.3 to 0.5 nm).`,
     },
     {
       kind: 'text',
@@ -55,9 +61,10 @@ same pair of groups can be worth 2 $k_BT$ in one place and 8 in another.`,
     {
       kind: 'callout',
       tone: 'caution',
-      md: `A hydrogen bond between two water molecules in the gas phase is worth about 21 kJ/mol (8 $k_BT$). Inside a
-cell the gain is far smaller, because both groups were already hydrogen-bonded to water. Forming a protein–ligand
-hydrogen bond means breaking bonds to water first, so only the *difference* counts.`,
+      md: `A hydrogen bond between two water molecules in the gas phase (a pair on their own, with no other molecules
+around) is worth about 21 kJ/mol (8 $k_BT$). Inside a cell the gain is far smaller, because both groups were already
+hydrogen-bonded to water. Forming a hydrogen bond between a protein and its **ligand** (any molecule that binds to
+it) means breaking bonds to water first, so only the *difference* counts.`,
     },
     {
       kind: 'text',
@@ -77,10 +84,11 @@ holding them is about $n\\varepsilon$, and the Boltzmann factor favouring "toget
 $e^{n\\varepsilon/k_BT}$. Ten hydrogen bonds of 3 $k_BT$ give 30 $k_BT$ and a factor of $e^{30} \\approx 10^{13}$.
 
 This is the **Velcro principle**. Any single hook lets go many times a second, but the others hold while it
-reattaches, so the whole only separates if most hooks happen to be open at once. A DNA double helix works the same
-way: each base pair is held by two (A–T) or three (G–C) hydrogen bonds and, more importantly, by stacking against
-its neighbours. Each contact is a few $k_BT$, but a few dozen pairs together make a stable duplex that can still be
-unzipped locally a few pairs at a time. The hydrogen bonds matter most for *which* base pairs with which.`,
+reattaches, so the whole only separates if most hooks happen to be open at once. DNA works the same way. It is two
+strands wound into a double helix, and each "letter" (base) on one strand pairs with a partner on the other: A with
+T, G with C. Each base pair is held by two (A–T) or three (G–C) hydrogen bonds and, more importantly, by stacking
+against its neighbours. Each contact is a few $k_BT$, but a few dozen pairs together make a stable two-stranded
+helix (a duplex) that can still be unzipped locally a few pairs at a time. The hydrogen bonds matter most for *which* base pairs with which.`,
     },
     {
       kind: 'callout',
@@ -95,7 +103,8 @@ often; missing three such contacts costs 1000-fold.`,
 few fewer contacts, and each missing $k_BT$ costs a factor of $e \\approx 2.7$. One real example: a bacterial
 phosphate-binding protein discriminates phosphate from arsenate, a near-twin, by about 500-fold, mostly because arsenate's slightly larger size
 bends the hydrogen bonds. Where a single missing contact is all that separates right from wrong, a 10-fold margin is
-not enough, and cells add proofreading steps; Level 1 covers how.`,
+not enough, and cells add proofreading steps (checks that reject a wrong partner after it has bound); Level 1
+covers how.`,
     },
   ],
   worked: {
@@ -138,7 +147,7 @@ $x \\approx$ ${num(answer)}.`,
         const answer = Math.exp(missing * eps)
         return {
           kind: 'numeric',
-          prompt: `A receptor's correct ligand makes every contact; a look-alike misses ${missing} contact${missing > 1 ? 's' : ''}
+          prompt: `A receptor is a protein that recognises one particular molecule, its ligand. The correct ligand makes every contact; a look-alike misses ${missing} contact${missing > 1 ? 's' : ''}
 worth ${eps} $k_BT$${missing > 1 ? ' each' : ''} and is otherwise identical. By what factor does the receptor favour the correct ligand?`,
           answer,
           unit: '×',
@@ -201,7 +210,7 @@ so $n \\geq$ ${exact.toFixed(2)}: at least ${answer} contacts.`,
       make() {
         return {
           kind: 'choice',
-          prompt: 'A water–water hydrogen bond is worth about 8 $k_BT$ in the gas phase. Why does a new hydrogen bond between a protein and a ligand in water usually gain only a few $k_BT$?',
+          prompt: 'A water–water hydrogen bond is worth about 8 $k_BT$ in the gas phase. Why does a new hydrogen bond between a protein and a ligand (a molecule that binds it) in water usually gain only a few $k_BT$?',
           options: [
             'Both groups were already hydrogen-bonded to water, so the gain is only the difference between the new bonds and the lost ones.',
             'Hydrogen bonds are weaker at body temperature than at room temperature.',

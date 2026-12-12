@@ -23,7 +23,17 @@ and the spread of a signal through a cell all rest on this one result.`,
   body: [
     {
       kind: 'text',
-      md: `Start on a line. A walker takes $N$ steps of length $a$. Each step goes left or right with equal odds,
+      md: `Here is the jiggling from the last lesson, filmed more carefully. Follow a single bead with your eye: it
+jumps a little, in a direction that has nothing to do with its last jump, again and again.`,
+    },
+    {
+      kind: 'media',
+      id: 'brownian-beads-pritchard',
+      caption: 'Real footage through a fluorescence microscope: tiny beads, dyed so they glow, wandering in water as water molecules kick them. Footage like this was used to estimate Avogadro\'s number. Notice that no bead heads anywhere in particular, yet each drifts steadily farther from where it started.',
+    },
+    {
+      kind: 'text',
+      md: `To analyse that motion, simplify it. Start on a line. A walker takes $N$ steps of length $a$. Each step goes left or right with equal odds,
 regardless of what came before. Call the steps $s_1, s_2, \\ldots, s_N$, each $+a$ or $-a$, so the position after
 $N$ steps is
 
@@ -106,7 +116,8 @@ steps; it is typically about $a\\sqrt{N}$ away, on one side or the other.`,
     },
   ],
   worked: {
-    problem: `A tracer particle makes a random step of 10 nm left or right along a channel once every microsecond.
+    problem: `A tracer particle (any small particle followed to see how things move) makes a random step of 10 nm left
+or right along a narrow tube once every microsecond.
 How far from its start is it typically after one second, and how does that compare with moving straight?`,
     steps: [
       'Count the steps: one per microsecond for one second is $N = 10^6$ steps.',

@@ -20,7 +20,10 @@ exactly why cells store energy as gradients.`,
   body: [
     {
       kind: 'text',
-      md: `Describe a crowd of molecules by its **concentration** $c(x)$, the number per unit volume at position $x$.
+      md: `Drop a sugar cube into a cup of tea and leave it unstirred. Sugar spreads from where it is crowded to where
+it is scarce, and the flow slows as the difference evens out. Fick's law puts a number on that flow.
+
+Describe a crowd of molecules by its **concentration** $c(x)$, the number per unit volume at position $x$.
 The **flux** $J$ is the net number crossing a unit area per unit time, for instance molecules per µm² per second.
 
 Picture an imaginary plane at $x$ and two thin slabs of width $a$ on either side of it, where $a$ is the random-walk
@@ -76,15 +79,18 @@ Within a single cell, any gradient of a small molecule that nothing maintains is
     },
     {
       kind: 'text',
-      md: `**Keeping a gradient costs energy.** A cell is full of gradients it does maintain. A typical mammalian cell
-holds potassium at about 130 mM inside against 4.5 mM outside, and sodium at about 15 mM inside against 140 mM
-outside. The membrane slows the leak, but never stops it, so the cell runs a pump, the sodium-potassium pump, which
+      md: `**Keeping a gradient costs energy.** A cell is full of gradients it does maintain, many of them of
+**ions**, atoms that carry an electric charge because they have lost or gained electrons. A typical mammalian cell
+(a cell of a mammal, such as us)
+holds potassium ions (K⁺) at about 130 mM inside against 4.5 mM outside, and sodium ions (Na⁺) at about 15 mM inside against 140 mM
+outside. The membrane slows the leak, but never stops it, so the cell runs a pump, the sodium-potassium pump (a
+membrane protein), which
 spends one ATP to push 3 Na⁺ out and 2 K⁺ in. Cells typically spend around 30% of their ATP on this pump, and nerve
 cells up to 70%.
 
 Why pay? Because a gradient is stored energy. Ions rushing back down a gradient can be made to do work, the way
 water running downhill turns a mill wheel. Later topics measure that energy, and Level 3 shows that mitochondria
-store the energy of food as a gradient of protons before turning it into ATP.`,
+store the energy of food as a gradient of protons (hydrogen ions) before turning it into ATP.`,
     },
     {
       kind: 'callout',
