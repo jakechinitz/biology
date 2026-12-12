@@ -83,6 +83,8 @@ export const neuralCodes: Topic = {
   summary:
     'Neurons signal with how often they fire, sometimes with exactly when, and above all as populations: a weighted sum of broadly tuned motor cortex cells points in the direction of the arm. Population activity is often confined to a few dimensions, and decoders built on it now let paralysed people speak through a computer at 30-80 words a minute.',
   prereqs: ['l7-recording'],
+  // Rate versus timing is still argued over, and the rotation reading of motor cortex is mainstream but debated.
+  confidence: 'mainstream',
   minutes: 28,
   why: `Recording gives you spikes from hundreds or thousands of neurons; this topic is about what those spikes mean. The same
 ideas, rates, populations and low-dimensional dynamics, are what brain-computer interfaces decode to restore speech, and

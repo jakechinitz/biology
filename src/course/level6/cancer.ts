@@ -12,6 +12,8 @@ export const cancer: Topic = {
   summary:
     'Cancer is evolution running inside a body on a timescale of decades: a typical tumour carries 2 to 8 driver mutations among 33 to 66 altered genes, and incidence rising with about the sixth power of age is the fingerprint of needing several hits in one lineage.',
   prereqs: ['l6-stem-cells', 'l4-apoptosis', 'l6-bioelectric'],
+  // The cancer biology is settled; the bioelectric reading of it, which this topic carries, is not.
+  confidence: 'mainstream',
   minutes: 25,
   why: `A body is a society of cells that have agreed not to reproduce on their own account, and cancer is what happens
 when one lineage stops keeping the agreement. That makes it the inevitable failure mode of multicellular life, and it

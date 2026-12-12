@@ -1625,7 +1625,8 @@ export const topicMetas: TopicMeta[] = [
       "l4-apoptosis",
       "l6-bioelectric"
     ],
-    "minutes": 25
+    "minutes": 25,
+    "confidence": "mainstream"
   },
   {
     "id": "l6-aging",
@@ -1841,7 +1842,8 @@ export const topicMetas: TopicMeta[] = [
     "prereqs": [
       "l7-recording"
     ],
-    "minutes": 28
+    "minutes": 28,
+    "confidence": "mainstream"
   },
   {
     "id": "l7-brains-and-ai",
