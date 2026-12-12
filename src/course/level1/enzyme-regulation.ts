@@ -9,15 +9,20 @@ export const enzymeRegulation: Topic = {
   summary: 'Competitive inhibitors raise Km, noncompetitive ones lower Vmax; IC50 depends on substrate while Ki does not; end products throttle the first step of their pathway; phosphorylation flips enzymes in seconds.',
   prereqs: ['l1-enzymes', 'l1-allostery'],
   minutes: 20,
-  why: `A cell full of enzymes running flat out would waste its resources and poison itself with intermediates. It
-controls them constantly: end products slow the enzymes that make them, kinases switch enzymes on and off in seconds,
+  why: `A cell full of enzymes running flat out would waste its resources and poison itself with **intermediates**
+(the half-made molecules partway along a pathway). It controls them constantly: end products slow the enzymes that make
+them, **kinases** (enzymes that bolt phosphate groups onto other proteins) switch enzymes on and off in seconds,
 and roughly three in ten approved drugs work by inhibiting an enzyme. Knowing how each kind of control changes the
 Michaelis-Menten curve is what lets you read a drug's potency correctly and understand how pathways regulate
 themselves.`,
   body: [
     {
       kind: 'text',
-      md: `A cell has two dials on any enzyme. It can change **how much** enzyme there is, by making or destroying it,
+      md: `Swallow an aspirin for a headache and, soon after, an enzyme in your tissues that makes pain and
+inflammation signals has stopped working. Nothing removed it; a small molecule jammed it. Drugs like this are one of
+several ways an enzyme's activity can be turned down, and cells use the same tricks on themselves.
+
+A cell has two dials on any enzyme. It can change **how much** enzyme there is, by making or destroying it,
 which takes minutes to hours and is the subject of Level 4. Or it can change **how active** the existing enzyme is,
 which takes seconds or less. This topic is about the second dial: inhibitors, allosteric effectors and covalent
 modification.`,
@@ -57,8 +62,9 @@ compete for the inhibitor's site.`,
     { kind: 'sim', sim: 'michaelis-menten', caption: 'Switch on a competitive inhibitor: the curve stretches to the right but still reaches the same Vmax. Switch to noncompetitive: the whole curve is scaled down and Km stays put.' },
     {
       kind: 'text',
-      md: `**IC50 is not Ki.** Drug potency is usually reported as an **IC50**: the inhibitor concentration that halves
-the enzyme's activity under the conditions of the assay. For a competitive inhibitor, set the inhibited rate to half
+      md: `**IC50 is not Ki.** Drug potency is usually reported as an **IC50** (inhibitory concentration, 50%): the
+inhibitor concentration that halves the enzyme's activity under the conditions of the **assay**, the lab measurement
+of the enzyme's activity. For a competitive inhibitor, set the inhibited rate to half
 the uninhibited one:
 
 $$\\frac{K_M + [S]}{K_M(1 + [I]/K_i) + [S]} = \\frac{1}{2} \\quad\\Longrightarrow\\quad IC_{50} = K_i\\left(1 + \\frac{[S]}{K_M}\\right).$$
@@ -70,7 +76,8 @@ $IC_{50} = K_i$ at any substrate level.`,
     {
       kind: 'callout',
       tone: 'caution',
-      md: `An IC50 belongs to an experiment, not to a molecule. Many kinase inhibitors compete with ATP. Measured with
+      md: `An IC50 belongs to an experiment, not to a molecule. Many kinase inhibitors (drugs that block kinases, a large
+class of cancer drugs) compete with ATP, the kinase's source of phosphate, for the same pocket. Measured with
 ATP at the kinase's $K_M$, they show $IC_{50} = 2K_i$. Inside a cell ATP is 1-5 mM, while most kinases' $K_M$ for ATP
 is in the low to mid micromolar range, so with ATP at 100 times $K_M$ the same drug needs about $101\\,K_i$ for half
 inhibition.
@@ -80,16 +87,18 @@ Comparing IC50 values from assays run at different substrate levels compares the
     {
       kind: 'text',
       md: `**Feedback inhibition.** Many pathways run as a chain, A → B → C → … → Z. Very often the final product Z
-inhibits the enzyme of the **first committed step**, usually allosterically. Threonine deaminase, which begins the
+inhibits the enzyme of the **first committed step** (the first step whose product has no use except to continue
+down this pathway), usually allosterically. Threonine deaminase, which begins the
 route from threonine to isoleucine, was one of the first examples found: isoleucine inhibits it and valine, made by a
-parallel route, activates it. ATCase, inhibited by CTP, is another. In glycolysis, ATP binds an allosteric site on
-phosphofructokinase and slows it when energy is plentiful.`,
+parallel route, activates it. ATCase, inhibited by CTP, is another. In **glycolysis**, the ten-step pathway that
+splits glucose for energy (Level 3), ATP binds an allosteric site on phosphofructokinase, an early enzyme of the
+pathway, and slows it when energy is plentiful.`,
     },
     {
       kind: 'text',
       md: `Why the first step? Shutting off the start means no intermediates pile up and no material is spent making
 something not needed. And because the regulated enzymes are usually cooperative, the brake engages sharply: when Z
-is in excess the flux nearly stops, and when Z is consumed it restarts. Supply then tracks demand without anything
+is in excess the **flux** (the flow of material through the pathway) nearly stops, and when Z is consumed it restarts. Supply then tracks demand without anything
 measuring demand directly.
 
 Level 3 asks how control is shared among a pathway's enzymes; Level 4 meets the same
@@ -100,10 +109,11 @@ negative feedback in gene circuits.`,
       md: `**Covalent switches: phosphorylation.** A **kinase** transfers the end phosphate of ATP onto a serine,
 threonine or tyrosine side chain of a target protein; a **phosphatase** removes it. The phosphate adds about two
 negative charges at cellular pH, enough to change a protein's shape, its partners or its activity, much as an
-allosteric effector would but attached until removed. The classic case is glycogen phosphorylase, which Edmond
+allosteric effector would but attached until removed. The classic case is glycogen phosphorylase, the enzyme that
+breaks down the glycogen stored in liver and muscle when fuel is needed, which Edmond
 Fischer and Edwin Krebs showed is switched to its active form by phosphorylation (Nobel Prize 1992).
 
-The human genome has about 500 protein kinase genes, about 2% of all genes, and up to 30% of human proteins may be
+The human genome (the full set of human DNA) has about 500 protein kinase genes, about 2% of all genes, and up to 30% of human proteins may be
 modified by them; some 230,000 phosphorylation sites have been mapped. Each switch costs one ATP, which buys speed
 and reversibility. Level 4 shows how chains of kinases turn this into amplifiers and switches.`,
     },
@@ -119,11 +129,11 @@ and reversibility. Level 4 shows how chains of kinases turn this into amplifiers
 
 | Drug | Enzyme | How it inhibits |
 |---|---|---|
-| Statins (lovastatin, first marketed 1987) | HMG-CoA reductase, the rate-limiting enzyme of cholesterol synthesis | competitive: mimics the substrate |
-| Methotrexate | dihydrofolate reductase | blocks thymidine synthesis, halting dividing cells |
-| Oseltamivir | influenza neuraminidase | mimics the reaction's transition state |
-| Aspirin | cyclooxygenase | irreversible: chemically modifies the enzyme |
-| Imatinib (approved 2001) | the BCR-ABL kinase | binds the ATP pocket only in the kinase's inactive shape, keeping ATP out and the kinase locked |
+| Statins, cholesterol-lowering drugs (lovastatin, first marketed 1987) | HMG-CoA reductase, the rate-limiting (slowest, controlling) enzyme of cholesterol synthesis | competitive: mimics the substrate |
+| Methotrexate, a cancer and arthritis drug | dihydrofolate reductase, needed to make thymidine, the T building block of DNA | blocks thymidine synthesis, halting dividing cells |
+| Oseltamivir (Tamiflu), a flu drug | influenza neuraminidase, which new flu viruses use to cut themselves free of the cell | mimics the reaction's transition state |
+| Aspirin | cyclooxygenase, which makes the pain and inflammation signals | irreversible: chemically modifies the enzyme |
+| Imatinib (approved 2001), a leukaemia drug | the BCR-ABL kinase, stuck "on" in that leukaemia (allostery topic) | binds the ATP pocket only in the kinase's inactive shape, keeping ATP out and the kinase locked |
 | Asciminib | the same kinase | allosteric, at a distant pocket |
 
 Two lessons from the previous topic show up here. Transition-state mimics can bind extraordinarily tightly, because

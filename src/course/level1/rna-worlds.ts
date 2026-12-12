@@ -16,19 +16,23 @@ export const rnaWorlds: Topic = {
   minutes: 20,
   confidence: 'mainstream',
   why: `The previous three topics cast RNA as a messenger between DNA and protein. That undersells it: RNA can fold into
-precise shapes, grip small molecules and catalyse reactions, which makes it the only molecule known to do both of life's
+precise shapes, grip small molecules and catalyse reactions (speed them up, as enzymes do), which makes it the only molecule known to do both of life's
 jobs, storing information and doing chemistry. That double role is why many researchers think life began with RNA, an
 idea Level 3 sets against the rival view that energy-harvesting chemistry came first.`,
   body: [
     {
       kind: 'text',
-      md: `**RNA folds.** DNA lives as a double helix of two partner strands. Most RNA is a single strand, so it pairs with
+      md: `In 1982 a lab studying a single-celled pond creature found a piece of RNA that cut itself out of a longer RNA
+and stitched the ends back together, with no protein present. Until then every enzyme known was a protein. This topic
+is about what RNA can do besides carry messages, starting with how it takes a shape at all.
+
+**RNA folds.** DNA lives as a double helix of two partner strands. Most RNA is a single strand, so it pairs with
 itself: wherever a stretch is complementary to another stretch further along, the chain doubles back into a **hairpin**,
 a short helix capped by a loop. Besides the usual A-U and G-C pairs, RNA readily forms G-U "wobble" pairs, and its extra
 2′-hydroxyl group on each sugar gives it more ways to make hydrogen bonds than DNA has.
 
-Helices then pack against each other into a three-dimensional **tertiary structure**, much as a protein's helices and
-sheets do. Transfer RNA, folded into its L shape, is the classic example.`,
+These hairpins and short helices are the RNA's **secondary structure**. Helices then pack against each other into a
+three-dimensional **tertiary structure**, the overall folded shape, much as a protein's helices and sheets do. Transfer RNA, folded into its L shape, is the classic example.`,
     },
     {
       kind: 'text',
@@ -40,8 +44,8 @@ kT. The steps happen on very different clocks:
 |---|---|
 | Add one base pair to an existing helix | about 1 µs |
 | Close a hairpin with a short loop | 10-100 µs |
-| Fold tRNA or a small ribozyme into its final 3D shape | about 10 ms |
-| Fold a large RNA with complex topology | 1-1000 s |
+| Fold tRNA or a small ribozyme (an RNA enzyme, below) into its final 3D shape | about 10 ms |
+| Fold a large RNA with complex topology (helices threaded through and around each other) | 1-1000 s |
 
 Because each helix is stable on its own, RNA folds hierarchically: secondary structure first, then tertiary.`,
     },
@@ -49,49 +53,58 @@ Because each helix is stable on its own, RNA folds hierarchically: secondary str
       kind: 'text',
       md: `The backbone carries one negative charge per nucleotide, and packing helices together means pushing those
 charges close. Magnesium ions (Mg²⁺, about 1-2 mM free inside cells) neutralise the phosphates and let the RNA compact.
-Large RNAs also get stuck: in the test tube at least 90% of molecules of the *Tetrahymena* group I intron fold into
-misfolded intermediates, which must partly unfold before trying again, while the rest fold correctly at about once per
-second. This is the RNA version of the protein-folding funnel, with deeper traps.`,
+Large RNAs also get stuck. An **intron** is a stretch of a gene's RNA that is cut out before the RNA is used, and one
+such intron, from the single-celled *Tetrahymena*, folds by itself into a catalyst. In the test tube at least 90% of its
+molecules fold into misfolded **intermediates** (half-way shapes), which must partly unfold before trying again, while
+the rest fold correctly at about once per second. Proteins fold by sliding down a funnel-shaped energy landscape (the
+folding topic); RNA's landscape is a funnel with deeper traps.`,
     },
     {
       kind: 'text',
-      md: `**RNA catalyses.** Until the 1980s every known enzyme was a protein. Then Thomas Cech's lab (1982) found an RNA
-intron in the ciliate *Tetrahymena* that cut itself out of a larger RNA with no protein present, and Sidney Altman's lab
-showed that the RNA part of ribonuclease P (RNase P), which trims precursor tRNAs, does the cutting. RNA enzymes were
+      md: `**RNA catalyses.** Until the 1980s every known enzyme was a protein. Then Thomas Cech's lab (1982) found that the RNA
+intron of *Tetrahymena*, a ciliate (a pond-dwelling single cell covered in beating hairs), cut itself out of a larger
+RNA with no protein present. Sidney Altman's lab showed that the RNA part of ribonuclease P (RNase P), which trims the
+extra ends off newly made tRNAs, does the cutting. RNA enzymes were
 named **ribozymes**, and Cech and Altman shared the 1989 Nobel Prize in Chemistry.
 
-Natural ribozymes include self-splicing introns, RNase P, and small self-cleaving motifs such as the **hammerhead**,
-found in plant viroids and in many genomes including ours. A minimal hammerhead has a core of about 13-15 conserved
-nucleotides and cuts its own backbone about once a minute (0.1-10 per minute depending on conditions), roughly $10^4$
+Natural ribozymes include **self-splicing** introns (ones that cut themselves out and join the flanking RNA back
+together), RNase P, and small self-cutting motifs such as the **hammerhead**, found in plant **viroids** (bare
+infectious RNA circles, smaller than any virus, that cause plant diseases) and in many genomes including ours. A minimal
+hammerhead has a core of about 13-15 **conserved** nucleotides (the same in every hammerhead, because the chemistry
+needs them) and cuts its own backbone about once a minute (0.1-10 per minute depending on conditions), roughly $10^4$
 times faster than the uncatalysed reaction.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `Ribozymes are real but mostly slow. A minimal hammerhead manages about one reaction a minute, while the median
-protein enzyme turns over about ten substrates a second, some 600 times faster. Twenty amino acid side chains offer far
+protein enzyme converts about ten substrate molecules a second, some 600 times faster. Twenty amino acid side chains offer far
 more chemical variety than four similar bases, which is the usual explanation for why proteins took over most catalysis.`,
     },
     {
       kind: 'text',
       md: `**The ribosome is a ribozyme.** The most important ribozyme sits at the centre of translation. When atomic
-structures of the large ribosomal subunit appeared in 2000, they showed proteins spread over its surface but absent from
-the site where peptide bonds form: the nearest amino acid residue is about 18 Å (1.8 nm) away. Peptide bonds are made
-by rRNA. The ribosome is about two-thirds RNA by mass, and its structure earned the 2009 Nobel Prize in Chemistry
+structures of the large ribosomal subunit (maps of every atom, from X-ray crystallography) appeared in 2000, they showed
+proteins spread over its surface but absent from the site where peptide bonds form, the **peptidyl transferase
+centre**: the nearest amino acid residue is about 18 Å (1.8 nm) away. Peptide bonds are made by **rRNA** (ribosomal
+RNA). The ribosome is about two-thirds RNA by mass, and its structure earned the 2009 Nobel Prize in Chemistry
 (Ramakrishnan, Steitz and Yonath).
 
 So every protein in every cell is assembled by an RNA catalyst, with proteins arranged around it.`,
     },
     {
       kind: 'text',
-      md: `**RNA senses.** A **riboswitch** is a folded region in an mRNA, usually just upstream of the coding sequence,
+      md: `**RNA senses.** A **riboswitch** is a folded region in an mRNA, usually just upstream of the **coding sequence**
+(the part that spells out the protein),
 with two parts: an **aptamer** that binds a specific small molecule and an **expression platform** that changes shape
 when the aptamer is occupied. The shape change typically ends transcription early or hides the site where ribosomes bind,
 so the metabolite switches off the genes that make or import it, with no protein involved.
 
 The first classes were proven in 2002, and more than 55 classes are now experimentally validated. Most are in bacteria,
-and many sense cofactors or nucleotide-derived molecules such as thiamine pyrophosphate (TPP) and adenosylcobalamin.
-TPP riboswitches also occur in fungi and plants, where they act through splicing. A compound that binds the TPP
+and many sense **cofactors** (small helper molecules that enzymes need) or nucleotide-derived molecules, such as
+thiamine pyrophosphate (TPP, the working form of vitamin B1) and adenosylcobalamin (a form of vitamin B12). TPP
+riboswitches also occur in fungi and plants, where they act through **splicing** (cutting introns out and joining the
+pieces). A compound that binds the TPP
 riboswitch, pyrithiamine pyrophosphate, kills bacteria by tricking them into shutting down vitamin B1 supply.`,
     },
     {
@@ -102,13 +115,13 @@ riboswitch, pyrithiamine pyrophosphate, kills bacteria by tricking them into shu
 |---|---|
 | rRNA | Catalytic core and framework of the ribosome |
 | tRNA | Adaptor between codon and amino acid (497 genes in human) |
-| snRNA (U1, U2, U4, U5, U6) | Core of the spliceosome, which removes introns from pre-mRNA |
-| snoRNA | Guides chemical modification of rRNA |
+| snRNA, small nuclear RNA (U1, U2, U4, U5, U6) | Core of the spliceosome, the machine that removes introns from pre-mRNA (the first, unedited copy of a gene) |
+| snoRNA, small nucleolar RNA | Guides chemical modification of rRNA |
 | microRNA | Represses target mRNAs (about 2300 human genes; Level 4) |
-| Long noncoding RNA | Varied; Xist silences one X chromosome in female cells |
+| Long noncoding RNA | Varied; Xist shuts down one of the two X chromosomes in female cells, so the dose of X genes matches males |
 
 Thousands of other noncoding transcripts have been found, and how many have real functions rather than being
-transcriptional noise is still argued.`,
+transcriptional noise (accidental copying of DNA that happens to lie near active genes) is still argued.`,
     },
     {
       kind: 'text',
@@ -117,21 +130,24 @@ proteins need DNA (via RNA) to be made. RNA can in principle do both jobs, so pe
 in the 1960s by Alexander Rich, Carl Woese, Francis Crick and Leslie Orgel, and Walter Gilbert named it the "RNA world"
 in 1986.
 
-The evidence is circumstantial but broad. Ribozymes exist; the ribosome's core is RNA; many cofactors (ATP, NAD,
-coenzyme A, FAD) are built from nucleotides, as if left over from RNA catalysts; and many riboswitches sense
+The evidence is circumstantial but broad. Ribozymes exist; the ribosome's core is RNA; many cofactors (ATP, and the
+helper molecules NAD, coenzyme A and FAD met in Level 3) are built from nucleotides, as if left over from RNA catalysts; and many riboswitches sense
 nucleotide-derived molecules.`,
     },
     {
       kind: 'text',
-      md: `The key test is an RNA that copies RNA. Laboratory evolution has pushed polymerase ribozymes from 6 added
+      md: `The key test is an RNA that copies RNA, a **polymerase ribozyme**. Laboratory evolution (making many random
+variants, keeping the best, and repeating) has pushed polymerase ribozymes from 6 added
 nucleotides (1996) to strands of 95 nucleotides at an error rate of 0.0083 per nucleotide, and over 200 nucleotides in
-partly frozen solutions. In February 2026, Holliger's group reported **QT45**, a 45-nucleotide ribozyme that can make both its
+partly frozen solutions. In February 2026, Philipp Holliger's group reported **QT45**, a 45-nucleotide ribozyme that can make both its
 complementary strand and a copy of itself from three-nucleotide building blocks, in ice at about −7 °C. Copying its
-complement from a random pool of triplets it reached 94.1% fidelity per nucleotide, and both syntheses gave a yield of
+complement from a random pool of triplets it reached 94.1% **fidelity** (the fraction of letters copied correctly) per
+nucleotide, and both syntheses gave a yield of
 only about 0.2% over 72 days.
 
 The problems are just as real. RNA's 2′-hydroxyl makes its backbone easy to cut, cytosine decays with a half-life of
-about 19 days at 100 °C, and making nucleotides without enzymes was long a mystery (a 2009 route by Powner, Gerland and
+about 19 days at 100 °C, and making nucleotides without enzymes, from the chemistry of the early Earth (**prebiotic** synthesis), was long a
+mystery (a 2009 route by Powner, Gerland and
 Sutherland solved part of it). Nobody has shown an RNA replicator that sustains and improves itself without help.`,
     },
     {

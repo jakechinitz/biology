@@ -37,18 +37,37 @@ export const lipids: Topic = {
   why: `Every cell is wrapped in a film of lipid two molecules thick, and nobody builds it: lipids put into water assemble
 themselves. Whether they make tiny spheres, flat sheets or closed bags depends on a single number, the shape of the
 molecule. That shape rule, plus the hydrophobic effect from Level 0, explains why membranes exist, why they seal
-themselves, and how the lipid nanoparticles of mRNA vaccines are designed.`,
+themselves, and how the lipid nanoparticles of mRNA vaccines (tiny fatty particles that carry the vaccine's
+message into cells) are designed.`,
   body: [
     {
       kind: 'text',
-      md: `An **amphiphile** ("loves both") has a water-loving head and a water-avoiding tail. In a membrane
-**phospholipid** the head is a phosphate carrying a small polar group, and the tails are two hydrocarbon chains (fatty
-acids) on a glycerol backbone. A typical lipid weighs 500-1000 Da and is about 2 nm long. A chain with a *cis* double
-bond (unsaturated) has a kink, which makes the tail bulkier and the membrane more fluid.`,
+      md: `Put a drop of washing-up liquid in water and its molecules gather, unseen, into tiny balls with their greasy
+ends hidden inside; that is how soap lifts grease. Every cell is wrapped in a film made the same way, by molecules of a
+slightly different shape. Here is where those films sit in a bacterium:`,
+    },
+    {
+      kind: 'media',
+      id: 'goodsell-ecoli-2021',
+      caption: 'A painting, not a photograph, drawn to scale by David Goodsell. Look at the layered band around the edge: two membranes, each a lipid film two molecules thick, with the cell wall between them. Everything else in the cell is inside that film.',
     },
     {
       kind: 'text',
-      md: `The common types differ in the head group:
+      md: `An **amphiphile** ("loves both") has a water-loving head and a water-avoiding tail. In a membrane
+**phospholipid** the head is a phosphate carrying a small polar group, and the tails are two **hydrocarbon** chains
+(made of carbon and hydrogen only; these are the fatty acids) attached to **glycerol**, a small three-carbon molecule
+(the glycerine of soap-making). A typical lipid weighs 500-1000 Da and is about 2 nm long. A tail is **saturated** when
+every carbon-carbon bond is single, and **unsaturated** when it has a double bond, as in olive oil compared with butter.
+A *cis* double bond (the chain continuing on the same side) puts a permanent kink in the tail, which makes it bulkier
+and the membrane more fluid.
+
+In a membrane the lipids stand in two layers, tails inward, heads facing the water on each side: a **bilayer**. Each
+of the two layers is called a **leaflet**.`,
+    },
+    {
+      kind: 'text',
+      md: `The common types differ in the head group, and most are named after it (choline, ethanolamine, serine and
+glycerol are small polar molecules):
 
 | Lipid | Head | Notes |
 |---|---|---|
@@ -57,7 +76,7 @@ bond (unsaturated) has a kink, which makes the tail bulkier and the membrane mor
 | Phosphatidylserine (PS), phosphatidylglycerol (PG) | negatively charged | PG is common in bacteria |
 | Cardiolipin | two phosphates, four tails | bacteria and the inner membrane of mitochondria |
 | Sphingomyelin | choline head on a sphingosine backbone | a sphingolipid |
-| Cholesterol | a small –OH on a rigid ring system | a sterol; stiffens membranes |
+| Cholesterol | a small –OH on a rigid ring system | a **sterol** (a flat, rigid four-ring molecule); stiffens membranes |
 
 In mammalian cells phospholipids are about 60% of lipid molecules and sphingolipids about 10%; sterols range from 0.1% to
 40% depending on the membrane. An *E. coli* cell has about $2 \\times 10^7$ lipids, roughly 70% PE, 10-20% PG and 7%
@@ -70,8 +89,10 @@ molecules. Above the **critical micelle concentration** (CMC), anything added go
 from water. As the Level 0 topic showed, each extra CH₂ in a tail lowers the CMC by a constant factor, because it adds a
 fixed amount of exposed oily surface.
 
-Two tails instead of one change things enormously. A phosphatidylcholine with one 16-carbon tail (a lyso-PC) has a CMC of
-about 4-8 µM; DPPC, with two 16-carbon tails, has a CMC of **0.46 nM**, nine to eighteen thousand times lower. Short-tailed PCs
+Two tails instead of one change things enormously. Lab names for lipids code the tails: in DPPC, DMPC, DOPC and DLPE
+the second letter means palmitoyl (16 carbons), myristoyl (14), oleoyl (18, with one kink) or lauroyl (12), and "di"
+means two of them. A phosphatidylcholine with one 16-carbon tail (a lyso-PC) has a CMC of about 4-8 µM; DPPC, with two
+16-carbon tails, has a CMC of **0.46 nM**, nine to eighteen thousand times lower. Short-tailed PCs
 show the per-carbon effect directly: 15 mM with two 6-carbon tails, 1.4 mM with two 7-carbon tails, 0.27 mM with two
 8-carbon tails.`,
     },
@@ -87,8 +108,9 @@ membrane, and free phospholipid in water is negligible.`,
     },
     {
       kind: 'text',
-      md: `**Shape decides the structure.** Which aggregate forms depends on the molecule's shape, captured by the
-**packing parameter**
+      md: `**Shape decides the structure.** Three kinds of aggregate are possible: a **micelle** (a solid ball of tails with
+the heads on its surface), a flat bilayer, and a **vesicle** (a bilayer closed into a hollow ball with water inside).
+Which one forms depends on the molecule's shape, captured by the **packing parameter**
 
 $$P = \\frac{v}{a_0\\, l_c},$$
 
@@ -106,7 +128,7 @@ $P \\le 1/3$. A cylinder has volume/area $R/2$, so $P \\le 1/2$; a flat layer ha
     },
     {
       kind: 'text',
-      md: `Tanford's formulas give the tail size from the number of carbons $n$ in a saturated chain:
+      md: `The physical chemist Charles Tanford's formulas give the tail size from the number of carbons $n$ in a saturated chain:
 $v \\approx (27.4 + 26.9n) \\times 10^{-3}$ nm³ and $l_c \\approx 0.154 + 0.1265n$ nm (fully stretched). For DMPC, with two
 14-carbon tails and a measured area of 0.61 nm² per lipid:
 
@@ -129,7 +151,8 @@ dissolve membranes into micelles.`,
 0.61 for DMPC, 0.72 for DOPC). At about 0.6 nm², one leaflet holds about $10^6/0.6 \\approx 1.7 \\times 10^6$ lipids
 per µm², so a bilayer holds a few million per µm². About a quarter of a typical membrane's area is taken up by proteins.
 
-An *E. coli* cell makes its $2 \\times 10^7$ lipids in one cell cycle of about 2,000 s: about 10,000 lipids per second.`,
+An *E. coli* cell makes its $2 \\times 10^7$ lipids in one **cell cycle** (one round of growth and division) of about
+2,000 s: about 10,000 lipids per second.`,
     },
     {
       kind: 'callout',

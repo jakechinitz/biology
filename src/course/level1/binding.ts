@@ -20,15 +20,20 @@ export const binding: Topic = {
   summary: 'Occupancy is c/(c + Kd), whether derived from Boltzmann counting or from on and off rates; every 5.9 kJ/mol of binding energy buys a tenfold tighter Kd.',
   prereqs: ['l0-boltzmann', 'l0-counting', 'l0-free-energy'],
   minutes: 20,
-  why: `Almost everything a cell does starts with one molecule sticking to another for a while: a hormone to its
-receptor, a transcription factor to DNA, a drug to its target, a substrate to an enzyme. One formula describes how
+  why: `Almost everything a cell does starts with one molecule sticking to another for a while: a hormone (a signal
+molecule carried in the blood, such as insulin) to the protein that detects it, a transcription factor to DNA, a drug to
+the protein it acts on (its **target**), a **substrate** (the molecule an enzyme works on) to an enzyme. One formula describes how
 much of the time a site is occupied, and one number, the dissociation constant, summarises how sticky the pair is.
 Gene regulation, signalling, enzymes and pharmacology in later levels are all built on this curve.`,
   body: [
     {
       kind: 'text',
-      md: `Take a **receptor** R (any protein with one binding site) and a **ligand** L (whatever binds to it) at
-concentration $c$. The question is the **occupancy** $p$: the fraction of time the site is filled, or equivalently the
+      md: `Smell coffee and you are reading binding. Odour molecules drift into your nose, land on detector proteins in
+the lining, sit for a moment and leave. How strongly you smell it depends on what fraction of those detectors are
+occupied at any instant, and that fraction is what this topic calculates.
+
+Take a **receptor** R (any protein with one binding site, such as those odour detectors) and a **ligand** L (whatever
+binds to it) at concentration $c$. The question is the **occupancy** $p$: the fraction of time the site is filled, or equivalently the
 fraction of receptors bound at any moment. We derive it two ways, which agree.`,
     },
     {
@@ -73,7 +78,8 @@ paid by trapping a free molecule at the concentrations cells use is large: about
     {
       kind: 'text',
       md: `**2. Rates (mass action).** Ligand and receptor meet at a rate proportional to both concentrations,
-$k_{on}[R][L]$; complexes fall apart at a rate proportional to their number, $k_{off}[RL]$. Here $k_{on}$ (units
+$k_{on}[R][L]$; **complexes** (bound pairs, written RL) fall apart at a rate proportional to their number,
+$k_{off}[RL]$. Here $k_{on}$ (units
 M⁻¹s⁻¹) is the **on-rate constant** and $k_{off}$ (s⁻¹) the **off-rate constant**. At equilibrium the two flows
 balance:
 
@@ -95,7 +101,12 @@ it.`,
     {
       kind: 'text',
       md: `**From energy to affinity.** Since $K_d \\propto e^{\\Delta G^\\circ/kT}$, every 2.3 kT (5.9 kJ/mol at 37 °C) of
-extra binding free energy makes $K_d$ ten times smaller. Real affinities span about twelve orders of magnitude:
+extra binding free energy makes $K_d$ ten times smaller. **Affinity** means how tightly a pair binds (high affinity,
+small $K_d$). Real affinities span about twelve orders of magnitude. In the table, $K_M$ is an enzyme's
+half-saturation concentration (the enzymes topic); an **antibody** is a Y-shaped immune-system protein that grips one
+particular foreign molecule; **phage display** is a lab method that breeds antibody pieces on the surface of
+bacteria-infecting viruses and keeps the stickiest; and streptavidin (a bacterial protein) with biotin (a small vitamin)
+is a pair so tight that labs use it as molecular glue.
 
 | $K_d$ | $\\Delta G^\\circ$ | Example |
 |---|---|---|
@@ -110,7 +121,7 @@ one carbon-carbon covalent bond.`,
     {
       kind: 'text',
       md: `**How fast do molecules find each other?** The on-rate has a ceiling: two molecules cannot bind faster than
-diffusion brings them together. For a small molecule meeting a protein that ceiling is about $10^9$ M⁻¹s⁻¹. Two
+**diffusion**, their random thermal wandering (Level 0), brings them together. For a small molecule meeting a protein that ceiling is about $10^9$ M⁻¹s⁻¹. Two
 proteins collide about as often, but only a small fraction of collisions arrive in the right orientation, so typical
 protein-protein on-rates are about $10^5$-$10^6$ M⁻¹s⁻¹; electrostatic attraction lifts some to $10^8$-$10^9$.
 Measured values run from below $10^3$ to above $10^9$ M⁻¹s⁻¹.`,
@@ -126,7 +137,7 @@ release. The average lifetime of a complex, its **residence time**, is $\\tau = 
 | 1 nM | $10^{-3}$ s⁻¹ | about 17 min |
 | 1 pM | $10^{-6}$ s⁻¹ | about 12 days |
 
-Exceptions show the rule is not a law: Ras, a signalling protein, binds a partner with nanomolar affinity while
+Exceptions show the rule is not a law: Ras, a switch protein that passes "grow" signals along inside cells, binds a partner with nanomolar affinity while
 letting go within a fraction of a second, because its on-rate is very fast. For drugs, residence time can matter as
 much as affinity, a theme of Level 9.`,
     },
@@ -141,7 +152,8 @@ hours, so an experiment read too early underestimates its affinity.`,
       tone: 'caution',
       md: `$c$ in $c/(c+K_d)$ is the **free** ligand concentration, not the total added. If receptors are as abundant as
 the ligand, binding soaks up ligand and the free concentration falls. Recall from Level 0 that in *E. coli* 1 nM is
-about one molecule per cell: a transcription factor with $K_d = 1$ nM for DNA is being titrated by single copies.`,
+about one molecule per cell: a transcription factor with $K_d = 1$ nM for DNA is working with single copies, so one
+molecule binding removes much of the free supply.`,
     },
   ],
   worked: {
@@ -231,7 +243,7 @@ kT (1 M standard state)? Give the sign.`,
         const tauMin = 1 / koff / 60
         return {
           kind: 'numeric',
-          prompt: `An inhibitor binds its target with $K_d = ${fmt(kdNm)}$ nM and $k_{on} = ${fmt(kon)}$ M⁻¹s⁻¹. What is the mean
+          prompt: `An inhibitor (a drug that blocks its target protein) binds its target with $K_d = ${fmt(kdNm)}$ nM and $k_{on} = ${fmt(kon)}$ M⁻¹s⁻¹. What is the mean
 residence time $\\tau = 1/k_{off}$ of the complex, in minutes?`,
           answer: tauMin,
           unit: 'min',

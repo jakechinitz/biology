@@ -16,14 +16,19 @@ export const enzymes: Topic = {
   summary: 'Enzymes bind the transition state more tightly than the substrate, speeding reactions up to 10¹⁷-fold; Michaelis-Menten kinetics follow, with a median kcat near 10 per second and a ceiling set by diffusion.',
   prereqs: ['l1-binding', 'l0-diffusion'],
   minutes: 22,
-  why: `Most reactions a cell needs are downhill but hopelessly slow on their own: a peptide bond in water would take
-centuries to break. Enzymes make them happen in milliseconds without changing where the reaction ends up. How they do
+  why: `Most reactions a cell needs are downhill but hopelessly slow on their own: a peptide bond (the link between
+amino acids in a protein) in water would take centuries to break. Enzymes make them happen in milliseconds without changing where the reaction ends up. How they do
 it is binding again, aimed at a fleeting shape of the reacting molecule, and the kinetics that follow (the
-Michaelis-Menten curve) are the language of metabolism, drug action and every later level.`,
+Michaelis-Menten curve) are the language of **metabolism** (the cell's whole network of chemical reactions), drug
+action and every later level.`,
   body: [
     {
       kind: 'text',
-      md: `**Direction is not speed.** The free-energy topic showed that $\\Delta G$ decides which way a reaction goes. It
+      md: `Pour hydrogen peroxide on a cut and it fizzes. The peroxide is falling apart into water and oxygen gas, a
+downhill reaction that in the bottle creeps along so slowly that the bottle keeps for a long time. In the wound, **catalase**, an enzyme from your own
+cells, does it so fast that the oxygen foams. Same reaction, same start and end; only the speed differs.
+
+**Direction is not speed.** The free-energy topic showed that $\\Delta G$ decides which way a reaction goes. It
 says nothing about how fast. Between reactant and product lies a **transition state**: the most awkward, highest
 free-energy arrangement the atoms pass through, such as a bond half broken. The height of that hill above the
 reactants is the **activation free energy** $\\Delta G^{\\ddagger}$.`,
@@ -49,8 +54,9 @@ such as ATP hydrolysis.`,
     },
     {
       kind: 'text',
-      md: `**How: bind the transition state.** An enzyme's active site is shaped and charged to fit the transition state
-better than the substrate. Think of a thermodynamic cycle. If the enzyme binds the substrate with dissociation constant
+      md: `**How: bind the transition state.** An enzyme's **active site**, the pocket where the substrate binds and the
+chemistry happens, is shaped and charged to fit the transition state better than the substrate. Think of a
+thermodynamic cycle: two routes from the same start to the same end must add up to the same total free energy. If the enzyme binds the substrate with dissociation constant
 $K_S$ and the transition state with $K_{TS}$, the catalysed reaction is faster than the uncatalysed one by
 
 $$\\frac{k_{cat}}{k_{uncat}} \\approx \\frac{K_S}{K_{TS}}.$$
@@ -63,7 +69,8 @@ the charge that develops in the transition state, worth up to $10^7$-fold.`,
     {
       kind: 'text',
       md: `**How much faster?** Enzymes typically speed reactions ten billion-fold or more. The record holder is
-**orotidine 5′-phosphate decarboxylase**, an enzyme of nucleotide synthesis that uses no metal or cofactor. Its reaction
+**orotidine 5′-phosphate decarboxylase**, an enzyme that helps make nucleotides (the building blocks of DNA and RNA)
+and uses no metal or **cofactor** (a helper small molecule that some enzymes need). Its reaction
 on its own has a half-life of about 78 million years; on the enzyme, 18 milliseconds. That is a factor of about
 $10^{17}$, which in energy is
 
@@ -116,7 +123,10 @@ wins when both are scarce.`,
     {
       kind: 'text',
       md: `**Real numbers.** Across thousands of measured enzymes, the medians are $k_{cat} \\approx 10$ s⁻¹,
-$K_M \\approx 0.1$ mM and $k_{cat}/K_M \\approx 10^5$ M⁻¹s⁻¹. The spread is enormous:
+$K_M \\approx 0.1$ mM and $k_{cat}/K_M \\approx 10^5$ M⁻¹s⁻¹. The spread is enormous. In the table, chymotrypsin is a
+protein-cutting digestive enzyme from the pancreas and pepsin its counterpart in the stomach; ribonuclease cuts RNA;
+carbonic anhydrase, abundant in red blood cells, turns carbon dioxide and water into bicarbonate; and fumarase runs one
+step of the cycle that burns fuel inside mitochondria.
 
 | Enzyme | $K_M$ | $k_{cat}$ (s⁻¹) | $k_{cat}/K_M$ (M⁻¹s⁻¹) |
 |---|---|---|---|
@@ -126,14 +136,16 @@ $K_M \\approx 0.1$ mM and $k_{cat}/K_M \\approx 10^5$ M⁻¹s⁻¹. The spread i
 | Carbonic anhydrase (older textbook values) | 26 mM | $4 \\times 10^5$ | $1.5 \\times 10^7$ |
 | Fumarase | 5 µM | 800 | $1.6 \\times 10^8$ |
 
-The fastest enzymes, carbonic anhydrase and superoxide dismutase among them, turn over $10^6$-$10^7$ times per second
-(human carbonic anhydrase II about $1.4 \\times 10^6$, faster than the older table entry); restriction enzymes manage
-about one every 10-100 s.`,
+The fastest enzymes, carbonic anhydrase and superoxide dismutase (which destroys superoxide, a toxic by-product of
+oxygen) among them, turn over $10^6$-$10^7$ times per second
+(human carbonic anhydrase II about $1.4 \\times 10^6$, faster than the older table entry); **restriction enzymes**
+(bacterial enzymes that cut DNA at one particular short sequence, a defence against viruses) manage about one every
+10-100 s.`,
     },
     {
       kind: 'text',
       md: `**The diffusion ceiling.** However good the chemistry, an enzyme cannot convert substrate faster than diffusion
-delivers it. Smoluchowski's result for the rate at which molecules diffusing with combined coefficient $D$ hit a target
+delivers it. The physicist Marian Smoluchowski's result for the rate at which molecules diffusing with combined coefficient $D$ hit a target
 of radius $R$ is
 
 $$k_{on} = 4\\pi D R\\, N_A.$$
@@ -142,7 +154,7 @@ For glucose ($D \\approx 600$ µm²/s $= 6 \\times 10^{-10}$ m²/s in water; the
 target radius of 1 nm this gives $4\\pi \\times 6 \\times 10^{-10} \\times 10^{-9} \\times 6.0 \\times 10^{23} \\approx
 4.5 \\times 10^6$ m³mol⁻¹s⁻¹, or about $4.5 \\times 10^9$ M⁻¹s⁻¹ (1 m³ is 1000 L). Only part of the enzyme surface is the active site, so real ceilings are
 $10^8$-$10^9$ M⁻¹s⁻¹. Enzymes whose $k_{cat}/K_M$ reaches this range, such as fumarase and triosephosphate
-isomerase, are called **catalytically perfect**: making the chemistry faster would not help, because they already
+isomerase (a step in breaking down sugar), are called **catalytically perfect**: making the chemistry faster would not help, because they already
 convert nearly every substrate molecule that arrives.`,
     },
     {
@@ -155,8 +167,8 @@ $K_d$: the substrate is converted before it has a chance to leave.`,
     {
       kind: 'text',
       md: `The median enzyme sits about ten thousand-fold below perfection, so most are not limited by diffusion. The next
-topic shows how cells turn enzymes up and down; later levels meet DNA polymerase, the ribosome and ATP synthase, each
-an enzyme with its own speed and accuracy.`,
+topic shows how cells turn enzymes up and down; later topics meet DNA polymerase (which copies DNA), the ribosome and
+ATP synthase (which makes ATP), each an enzyme with its own speed and accuracy.`,
     },
   ],
   worked: {

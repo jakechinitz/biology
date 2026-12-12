@@ -34,9 +34,20 @@ rest of the course.`,
   body: [
     {
       kind: 'text',
-      md: `A **monomer** is a small molecule that can be joined to others like it; a **polymer** is a chain of many
-monomers linked by covalent bonds. Cells use four families of small building blocks. Three of them are made into
-polymers. The fourth, the lipids, is not chained at all: lipids gather into sheets by the hydrophobic effect.
+      md: `Picture a bead necklace. Each bead is a **monomer**, a small molecule that can be joined to others like it;
+the necklace is a **polymer**, a chain of many monomers linked end to end by covalent bonds (the strong, electron-sharing
+bonds of Level 0 that body heat cannot break). Cells use four families of small building blocks. Three of them are made
+into polymers. The fourth, the lipids, is not chained at all: lipids gather into sheets by the **hydrophobic effect**,
+the tendency of oily molecules to be pushed together by the water around them, as oil drops merge in a salad dressing.
+
+A few names before the table. **Starch** is the energy store of plants (most of the dry weight of a potato or a grain
+of rice), **glycogen** is the same kind of store in animals, kept in liver and muscle, and **cellulose** is the tough
+wall material of plants (cotton is almost pure cellulose).
+
+A **nucleotide** is a sugar carrying a phosphate group and
+one of four ring-shaped "letters" called **bases**. A lipid has one or two **fatty-acid tails**, long oily zigzags of
+carbon and hydrogen, attached to a small water-loving **head group**. Each family's link has its own chemical name
+(glycosidic, peptide, phosphodiester); all three form the same way, as the next paragraphs show.
 
 | Family | Monomer | What it builds | Link | Main jobs |
 |---|---|---|---|---|
@@ -48,21 +59,24 @@ polymers. The fourth, the lipids, is not chained at all: lipids gather into shee
     {
       kind: 'text',
       md: `The polymers differ in how much information they carry. Glycogen and cellulose repeat one sugar over and over.
-Proteins and nucleic acids are **sequences**: the order of their monomers is the message, and a 300-unit protein can be
+Proteins and the **nucleic acids** (DNA and RNA) are **sequences**: the order of their monomers is the message, and a 300-unit protein can be
 spelled in $20^{300}$ ways. That is why two families of chain, not one, sit at the centre of molecular biology.`,
     },
     {
       kind: 'callout',
       tone: 'number',
-      md: `**What a bacterium is made of.** An *E. coli* cell growing fast on glucose weighs about 1 pg, roughly 70% of it
-water. Its dry mass, about 300 fg, is about **55% protein, 20% RNA, 10% lipid and 3% DNA**; the remaining tenth is
-cell-wall and storage sugars, small metabolites and ions. Mammalian cells hold proportionally less RNA (about 4% of dry
-mass) and more lipid.`,
+      md: `**What a bacterium is made of.** An *E. coli* cell growing fast on glucose weighs about 1 pg (a picogram,
+$10^{-12}$ g), roughly 70% of it water. Its dry mass, about 300 fg (femtograms, $10^{-15}$ g), is about **55% protein,
+20% RNA, 10% lipid and 3% DNA**; the remaining tenth is cell-wall and storage sugars, **metabolites** (the small
+molecules a cell is busy converting, such as sugars and free amino acids) and **ions** (atoms carrying an electric
+charge, such as potassium, K⁺). Mammalian cells (the cells of mammals such as us) hold proportionally less RNA (about 4%
+of dry mass) and more lipid.`,
     },
     {
       kind: 'text',
       md: `**Joining by removing water.** Every link in the three polymers forms the same way. One monomer gives up an
-–OH, the other an –H, and the two leave together as a water molecule. This is a **condensation** (or dehydration)
+–OH (a **hydroxyl group**, an oxygen with a hydrogen on it), the other an –H, and the two leave together as a water
+molecule. This is a **condensation** (or dehydration)
 reaction. Running it backwards, splitting a link by adding water, is **hydrolysis**.
 
 So a chain of $n$ monomers weighs the sum of its monomers minus $n-1$ waters. A free glycine weighs 75.07 Da, but a
@@ -88,23 +102,31 @@ needs a way to make each link go downhill.`,
     {
       kind: 'callout',
       tone: 'key',
-      md: `**Activated monomers.** Before a monomer is linked, the cell attaches it to a high-energy leaving group, usually
-made from ATP or another nucleoside triphosphate such as GTP or UTP. The link then forms as the leaving group departs, and the energy of
-the phosphate bonds makes the whole step downhill. Building a chain in water is always paid for, link by link.`,
+      md: `**Activated monomers.** Before a monomer is linked, the cell attaches it to a high-energy **leaving group**, a
+chemical handle built to break off when the link forms. The handle is usually made from ATP, which (Level 0) is the
+nucleotide adenosine carrying a tail of three phosphates. GTP, UTP and CTP are the same with a different base in place
+of adenine; together they are the **nucleoside triphosphates**. The link then forms as the leaving group departs, and
+the energy of the phosphate bonds makes the whole step downhill. Building a chain in water is always paid for, link by
+link.`,
     },
     {
       kind: 'text',
       md: `The same trick appears in all three polymers:
 
-- **Proteins.** An enzyme joins each amino acid to ATP, making an aminoacyl-AMP and releasing **pyrophosphate**
-  (PPi, two phosphates joined). The amino acid is then passed to its transfer RNA, and the ribosome links the loaded
-  amino acids into a chain (counted in full in Translation).
-- **DNA and RNA.** The monomers arrive already activated, as triphosphates (dATP, ATP and so on). The growing chain's
-  free 3′–OH attacks the first phosphate of the incoming nucleotide, and the other two leave as PPi.
-- **Glycogen.** Glucose-1-phosphate is first made into UDP-glucose, again releasing PPi; glycogen synthase then adds
-  the glucose from UDP-glucose to the end of the chain.
+- **Proteins.** An enzyme joins each amino acid to ATP, making an aminoacyl-AMP (the amino acid stuck to AMP,
+  adenosine with a single phosphate) and releasing **pyrophosphate** (PPi, two phosphates joined). The amino acid is
+  then passed to its **transfer RNA** (tRNA), a small RNA adaptor that carries one amino acid to the ribosome, and the
+  ribosome links the loaded amino acids into a chain (counted in full in Translation).
+- **DNA and RNA.** The monomers arrive already activated, as triphosphates (ATP for RNA; dATP, the "deoxy" version
+  with DNA's slightly different sugar, for DNA; and so on). The growing chain ends in a free 3′–OH, a hydroxyl on the
+  last sugar (chemists number a nucleotide's sugar carbons 1′ to 5′). It attacks the first phosphate of the incoming
+  nucleotide, and the other two phosphates leave as PPi.
+- **Glycogen.** Glucose-1-phosphate (glucose carrying one phosphate) is first made into UDP-glucose (glucose attached
+  to UDP, the nucleotide uridine with two phosphates), again releasing PPi. Glycogen synthase, the enzyme that builds
+  glycogen, then adds the glucose from UDP-glucose to the end of the chain.
 
-In each case the PPi is promptly split by pyrophosphatase, which releases about 19 kJ/mol more. That second step
+In each case the PPi is promptly split by **pyrophosphatase**, an enzyme whose one job is to cut PPi into two
+phosphates, which releases about 19 kJ/mol more. That second step
 multiplies the equilibrium constant by about $e^{19/2.58} \\approx 1600$ and makes the link effectively one-way.`,
     },
     {
@@ -121,8 +143,8 @@ $2 \\times 10^7$.
 |---|---|
 | Protein molecules | about $3 \\times 10^6$ |
 | Lipid molecules | about $2 \\times 10^7$ |
-| Transfer RNAs | about 200,000 |
-| Messenger RNAs | about 3,000-8,000 (more in rich medium) |`,
+| Transfer RNAs (the amino-acid adaptors) | about 200,000 |
+| Messenger RNAs (working copies of genes, read by ribosomes) | about 3,000-8,000 (more in a rich growth broth than in sugar and salts alone) |`,
     },
     {
       kind: 'callout',
@@ -141,7 +163,7 @@ of 109 Da each, about how many protein molecules does the cell contain?`,
       'Number: $1.65 \\times 10^{-13} / 5.4 \\times 10^{-20} \\approx 3.0 \\times 10^{6}$.',
     ],
     answer: `About 3 million proteins. Cell Biology by the Numbers reaches the same 2-4 million by the same route, and
-proteomic counts agree. The next topics look at what those 3 million molecules are made of.`,
+direct counts by proteomics (weighing a cell's proteins type by type in a mass spectrometer, Level 2) agree. The next topics look at what those 3 million molecules are made of.`,
   },
   problems: [
     {
@@ -269,7 +291,7 @@ changes the equilibrium, not just the speed.`,
             'Lipids: membranes are separate molecules held together by the hydrophobic effect.',
             'Sugars: glycogen and cellulose are mixtures held together by hydrogen bonds only.',
             'Nucleotides: DNA strands are held together only by base pairing.',
-            'Amino acids: proteins are held in a chain by salt bridges between side chains.',
+            'Amino acids: proteins are held in a chain by attractions between charged side chains.',
           ],
           correct: 0,
           solution: 'Sugars, amino acids and nucleotides are linked by covalent glycosidic, peptide and phosphodiester bonds. Lipids assemble without any covalent bond between them.',

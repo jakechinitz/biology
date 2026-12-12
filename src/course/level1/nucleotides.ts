@@ -18,10 +18,10 @@ const AT_KCAL = -1.32 + 0.61
 const GC_KCAL = -1.83 - 0.01
 
 const GENOMES = [
-  { name: 'phage λ', bp: 48502 },
+  { name: 'phage λ (lambda, a virus that infects E. coli)', bp: 48502 },
   { name: 'E. coli', bp: 4.6e6 },
-  { name: 'haploid budding yeast', bp: 12.16e6 },
-  { name: 'a diploid human cell', bp: 6.2e9 },
+  { name: 'haploid budding yeast (one copy of each chromosome)', bp: 12.16e6 },
+  { name: 'a diploid human cell (two copies of each chromosome)', bp: 6.2e9 },
 ]
 
 export const nucleotides: Topic = {
@@ -39,15 +39,20 @@ human cell holds about two metres of DNA.`,
   body: [
     {
       kind: 'text',
-      md: `A **nucleotide** has three parts:
+      md: `Mash a strawberry with washing-up liquid and salt, filter it, and pour cold alcohol on top: white, snotty threads
+rise into the alcohol. That is DNA, a great tangle of molecules clumped together, from the fruit's cells. This topic zooms in
+on one of those molecules.
+
+A **nucleotide** has three parts:
 
 - a **base**, a flat ring of carbon and nitrogen: the two-ring **purines** adenine (A) and guanine (G), or the one-ring
   **pyrimidines** cytosine (C) and thymine (T) (uracil, U, replaces T in RNA);
-- a five-carbon **sugar**: deoxyribose in DNA, ribose in RNA, which has one extra –OH (at the 2′ carbon);
+- a five-carbon **sugar**: deoxyribose ("de-oxy": missing one oxygen) in DNA, ribose in RNA, which has one extra –OH (at
+  the 2′ carbon);
 - one or more **phosphate** groups.
 
-Base plus sugar is a **nucleoside**. ATP, the cell's energy currency, is the ribonucleotide of adenine with three
-phosphates.`,
+Base plus sugar is a **nucleoside**. ATP, the cell's energy currency, is the **ribonucleotide** (a nucleotide built on
+ribose) of adenine with three phosphates.`,
     },
     {
       kind: 'text',
@@ -55,14 +60,17 @@ phosphates.`,
 **phosphodiester** bond), so the strand has a direction, written 5′ to 3′. As the polymers topic showed, each nucleotide
 arrives as a triphosphate and the link forms as pyrophosphate leaves. The bases stick out sideways, like teeth on a comb.
 
-Each phosphate in the backbone carries a negative charge at neutral pH, so DNA is a strongly charged polymer, two
-negative charges per base pair, always surrounded by a cloud of positive ions (Na⁺, K⁺, Mg²⁺). The charges also help
-protect the backbone from attack by water. A base pair weighs about 618 Da (about 650 Da with sodium counter-ions).`,
+Each phosphate in the backbone carries a negative charge in the near-neutral fluid of a cell, so DNA is a strongly
+charged polymer, two negative charges per base pair, always surrounded by a cloud of positive ions (sodium Na⁺,
+potassium K⁺, magnesium Mg²⁺). These are its **counter-ions**, the oppositely charged ions that gather round any charged
+molecule. The charges also help protect the backbone from attack by water. A base pair weighs about 618 Da (about 650 Da
+with sodium counter-ions).`,
     },
     {
       kind: 'text',
       md: `**Pairing.** In the double helix, two strands run in opposite directions and their bases meet in the middle: A
-with T through two hydrogen bonds, G with C through three. Every pair puts a two-ring purine opposite a one-ring
+with T through two hydrogen bonds, G with C through three. Each matched pair, written A·T or G·C, is a **base pair**
+(bp), one rung of the twisted ladder, and DNA lengths are counted in base pairs. Every pair puts a two-ring purine opposite a one-ring
 pyrimidine, so all four pairs have the same width and the helix stays a uniform 2 nm across.
 
 Pairing makes the strands **complementary**: the sequence of one fixes the sequence of the other. So in any
@@ -94,7 +102,7 @@ stable.`,
     {
       kind: 'callout',
       tone: 'number',
-      md: `**B-DNA, the form in cells:** a right-handed helix about **2 nm** across, rising about **0.34 nm per base pair**
+      md: `**B-DNA, the form in cells** (the letter comes from the 1950s X-ray studies, which found an "A" and a "B" form): a right-handed helix about **2 nm** across, rising about **0.34 nm per base pair**
 (measurements give 0.33-0.34 nm), with **10.5 base pairs per turn** (one turn about 3.5-3.6 nm). The two backbones leave a
 **major groove** about 2.2 nm wide and a **minor groove** about 1.2 nm wide, where the edges of the bases are exposed to
 proteins.`,
@@ -107,19 +115,25 @@ scales: it bends appreciably only over about 50 nm (about 150 bp), its persisten
     },
     {
       kind: 'text',
-      md: `**Genome sizes** span a millionfold among cellular life, from about 0.1 Mb in insect endosymbionts to about
-150 Gb in some plants:
+      md: `**Genome sizes.** An organism's **genome** is one full copy of its DNA, often split into several separate
+molecules called **chromosomes**. Sizes are counted in kilobases (kb, a thousand base pairs), megabases (Mb, a million)
+and gigabases (Gb, a billion). Many cells hold two copies of each chromosome, one from each parent, and are called
+**diploid**; a cell with one copy is **haploid**.
+
+Genome sizes span a millionfold among cellular life, from about 0.1 Mb in insect **endosymbionts** (bacteria that live
+inside an insect's cells and cannot survive outside) to about 150 Gb in some plants:
 
 | Organism | Genome (one copy) | Protein-coding genes |
 |---|---|---|
 | *Nasuia* (endosymbiont), smallest known | 112 kb | |
 | *E. coli* | 4.6 Mb | about 4,300 |
-| Budding yeast | 12.2 Mb on 16 chromosomes | about 6,300 |
+| Budding yeast (baker's yeast, a single-celled fungus) | 12.2 Mb on 16 chromosomes | about 6,300 |
 | Human | 3.1 Gb (6.2 Gb in a diploid cell) | 19,000-20,000 |
 
-Gene number does not track genome size. The worm *C. elegans* has about as many protein-coding genes as a human in a
-genome more than 20 times smaller, and only 1-2% of the human genome codes for protein. Most differences in size come
-from repetitive DNA.`,
+Gene number does not track genome size. The worm *C. elegans* (a millimetre-long roundworm used as a laboratory
+animal) has about as many protein-coding genes as a human in a genome more than 20 times smaller, and only 1-2% of the
+human genome codes for protein. Most differences in size come from **repetitive DNA**, many copies of the same few
+sequences.`,
     },
     {
       kind: 'text',
@@ -130,7 +144,7 @@ across: 200,000 times its width.
 Volume is not the difficulty. Treated as a 2 nm-wide rod, 2 m of DNA occupies about 6.6 µm³, about 1% of a 10 µm
 nucleus (yeast DNA fills about 0.3% of its nucleus). The difficulty is organisation: keeping two metres of thread
 untangled, letting the right stretches be read, and separating the copies at division. Eukaryotes start by wrapping
-147 bp at a time, about 1.75 turns, around disc-shaped histone protein spools about 10 nm across, called
+147 bp at a time, about 1.75 turns, around disc-shaped spools made of **histones** (small, positively charged proteins), about 10 nm across, called
 **nucleosomes**; Level 4 shows how that packing also stores memory.`,
     },
     {
@@ -193,7 +207,7 @@ millimetres?`,
         const unit = human ? 'pg' : 'fg'
         return {
           kind: 'numeric',
-          prompt: `At about ${BP_DA} Da per base pair, what is the mass of the DNA of ${g.name} (${num(g.bp, 4)} bp), in ${unit}?
+          prompt: `At about ${BP_DA} Da per base pair, what is the mass of the DNA of ${g.name}, ${num(g.bp, 4)} bp, in ${unit}?
 (1 Da = $1.66 \\times 10^{-24}$ g.)`,
           answer,
           unit,

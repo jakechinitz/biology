@@ -23,6 +23,18 @@ cell's energy budget are built from these three designs.`,
   body: [
     {
       kind: 'text',
+      md: `Picture the membrane as the wall of a walled city. The wall keeps almost everything out; all trade goes through
+gates, and the gates come in three designs: open archways, revolving doors, and doors with a paid porter who can carry
+goods uphill. This topic is about those gates, which are proteins set into the membrane. Here is one, drawn from its
+measured atomic structure:`,
+    },
+    {
+      kind: 'media',
+      id: 'pdb101-motm-atp-synthase-dimer',
+      caption: 'An illustration (not a photograph) built from a real atomic structure: two copies of ATP synthase sitting in the membrane of a mitochondrion. Notice the band of the membrane and how the protein passes right through it, with large parts sticking out on each side. Level 3 explains this machine.',
+    },
+    {
+      kind: 'text',
       md: `About a quarter of protein-coding genes encode **membrane proteins**: proteins that sit in a membrane rather
 than floating in the cytoplasm. The ones that span it face an awkward problem. The middle of the membrane is oil, and a
 protein chain is full of polar groups: every peptide bond has an N-H and a C=O that would like hydrogen-bond partners.`,
@@ -54,11 +66,11 @@ a barrel.`,
       kind: 'text',
       md: `| Kind | Example | Rate per protein |
 |---|---|---|
-| Water channel | Aquaporin (per monomer) | about $10^9$ water molecules/s |
-| Ion channel | K⁺ channel | $10^7$-$10^8$ ions/s |
-| Fast carrier | Cl⁻/HCO₃⁻ exchanger of red blood cells | about $10^5$/s |
+| Water channel | Aquaporin (per **monomer**, one chain of the four-chain protein) | about $10^9$ water molecules/s |
+| Ion channel | K⁺ (potassium) channel | $10^7$-$10^8$ ions/s |
+| Fast carrier | Cl⁻/HCO₃⁻ exchanger of red blood cells (swaps chloride for bicarbonate) | about $10^5$/s |
 | Typical carrier | Sugar transporters | about 100/s (30-300) |
-| Pump | Na⁺/K⁺-ATPase | about 150 cycles/s at full speed |
+| Pump | Na⁺/K⁺-ATPase (an **ATPase** is an enzyme that splits ATP) | about 150 cycles/s at full speed |
 
 The gap comes from what must happen per molecule. A channel does not move at all while ions pass, so its limit is
 how fast ions can diffuse in single file. A carrier must change its whole shape once for every cargo, a motion that
@@ -67,7 +79,8 @@ takes milliseconds. A pump must also bind ATP, split it and release the products
     {
       kind: 'callout',
       tone: 'number',
-      md: `**Channel about $10^7$ ions/s; carrier about $10^2$/s; pump about $10^2$/s.** One picoampere of current is
+      md: `**Channel about $10^7$ ions/s; carrier about $10^2$/s; pump about $10^2$/s.** An ampere is one coulomb of charge
+per second, so one picoampere (pA, $10^{-12}$ A) of current is
 $10^{-12} / 1.6 \\times 10^{-19} \\approx 6 \\times 10^6$ ions per second, so single open channels, which carry a few
 pA, can be measured one molecule at a time.`,
     },
@@ -78,8 +91,8 @@ ions per second, close to the rate at which K⁺ diffuses in water, while passin
 That looks paradoxical: Na⁺ (radius 0.95 Å) is *smaller* than K⁺ (1.33 Å). A sieve would let the smaller ion through.
 
 The structure solved by Roderick MacKinnon's group in 1998 (Nobel Prize 2003) explained it. The narrowest part, the
-**selectivity filter**, is lined by backbone carbonyl oxygens from a five-residue motif (TVGYG) contributed by each of
-four subunits.
+**selectivity filter**, is lined by backbone **carbonyl** oxygens (the O of each backbone C=O) from a five-residue
+**motif**, a short recurring sequence, TVGYG (Thr-Val-Gly-Tyr-Gly), contributed by each of four subunits.
 
 Water molecules normally surround a K⁺ ion; to enter the filter the ion must shed them. The carbonyl
 oxygens sit exactly where those water oxygens were, so a K⁺ ion trades its water shell for an equally good one and pays
@@ -96,8 +109,8 @@ flow coexist.`,
     },
     {
       kind: 'text',
-      md: `**A carrier: the glucose transporter.** The human glucose transporters (GLUTs) have twelve membrane-spanning
-helices. Glucose binds in a pocket open to one side; the protein rocks so the pocket opens to the other side; glucose
+      md: `**A carrier: the glucose transporter.** The human glucose transporters (GLUTs, for "glucose transporter") have
+twelve membrane-spanning helices. Glucose binds in a pocket open to one side; the protein rocks so the pocket opens to the other side; glucose
 leaves. With no energy input this only lets glucose run down its concentration gradient (**facilitated diffusion**),
 but at a rate a bare bilayer could never match. Other carriers couple cargo to Na⁺ or H⁺ running downhill, which lets
 the cell concentrate sugars and amino acids using an ion gradient that a pump built.`,
@@ -116,7 +129,8 @@ every nerve impulse lets Na⁺ in and K⁺ out that must be pumped back.`,
       kind: 'text',
       md: `**Aquaporins.** Water crosses a bare bilayer reasonably well, but cells that move a lot of water, such as
 those of the kidney, need much more. Aquaporins (discovered by Peter Agre, Nobel Prize 2003) are tetramers; each
-monomer is a bundle of six helices around a narrow pore, lined in part by two conserved Asn-Pro-Ala (NPA) motifs,
+monomer is a bundle of six helices around a narrow pore, lined in part by two **conserved** (the same in every
+aquaporin) Asn-Pro-Ala (NPA) motifs,
 that passes about a billion water molecules per second in single file. The pore blocks ions, **including protons**. That matters: a pore that leaked protons
 would short-circuit the proton gradients that power mitochondria.`,
     },
@@ -125,7 +139,8 @@ would short-circuit the proton gradients that power mitochondria.`,
       tone: 'caution',
       md: `"Channels are passive" does not mean channels are unimportant to energy. Channels never move ions uphill, but
 every ion a channel lets run downhill is one a pump must later push back with ATP. In a neuron the channels spend the
-gradient and the pump pays for it. Level 7 builds the action potential from voltage-gated channels; Level 3 meets ATP
+gradient and the pump pays for it. Level 7 builds the action potential (the nerve impulse) from voltage-gated channels, which open when the membrane
+voltage changes; Level 3 meets ATP
 synthase, a pump running backwards that makes ATP from a proton gradient.`,
     },
   ],

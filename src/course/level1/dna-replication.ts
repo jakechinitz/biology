@@ -24,15 +24,18 @@ export const dnaReplication: Topic = {
   why: `Every cell division starts with a complete copy of the genome, made fast enough to keep up with growth and
 accurately enough that the copy still works. Both requirements are severe: a human cell copies six billion base pairs
 in about ten hours and makes less than one mistake doing it. How the cell manages both explains the odd geometry of the
-replication fork and why accuracy is built in layers, and Level 8 reuses the same polymerase in a test tube for PCR.`,
+replication fork and why accuracy is built in layers, and Level 8 reuses the same copying enzyme in a test tube for
+PCR (the polymerase chain reaction, which copies a chosen stretch of DNA over and over).`,
   body: [
     {
       kind: 'text',
-      md: `The double helix (previous topic) carries its own copying instructions: each strand fixes the sequence of
+      md: `Before a cell splits in two it must hand each daughter a full set of DNA, so every chromosome is copied once,
+completely. Watson and Crick saw the trick in the structure itself. The double helix (the nucleotides topic) carries
+its own copying instructions: each strand fixes the sequence of
 its partner through base pairing. So replication separates the strands and builds a new partner on each old one. Every
 daughter molecule ends up with one old strand and one new strand.
 
-The enzyme that builds the new strand is **DNA polymerase**. It reads the template and adds the matching nucleotide to
+The enzyme that builds the new strand is **DNA polymerase** ("polymerase": an enzyme that makes a polymer). It reads the template and adds the matching nucleotide to
 the end of the growing strand. The incoming building block is a nucleotide *triphosphate* (dATP, dCTP, dGTP or dTTP):
 two of its three phosphates are cut off as pyrophosphate, and that release pays for the new bond.`,
     },
@@ -48,27 +51,32 @@ two of its three phosphates are cut off as pyrophosphate, and that release pays 
     },
     {
       kind: 'text',
-      md: `The result is the **replication fork**. A ring-shaped **helicase** of six subunits walks along the DNA and
-prises the strands apart. On one side, the **leading strand** is made continuously, following the helicase. On the
-other, the **lagging strand** is made backwards in short pieces called **Okazaki fragments**, each started from its
-own RNA primer: about 2000 nucleotides long in *E. coli* and only 100-200 in eukaryotes.
+      md: `The result is the **replication fork**, the Y-shaped point where the parent helix splits into two template
+strands. A ring-shaped **helicase**, built of six protein chains, walks along the DNA and prises the strands apart. On one side, the **leading strand** is made continuously, following the helicase. On the
+other, the **lagging strand** is made backwards in short pieces called **Okazaki fragments** (after Reiji and Tsuneko
+Okazaki, who found them), each started from its own RNA primer: about 2000 nucleotides long in *E. coli* and only 100-200 in eukaryotes.
 
-The primers are then removed and filled in with DNA, and **DNA ligase** seals the remaining nicks into a continuous
-strand. In a human cell that means tens of millions of fragments to start, fill and join every time the genome is
+The primers are then removed and filled in with DNA, and **DNA ligase** seals the remaining **nicks** (breaks in one
+strand's backbone) into a continuous strand. In a human cell that means tens of millions of fragments to start, fill and join every time the genome is
 copied. The whole machine at the fork, the **replisome**, usually carries three polymerases in *E. coli*, not two.`,
     },
-    { kind: 'media', id: 'wehi-dna-replication-2010' },
+    {
+      kind: 'media',
+      id: 'wehi-dna-replication-2010',
+      caption: 'An animation, not footage, at the replication fork. Notice the helix being unzipped and the two new strands being made in different ways: one smoothly, one in pieces. It is not to time scale.',
+    },
     {
       kind: 'text',
       md: `**Speed.** In *E. coli* a fork moves at roughly 600 base pairs per second inside the cell, and the purified
-polymerase III holoenzyme runs at about 750 nucleotides per second. The circular genome of 4.6 million base pairs is
-copied from a single origin by two forks running in opposite directions, so at 600-1000 bp/s per fork replication takes
+polymerase III holoenzyme (*E. coli*'s main copying polymerase, with all its helper parts attached) runs at about 750
+nucleotides per second. The circular genome of 4.6 million base pairs is copied from a single starting point, the
+**origin**, by two forks running in opposite directions, so at 600-1000 bp/s per fork replication takes
 about 40-65 minutes.
 
 Human forks are far slower, about 25-30 bp/s (1.5-1.7 kb per minute), with reported values from about 4 to 40 bp/s.
 At that speed a single fork would need about **seven years** to copy a diploid genome of 6.2 billion base pairs. The
-cell solves this in parallel: 30,000 to 50,000 **origins of replication** fire in each S phase (the part of the cell
-cycle when DNA is copied), which lasts about 10 hours in many human cells.`,
+cell solves this in parallel: 30,000 to 50,000 **origins of replication** fire in each S phase (the part of the **cell
+cycle**, the round of growth and division, when DNA is copied), which lasts about 10 hours in many human cells.`,
     },
     {
       kind: 'callout',
@@ -104,19 +112,19 @@ Cells reach $10^{-10}$ by checking three times in series, and the error fraction
 | Stage | What happens | Errors that get through |
 |---|---|---|
 | Base selection | The polymerase's active site favours the correctly paired nucleotide | about $10^{-5}$ (roughly $10^{-4}$ to $10^{-6}$ by enzyme) |
-| Proofreading | A 3′ → 5′ exonuclease in the polymerase removes a just-added mismatch | about $10^{-2}$ of those remain (measured gains 10- to 100-fold) |
+| Proofreading | An **exonuclease** (a part that chews nucleotides off a strand's end, working backwards, 3′ → 5′) built into the polymerase removes a just-added **mismatch** (a wrongly paired base) | about $10^{-2}$ of those remain (measured gains 10- to 100-fold) |
 | Mismatch repair | After the fork passes, proteins find mismatches and fix the new strand | about $10^{-3}$ remain (100- to 1000-fold) |
 | **Overall** | | **about $10^{-10}$ per base per copy** |`,
     },
     {
       kind: 'text',
       md: `Mismatch repair has a problem to solve: a mismatch is just two bases that do not pair, and the repair system
-must know which one is the new, wrong one. In *E. coli* it reads a chemical tag. The old strand is methylated at GATC
-sites, and the new strand is briefly not, so the repair proteins cut out the stretch on the unmethylated strand.
+must know which one is the new, wrong one. In *E. coli* it reads a chemical tag. The old strand carries a **methyl group** (–CH₃) on the A of every
+GATC sequence, and the new strand briefly does not, so the repair proteins cut out the stretch on the unmethylated strand.
 
 What does $10^{-10}$ buy? *E. coli* copies 4.6 million base pairs, so it makes an error in about one replication in two
 thousand. A human cell copying 6.2 billion base pairs makes about 0.6 errors per division, which matches measured
-estimates of 0.1 to 1 mutation per genome per replication. With base selection alone it would be about 60,000.`,
+estimates of 0.1 to 1 **mutation** (a permanent change in the DNA sequence) per genome per replication. With base selection alone it would be about 60,000.`,
     },
     {
       kind: 'callout',
@@ -128,8 +136,9 @@ built from roughly $10^{-5} \\times 10^{-2} \\times 10^{-3}$.`,
     {
       kind: 'callout',
       tone: 'caution',
-      md: `Do not confuse errors per **replication** with mutations per **generation**. The human germline goes through
-of order a hundred cell divisions between fertilisation and a sperm or egg, so the per-generation rate (about $10^{-8}$ per
+      md: `Do not confuse errors per **replication** with mutations per **generation**. The human **germline** (the line of
+cells that leads to sperm and eggs) goes through of order a hundred cell divisions between fertilisation and a sperm or
+egg, so the per-generation rate (about $10^{-8}$ per
 base, or 10-100 new mutations per child) is about a hundred times the per-copy rate. Level 6 builds on these rates in
 cancer, where losing mismatch repair raises the mutation rate a hundredfold or more.`,
     },

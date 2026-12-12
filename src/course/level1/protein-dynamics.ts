@@ -19,12 +19,17 @@ export const proteinDynamics: Topic = {
   minutes: 18,
   why: `A structure in a database is a still photograph, but the protein in a cell is never still. Its shapes interconvert
 constantly, and which shapes are populated, and how fast they swap, is what lets an enzyme open and close around its
-substrate or a receptor switch on when a hormone binds. Some proteins carry this to the limit and have no single shape at
+**substrate** (the molecule it works on) or a receptor switch on when a **hormone** (a signal molecule carried in the
+blood, such as adrenaline or insulin) binds. Some proteins carry this to the limit and have no single shape at
 all. This topic sets up allostery, enzyme kinetics and much of signalling.`,
   body: [
     {
       kind: 'text',
-      md: `**An ensemble, not a shape.** A folded protein sits in a deep free-energy valley, but the valley floor has
+      md: `Picture a crowd photographed from above every second. Any one photo is sharp, but the crowd never holds still,
+and over a minute you could tally what fraction of the time each spot was occupied. A protein is like that crowd: the
+structures of the last two topics are single photos.
+
+**An ensemble, not a shape.** A folded protein sits in a deep free-energy valley, but the valley floor has
 dips and side pockets: slightly different arrangements of loops, side chains or whole domains. At any moment the
 molecules in a test tube are spread across these **conformations**, and the collection is called an **ensemble**.
 
@@ -39,28 +44,38 @@ under 1%.`,
     { kind: 'sim', sim: 'boltzmann', caption: 'Treat the two levels as two shapes of one protein. A gap of 1-3 kT leaves the upper shape well populated; binding something that lowers the upper shape\'s energy shifts the whole population.' },
     {
       kind: 'text',
-      md: `Real examples sit right in this range. In the enzyme cyclophilin A, NMR shows minor conformations of active-site
-side chains only about 1-2 kcal/mol (about 1.6-3.2 $k_BT$) above the main one, so they hold roughly 4-16% of the
-molecules. A crystal structure, which shows the most populated shape, can miss them entirely, yet such **excited states**
-are often the ones that do the chemistry.`,
+      md: `Real examples sit right in this range. Cyclophilin A is an enzyme that speeds up the slow cis-trans switch of
+the bond before a proline (from the amino-acids topic). In it, NMR shows minor conformations of active-site side chains
+only about 1-2 kcal/mol (about 1.6-3.2 $k_BT$) above the main one, so they hold roughly 4-16% of the molecules. A crystal
+structure, which shows the most populated shape, can miss them entirely, yet such **excited states** (minor,
+higher-energy shapes) are often the ones that do the chemistry.`,
     },
     {
       kind: 'callout',
       tone: 'key',
       md: `A protein is a population of shapes with Boltzmann weights. Anything that changes the free energy of one shape,
-such as a bound molecule, a mutation or an added phosphate, shifts the populations. That is how proteins switch, and it
+such as a bound molecule, a mutation or an added phosphate (cells switch many proteins by bolting a phosphate group
+onto a side chain, a later topic), shifts the populations. That is how proteins switch, and it
 is the basis of allostery.`,
     },
     {
       kind: 'text',
-      md: `**Every timescale at once.** Protein motions span about sixteen powers of ten in time:
+      md: `**Every timescale at once.** Protein motions span about sixteen powers of ten in time, from femtoseconds
+(fs, $10^{-15}$ s) and picoseconds (ps, $10^{-12}$ s) to minutes. Each range needs its own way of watching:
+
+- **infrared spectroscopy** finds which infrared frequencies a molecule absorbs, which are its bond vibrations;
+- **NMR relaxation** (and its variant, relaxation dispersion) measures how fast the magnetic signals of atomic nuclei
+  fade or shift, which depends on how the atoms around them move;
+- **single-molecule** experiments follow one molecule at a time instead of averaging millions (Level 2);
+- **hydrogen-deuterium exchange** soaks the protein in heavy water (deuterium is hydrogen with an extra neutron) and
+  times how long each backbone N–H takes to swap its hydrogen, which it can only do when that part unfolds.
 
 | Motion | Typical time | How it is seen |
 |---|---|---|
 | Bond vibrations | 10-100 fs (frequencies $10^{13}$-$10^{14}$ Hz) | infrared spectroscopy |
 | Flickers of side-chain and backbone angles | ps to ns | NMR relaxation, simulations |
 | Loop and domain motions, exchange between conformations | µs to ms | NMR relaxation dispersion |
-| Large gated rearrangements (for example opening a proteasome's entry pore) | seconds | NMR exchange, single molecules |
+| Large gated rearrangements (for example opening the entry pore of a proteasome, the cell's protein shredder) | seconds | NMR exchange, single molecules |
 | Local unfolding that exposes buried backbone hydrogens | seconds to minutes and longer | hydrogen-deuterium exchange |
 
 Small, fast motions are cheap and happen everywhere; large, slow ones need many contacts to break at once.`,
@@ -72,7 +87,8 @@ barrier $\\Delta G^\\ddagger$ is slowed by $e^{-\\Delta G^\\ddagger/k_BT}$: ever
 30 $k_BT$ high slows a motion by $e^{30} \\approx 10^{13}$. A few weak contacts make a low barrier and a fast motion; a whole
 domain held by dozens of contacts makes a high one.
 
-Enzymes often turn over at the speed of these motions. In cyclophilin A, the active site interconverts about 1,100 to
+Enzymes often **turn over** (complete one round of chemistry, the **catalytic cycle**, and reset) at the speed of these
+motions. In cyclophilin A, the active site interconverts about 1,100 to
 2,300 times a second, matching the catalytic cycle, and in many enzymes millisecond loop motions are what limit the
 rate. The enzymes topic returns to this.`,
     },
@@ -84,21 +100,28 @@ that no single structure describes it. They are common in eukaryotes and rare in
 stretches longer than 30 residues occur in about **33% of eukaryotic proteins, 4.2% of bacterial and 2% of archaeal**
 ones.
 
-Their sequences give them away: few oily residues (W, C, F, I, Y, V, L are scarce) and many charged or small polar ones
-(A, R, G, Q, S, P, E, K), often with a high net charge that pushes the chain apart. Without an oily core there is nothing
+Their sequences give them away, written here in the one-letter codes of the amino-acids topic: few oily or bulky
+residues (W, C, F, I, Y, V, L, that is Trp, Cys, Phe, Ile, Tyr, Val, Leu, are scarce) and many charged or small polar
+ones (A, R, G, Q, S, P, E, K: Ala, Arg, Gly, Gln, Ser, Pro, Glu, Lys), often with a high net charge that pushes the chain apart. Without an oily core there is nothing
 to fold around.`,
     },
     {
       kind: 'text',
       md: `Disorder is often a feature. Many disordered regions fold only when they bind a partner (**coupled folding and
-binding**), and one region can fold differently onto different partners. The tumour suppressor p53 and the DNA-repair
-protein BRCA1 both carry large disordered regions through which they make many of their contacts. Disorder also has a
-dark side: α-synuclein and tau, both disordered, are the proteins that aggregate in Parkinson's and Alzheimer's disease.`,
+binding**), and one region can fold differently onto different partners. Two proteins that guard against cancer both
+work this way: p53, which halts cell division when DNA is damaged, and BRCA1, a DNA-repair protein whose inherited
+defects raise the risk of breast cancer. Both carry large disordered regions through which they make many of their
+contacts. Disorder also has a dark side: α-synuclein (a small protein of nerve endings) and tau (which normally binds the
+internal fibres of nerve cells), both disordered, are the proteins that aggregate in Parkinson's and Alzheimer's
+disease.`,
     },
     {
       kind: 'text',
-      md: `**Condensates.** Cells also have compartments with no membrane, such as the nucleolus, stress granules and P
-bodies. In 2009 Brangwynne, Hyman and colleagues showed that P granules in worm embryos behave like liquid droplets,
+      md: `**Condensates.** Cells also have compartments with no membrane: the **nucleolus**, a dense patch inside the
+nucleus where ribosomes are assembled; **stress granules**, clumps of RNA and protein that appear when a cell is
+stressed, for example by heat; and **P bodies**, clumps where messenger RNAs are stored or destroyed. In 2009 Brangwynne,
+Hyman and colleagues showed that P granules in the embryos of *C. elegans* (a millimetre-long roundworm used as a
+laboratory animal) behave like liquid droplets,
 separating from the cytoplasm as oil does from water. The proposed mechanism is **phase separation**: molecules with
 many weak sticky sites, often disordered regions or RNA, attract each other just enough to form a dense liquid phase,
 as a few-$k_BT$ interaction repeated many times can do. Such droplets can grow to micrometres.`,
@@ -106,11 +129,13 @@ as a few-$k_BT$ interaction repeated many times can do. Such droplets can grow t
     {
       kind: 'callout',
       tone: 'caution',
-      md: `Condensates are real, but much about them is open. Round shape, fusion of droplets, fluorescence recovery after
-bleaching and dissolving with the alcohol 1,6-hexanediol are often taken as proof of phase separation, yet each can arise
+      md: `Condensates are real, but much about them is open. The usual tests are a round shape, droplets fusing,
+**fluorescence recovery after photobleaching** (tag the protein with a glowing label, bleach a spot with a laser, and
+time how fast unbleached molecules move back in; Level 2) and dissolving with the alcohol 1,6-hexanediol. They are often
+taken as proof of phase separation, yet each can arise
 in other ways: proteins that bind stably to clustered sites can show the same recovery, and hexanediol has side effects
-of its own. Many studies relied on over-expressed proteins, and for most condensates, evidence that phase separation does
-a job at natural expression levels is still thin. Treat "this protein phase-separates in cells" as a hypothesis to test.`,
+of its own. Many studies relied on **over-expressed** proteins (cells engineered to make far more of the protein than normal),
+and for most condensates, evidence that phase separation does a job at natural levels is still thin. Treat "this protein phase-separates in cells" as a hypothesis to test.`,
     },
     {
       kind: 'text',

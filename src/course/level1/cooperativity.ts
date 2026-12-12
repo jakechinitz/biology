@@ -22,7 +22,12 @@ each soft, and the Hill equation that describes it reappears in gene regulation,
   body: [
     {
       kind: 'text',
-      md: `Start from the previous topic. With $p = c/(c + K_d)$, the concentration that gives occupancy $p$ is
+      md: `Your blood loads oxygen in the lungs and unloads it in your muscles, yet the oxygen level in the two places
+differs only a few-fold. A carrier that loads almost fully in one place and unloads a large share in the other, over
+so small a change, has to be a switch. This topic shows why simple binding cannot do that, and how the oxygen carrier
+in your blood does.
+
+Start from the previous topic. With $p = c/(c + K_d)$, the concentration that gives occupancy $p$ is
 $c = K_d\\,p/(1-p)$. So 10% occupancy needs $c = K_d/9$ and 90% needs $c = 9K_d$:
 
 $$\\frac{c_{90}}{c_{10}} = \\frac{9K_d}{K_d/9} = 81.$$
@@ -60,7 +65,9 @@ already shrinks the 10-90% span from 81-fold to about 12-fold.`,
     },
     {
       kind: 'text',
-      md: `**The Hill equation.** In 1910 Archibald Hill fitted haemoglobin's S-shaped oxygen curve with
+      md: `**The Hill equation.** The oxygen carrier is **haemoglobin**, the protein that fills red blood cells: four
+folded chains, each holding a **haem** group (a flat ring with an iron atom at its centre) that binds one oxygen
+molecule. In 1910 the physiologist Archibald Hill fitted haemoglobin's S-shaped oxygen curve with
 
 $$\\theta = \\frac{c^n}{c^n + K^n},$$
 
@@ -86,9 +93,11 @@ occur. Real proteins fall short, so $n$ is a measure of steepness, not a count o
     { kind: 'sim', sim: 'binding-curve', caption: 'Raise the Hill coefficient from 1 to 4 and watch the marked 10-90% span shrink from 81-fold to 3-fold while the midpoint stays at K.' },
     {
       kind: 'text',
-      md: `**Haemoglobin, the classic.** Haemoglobin carries four haem groups, so four oxygen sites, and its curve has
-$n \\approx 2.8$ with half saturation at a partial pressure ($P_{50}$) of about 26.6 mmHg. Blood leaving the lungs is at
-about 75-100 mmHg of oxygen; blood returning in the veins is at about 30-40 mmHg. Compare it with an imaginary
+      md: `**Haemoglobin, the classic.** Oxygen levels in blood are given as a **partial pressure**, the part of the gas
+pressure due to oxygen alone, in **mmHg** (millimetres of mercury, the old barometer unit; the whole atmosphere at sea
+level presses at about 760 mmHg). Haemoglobin carries four haem groups, so four oxygen sites, and its curve has
+$n \\approx 2.8$ with half saturation at a partial pressure ($P_{50}$) of about 26.6 mmHg. Blood leaving the lungs
+(in the arteries) is at about 75-100 mmHg of oxygen; blood returning in the veins is at about 30-40 mmHg. Compare it with an imaginary
 non-cooperative carrier with the same $P_{50}$:
 
 | Oxygen (mmHg) | Haemoglobin ($n = 2.8$) | Same $P_{50}$, $n = 1$ |
@@ -119,8 +128,9 @@ coefficient below 1 means the opposite, **negative cooperativity**: each ligand 
     {
       kind: 'text',
       md: `The Hill equation describes the switch; it does not say how one site influences another a few nanometres away.
-The next topic, allostery, answers that with shape changes. Level 4 reuses the Hill curve as the input function of
-genes and builds even sharper switches from enzyme cascades.`,
+The next topic, allostery, answers that with shape changes. Level 4 reuses the Hill curve to describe how strongly
+a gene is switched on by its regulators, and builds even sharper switches from **enzyme cascades** (chains of enzymes,
+each switching on the next).`,
     },
   ],
   worked: {
@@ -295,6 +305,11 @@ occur; haemoglobin's partly oxygenated forms are rare but real, so $n$ falls bet
       title: 'Wikipedia: Myoglobin',
       url: 'https://en.wikipedia.org/wiki/Myoglobin',
       detail: 'Higher oxygen affinity than haemoglobin; no cooperative binding.',
+    },
+    {
+      title: 'Wikipedia: Millimetre of mercury',
+      url: 'https://en.wikipedia.org/wiki/Millimetre_of_mercury',
+      detail: 'Originally the pressure of a 1 mm column of mercury, now 133.322 Pa; 1 standard atmosphere ≈ 760 mmHg.',
     },
     { title: 'Phillips, Kondev, Theriot & Garcia, Physical Biology of the Cell, 2nd ed.', detail: 'Ch. 7, Two-state systems: from ion channels to cooperative binding' },
   ],

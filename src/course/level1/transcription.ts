@@ -23,35 +23,44 @@ lifetimes, copies per cell) are the inputs for every gene circuit in Level 4.`,
   body: [
     {
       kind: 'text',
-      md: `**RNA polymerase** copies one strand of a gene, the *template strand*, into RNA. The chemistry is the same as
-DNA replication: nucleotide triphosphates (here ATP, CTP, GTP and UTP, with uracil in place of thymine) are added to the
-3′ end of the growing chain, and pyrophosphate is released. Two differences matter.
+      md: `A library keeps its rare manuscripts in a vault and hands readers photocopies, which can be marked, lost and
+replaced. A cell treats its genes the same way: the DNA stays put, and the cell makes disposable RNA copies of the
+genes it needs right now. Making that copy is **transcription**.
 
-- **No primer.** RNA polymerase can start a chain from scratch, so it needs only a signal telling it where to begin.
-- **Far lower accuracy.** RNA polymerase has only limited error correction and no mismatch repair follows it, so
+**RNA polymerase**, a large enzyme, copies one strand of a gene, the *template strand* (the strand that is read), into
+RNA. The chemistry is the chain-building of the polymers topic: nucleotide triphosphates (here ATP, CTP, GTP and UTP,
+with uracil in place of thymine) are added to the 3′ end of the growing chain, and pyrophosphate is released. The
+enzymes that copy DNA itself, the **DNA polymerases** (a later topic), work the same way. Two differences matter.
+
+- **No primer.** A DNA polymerase can only lengthen an existing chain, so it needs a short starter piece, a
+  **primer**. RNA polymerase can start a chain from scratch, so it needs only a signal telling it where to begin.
+- **Far lower accuracy.** RNA polymerase has only limited error correction, and no **mismatch repair** (a second system
+  that checks newly copied DNA and fixes wrong letters) follows it, so
   transcription makes about one error per $10^4$ to $10^5$ bases, against one per $10^{10}$ for replication. A wrong letter in one RNA copy spoils one short-lived message; the gene itself is untouched.`,
     },
     {
       kind: 'text',
-      md: `**Where to start: promoters.** A *promoter* is the stretch of DNA just upstream of a gene where the polymerase
-binds and opens the helix. In bacteria the key parts are two short sequences, centred about 10 and 35 bases before the
+      md: `**Where to start: promoters.** A *promoter* is the stretch of DNA just **upstream** of a gene (just before its
+start, reading in the 5′-to-3′ direction) where the polymerase binds and opens the helix. In bacteria the key parts are two short sequences, centred about 10 and 35 bases before the
 start site, with best-matching ("consensus") versions TATAAT and TTGACA, separated by about 17 bp.
 
-The polymerase core does not read these on its own. A detachable subunit, the **sigma factor**, recognises the two
+The polymerase **core** (the enzyme's permanent set of protein chains) does not read these on its own. A detachable
+**subunit** (an extra protein chain that joins the complex), the **sigma factor**, recognises the two
 boxes and positions the enzyme. Natural promoters rarely match the consensus exactly, and how closely they match helps
 set how often transcription starts: changing only the spacer between the boxes can alter promoter strength up to 600-fold.`,
     },
     {
       kind: 'text',
-      md: `Swapping the sigma factor reprograms the cell. *E. coli* has seven:
+      md: `Swapping the sigma factor reprograms the cell. *E. coli* has seven, named σ (sigma) with their mass in kDa. A
+gene is **expressed** when the cell is making its RNA and protein.
 
 | Sigma factor | Turns on |
 |---|---|
-| σ70 | Housekeeping genes, most of what a growing cell expresses |
-| σ32 | Heat-shock genes: chaperones, proteases, repair enzymes |
-| σ38 | Genes for starvation and stationary phase |
-| σ28 | Flagella and chemotaxis |
-| σ24, σ54, σ19 | Envelope stress, nitrogen limitation, iron uptake |
+| σ70 | Housekeeping genes (the everyday genes any growing cell needs), most of what a growing cell expresses |
+| σ32 | Heat-shock genes: **chaperones** (proteins that help others fold), **proteases** (protein-cutting enzymes), repair enzymes |
+| σ38 | Genes for starvation and **stationary phase** (when a culture stops growing because the food has run out) |
+| σ28 | **Flagella** (the whip-like propellers bacteria swim with) and **chemotaxis** (steering towards food) |
+| σ24, σ54, σ19 | Envelope stress (damage to the cell's outer layers), nitrogen limitation, iron uptake |
 
 Each sigma competes for the same pool of core polymerases (about 1500 to 11,000 per cell, depending on growth
 rate), so making more of one sigma shifts polymerase toward its genes. Binding a promoter is a binding problem
@@ -60,26 +69,31 @@ the site.`,
     },
     {
       kind: 'text',
-      md: `Eukaryotes use a different set-up. **RNA polymerase II**, which makes messenger RNA, needs at least seven
-general transcription factors to assemble at a promoter. Many promoters carry a **TATA box** (consensus TATAAA) within
-30-40 bp of the start site, recognised by TATA-binding protein; others lack it. Level 4 adds the activators, repressors and
-distant enhancers that decide which promoters are used.`,
+      md: `Eukaryotes use a different set-up. They have several RNA polymerases; **RNA polymerase II** is the one that
+makes messenger RNA, and it needs at least seven **general transcription factors** (proteins needed at every such
+promoter, not just some) to assemble at a promoter. Many promoters carry a **TATA box** (consensus TATAAA) within
+30-40 bp of the start site, recognised by TATA-binding protein; others lack it. Level 4 adds the activators and repressors
+(proteins that turn particular genes up or down) and the distant **enhancers** (switch sequences that can sit far from
+the gene) that decide which promoters are used.`,
     },
     {
       kind: 'text',
-      md: `**Elongation speed.** Once under way, the polymerase moves along the gene:
+      md: `**Elongation speed.** Once under way, the polymerase moves along the gene, adding nucleotides (nt). HeLa is the
+standard human cell line, grown in labs since 1951.
 
 | Organism | Elongation rate |
 |---|---|
 | *E. coli* | 40-80 nt/s at full speed |
-| Fly embryo (22 °C) | about 25 nt/s |
+| Fruit-fly embryo (22 °C) | about 25 nt/s |
 | Mammalian cells | 50-100 nt/s when moving; HeLa median about 60 nt/s (30-100) |
 | Mammalian, averaged over pauses | as low as about 6 nt/s in some measurements |
 
-A 1 kb bacterial gene is read in about 12-25 seconds. In bacteria this is closely matched to translation: a ribosome makes about
-20 amino acids per second, which is 60 nucleotides of message per second, so ribosomes can follow right behind the
-polymerase. At the other extreme, the human dystrophin gene spans 2.2 million bases, and one transcript takes about
-**16 hours** to make.`,
+A 1 kb bacterial gene is read in about 12-25 seconds. In bacteria this is closely matched to **translation**, the
+ribosome building a protein from the message. Each amino acid is spelled by three letters of message, a **codon** (the
+translation topic), and a ribosome makes about 20 amino acids per second, which is 60 nucleotides of message per second,
+so ribosomes can follow right behind the polymerase. At the other extreme, the human gene for dystrophin (a muscle
+protein whose loss causes Duchenne muscular dystrophy) spans 2.2 million bases, and one **transcript** (one RNA copy)
+takes about **16 hours** to make.`,
     },
     {
       kind: 'callout',
@@ -90,7 +104,8 @@ second and leaves the first unchanged.`,
     },
     {
       kind: 'text',
-      md: `**How long a message lasts.** RNA is degraded continuously, and lifetimes differ hugely:
+      md: `**How long a message lasts.** RNA is **degraded** (cut up by RNA-destroying enzymes) continuously, and
+lifetimes differ hugely. The **cell cycle** is the time from a cell's birth to its own division.
 
 | Cell | Typical mRNA lifetime | Cell cycle (fast growth) |
 |---|---|---|
@@ -98,8 +113,9 @@ second and leaves the first unchanged.`,
 | Budding yeast | about 20 min | about 90 min |
 | Human cell | about 600 min (10 h) | a day or more (3000 min in the source's estimate) |
 
-As a rule of thumb, a message lives about a fifth of a cell cycle (a bit more in human lines that divide daily). The steady number of copies of an mRNA is production
-times lifetime (stock equals flow times residence time, from Level 0): a gene initiated once a minute whose messages last
+As a rule of thumb, a message lives about a fifth of a cell cycle (a bit more in human cell lines that divide daily). The steady number of copies of an mRNA is production
+times lifetime. Think of a bath with the plug out: the water level settles where inflow times the time each litre
+stays equals the amount in the bath (stock equals flow times residence time). a gene initiated once a minute whose messages last
 5 minutes keeps about 5 copies around. Short lifetimes let bacteria change their mRNA within minutes; the price is
 constant resynthesis.`,
     },
@@ -303,6 +319,16 @@ elongation speed and the lifetime are unchanged.`,
       title: 'BioNumbers BNID 101440: RNA polymerase molecules per E. coli cell',
       url: 'https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101440',
       detail: '1500-11,400 per cell from slow (100 min) to fast (24 min) growth (Bremer & Dennis 1996).',
+    },
+    {
+      title: 'Wikipedia: HeLa',
+      url: 'https://en.wikipedia.org/wiki/HeLa',
+      detail: 'Immortal cell line derived from cervical cancer cells taken from Henrietta Lacks on 8 February 1951.',
+    },
+    {
+      title: 'Wikipedia: Dystrophin',
+      url: 'https://en.wikipedia.org/wiki/Dystrophin',
+      detail: 'Muscle protein; gene covers 2.24 megabases, the third largest known human gene; its absence causes Duchenne muscular dystrophy.',
     },
     {
       title: 'Wikipedia, "Sigma factor"',

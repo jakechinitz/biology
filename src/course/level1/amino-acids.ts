@@ -47,25 +47,38 @@ that restriction is what makes regular shapes like helices possible.`,
   body: [
     {
       kind: 'text',
-      md: `An **amino acid** has a central carbon, the **α-carbon**, carrying four things: an amino group (–NH₂), a
-carboxyl group (–COOH), a hydrogen, and a **side chain** (written R) that differs between the twenty kinds. The first
-three are the same in all of them and become the protein's **backbone**; the side chains hang off it.
+      md: `Egg white, hair, muscle and the enzymes in your saliva are all protein, and every protein in them is a chain
+built from the same twenty small molecules, the amino acids. This topic looks at the beads; the next ones at the
+necklace.
+
+An **amino acid** has a central carbon, the **α-carbon** (alpha-carbon, written Cα), carrying four things: an **amino
+group** (–NH₂, a nitrogen with two hydrogens, which tends to pick up a proton), a **carboxyl group** (–COOH, the acid
+group of vinegar, which tends to give one up), a hydrogen, and a **side chain** (written R) that differs between the
+twenty kinds. Drawn flat it looks like this:
+
+$$\\begin{array}{c} \\text{R (side chain)} \\\\ | \\\\ \\text{H}_2\\text{N} - \\text{C}_\\alpha - \\text{COOH} \\\\ | \\\\ \\text{H} \\end{array}$$
+
+The amino group, the α-carbon with its hydrogen, and the carboxyl group are the same in all twenty and become the
+protein's **backbone**; the side chains hang off it.
 
 Free in water at pH 7, the carboxyl group (pKa about 2) has lost its proton and the amino group (pKa about 9 to 10) has
-gained one. The molecule carries a + and a − charge at once and is called a **zwitterion**.`,
+gained one. The molecule carries a + and a − charge at once and is called a **zwitterion** (German *Zwitter*, hybrid).`,
     },
     {
       kind: 'text',
-      md: `The twenty side chains sort into a few chemical groups. The pKa values below are for free amino acids.
+      md: `The twenty side chains sort into a few chemical groups. Each amino acid has a three-letter short name, used
+from here on, and a one-letter code (in brackets) for writing long sequences. **Aliphatic** means built of carbon and hydrogen in straight or branched chains, like a scrap of candle
+wax; **aromatic** means containing a flat six-sided ring of carbons, like benzene. The pKa values below are for free
+amino acids.
 
 | Group | Members | What the side chain does |
 |---|---|---|
-| Nonpolar, aliphatic | Ala, Val, Leu, Ile, Met | oily; buried inside proteins and membranes |
-| Aromatic | Phe, Trp, Tyr | flat rings; mostly oily, Tyr has an –OH (pKa 9.84) |
-| Polar, uncharged | Ser, Thr, Asn, Gln | hydrogen-bond with water and with each other |
-| Acidic | Asp (pKa 3.67), Glu (4.25) | negative at pH 7 |
-| Basic | Lys (10.40), Arg (12.3), His (6.54) | Lys and Arg positive at pH 7; His only partly |
-| Special | Gly, Pro, Cys | Gly: just H, very flexible. Pro: side chain bonds back to the backbone N, rigid. Cys: –SH (pKa 8.55), two can form a disulfide bond |
+| Nonpolar, aliphatic | Ala (A, alanine), Val (V, valine), Leu (L, leucine), Ile (I, isoleucine), Met (M, methionine) | oily; buried inside proteins and membranes |
+| Aromatic | Phe (F, phenylalanine), Trp (W, tryptophan), Tyr (Y, tyrosine) | flat rings; mostly oily, Tyr has an –OH (pKa 9.84) |
+| Polar, uncharged | Ser (S, serine), Thr (T, threonine), Asn (N, asparagine), Gln (Q, glutamine) | hydrogen-bond with water and with each other |
+| Acidic | Asp (D, aspartate, pKa 3.67), Glu (E, glutamate, 4.25) | negative at pH 7 |
+| Basic | Lys (K, lysine, 10.40), Arg (R, arginine, 12.3), His (H, histidine, 6.54) | Lys and Arg positive at pH 7; His only partly |
+| Special | Gly (G, glycine), Pro (P, proline), Cys (C, cysteine) | Gly: just H, very flexible. Pro: side chain bonds back to the backbone N, rigid. Cys: –SH (pKa 8.55), two can form a disulfide bond, a covalent S–S bridge |
 
 In human proteins the commonest residue is leucine, about 10% of all residues, and the rarest is tryptophan, about 1.2%.`,
     },
@@ -101,18 +114,20 @@ of the next (with loss of water). The chain therefore has a direction, from a fr
 free carboxyl end (the **C-terminus**), and sequences are written in that order.
 
 The nitrogen's lone pair of electrons is partly shared with the neighbouring C=O, which gives the C–N link partial
-double-bond character. Double bonds do not twist, so six atoms (the two α-carbons and the C, O, N and H between them)
+double-bond character. A double bond shares two pairs of electrons instead of one, and double bonds do not twist, so six atoms (the two α-carbons and the C, O, N and H between them)
 lie in one plane. Rotating about the bond has a barrier of about 80 kJ/mol, about 32 $k_BT$ at 25 °C, and takes 10 to
 100 s.`,
     },
     {
       kind: 'text',
       md: `The plane can sit in two ways: **trans** (the two α-carbons on opposite sides) or **cis**. Trans is far less
-crowded, and most peptide bonds are about 1000:1 trans. Before proline the crowding is nearly equal either way and the
+crowded, and most peptide bonds are about 1000:1 trans. For the bond just before a proline (written X–Pro, X being
+any residue) the crowding is nearly equal either way and the
 ratio is only about 30:1 to 10:1 (3-10% cis), with up to 40% cis after an aromatic residue. A ratio $r$ means a
 free-energy difference of $k_BT \\ln r$: 6.9 $k_BT$ for ordinary bonds and 3.4 $k_BT$ for a 30:1 bond before proline.
 
-Because switching takes tens of seconds, a wrong proline isomer can hold up folding.`,
+Because switching takes tens of seconds, a proline bond stuck in the wrong form (the wrong **isomer**: same atoms,
+different arrangement) can hold up folding.`,
     },
     {
       kind: 'text',
@@ -120,9 +135,10 @@ Because switching takes tens of seconds, a wrong proline isomer can hold up fold
 the N–Cα bond (angle **φ**, phi) and the Cα–C bond (angle **ψ**, psi). A protein's backbone is a chain of flat plates
 hinged at the α-carbons, and its whole shape is a list of φ, ψ pairs.
 
-Most pairs make atoms collide. Ramachandran and colleagues mapped the allowed combinations in 1963, now the
-**Ramachandran plot**. The two big allowed regions are near φ ≈ −60°, ψ ≈ −45° (the α-helix) and near φ ≈ −135°,
-ψ ≈ +135° (the β-sheet). Glycine, with no side chain to bump into, reaches much more of the plot; proline, tied back to
+Most pairs make atoms collide. The Indian physicist G. N. Ramachandran and colleagues mapped the allowed combinations
+in 1963, as a chart with φ on one axis and ψ on the other, now the **Ramachandran plot**. The two big allowed regions
+are near φ ≈ −60°, ψ ≈ −45° (the **α-helix**, a regular coil) and near φ ≈ −135°, ψ ≈ +135° (the **β-sheet**, stretched
+strands lying side by side); the next topic builds both. Glycine, with no side chain to bump into, reaches much more of the plot; proline, tied back to
 its own nitrogen, much less.`,
     },
     {
@@ -139,11 +155,11 @@ nine. Level 0 and Cell Biology by the Numbers round the residue to 100 Da for qu
 rarely matters, but use 110 Da when it does.
 
 Median protein lengths are about 280 residues in *E. coli*, 380 in yeast and 375 in human; across many genomes
-the medians are 361 for eukaryotes, 267 for bacteria and 247 for archaea. The distribution has a long tail: titin, in
-muscle, has 33,423 residues, about 100 times the average.
+the medians are 361 for eukaryotes, 267 for bacteria and 247 for archaea. The distribution has a long tail: titin, a giant
+spring-like protein that gives muscle its elasticity, has 33,423 residues, about 100 times the average.
 
-The next topic folds this chain into helices, sheets and compact shapes; Level 2 shows how mass spectrometry weighs
-proteins and their pieces to identify them.`,
+The next topic folds this chain into helices, sheets and compact shapes; Level 2 shows how mass spectrometry (an instrument
+that turns molecules into ions and weighs them by how they fly) weighs proteins and their pieces to identify them.`,
     },
   ],
   worked: {
@@ -233,7 +249,7 @@ What is its isoelectric point?`,
         return {
           kind: 'numeric',
           prompt: `In an unfolded chain each peptide bond before a proline is trans about 30 times for every 1 time it is cis.
-A protein whose folded form needs all ${nPro} of its X–Pro bonds trans is unfolded and left to settle. What percentage of
+A protein whose folded form needs all ${nPro} of its X–Pro bonds (the bonds just before each proline) trans is unfolded and left to settle. What percentage of
 the chains start with every one of those bonds trans? (Treat the bonds as independent.)`,
           answer,
           unit: '%',

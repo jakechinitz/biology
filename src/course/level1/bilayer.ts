@@ -29,7 +29,10 @@ proteins, the subject of the next topic, for almost everything it actually wants
   body: [
     {
       kind: 'text',
-      md: `The previous topic showed why phospholipids in water assemble into a **bilayer**: two layers (each called a
+      md: `A soap bubble's skin swirls with colour as the film flows, yet the bubble holds its air. A cell membrane is a
+far thinner film with a similar character: liquid within its own surface, but a tight barrier across it.
+
+The previous topic showed why phospholipids in water assemble into a **bilayer**: two layers (each called a
 **leaflet**) with the oily tails tucked inside and the charged or polar heads facing water on both sides. Here we ask
 what that sheet is like to live in.
 
@@ -47,11 +50,15 @@ $2 \\times 10^6 \\times 6 \\approx 10^7$ lipids for that membrane alone.`,
       kind: 'text',
       md: `**A two-dimensional fluid.** The tails are not crystalline. At body temperature they are disordered and
 constantly writhing, so each lipid swaps places with its neighbours millions of times a second. On longer scales the
-lipid performs a random walk in the plane of the membrane. In two dimensions the mean-square displacement grows as
+lipid performs a **random walk** in the plane of the membrane: each jostle sends it a short way in a random direction,
+and the steps add up the way a drunkard's wanderings do. Its distance from the start grows only as the square root of
+time. This spreading is **diffusion**, and its speed is summed up by the **diffusion coefficient** $D$ (in µm²/s). In
+two dimensions the mean-square displacement grows as
 
 $$\\langle r^2 \\rangle = 4Dt$$
 
-(compare $6Dt$ in three dimensions from the diffusion topic). Measured lateral diffusion coefficients for lipids are
+($6Dt$ in three dimensions, where there is one more direction to wander in; Level 0's diffusion topic derives both).
+Measured lateral (sideways) diffusion coefficients for lipids are
 **about 1 µm²/s**, so in one second a lipid wanders about $\\sqrt{4 \\times 1 \\times 1} = 2$ µm: the length of a
 bacterium.`,
     },
@@ -62,9 +69,9 @@ bacterium.`,
 | Molecule | Lateral $D$ (µm²/s) | Time to go 20 µm, $L^2/4D$ |
 |---|---|---|
 | Lipid | about 1 | about 100 s |
-| Rhodopsin (a freely mobile protein) | 0.4 | about 4 min |
-| Typical protein in a native membrane | 0.01-0.1 | about 15 min to 3 h |
-| Fibronectin receptor anchored to the cytoskeleton | below $10^{-4}$ | effectively fixed |
+| Rhodopsin (the light detector of the eye, a freely mobile protein) | 0.4 | about 4 min |
+| Typical protein in a native (real cell) membrane | 0.01-0.1 | about 15 min to 3 h |
+| Fibronectin receptor (which grips the material outside the cell), anchored to the cytoskeleton (the cell's internal scaffold of protein fibres) | below $10^{-4}$ | effectively fixed |
 
 The table shows a recurring theme: the cell decides where a protein sits by anchoring it, not by the membrane being
 solid. Proteins in a pure lipid bilayer, free of anchors and crowding, diffuse at 1-10 µm²/s, ten to a thousand
@@ -116,14 +123,17 @@ $$\\tau = \\frac{V}{PA} = \\frac{r}{3P}.$$
 
 For glycerol, $\\tau = 10^{-4}$ cm $/ (3 \\times 3 \\times 10^{-6}$ cm/s$) \\approx 11$ s. For glucose the same
 formula gives about 39 hours, while *E. coli* can divide in about half an hour. A bare bilayer is useless for feeding a
-cell sugar, which is why cells make transporters: in human red blood cells, which carry them, glucose crosses about a
+cell sugar, which is why cells make **transporters**, membrane proteins that carry particular molecules across: in human red
+blood cells, which carry them, glucose crosses about a
 million times faster than through a pure bilayer.`,
     },
     {
       kind: 'callout',
       tone: 'key',
-      md: `**Small and uncharged crosses; charged does not.** An ion would have to leave water (dielectric constant 80)
-for oil (about 2), which costs it tens of kT of electrostatic (Born) energy, as Level 0 showed. That single fact is
+      md: `**Small and uncharged crosses; charged does not.** An ion would have to leave water (dielectric constant, the
+relative permittivity of the capacitor topic, 80) for oil (about 2). A charge's electric field stores energy in its
+surroundings, and a low-permittivity medium makes that energy far larger; this **Born energy** costs the ion tens of
+kT. That single fact is
 why a cell can hold ion gradients and a voltage at all, and why the insulating core that gives membranes their
 capacitance of 1 µF/cm² is the same core that blocks ions.`,
     },
@@ -134,7 +144,7 @@ $\\kappa$, about **10-25 kT** for typical lipid bilayers (higher with cholestero
 the thermal energy, so membranes visibly flicker under a microscope and proteins can curve them into vesicles.
 Stretching is different: a bilayer ruptures once its area grows by only a few percent (estimates near 2.5%), because
 stretching pulls water into contact with the oily core. Level 5 uses the bending energy to explain vesicles and
-endocytosis.`,
+**endocytosis** (a cell swallowing material by pinching in a pocket of its membrane).`,
     },
     {
       kind: 'callout',

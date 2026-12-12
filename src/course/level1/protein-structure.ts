@@ -18,8 +18,20 @@ export const proteinStructure: Topic = {
   why: `A protein does its job because of its shape: a pocket that fits one molecule, a surface that grips another, a
 hinge that moves. The shapes are built in layers, from the sequence to local helices and sheets to a compact fold to
 complexes of several chains, and the same few motifs recur everywhere. Knowing them, and their sizes in nanometres, lets
-you read any structure in the Protein Data Bank.`,
+you read any structure in the Protein Data Bank, the public archive of measured protein shapes.`,
   body: [
+    {
+      kind: 'text',
+      md: `Think of an old coiled telephone cord. The wire itself is one long line; it is wound into a regular coil; the
+coiled cord then bunches up into a tangle of one particular shape; and several cords can be bundled together. A protein
+has the same four layers. The clip below, a short explainer from DeepMind (the AI company whose AlphaFold predicts
+protein shapes), shows why the final shape is what matters.`,
+    },
+    {
+      kind: 'media',
+      id: 'protein-folding-explained-deepmind',
+      caption: 'A short spoken explainer (lecture style, not microscope footage). Notice the main point: a protein is a chain of amino acids, and what it does depends on the 3D shape the chain folds into.',
+    },
     {
       kind: 'text',
       md: `Biochemists describe a protein's structure at four levels:
@@ -33,13 +45,13 @@ you read any structure in the Protein Data Bank.`,
     },
     {
       kind: 'text',
-      md: `**Why helices and sheets?** Every residue's backbone carries an N–H (a hydrogen-bond donor) and a C=O (an
-acceptor). In water they bond to water.
+      md: `**Why helices and sheets?** Every residue's backbone carries an N–H (a hydrogen-bond donor, the side that offers
+the hydrogen) and a C=O (an acceptor, the oxygen that receives it). In water they bond to water.
 
-Bury them in a protein's oily core without partners and each lost hydrogen bond
-costs a few $k_BT$. There are two regular ways for a chain to pair up all its own N–H and C=O groups: the helix and the
-sheet. Pauling, Corey and Branson worked out the helix by building models in 1951, before any protein structure had been
-seen.`,
+A folded protein packs its oily side chains together in a **core**, away from water. Bury backbone groups in that core
+without partners and each lost hydrogen bond costs a few $k_BT$. There are two regular ways for a chain to pair up all
+its own N–H and C=O groups: the helix and the sheet. The chemist Linus Pauling, with Robert Corey and Herman Branson,
+worked out the helix by building models in 1951, before any protein structure had been seen.`,
     },
     {
       kind: 'text',
@@ -52,13 +64,13 @@ further along ($i \\to i+4$). The numbers:
 
 A typical helix has about ten residues, three turns, 1.5 nm long, though some run to forty or more. Residues differ in
 how happily they sit in a helix: alanine is the best, glycine costs about 1 kcal/mol more and proline about
-3.2 kcal/mol (about 5 $k_BT$), because proline has no N–H to donate and its ring clashes with the turn before it.`,
+3.2 kcal/mol (1 kcal is 4.18 kJ, so about 13 kJ/mol or 5 $k_BT$), because proline has no N–H to donate and its ring clashes with the turn before it.`,
     },
     {
       kind: 'text',
       md: `Because each residue turns 100°, residues $i$, $i+3$, $i+4$ and $i+7$ end up on roughly the same face. Put an
-oily residue at those positions and the helix gets one oily stripe and one polar face: an **amphipathic** helix that lies
-along a membrane or packs against another helix.`,
+oily residue at those positions and the helix gets one oily stripe and one polar face: an **amphipathic** (Greek, "both
+feelings") helix that lies along a membrane or packs against another helix.`,
     },
     {
       kind: 'text',
@@ -78,13 +90,13 @@ the sheet, so a sheet can have one oily face and one polar face.
       kind: 'text',
       md: `**The fold.** Helices and sheets, joined by loops and turns, pack into a compact **tertiary structure** with oily
 side chains in a core and polar ones on the surface. Its main glue is the hydrophobic effect, with hydrogen bonds, salt
-bridges and close van der Waals packing (Level 0) adding up; secreted proteins often add covalent disulfide bonds between
-cysteines.
+bridges and close van der Waals packing (Level 0) adding up; **secreted** proteins (ones the cell exports, such as
+digestive enzymes and the hormone insulin) often add covalent disulfide bonds between cysteines.
 
 Larger proteins are built from **domains**, units of about 50 to 250 residues (about 100 on average) that fold
-independently. About 40% of bacterial proteins and about 65% of eukaryotic proteins have more than one domain. The
-number of distinct domain shapes is small: the CATH database sorts known domains into roughly 800 fold families, so
-nature reuses a limited vocabulary.`,
+independently, like beads of folded chain on a string. About 40% of bacterial proteins and about 65% of eukaryotic
+proteins have more than one domain. The number of distinct domain shapes is small: the CATH database, a catalogue that
+classifies known domains by shape, sorts them into roughly 800 fold families, so nature reuses a limited vocabulary.`,
     },
     {
       kind: 'text',
@@ -101,7 +113,8 @@ $$R_{\\min} = 0.066\\, M^{1/3}\\ \\text{nm}$$
 | 100 kDa | 3.1 nm | |
 | 500 kDa | 5.2 nm | a large complex |
 
-Real globular proteins behave as if 1.2 to 1.3 times bigger, because they are not perfect spheres and carry a shell of
+Real **globular** proteins (compact, roughly ball-shaped ones, as opposed to long fibres) behave as if 1.2 to 1.3
+times bigger, because they are not perfect spheres and carry a shell of
 bound water. Radius grows only as the cube root of mass: eight times the mass, twice the radius.`,
     },
     {
@@ -113,17 +126,27 @@ that handle them about 100 times more, so an enzyme dwarfs what it works on.`,
     },
     {
       kind: 'text',
-      md: `**Complexes.** Many proteins work as assemblies. Adult haemoglobin is two α chains (141 residues) and two β chains
-(146 residues), 64 kDa in all, with four haem groups. About half of all proteins function as oligomers of identical
-chains, most often dimers and tetramers. At the large end, the proteasome is four rings of seven subunits (28 in all),
-and virus shells are often built from multiples of 60 copies.`,
+      md: `**Complexes.** Many proteins work as assemblies. **Haemoglobin**, the protein that carries oxygen in red blood
+cells, is in adults two α chains (141 residues) and two β chains (146 residues), 64 kDa in all, with four **haem**
+groups: flat rings with an iron atom at the centre, where an oxygen molecule binds. About half of all proteins function
+as **oligomers** (small assemblies) of identical chains, most often **dimers** (two copies) and **tetramers** (four). At
+the large end, the **proteasome**, a barrel that shreds proteins the cell no longer wants, is four rings of seven
+**subunits** (the individual chains of a complex), 28 in all, and virus shells are often built from multiples of 60
+copies.`,
     },
     {
       kind: 'text',
       md: `**The Protein Data Bank (PDB)** is the public archive of experimentally determined structures. As of December 2026
-it holds about 264,000 entries: about 210,000 solved by X-ray crystallography and about 39,000 by cryo-electron microscopy,
-with most of the rest from NMR. Level 2 explains these methods, and Level 8 shows how AlphaFold learned to predict
-structures from this archive.`,
+it holds about 264,000 entries. Three methods produced almost all of them, each explained properly in Level 2:
+
+- **X-ray crystallography**: grow a crystal of the protein, shine X-rays through it and compute the atom positions
+  from the pattern of scattered spots (about 210,000 entries);
+- **cryo-electron microscopy** (cryo-EM): freeze the protein in a thin film of ice and average thousands of electron
+  microscope pictures of single molecules (about 39,000);
+- **NMR** (nuclear magnetic resonance, the physics of a hospital MRI scanner): measure distances between atoms in a
+  dissolved protein from how their nuclei respond in a strong magnet (most of the rest).
+
+Level 8 shows how AlphaFold learned to predict structures from this archive.`,
     },
     {
       kind: 'callout',
@@ -133,7 +156,8 @@ regions have no fixed structure at all; the topic after folding is about that mo
     },
   ],
   worked: {
-    problem: `A membrane protein crosses the membrane with an α-helix. Suppose the oily core of the membrane is about 3.0 nm
+    problem: `A cell membrane is two sheets of lipids back to back (a **bilayer**), oily tails inside and water-loving head
+groups facing out. A membrane protein crosses it with an α-helix. Suppose the oily core of the membrane is about 3.0 nm
 thick (the whole bilayer, with its head groups, is 4-5 nm). How many residues must the helix have to span the core, and
 how many turns is that?`,
     steps: [

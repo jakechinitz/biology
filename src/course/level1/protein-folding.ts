@@ -16,22 +16,28 @@ export const proteinFolding: Topic = {
   prereqs: ['l1-protein-structure', 'l0-hydrophobic'],
   minutes: 20,
   why: `A newly made protein is a floppy chain, yet within milliseconds it usually settles into one precise shape. How it
-finds that shape among astronomically many, and why the shape is only just stable, explains a great deal: why single
-mutations cause disease, why cells need chaperones, and how misfolded proteins clump into the amyloid of Alzheimer's
+finds that shape among astronomically many, and why the shape is only just stable, explains a great deal: why a single
+**mutation** (a change in the gene that swaps one amino acid for another) can cause disease, why cells need helper
+proteins called chaperones, and how misfolded proteins clump into the sticky fibres, called amyloid, of Alzheimer's
 and Parkinson's disease.`,
   body: [
     {
       kind: 'text',
-      md: `**The sequence holds the instructions.** In the 1950s and 1960s Christian Anfinsen unfolded the enzyme
-ribonuclease A with chemicals and showed that it refolded into its active shape once they were removed, with nothing
-else present. The conclusion, now called **Anfinsen's dogma**, is that the native fold is the chain's free-energy
-minimum under cellular conditions, so the sequence alone specifies it. He shared the 1972 Nobel Prize in Chemistry for
+      md: `Boil an egg and the clear, runny white turns solid and opaque. Its proteins have unfolded in the heat and
+tangled with each other, and no amount of cooling will untangle them. Inside a cell the opposite happens all the time:
+freshly made chains fold into their working shapes and stay apart. This topic is about how.
+
+**The sequence holds the instructions.** In the 1950s and 1960s Christian Anfinsen unfolded the enzyme
+ribonuclease A (which cuts RNA) with chemicals and showed that it refolded into its active shape once they were removed,
+with nothing else present. The conclusion, now called **Anfinsen's dogma**, is that the **native fold** (the working
+shape) is the chain's free-energy minimum under cellular conditions, so the sequence alone specifies it. He shared the 1972 Nobel Prize in Chemistry for
 this work.`,
     },
     {
       kind: 'text',
-      md: `**Levinthal's paradox.** Count the shapes. A 100-residue chain has 200 backbone angles (a φ and a ψ per residue).
-If each angle has just three comfortable settings, there are $3^{200} \\approx 3 \\times 10^{95}$ conformations. Sampling
+      md: `**Levinthal's paradox**, named after the molecular biologist Cyrus Levinthal who posed it. Count the shapes. A
+100-residue chain has 200 backbone angles (a φ and a ψ per residue). If each angle has just three comfortable settings,
+there are $3^{200} \\approx 3 \\times 10^{95}$ **conformations** (distinct shapes of the same chain). Sampling
 one every $10^{-13}$ s, about the period of the fastest molecular vibrations, a blind search would take
 $3 \\times 10^{82}$ s.
 
@@ -48,7 +54,11 @@ The picture is an **energy landscape shaped like a funnel**. The width of the fu
 conformations with that free energy: many at the top, one at the bottom. Folding is a descent with many routes,
 through local helices and turns forming, oily side chains collapsing together, and the final packing locking in.`,
     },
-    { kind: 'media', id: 'protein-folding-funnel-stony-brook' },
+    {
+      kind: 'media',
+      id: 'protein-folding-funnel-stony-brook',
+      caption: 'An animation, not footage: a schematic chain folds beside its funnel-shaped energy landscape. Notice that as the chain goes down the funnel, its energy drops and the number of shapes still open to it narrows.',
+    },
     {
       kind: 'callout',
       tone: 'key',
@@ -57,7 +67,10 @@ search into a funnel, so the folding time is set by the roughness of the slope, 
     },
     {
       kind: 'text',
-      md: `**How fast?** The time-scales span more than ten powers of ten:
+      md: `**How fast?** The time-scales span more than ten powers of ten. In the table a **peptide** is a short chain of
+amino acids; a **β-hairpin** is two strands joined by a tight U-turn; Trp-cage is a 20-residue mini-protein designed in
+the lab; and the villin headpiece is a small, separately folding piece of villin, a protein from the lining
+of the gut. A **mutant** is a version with one or more residues changed.
 
 | Event | Time |
 |---|---|
@@ -87,7 +100,8 @@ residue's φ and ψ to one region of the Ramachandran plot costs about 1 kcal/mo
 backbone hydrogen bonds and packing atoms closely pay that back, plus about 10 more. The net is roughly a tenth of the
 gross.
 
-The consequence is fragility. Across 138 measured mutations, each buried CH₂ or CH₃ group removed cost about
+The consequence is fragility. An oily side chain is built of CH₂ and CH₃ groups (a carbon carrying two or three
+hydrogens). Across 138 measured mutations, each buried CH₂ or CH₃ group removed cost about
 1.1 kcal/mol of stability on average, so shortening a buried leucine to alanine (three such groups) costs about
 3 kcal/mol, nearly a third of the margin of a 10 kcal/mol protein. A few such mutations unfold it, and many disease
 mutations act exactly this way.`,
@@ -102,19 +116,21 @@ are always partly open.`,
     {
       kind: 'callout',
       tone: 'caution',
-      md: `Which term dominates the favourable side is still argued. The classic view (Kauzmann) is the hydrophobic effect;
-Rose and colleagues argue that backbone hydrogen bonding matters at least as much. Why proteins are so marginally stable
-is also debated: one view is that evolution has no reason to push stability higher than function needs, and flexibility
-and turnover may favour a small margin.`,
+      md: `Which term dominates the favourable side is still argued. The classic view (the chemist Walter Kauzmann's) is the
+hydrophobic effect; Rose and colleagues argue that backbone hydrogen bonding matters at least as much. Why proteins are
+so marginally stable is also debated: one view is that evolution has no reason to push stability higher than function
+needs, and flexibility and **turnover** (cells constantly destroy proteins and make new ones) may favour a small margin.`,
     },
     {
       kind: 'text',
       md: `**Chaperones.** The cytoplasm is crowded, and a chain that has not yet folded shows oily patches that can stick to
-other half-folded chains. **Chaperones** are proteins that bind exposed oily segments and stop that clumping. The best
-studied, GroEL of *E. coli*, is two stacked rings of seven subunits forming a chamber that a single chain can fold in,
-capped by the smaller GroES.
+other half-folded chains, as the egg-white proteins did in the pan. **Chaperones** are proteins that bind exposed oily
+segments and stop that clumping. The best studied is a **chaperonin**, a chaperone shaped like a barrel: GroEL of
+*E. coli*, two stacked rings of seven subunits forming a chamber that a single chain can fold in, capped by a lid, the
+smaller ring GroES.
 
-About 250 of *E. coli*'s roughly 2,400 cytosolic proteins interact with GroEL, 85 of them
+About 250 of *E. coli*'s roughly 2,400 **cytosolic** proteins (those that live free in the cell's fluid, the cytosol,
+rather than in a membrane) interact with GroEL, 85 of them
 depend on it strictly, and cells cannot live without it.
 
 Chaperones do not carry the information for the fold. They give a chain another chance, out of harm's way, and the
@@ -125,17 +141,20 @@ shape it reaches is still the one its sequence specifies, so Anfinsen's dogma su
       md: `**Misfolding and amyloid.** Some chains have a second deep valley in their landscape. In **amyloid**, many copies
 of a protein stack into long fibrils 7 to 13 nm across, made of β-strands that run across the fibril axis, 0.47 nm apart,
 in sheets about 1 nm apart (the cross-β structure). Thirty-seven human proteins are known to form amyloid in disease,
-among them amyloid-β in Alzheimer's disease, α-synuclein in Parkinson's disease, transthyretin (TTR) in TTR amyloidosis
-and amylin in type 2 diabetes. **Prions** are the extreme case: a misfolded form that converts normal copies to its own
-shape.
+among them amyloid-β (a fragment cut from a membrane protein that nerve cells make in quantity) in Alzheimer's disease, α-synuclein (a small protein
+of nerve endings) in Parkinson's disease, transthyretin (TTR, a blood protein that carries thyroid hormone) in TTR
+amyloidosis, and amylin (a hormone released with insulin) in type 2 diabetes. **Prions** are the extreme case: a
+misfolded form that converts normal copies to its own shape, so the misfolding spreads like an infection (it causes
+mad cow disease).
 
-Amyloid is not always harmful. Bacteria use amyloid curli fibres to build biofilms, and spider silk and some stored
-hormones are amyloid-like too.`,
+Amyloid is not always harmful. Bacteria use amyloid curli fibres to build **biofilms** (slimy mats of bacteria stuck to
+a surface), and spider silk and some stored hormones are amyloid-like too.`,
     },
     {
       kind: 'text',
-      md: `Later levels build on this: AlphaFold (Level 8) predicts the bottom of the funnel from sequence but not the path
-down; GFP (Level 2) must fold before it glows; and the TTR case (Level 9) compares four ways to stop a protein misfolding.`,
+      md: `Later levels build on this: AlphaFold (Level 8), an AI system, predicts the bottom of the funnel from sequence but
+not the path down; GFP (Level 2), a jellyfish protein that glows green and is used to light up other proteins, must fold
+before it glows; and the TTR case (Level 9) compares four ways to stop a protein misfolding.`,
     },
   ],
   worked: {
@@ -296,7 +315,7 @@ How many times slower than the speed limit is it?`,
       make() {
         return {
           kind: 'explain',
-          prompt: 'In two or three sentences, explain why a single point mutation can unfold a protein held together by hundreds of contacts.',
+          prompt: 'In two or three sentences, explain why a single point mutation (one residue changed) can unfold a protein held together by hundreds of contacts.',
           modelAnswer: `A protein's stability is a small difference between large terms: about 1 kcal/mol of chain entropy per
 residue is lost on folding, and burial, hydrogen bonds and packing pay it back with only 5-15 kcal/mol to spare. Truncating
 one buried oily side chain (leucine to alanine, say) costs about 3 kcal/mol, a large share of that margin, and the fraction unfolded grows exponentially

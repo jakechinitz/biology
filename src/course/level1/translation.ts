@@ -32,13 +32,24 @@ export const translation: Topic = {
   why: `A message written in four nucleotides has to become a chain of twenty kinds of amino acid. The cell does this
 with a fixed dictionary, a set of adaptor molecules, and the ribosome, a machine so central that a fast-growing bacterium
 puts over a third of its dry mass into it. Its speed, cost and error rate set how fast a cell can grow, and Level 8 hijacks it to
-make proteins from injected mRNA.`,
+make proteins from injected mRNA, as mRNA vaccines do.`,
   body: [
     {
       kind: 'text',
+      md: `Every protein in your body was built by a **ribosome**, a machine of RNA and protein, reading a messenger RNA
+(mRNA) three letters at a time and linking amino acids in the order it spells. Watch one at work first; the rest of
+the topic explains each part of the clip.`,
+    },
+    {
+      kind: 'media',
+      id: 'wehi-ribosome',
+      caption: 'An animation, not footage. Notice the thread of messenger RNA running through the ribosome, the transfer RNAs bringing in amino acids, and the protein chain growing. Real ribosomes are far more crowded and jostled than any animation shows.',
+    },
+    {
+      kind: 'text',
       md: `**Why triplets.** Four letters read one at a time give 4 words; read in pairs, $4^2 = 16$, still short of the
-twenty amino acids. Triplets give $4^3 = 64$, more than enough. Each triplet is a **codon**: 61 of them specify amino
-acids and three (UAA, UAG, UGA) mean *stop*. AUG, which codes for methionine, is the usual *start*.
+twenty amino acids. Triplets give $4^3 = 64$, more than enough. Each triplet is a **codon**: 61 of them, the **sense codons**, specify
+amino acids and three (UAA, UAG, UGA) mean *stop*. AUG, which codes for methionine, is the usual *start*.
 
 The surplus means most amino acids have several codons, which is called **degeneracy**. Methionine and tryptophan have
 one codon each; leucine, serine and arginine have six. The redundancy is concentrated in the third letter, where many
@@ -56,7 +67,7 @@ leucine.
 | Codons | 64 |
 | Sense codons | 61 |
 | Stop codons | 3 |
-| Amino acids | 20 (plus selenocysteine and pyrrolysine in some organisms) |
+| Amino acids | 20 (plus two rare extras, selenocysteine and pyrrolysine, in some organisms) |
 | Amino acids with a single codon | 2 (Met, Trp) |
 | Amino acids with six codons | 3 (Leu, Ser, Arg) |`,
     },
@@ -68,7 +79,7 @@ a three-base **anticodon** at one end and the amino acid attached at the other. 
 loosely ("wobble"), 31 kinds of tRNA would be enough to read all 61 sense codons; the human genome has 497 tRNA genes and
 *E. coli* 86.
 
-Charging each tRNA with the right amino acid is the job of the **aminoacyl-tRNA synthetases**, one for each of the
+**Charging** each tRNA (attaching the right amino acid to it) is the job of the **aminoacyl-tRNA synthetases**, one for each of the
 twenty amino acids. A synthetase first activates the amino acid with ATP, releasing pyrophosphate, then transfers it onto
 the tRNA's end. Some synthetases also edit out wrongly charged tRNAs carrying a similar amino acid.`,
     },
@@ -82,16 +93,16 @@ complaint.`,
     {
       kind: 'text',
       md: `**The ribosome.** A bacterial ribosome weighs about 2.5 MDa and a mammalian one about 4.2 MDa; both are 20-30 nm
-across. It has two subunits, built in bacteria from three RNA chains and 56 proteins (four RNAs and 78-79 proteins in
+across. It has two **subunits**, a large and a small half, built in bacteria from three RNA chains and 56 proteins (four RNAs and 78-79 proteins in
 eukaryotes). RNA
 is about two-thirds of its mass: the *E. coli* ribosome has about 4600 nucleotides of RNA and 7500 amino acids of
 protein.
 
-Each elongation cycle adds one amino acid. A charged tRNA is delivered to the ribosome by the factor **EF-Tu**, which
-hydrolyses a GTP once the anticodon matches. The ribosome joins the growing chain to the new amino acid, then the factor
-**EF-G** hydrolyses a second GTP to move the message along by one codon.`,
+Each elongation cycle adds one amino acid, helped by two **elongation factors** (helper proteins that come and go). A
+charged tRNA is delivered to the ribosome by **EF-Tu**, which hydrolyses a GTP once the anticodon matches. The ribosome
+joins the growing chain to the new amino acid, then **EF-G** hydrolyses a second GTP to move the message along by one
+codon (**translocation**).`,
     },
-    { kind: 'media', id: 'wehi-ribosome' },
     {
       kind: 'text',
       md: `**Speed and cost.**
@@ -100,7 +111,7 @@ hydrolyses a GTP once the anticodon matches. The ribosome joins the growing chai
 |---|---|
 | *E. coli*, fast growth | about 20 aa/s (falling toward 10 aa/s in slow growth) |
 | Budding yeast (30 °C) | 3-10 aa/s |
-| Mouse embryonic stem cells | about 6 aa/s |
+| Mouse embryonic stem cells (lab-grown cells from an early embryo, able to become any cell type) | about 6 aa/s |
 
 A typical bacterial protein of 300 amino acids takes about 15 seconds. Each residue costs **four high-energy phosphate
 bonds**: two to charge the tRNA (ATP is cut to AMP, spending two bonds), one GTP at EF-Tu and one at EF-G. Making the
@@ -110,7 +121,8 @@ cell's energy budget.`,
     },
     {
       kind: 'text',
-      md: `**Errors.** Translation is the sloppiest step of the central dogma: about one wrong amino acid per $10^3$ to
+      md: `**Errors.** Translation is the sloppiest step of the **central dogma**, the flow of information from DNA to
+RNA to protein: about one wrong amino acid per $10^3$ to
 $10^4$ residues. If each residue is wrong with probability $\\varepsilon$, the chance that a chain of $L$ residues is
 perfect is
 
@@ -176,7 +188,7 @@ to make a protein of ${length} amino acids?`,
         const percent = 100 * Math.pow(1 - epsilon, length)
         return {
           kind: 'numeric',
-          prompt: `Each amino acid is misincorporated with probability ${num(epsilon)}, independently. What percentage of
+          prompt: `Each amino acid is misincorporated (built in wrongly) with probability ${num(epsilon)}, independently. What percentage of
 ${length}-residue proteins come out with no errors at all?`,
           answer: percent,
           unit: '%',
@@ -211,7 +223,7 @@ ${PHOSPHATES_PER_AA} high-energy phosphate bonds per amino acid. How many such b
         const listing = peptide.map((aa) => `${aa} (${CODONS[aa]})`).join(', ')
         return {
           kind: 'numeric',
-          prompt: `How many different mRNA sequences could encode the peptide ${peptide.join('-')}, not counting the stop codon?
+          prompt: `How many different mRNA sequences could encode the peptide (short chain) ${peptide.join('-')}, not counting the stop codon?
 The number of codons for each amino acid in the standard code is in brackets: ${listing}.`,
           answer: count,
           unit: 'sequences',

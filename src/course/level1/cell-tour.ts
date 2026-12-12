@@ -30,7 +30,18 @@ the mitochondria in Level 3.`,
       kind: 'text',
       md: `**Two kinds of cell.** Every cell is a **prokaryote** (bacteria and archaea) or a **eukaryote** (animals,
 plants, fungi and many single-celled organisms). The difference that gives them their names is the nucleus: eukaryotes
-keep their DNA inside a membrane envelope; prokaryotes do not.
+keep their DNA inside a membrane envelope; prokaryotes do not. A walled-off compartment inside a eukaryotic cell is
+called an **organelle** ("little organ"). Here is the inside of a real one:`,
+    },
+    {
+      kind: 'media',
+      id: 'chlamydomonas-cryo-et-foerster',
+      caption: 'Real data, not an animation: a 3D cryo-electron tomogram (many electron-microscope images of a frozen cell, combined in a computer; Level 2) of Chlamydomonas, a single-celled green alga. Look for the double membrane around the nucleus and the sheets of endoplasmic reticulum (both explained below), with ribosomes dotted along them.',
+    },
+    {
+      kind: 'text',
+      md: `The table compares three cells; HeLa is the standard human cell line, grown in labs since 1951. ER, Golgi and
+vacuole are explained below.
 
 | | *E. coli* (prokaryote) | Budding yeast | HeLa (human) |
 |---|---|---|---|
@@ -49,7 +60,8 @@ intermediate filaments about 10 nm, microtubules 25 nm) that shapes the cell and
 
 - **Distance.** A protein takes about 10 s to diffuse across a HeLa cell, a thousand times longer than across a
   bacterium. Gathering the parts of one process into a small compartment keeps them close.
-- **Incompatible chemistry.** Digestion needs acid and aggressive enzymes; the cytosol must stay near neutral. A lysosome
+- **Incompatible chemistry.** Digestion needs acid and aggressive enzymes; the **cytosol** (the fluid part of the
+  cell, outside all the organelles) must stay near neutral. A lysosome
   keeps pH 4.5-5 inside while the cytosol around it sits at about 7.2.
 - **Membrane area.** Many jobs happen *on* membranes: making ATP, making lipids, inserting membrane proteins. Surface
   grows as the square of size and volume as the cube, so a cell 20 times wider than a bacterium has 20 times less outer
@@ -63,8 +75,8 @@ intermediate filaments about 10 nm, microtubules 25 nm) that shapes the cell and
 |---|---|---|
 | **Nucleus** | Holds the chromosomes; RNA is made and processed here | 2-10 µm across; 6-11% of a yeast cell; 5-10% of a liver cell |
 | **Endoplasmic reticulum (ER)** | Makes secreted and membrane proteins (rough ER, studded with ribosomes) and lipids | Over 10% of a liver cell's volume; membrane 10-20 times the area of the plasma membrane; tubules 30-100 nm wide |
-| **Golgi apparatus** | Modifies sugar chains on proteins and sorts them for delivery | Stacks of 4-8 flattened cisternae; 40-100 stacks in a mammalian cell |
-| **Mitochondria** | Make most of the ATP by oxidising fuel | About 1 µm wide and 2 µm long when discrete, often joined into networks; 10% of HeLa cytoplasm, 22% of a liver cell |
+| **Golgi apparatus** | Modifies sugar chains on proteins and sorts them for delivery | Stacks of 4-8 **cisternae** (flattened membrane sacs, like a stack of pancakes); 40-100 stacks in a mammalian cell |
+| **Mitochondria** | Make most of the ATP by oxidising (burning with oxygen) fuel | About 1 µm wide and 2 µm long when discrete, often joined into networks; 10% of HeLa cytoplasm, 22% of a liver cell |
 | **Lysosomes** | Digest proteins, lipids and old organelles | 0.1-1.2 µm; several hundred per cell; more than 50 kinds of digestive enzyme |
 | **Vacuole** (yeast, plants) | Storage and digestion; the yeast equivalent of lysosomes | 3-14% of a yeast cell |
 | **Cytosol** | The crowded fluid of the previous topic, with free ribosomes, metabolism and the cytoskeleton | Roughly half of a liver cell; about 70% of a yeast cell (with unsegmented structures) |`,
@@ -81,26 +93,27 @@ studded with ribosomes.`,
       md: `**The secretory route.** A protein destined for outside the cell or for its membrane is threaded into the ER as
 the ribosome makes it, about 20-30% of all the cell's proteins. From there it travels in small vesicles to the Golgi,
 whose cisternae have an entry (*cis*) face and an exit (*trans*) face, then on to the plasma membrane, a lysosome or a
-secretory granule. Each step along the route is more acidic than the last: about pH 7.5 in the ER of HeLa cells and 6.6 in the Golgi, against
+**secretory granule** (a storage bubble that empties outside the cell on a signal). Each step along the route is more acidic than the last: about pH 7.5 in the ER of HeLa cells and 6.6 in the Golgi, against
 7.3 in the cytosol and about 8.0 in the mitochondrial matrix.
 
 The compartments are dynamic. Mitochondria fuse and divide; a yeast cell growing on glucose has about three large,
 branched mitochondria, and the same cell on ethanol has 20-30 small ones. Counting "how many" is often a matter of
 definition.`,
     },
-    { kind: 'media', id: 'chlamydomonas-cryo-et-foerster' },
     {
       kind: 'text',
-      md: `**By protein mass, not volume.** A 2016 proteomic map of HeLa cells weighed each compartment by the protein it
-contains. All membrane-bound organelles except the nucleus come to about 16% of the protein mass: mitochondria 6.6%, ER
-4.4%, plasma membrane 3.1%, and endosomes, lysosomes, peroxisomes and Golgi much less. Ribosomes alone are about 6%. Most
+      md: `**By protein mass, not volume.** A 2016 **proteomic** map of HeLa cells (one that measured every protein it
+could detect, by mass spectrometry) weighed each compartment by the protein it contains. All membrane-bound organelles
+except the nucleus come to about 16% of the protein mass: mitochondria 6.6%, ER 4.4%, plasma membrane 3.1%, and
+endosomes (bubbles carrying material taken in from outside), lysosomes, peroxisomes (small compartments that break down
+fatty acids and toxic peroxide) and Golgi much less. Ribosomes alone are about 6%. Most
 of a cell's protein is in the cytosol and nucleus, even though the organelles take up much of its volume.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `Textbook drawings show one tidy copy of each organelle. Real cells vary: a liver cell is packed with mitochondria
-and ER, a resting lymphocyte is mostly nucleus, and in a fat cell the nucleus is a small fraction. A HeLa cell is a cancer cell line grown
+and ER, a resting lymphocyte (a white blood cell of the immune system) is mostly nucleus, and in a fat cell the nucleus is a small fraction. A HeLa cell is a cancer cell line grown
 on glass, not a typical human cell. Ask which cell a number came from before using it.`,
     },
     {
@@ -275,6 +288,11 @@ diffusion across 20 µm takes seconds, so concentrating the parts of a process i
     },
   ],
   sources: [
+    {
+      title: 'Wikipedia: HeLa',
+      url: 'https://en.wikipedia.org/wiki/HeLa',
+      detail: 'Immortal cell line derived from cervical cancer cells taken from Henrietta Lacks on 8 February 1951.',
+    },
     {
       title: 'Milo & Phillips, Cell Biology by the Numbers: "How big is a human cell?"',
       url: 'https://book.bionumbers.org/how-big-is-a-human-cell/',

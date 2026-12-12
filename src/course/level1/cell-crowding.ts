@@ -14,14 +14,24 @@ export const cellCrowding: Topic = {
     'An E. coli cell packs about three million proteins into a cubic micron, so macromolecules fill a fifth to a third of the space, sit a few nanometres apart, and diffuse ten times slower than in water.',
   prereqs: ['l1-translation', 'l1-bilayer'],
   minutes: 18,
-  why: `Biochemistry is mostly done in dilute buffer, but the inside of a cell is closer to a dense gel. Counting what is
+  why: `Biochemistry is mostly done in dilute **buffer** (a watery salt solution held at a fixed pH), but the inside of a cell is closer to a dense gel. Counting what is
 actually in a bacterium shows how close together everything sits, and that crowding changes how fast molecules move and
 how tightly they bind. Every number about rates and affinities in later levels should be read with this picture in mind.`,
   body: [
     {
       kind: 'text',
-      md: `Take one *E. coli* cell of about 1 µm³ (one femtolitre) and count. Level 0 already converted concentrations
-into copy numbers; here is the whole inventory, using the topics just covered:
+      md: `Take one *E. coli* cell of about 1 µm³ (one femtolitre) and count everything in it. First, a picture of what
+the count adds up to:`,
+    },
+    {
+      kind: 'media',
+      id: 'goodsell-ecoli-2021',
+      caption: 'A painting, not a photograph, drawn to scale by David Goodsell from what is known about each molecule. The blobs are individual proteins and ribosomes, the strands are DNA, and the layered band at the edge is the membranes and wall. Notice how little empty space there is.',
+    },
+    {
+      kind: 'text',
+      md: `Level 0 already converted concentrations into copy numbers; here is the whole inventory, using the topics just
+covered:
 
 | Contents of one *E. coli* cell | Copies |
 |---|---|
@@ -33,7 +43,8 @@ into copy numbers; here is the whole inventory, using the topics just covered:
 | mRNA molecules | about 3000-8000 |
 | A typical transcription factor, such as LacI | about 10 |
 
-The protein mass alone comes to about 0.2 g per mL of cytoplasm, and all macromolecules together (protein, RNA and
+The protein mass alone comes to about 0.2 g per mL of cytoplasm, and all **macromolecules** (the large molecules:
+proteins, RNA and DNA) together (protein, RNA and
 DNA) to about 300-400 g per litre: a third or more of the mass of the same volume of pure water.`,
     },
     {
@@ -45,7 +56,7 @@ concentration; the crowding is the sum of thousands of different species.
 
 **How far apart are they?** Three million proteins in 1 µm³ ($10^9$ nm³) give each one about 330 nm³ of room. That is
 a cube about 7 nm on a side, so centre to centre, neighbouring proteins sit about 7 nm apart. A typical soluble protein
-is 3-6 nm across, so the gap between surfaces is only one to a few nanometres: less than the size of the proteins
+(one floating free in the cytoplasm rather than set in a membrane) is 3-6 nm across, so the gap between surfaces is only one to a few nanometres: less than the size of the proteins
 themselves.`,
     },
     {
@@ -58,12 +69,12 @@ $$d \\approx n^{-1/3}$$
 
 For *E. coli* proteins, $n \\approx 3 \\times 10^6$ µm⁻³ gives $d \\approx 7$ nm, barely more than the width of a protein.`,
     },
-    { kind: 'media', id: 'goodsell-ecoli-2021' },
     {
       kind: 'text',
-      md: `**Consequence 1: diffusion slows.** Green fluorescent protein (GFP), a small protein, diffuses at about 87 µm²/s in water
-but about 7.7 µm²/s in the *E. coli* cytoplasm, about 11 times slower. A larger fusion protein of 72 kDa managed only
-2.5 µm²/s. Small metabolites are slowed about fourfold, and DNA tens to hundreds of times. Crowding is one cause, along
+      md: `**Consequence 1: diffusion slows.** Green fluorescent protein (GFP), a small jellyfish protein that glows green
+and is used to make other proteins visible, diffuses at about 87 µm²/s in water but about 7.7 µm²/s in the *E. coli*
+cytoplasm, about 11 times slower. A larger **fusion protein** (two genes joined so that they make a single chain) of
+72 kDa managed only 2.5 µm²/s. Small metabolites are slowed about fourfold, and DNA tens to hundreds of times. Crowding is one cause, along
 with the viscosity of the fluid between molecules and transient sticking to other molecules.
 
 Even slowed, diffusion is quick on this scale: with $t \\approx L^2/6D$, GFP crosses 1 µm of cytoplasm in about 0.02 s.
@@ -78,7 +89,7 @@ $1/(1-\\phi)$. For a protein-sized molecule the effect is much larger, because a
 of similar size out of a sphere of twice its own radius: eight times its own volume.
 
 Association reduces the total excluded volume, so crowding favours binding and assembly. In the test tube, adding 150 g/L
-of the protein albumin raised one DNA-binding constant about 10-fold, and 200 g/L of the sugar polymer dextran raised the
+of the protein albumin (the most abundant protein of blood plasma) raised one DNA-binding constant about 10-fold, and 200 g/L of the sugar polymer dextran raised the
 assembly constant of a ten-subunit complex about 500,000-fold. Crowding also slows reactions limited by diffusion and
 can speed slow ones limited by a chemical step.`,
     },
@@ -94,8 +105,18 @@ factor that can be large for big assemblies.`,
       kind: 'text',
       md: `Pictures mislead in both directions. Many animations, including the original *Inner Life of the Cell*, show a
 nearly empty cytoplasm so that the machines can be seen; its "protein packing" version and David Goodsell's paintings
-fill the space to realistic density. The next topic tours the compartments into which eukaryotes divide this crowd, and
-Level 2 shows cryo-electron tomograms in which individual ribosomes can be counted in place.`,
+fill the space to realistic density. Compare the clip below with the painting above.`,
+    },
+    {
+      kind: 'media',
+      id: 'protein-packing-biovisions',
+      caption: 'An animation, not footage: the "protein packing" version of The Inner Life of the Cell, with the cytoplasm filled to something like its real density. Notice how much harder it is to pick out any one machine. Real molecules also jiggle constantly rather than moving purposefully.',
+    },
+    {
+      kind: 'text',
+      md: `The next topic tours the compartments into which eukaryotes divide this crowd, and Level 2 shows cryo-electron
+tomograms (3D pictures of frozen cells made with an electron microscope) in which individual ribosomes can be counted in
+place.`,
     },
   ],
   worked: {

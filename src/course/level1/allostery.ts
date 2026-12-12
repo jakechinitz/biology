@@ -18,12 +18,16 @@ export const allostery: Topic = {
   minutes: 20,
   why: `Cooperativity says that one binding event makes the next easier, but not how a site can feel a ligand bound
 several nanometres away. Allostery is the answer, and it is how cells wire information into proteins: an end product
-switching off the enzyme that starts its pathway, a hormone outside the cell changing a protein's shape inside it, and
+switching off the enzyme that starts its **pathway** (a chain of enzyme reactions, each making the next one's starting
+material), a hormone outside the cell changing a protein's shape inside it, and
 a growing class of drugs that tune a protein rather than block it.`,
   body: [
     {
       kind: 'text',
-      md: `**Allostery** (Greek for "other shape" or "other site") means that binding at one site changes a protein's
+      md: `Sit on one end of a seesaw and the far end rises: the push acts at a distance because the board is one rigid
+piece. Proteins do something similar, though by a subtler route, as this topic shows.
+
+**Allostery** (Greek for "other shape" or "other site") means that binding at one site changes a protein's
 behaviour at another, distant site.
 
 It comes in two flavours. **Homotropic** effects are between identical ligands, such as one oxygen making haemoglobin
@@ -54,7 +58,7 @@ Two numbers define it: the **allosteric constant** $L = [T]/[R]$ with no ligand,
     },
     {
       kind: 'text',
-      md: `Counting states as before, with $x = [S]/K_R$, the R state with all its ways of binding has total weight
+      md: `Counting states as before, with $x = [S]/K_R$ ($[S]$ is the ligand concentration), the R state with all its ways of binding has total weight
 $(1+x)^n$ and the T state has $L(1+cx)^n$. So
 
 $$P_R = \\frac{(1+x)^n}{(1+x)^n + L(1+cx)^n}, \\qquad \\theta = \\frac{x(1+x)^{n-1} + Lcx(1+cx)^{n-1}}{(1+x)^n + L(1+cx)^n}.$$
@@ -72,14 +76,14 @@ effectively larger (inhibition); one that binds only R makes it smaller (activat
     },
     {
       kind: 'text',
-      md: `**Haemoglobin** fits MWC well and was its first major test. Max Perutz solved haemoglobin's structure in 1959
-(Nobel Prize 1962), and the low-affinity T and high-affinity R forms became real structures rather than symbols.
-Heterotropic effectors work as the model predicts. **2,3-bisphosphoglycerate** (BPG), made in red blood cells, binds
+      md: `**Haemoglobin** fits MWC well and was its first major test. Max Perutz solved haemoglobin's structure by X-ray
+crystallography in 1959 (Nobel Prize 1962), and the low-affinity T and high-affinity R forms became real structures rather than symbols.
+Heterotropic effectors work as the model predicts. **2,3-bisphosphoglycerate** (BPG), a small molecule made in red blood cells, binds
 the T state and lowers oxygen affinity; people acclimatised to high altitude make more of it, which helps unload
 oxygen in tissues.
 
-Acid has a similar effect (the **Bohr effect**), so working muscle, which makes acid and CO₂, gets
-more oxygen.`,
+Acid (a lower pH) has a similar effect (the **Bohr effect**), so working muscle, which makes acid and carbon dioxide
+(CO₂), gets more oxygen.`,
     },
     {
       kind: 'text',
@@ -100,27 +104,29 @@ makes the next bind *less* tightly, which MWC cannot produce.`,
     {
       kind: 'text',
       md: `**ATCase: an enzyme that reads the cell's accounts.** Aspartate transcarbamoylase catalyses the first step in
-making pyrimidines (the C, T and U nucleotides). It is a 300 kDa complex of six catalytic and six regulatory chains.
-CTP, the end product of its own pathway, binds the regulatory chains and slows it; ATP, an end product of the
-parallel purine pathway, speeds it up. CTP and UTP together inhibit it by up to 95%.
+making **pyrimidines**, the single-ring bases (C, T and U) of nucleotides; the double-ring A and G are the
+**purines**. It is a 300 kDa complex of six catalytic chains, which do the chemistry, and six regulatory chains, which
+only sense. CTP, the end product of its own pathway, binds the regulatory chains and slows it; ATP, an end product of
+the parallel purine pathway, speeds it up. CTP and UTP together inhibit it by up to 95%.
 
 Between its T and R states the
-two catalytic trimers move about 12 Å apart. The logic is bookkeeping: make pyrimidines when they run short and
+two catalytic **trimers** (groups of three chains) move about 12 Å apart. The logic is bookkeeping: make pyrimidines when they run short and
 when purines are plentiful, so DNA and RNA get the two kinds in balance.`,
     },
     {
       kind: 'text',
-      md: `**Receptors and allosteric drugs.** A receptor in the plasma membrane is an allosteric machine: a hormone
+      md: `**Receptors and allosteric drugs.** A receptor in the **plasma membrane** (the cell's outer membrane) is an
+allosteric machine: a hormone
 binding outside shifts the receptor's shape population so that a site inside the cell becomes active. Drugs can bind
 at other sites and nudge that equilibrium. **Positive allosteric modulators** raise the effect of the natural
 signal; **negative** ones lower it. Examples in use:
 
 | Drug | Target | Effect |
 |---|---|---|
-| Benzodiazepines (diazepam) | GABA-A receptor | strengthen the response to GABA |
-| Cinacalcet | calcium-sensing receptor | makes it more sensitive to calcium |
-| Maraviroc | CCR5 (HIV co-receptor) | blocks HIV entry |
-| Asciminib (approved in the US in 2021) | BCR-ABL1 kinase, at its myristoyl pocket | inhibits the leukaemia-driving kinase away from its active site |
+| Benzodiazepines such as diazepam (Valium), anti-anxiety drugs | GABA-A receptor, a channel on nerve cells that opens for GABA, the brain's main calming signal molecule | strengthen the response to GABA |
+| Cinacalcet, for overactive parathyroid glands | calcium-sensing receptor, which tells those glands how much calcium is in the blood | makes it more sensitive to calcium |
+| Maraviroc, an HIV drug | CCR5, a receptor on white blood cells that HIV uses as a second door into the cell | blocks HIV entry |
+| Asciminib (approved in the US in 2021), for a blood cancer | BCR-ABL1, a **kinase** (an enzyme that bolts phosphate groups onto other proteins) stuck in the "on" state; the drug binds its myristoyl pocket, a slot that normally holds a fatty tail and acts as an off switch | inhibits the leukaemia-driving kinase away from its active site |
 
 Allosteric drugs can be very specific, acting on only a narrow set of receptor types, because they need not
 resemble the natural ligand that related receptors all share. And a modulator that only scales a natural signal has a built-in ceiling, which can make overdose less
@@ -232,7 +238,7 @@ Denominator: $${fmt((1 + x) ** 2)} + ${L} \\times ${fmt((1 + c * x) ** 2)} = ${f
         const fold = (1 + ratio) ** n
         return {
           kind: 'numeric',
-          prompt: `An inhibitor binds only the T state of an MWC protein with ${n} regulatory sites, each with dissociation
+          prompt: `An inhibitor (a molecule that lowers activity) binds only the T state of an MWC protein with ${n} regulatory sites, each with dissociation
 constant $K_I$. At an inhibitor concentration of ${ratio} $K_I$, by what factor is the effective allosteric constant
 $L$ raised? (Each T-only site multiplies the T weight by $1 + [I]/K_I$.)`,
           answer: fold,
