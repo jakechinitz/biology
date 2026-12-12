@@ -2023,6 +2023,78 @@ export const topicMetas: TopicMeta[] = [
     "minutes": 22
   },
   {
+    "id": "l8-alphafold",
+    "level": 8,
+    "unit": "ai",
+    "title": "AlphaFold: structure from sequence",
+    "summary": "Evolution has already run the experiment: a family of related sequences records which residue pairs must stay in contact, and a network trained to read that record plus the structures we have measured now predicts most single proteins to about the width of an atom.",
+    "prereqs": [
+      "l1-protein-folding",
+      "l2-crystallography"
+    ],
+    "minutes": 28
+  },
+  {
+    "id": "l8-protein-design",
+    "level": 8,
+    "unit": "ai",
+    "title": "Designing new proteins",
+    "summary": "Run structure prediction backwards: draw a shape, find a sequence that folds into it, and check the sequence by predicting its structure. The step that changed was generating the shape, and the honest measure of the field is designs ordered per design that works.",
+    "prereqs": [
+      "l8-alphafold"
+    ],
+    "minutes": 28
+  },
+  {
+    "id": "l8-protein-language-models",
+    "level": 8,
+    "unit": "ai",
+    "title": "Protein language models",
+    "summary": "Hide letters of a protein sequence and train a network to guess them. Do that over a hundred million sequences and contacts, folds and the fitness cost of a mutation fall out of a model that was never shown a structure or an experiment.",
+    "prereqs": [
+      "l8-alphafold",
+      "l8-genomes"
+    ],
+    "minutes": 26
+  },
+  {
+    "id": "l8-dna-models",
+    "level": 8,
+    "unit": "ai",
+    "title": "Genome language models: Evo 2 and AlphaGenome",
+    "summary": "Two ways to read DNA with a model: Evo 2 learns to predict the next nucleotide across 9 trillion of them, AlphaGenome is trained on measured molecular activity across 1 Mb windows. What each one measured, and where a simpler method still wins.",
+    "prereqs": [
+      "l8-protein-language-models"
+    ],
+    "minutes": 24,
+    "confidence": "mainstream"
+  },
+  {
+    "id": "l8-virtual-cell",
+    "level": 8,
+    "unit": "ai",
+    "title": "Virtual cells: Arc's State and Stack",
+    "summary": "Predict what a cell does when you perturb it, without doing the experiment. Arc trained State on 167 million observational and 100 million perturbed cells, and the honest finding across independent benchmarks is that predicting the average response is still very hard to beat.",
+    "prereqs": [
+      "l8-perturb-seq",
+      "l8-dna-models"
+    ],
+    "minutes": 26,
+    "confidence": "contested"
+  },
+  {
+    "id": "l8-ai-scientists",
+    "level": 8,
+    "unit": "ai",
+    "title": "AI science models: what the new OpenAI and Google systems do",
+    "summary": "GPT-Rosalind, the AI co-scientist, C2S-Scale and CellGemma: what each one takes in, what it puts out, what was measured against what baseline, and which of the headline numbers has ever been checked by anybody outside the company that published it.",
+    "prereqs": [
+      "l8-virtual-cell"
+    ],
+    "minutes": 26,
+    "confidence": "contested"
+  },
+  {
     "id": "l9-disease-mechanism",
     "level": 9,
     "unit": "mechanism",

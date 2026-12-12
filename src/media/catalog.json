@@ -1064,7 +1064,8 @@
     "credit": "National Institutes of Health (NIH), public domain",
     "topics": [
       "l0-first-look",
-      "l1-cell-tour"
+      "l1-cell-tour",
+      "l8-virtual-cell"
     ],
     "verified": "2026-12-11 page opened and licence read; url is the page's Original file link (direct fetch of upload.wikimedia.org refused with HTTP 429 rate limit)",
     "file": "HeLa-II.jpg"
@@ -1628,5 +1629,19 @@
       "l9-case-sickle"
     ],
     "verified": "2026-12-12 page and image opened"
+  },
+  {
+    "id": "rfdiffusion-seminar-watson",
+    "kind": "youtube",
+    "videoId": "wIHwHDt2NoI",
+    "title": "RFDiffusion: Accurate protein design using structure prediction and diffusion generative models",
+    "channel": "ML for protein engineering seminar series",
+    "nature": "lecture",
+    "shows": "A research seminar on RFdiffusion: how a structure-prediction network was retrained as a denoiser to generate new protein backbones, and how the designs were tested.",
+    "timescale": "real time",
+    "topics": [
+      "l8-protein-design"
+    ],
+    "verified": "2026-12-12 oEmbed OK"
   }
 ]
