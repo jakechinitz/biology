@@ -441,7 +441,7 @@ export const plan: PlannedLevel[] = [
         scope: 'Barriers: gut wall, liver first pass, blood-brain barrier (antibody brain penetration ~0.1%), tumour penetration, cell membrane and endosomal escape; targeting strategies (GalNAc, transferrin receptor shuttles, local delivery).' },
       { id: 'l9-identify', unit: 'pharmacology', title: 'Identify: selectivity and off-target effects', prereqs: ['l9-pharmacology'],
         scope: 'Selectivity ratios, off-target binding and toxicity, on-target toxicity in the wrong tissue, safety margins, how screens and structural biology improve selectivity.' },
-      { id: 'l9-modalities', unit: 'fix', title: 'Modalities compared', prereqs: ['l8-mrna', 'l8-antibodies-biologics', 'l8-small-molecules', 'l8-cell-therapy'],
+      { id: 'l9-modalities', unit: 'fix', title: 'Modalities compared', prereqs: ['l8-mrna', 'l8-antibodies-biologics', 'l8-small-molecules', 'l8-cell-therapy', 'l8-gene-delivery'],
         scope: 'Small molecule, antibody, oligonucleotide, mRNA, gene therapy, gene editing, cell therapy compared on target space, tissue reach, durability, dosing, cost of goods, reversibility.' },
       { id: 'l9-degraders-sirna', unit: 'fix', title: 'Lowering a protein: siRNA, antisense and degraders', prereqs: ['l4-protein-degradation', 'l4-rna-regulation', 'l9-modalities'],
         scope: 'siRNA (GalNAc, twice-yearly dosing, inclisiran), antisense oligos (nusinersen), PROTACs and molecular glues (catalytic, event-driven); when lowering beats inhibiting.' },

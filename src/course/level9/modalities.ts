@@ -52,7 +52,7 @@ export const modalities: Topic = {
   title: 'Modalities compared',
   summary:
     'Seven ways to build a medicine, compared on what they can target, where they reach, how long they last, how they are dosed, what they cost to make, and whether you can stop them.',
-  prereqs: ['l8-mrna', 'l8-antibodies-biologics', 'l8-small-molecules', 'l8-cell-therapy'],
+  prereqs: ['l8-mrna', 'l8-antibodies-biologics', 'l8-small-molecules', 'l8-cell-therapy', 'l8-gene-delivery'],
   minutes: 22,
   why: `Level 8 built each modality and showed how it works. The decision an investigator or an investor actually
 faces is which one to use against a given mechanism, and that decision is made on six axes, not one. Getting the

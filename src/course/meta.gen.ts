@@ -2102,7 +2102,8 @@ export const topicMetas: TopicMeta[] = [
       "l8-mrna",
       "l8-antibodies-biologics",
       "l8-small-molecules",
-      "l8-cell-therapy"
+      "l8-cell-therapy",
+      "l8-gene-delivery"
     ],
     "minutes": 22
   },
