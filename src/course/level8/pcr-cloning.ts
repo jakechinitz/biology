@@ -191,7 +191,7 @@ there at the end, and what do they weigh?`,
       `$\\ln(1.85) = 0.615$, so $1.85^{28} = e^{28 \\times 0.615} = e^{17.2} \\approx ${fmt(1.85 ** 28, 3)}$.`,
       `Copies: $2 \\times ${fmt(1.85 ** 28, 3)} \\approx ${fmt(2 * 1.85 ** 28, 3)}$.`,
       `Mass: each 500 bp molecule is $500 \\times 618 = 3.09 \\times 10^{5}$ Da, and one dalton is ${num(DALTON_G)} g, so one molecule weighs ${num(dnaMassGrams(1, 500))} g.`,
-      `Total: ${fmt(2 * 1.85 ** 28, 3)} $\\times$ ${num(dnaMassGrams(1, 500))} g $\\approx$ ${num(dnaMassGrams(2 * 1.85 ** 28, 500))} g, about ${fmt(dnaMassGrams(2 * 1.85 ** 28, 500) * 1e9, 2)} ng.`,
+      `Total: ${num(2 * 1.85 ** 28, 3)} $\\times$ ${num(dnaMassGrams(1, 500))} g $\\approx$ ${num(dnaMassGrams(2 * 1.85 ** 28, 500))} g, about ${fmt(dnaMassGrams(2 * 1.85 ** 28, 500) * 1e9, 2)} ng.`,
     ],
     answer: `About $6 \\times 10^{7}$ copies, weighing roughly 0.03 ng. That is enough to work with, and it is why a
 few cells are enough; a real forensic protocol would run a few more cycles, because most downstream methods want

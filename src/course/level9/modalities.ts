@@ -14,7 +14,8 @@ import type { Topic } from '../types'
  *   US list price $125,000 per injection, about $750,000 in the first year and $375,000 a year after.
  * - Onasemnogene abeparvovec: AAV9 carrying SMN1, single IV infusion, FDA May 2019, US$2.125 million (2019).
  * - Exagamglogene autotemcel (Casgevy): ex vivo CRISPR, FDA December 2023, US$2.2 million.
- * - Etranacogene dezaparvovec (Hemgenix): AAV factor IX, FDA November 2022, US$3.5 million, 54% reduction in
+ * - Etranacogene dezaparvovec (Hemgenix): AAV factor IX, FDA November 2022, US$3.5 million, 54% reduction (months
+ *   7-18, the label's window; 63% over months 7-60 in the five-year final analysis) in
  *   annualised bleeding rate in 54 participants.
  * - Tisagenlecleucel (Kymriah): CD19 CAR-T, FDA August 2017, 22-day customised manufacturing process, $475,000.
  * - Elexacaftor/tezacaftor/ivacaftor: US$322,000 per year.
@@ -479,7 +480,7 @@ it raises normally prevent a second attempt.`,
       title: 'Wikipedia, "Etranacogene dezaparvovec"',
       url: 'https://en.wikipedia.org/wiki/Etranacogene_dezaparvovec',
       detail:
-        'AAV vector carrying a factor IX gene, given by intravenous infusion for haemophilia B; FDA November 2022, EU February 2023, Canada October 2023; in 54 participants, increased factor IX activity, reduced need for prophylaxis and a 54% reduction in annualised bleeding rate; US list price US$3.5 million per dose.',
+        'AAV vector carrying a factor IX gene, given by intravenous infusion for haemophilia B; FDA November 2022, EU February 2023, Canada October 2023; in 54 participants, increased factor IX activity, reduced need for prophylaxis and a 54% reduction in annualised bleeding rate; US list price US$3.5 million per dose. The 54% is the label\'s months 7-18 window; the HOPE-B five-year final analysis (N Engl J Med 2026;394:463) reports 1.52 against 4.16 over months 7-60, a 63% reduction (95% CI 24-82), with 51 of 54 off prophylaxis.',
     },
     {
       title: 'Wikipedia, "Tisagenlecleucel"',

@@ -240,7 +240,7 @@ Halving the hazard is worth exactly one doubling time.`,
 the treated group's median survival from that point is ${gain}% higher. What is the treated median, in months?`,
           answer: after,
           unit: 'months',
-          solution: `${months} × ${1 + gain / 100} = ${num(after)} months. Note that the published 36% is survival
+          solution: `${months} × ${fmt(1 + gain / 100)} = ${num(after)} months. Note that the published 36% is survival
 **after** treatment began at 24-27 months of age, not total lifespan, which is the figure usually misquoted.`,
         }
       },

@@ -173,7 +173,7 @@ with $D = ${D_PROTEIN}$ µm²/s, using $t = L^2/2D$, with (b) a signal conducted
       '5 mm is 5,000 µm, so $L^2 = 2.5 \\times 10^{7}$ µm².',
       `Diffusion: $t = 2.5 \\times 10^{7} / (2 \\times ${D_PROTEIN}) = ${fmt(2.5e7 / (2 * D_PROTEIN))}$ s, about ${fmt(2.5e7 / (2 * D_PROTEIN) / 3600, 2)} hours.`,
       `Conduction: 5 mm is 0.5 cm, so $t = 0.5 / ${HYDRA_SPEED_CM_S} \\approx ${fmt(0.5 / HYDRA_SPEED_CM_S, 2)}$ s.`,
-      `Ratio: ${fmt(2.5e7 / (2 * D_PROTEIN))} / ${fmt(0.5 / HYDRA_SPEED_CM_S, 2)} $\\approx ${fmt(2.5e7 / (2 * D_PROTEIN) / (0.5 / HYDRA_SPEED_CM_S), 2)}$.`,
+      `Ratio: $${fmt(2.5e7 / (2 * D_PROTEIN))} / ${fmt(0.5 / HYDRA_SPEED_CM_S, 2)} \\approx ${fmt(2.5e7 / (2 * D_PROTEIN) / (0.5 / HYDRA_SPEED_CM_S), 2)}$.`,
     ],
     answer: `Diffusion takes about a day and a half; the nerve net takes about a tenth of a second, roughly a million times
 faster. Over the length of an animal, only wiring is fast enough to coordinate a movement.`,

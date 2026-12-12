@@ -195,7 +195,7 @@ What percentage of a pulse of it is still in the ${which} after ${t} minutes? (F
 in minutes?`,
           answer: t,
           unit: 'min',
-          solution: `$k = ${pct / 100}$ per min; mean time $= 1/k \\approx$ ${num(t)} min.`,
+          solution: `$k = ${fmt(pct / 100)}$ per min; mean time $= 1/k \\approx$ ${num(t)} min.`,
         }
       },
     },

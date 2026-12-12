@@ -262,7 +262,7 @@ how many copies are left after knockdown?`,
           answer: left,
           unit: 'copies per cell',
           tolerance: 0.03,
-          solution: `$${starting} \\times (1 - ${knockdown / 100}) = ${fmt(left)}$ copies. Knockdown, unlike a knockout, leaves residual
+          solution: `$${starting} \\times (1 - ${fmt(knockdown / 100)}) = ${fmt(left)}$ copies. Knockdown, unlike a knockout, leaves residual
 protein, which is both why essential genes stay measurable and why some functions are missed.`,
         }
       },

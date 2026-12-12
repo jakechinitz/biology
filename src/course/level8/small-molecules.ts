@@ -9,7 +9,8 @@ import type { Topic } from '../types'
  * - Lipinski's rule of five: MW < 500 Da, ClogP ≤ 5, ≤5 H-bond donors, ≤10 H-bond acceptors (Lipinski 1997).
  * - Imatinib: molar mass 493.6 g/mol, oral bioavailability 98%, half-life 18 h, FDA approval May 2001.
  * - Druker 2001 phase 1: 83 patients, 25-1000 mg/day, complete haematologic response in 53 of 54 at ≥300 mg/day.
- * - Sotorasib: covalent to the G12C cysteine of KRAS, 960 mg once daily, 36% objective response (37/124), 2021.
+ * - Sotorasib: covalent to the G12C cysteine of KRAS, 960 mg once daily, 36% objective response (95% CI 28-45) in
+ *   124 patients, 2021. The FDA gives the rate, not a count; 36% of 124 is about 45 patients.
  * - Santos 2017: 667 human-genome-derived protein targets of approved drugs; 999 small molecules vs 195 biologics
  *   among the 1,194 drugs with a human target; GPCRs 33%, ion channels 18%, nuclear receptors 16% of small-molecule drugs.
  */
@@ -202,7 +203,8 @@ The way through was not a better fit but different chemistry. One common mutatio
 **cysteine**, whose sulfur is reactive. Sotorasib was built to slip into a shallow pocket next to it and then form
 an **irreversible covalent bond** to that sulfur. Because wild-type KRAS has no cysteine there, the drug is
 selective for mutant protein by chemistry rather than by shape. It was approved in **May 2021** at 960 mg once a
-day; in its registration trial **36%** of patients (37 of 124) responded.
+day; in its registration trial **36%** of the 124 patients responded (95% confidence interval 28 to 45%), which is
+about 45 of them.
 
 Two lessons. "Undruggable" is a statement about the state of the art, not about the protein. And the response rate
 is a reminder that solving the chemistry does not solve the biology: cancers adapt, and Level 9 takes up resistance.`,
@@ -450,7 +452,7 @@ drugs with a human target, how many does that correspond to?`,
       title: 'Wikipedia, "Sotorasib"',
       url: 'https://en.wikipedia.org/wiki/Sotorasib',
       detail:
-        'Forms an irreversible covalent bond to the cysteine of the KRAS G12C mutant; molar mass 560.6 g/mol; US approval May 2021, EU January 2022; 960 mg orally once daily; objective response in 36% (37 of 124 participants), 58% of responses lasting six months or longer.',
+        'Forms an irreversible covalent bond to the cysteine of the KRAS G12C mutant; molar mass 560.6 g/mol; US approval May 2021, EU January 2022; 960 mg orally once daily; objective response rate 36% in 124 participants, 58% of responses lasting six months or longer. The page gives no responder count; the FDA approval notice gives the rate as 36% (95% CI 28-45) in the same 124 patients, so the count is about 45.',
     },
     {
       title: 'Santos et al. (2017), "A comprehensive map of molecular drug targets", Nature Reviews Drug Discovery 16:19',

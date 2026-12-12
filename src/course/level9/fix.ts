@@ -16,6 +16,8 @@ import type { Topic } from '../types'
  *   less available to bone, lung and brain, efficacy often reduced by an immune response.
  * - Haemophilia B: F9 on the X chromosome, about 1 in 40,000, 15% of haemophilia; treated by intravenous factor IX;
  *   etranacogene dezaparvovec (AAV, FDA November 2022, US$3.5 million) gave a 54% reduction in annualised bleeding
+ *   over months 7-18 (the label's window); the five-year final analysis gives 1.52 against 4.16, a 63% reduction
+ *   (95% CI 24-82), factor IX 36.1 +- 15.7 IU/dL at 5 years, 51 of 54 off prophylaxis
  *   rate in 54 participants; fitusiran, an siRNA, US-approved March 2025 with once-monthly or less frequent dosing.
  * - Exagamglogene autotemcel: 29 of 31 evaluable patients (93.5%) free of severe vaso-occlusive crises for at least
  *   12 consecutive months; US$2.2 million.
@@ -111,13 +113,23 @@ secrete clotting factor IX. It affects about **1 in 40,000** people and makes up
   intravenous infusions, and a bleed that happens between doses is a bleed.
 - **Rung 1, since November 2022:** **etranacogene dezaparvovec**, one intravenous AAV vector carrying a factor IX
   gene, after which the patient's own liver secretes the factor. In its trial of 54 participants, factor IX activity
-  rose, prophylactic infusions were no longer routinely needed, and the annualised bleeding rate fell by **54%**.
+  rose, prophylactic infusions were no longer routinely needed, and the annualised bleeding rate fell by **54%** over
+  months 7 to 18, the window the label reports. The trial then ran to five years: over months 7 to 60 the adjusted
+  rate was **1.52 against 4.16** before treatment, a **63%** reduction, with a wide confidence interval (24 to 82%),
+  mean factor IX activity still **36 IU/dL** at five years, and **51 of the 54** off prophylaxis.
   List price **\\$3.5 million**, once.
-- **A different link, since March 2025:** **fitusiran**, an siRNA that lowers a different protein of the clotting
-  system instead of supplying factor IX, dosed **once monthly or less**. A different link, a different modality, the same
-  clinical goal.
+- **A different link, since March 2025:** **fitusiran**, an siRNA that lowers **antithrombin**, a protein whose job is
+  to *restrain* clotting, instead of supplying factor IX. Starting dose **50 mg every two months** under the skin,
+  then adjusted to hold antithrombin activity between **15 and 35%** using a cleared companion test. A different
+  link, a different modality, the same clinical goal. It also works for haemophilia A, because the link it pulls is
+  downstream of which factor is missing.
+- **The same idea, a different modality, since December 2024:** **concizumab**, an antibody that blocks *tissue factor
+  pathway inhibitor*, another protein that restrains clotting. Also release-the-brakes, also indifferent to which
+  factor is missing, but **once daily** under the skin rather than every two months, because an antibody is cleared
+  in weeks while an siRNA leaves a silenced liver behind. Two drugs with the same strategy, dosed about sixty times
+  apart, and the modality is the whole reason.
 
-Three attachment points, three products, one disease. And note the asymmetry in what you learn: the infusion is
+Four attachment points, four products, one disease. And note the asymmetry in what you learn: the infusion is
 reversible and its effect is measurable within an hour; the gene therapy is irreversible and its durability is
 something you discover over years.`,
     },
@@ -495,10 +507,16 @@ the decades the price implies.`,
         'Replaces a deficient or absent enzyme, usually by intravenous infusion, and "does not correct the underlying genetic defect"; used in Gaucher, Fabry, MPS I, II and VI, Pompe and others; infusions typically every week or every two weeks, for some types every four weeks; may cost over $200,000 annually in the United States and about €369,000 a year in Germany for certain lysosomal storage diseases; the enzyme is "less available to certain areas in the body, like the bones, lungs, brain", so many symptoms, especially neurological ones, remain untreated; efficacy is often reduced by an immune response; infusions last several hours and must be repeated for life.',
     },
     {
+      title: 'Pipe et al. (2026), "Final Analysis of a Study of Etranacogene Dezaparvovec for Hemophilia B", N Engl J Med 394:463',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/41358585/',
+      detail:
+        'HOPE-B five-year end-of-study analysis. In the full analysis population of 54 participants, the adjusted annualised bleeding rate for all bleeding events was 4.16 during the lead-in period and 1.52 during months 7 through 60 after gene therapy, a reduction of 63% (95% CI 24 to 82). Factor IX expression remained stable; mean activity at 5 years 36.1 +- 15.7 IU/dL. Exogenous factor IX consumption fell 96%, from 257,339 IU/year during lead-in to 10,924 IU/year. 51 of 54 participants (94%) were able to forgo prophylaxis. The 54% figure in the FDA label is the narrower months 7-18 primary-analysis window.',
+    },
+    {
       title: 'Wikipedia, "Haemophilia B"',
       url: 'https://en.wikipedia.org/wiki/Haemophilia_B',
       detail:
-        'X-linked recessive; the F9 gene at Xq27.1-q27.2 encodes clotting factor IX; prevalence about 1 in 40,000 and about 15% of haemophilia cases; treated by intravenous infusion of factor IX and/or blood transfusion; fitusiran, an siRNA, approved in the US in March 2025 with once-monthly or less frequent dosing; concizumab, a TFPI antibody, in late-stage trials; etranacogene dezaparvovec (Hemgenix), an AAV vector delivering a modified factor IX gene in a single dose, was the first FDA-approved gene therapy for haemophilia B, in November 2022.',
+        'X-linked recessive; the F9 gene at Xq27.1-q27.2 encodes clotting factor IX; prevalence about 1 in 40,000 and about 15% of haemophilia cases; treated by intravenous infusion of factor IX and/or blood transfusion; fitusiran (Qfitlia, Sanofi), an antithrombin-directed siRNA, FDA-approved 28 March 2025 for haemophilia A or B with or without inhibitors, 12 years and older: subcutaneous, initial 50 mg every two months, dose and interval then set by antithrombin activity (target 15-35%) measured with the cleared INNOVANCE Antithrombin companion test; concizumab (Alhemo, Novo Nordisk), an antibody against tissue factor pathway inhibitor binding its Kunitz-2 domain, FDA-approved 20 December 2024 for haemophilia A or B with inhibitors, 12 years and older, given once daily subcutaneously with the maintenance dose set from a plasma concentration measured at four weeks; later expanded to patients without inhibitors; etranacogene dezaparvovec (Hemgenix), an AAV vector delivering a modified factor IX gene in a single dose, was the first FDA-approved gene therapy for haemophilia B, in November 2022.',
     },
     {
       title: 'Wikipedia, "Etranacogene dezaparvovec"',
