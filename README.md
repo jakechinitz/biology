@@ -38,7 +38,7 @@ Opening the app downloads the course map only (about 360 KiB with the app itself
 open one, and the rest follow quietly in the background so everything works offline afterwards.
 
 Every level has been read by an independent reviewer who recomputed the numbers, checked the claims against the
-cited sources, and reread each topic as a beginner. Those reviews are in `reviews/`.
+cited sources, and reread each topic as a beginner. Those reviews are in `reviews/`: what was wrong, what was fixed, and what still needs journal access.
 
 ## Develop
 
