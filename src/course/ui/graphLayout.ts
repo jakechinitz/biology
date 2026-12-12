@@ -17,7 +17,11 @@ const ROW_GAP = 14
  * prerequisite). Within a column, topics are ordered by the average height of their prerequisites,
  * which keeps most edges short and uncrossed.
  */
-export function layoutGraph(topics: readonly Topic[]): { nodes: NodePosition[]; width: number; height: number } {
+export function layoutGraph(
+  topics: readonly Topic[],
+  /** Topics shown faded on the left as context: prerequisites that live in an earlier level. */
+  context: readonly Topic[] = [],
+): { nodes: NodePosition[]; width: number; height: number } {
   const depth = depths(topics)
   // Only depths that actually occur become columns, so a topic whose prerequisites are not written yet
   // does not leave an empty column behind it.
@@ -39,10 +43,28 @@ export function layoutGraph(topics: readonly Topic[]): { nodes: NodePosition[]; 
       nodes.push({ topic, x: 16 + index * (NODE_WIDTH + COLUMN_GAP), y: top })
     })
   })
-  const width = 32 + columns.length * NODE_WIDTH + Math.max(0, columns.length - 1) * COLUMN_GAP
-  const tallest = Math.max(0, ...columns.map((column) => column.length))
-  const height = 32 + tallest * NODE_HEIGHT + Math.max(0, tallest - 1) * ROW_GAP
-  return { nodes, width, height }
+  // Context topics sit in a column of their own to the left, each level with the row of whatever builds on it.
+  const contextNodes: NodePosition[] = context.map((topic, index) => {
+    const children = nodes.filter((node) => node.topic.prereqs.includes(topic.id)).map((node) => node.y)
+    const top = children.length ? children.reduce((a, b) => a + b, 0) / children.length : 16 + index * (NODE_HEIGHT + ROW_GAP)
+    return { topic, x: 16, y: top }
+  })
+  spread(contextNodes)
+  const shift = context.length ? NODE_WIDTH + COLUMN_GAP : 0
+  const all = [...contextNodes, ...nodes.map((node) => ({ ...node, x: node.x + shift }))]
+  const width = 32 + shift + columns.length * NODE_WIDTH + Math.max(0, columns.length - 1) * COLUMN_GAP
+  const bottom = Math.max(0, ...all.map((node) => node.y + NODE_HEIGHT))
+  return { nodes: all, width, height: bottom + 16 }
+}
+
+/** Pushes nodes apart, keeping their order, so none overlap after being centred on their children. */
+function spread(nodes: NodePosition[]): void {
+  nodes.sort((a, b) => a.y - b.y)
+  let last = -Infinity
+  for (const node of nodes) {
+    node.y = Math.max(node.y, last + NODE_HEIGHT + ROW_GAP)
+    last = node.y
+  }
 }
 
 /** A short label for a node: the title before any colon, cut to fit. */
