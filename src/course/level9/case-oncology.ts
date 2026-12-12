@@ -115,9 +115,17 @@ Now ask how long until they are noticed. A clone of $10^{3}$ cells must grow by 
 clinically apparent again, which takes $\\log_2(10^{6}) = ${fmt(Math.log2(1e6), 3)}$ doublings. At a doubling time of
 two weeks that is about ${fmt((Math.log2(1e6) * 2) / 4.33, 2)} months.
 
-That calculation, with assumptions this crude, lands on the observed timescale: resistance to an EGFR inhibitor in
-lung cancer appears after a median of about ten months. The agreement is a coincidence of orders of magnitude rather
-than a prediction, but it tells you what kind of process you are watching.`,
+That lands on the observed timescale: resistance to an EGFR inhibitor in lung cancer appears after a median of about
+ten months. Two features of the arithmetic are worth seeing before you decide how much to make of the agreement.
+
+The tumour's size cancels. The clone starts at $Nf$ and has to reach $N$, so the growth factor is $1/f$ and the
+number of doublings is $\\log_2(1/f)$, with no $N$ in it. Only the mutation frequency and the doubling time matter.
+
+And the logarithm makes the answer insensitive to the frequency. Moving $f$ by a hundredfold, from $10^{-5}$ to
+$10^{-7}$, moves the estimate only from about 7.7 to about 10.7 months, because each tenfold change in $f$ costs
+$\\log_2 10 = 3.3$ doublings, or about seven weeks. So the agreement is not the lucky hit of an order-of-magnitude
+guess: almost any defensible choice of $f$ lands in the range that is observed. What the arithmetic cannot do is
+predict *which* tumours relapse, or distinguish a pre-existing clone from one that arose under treatment.`,
     },
     {
       kind: 'callout',
@@ -197,8 +205,9 @@ The clearest statement of the mechanism's generality came in 2017, when pembroli
 tumour with mismatch-repair deficiency or high microsatellite instability, meaning the tumour has lost the system
 that corrects copying errors in DNA and so carries an unusually large number of mutations for the immune system to
 recognise: the first approval defined by a molecular
-feature rather than an organ. It rested on **149** patients in five single-arm trials, with an objective response rate
-of **39.6%** and 78% of responses lasting at least six months. A single-arm response rate, with everything the trials
+feature rather than an organ. It rested on **149** patients in five single-arm trials, with an **objective response
+rate** (the share of patients whose tumours shrank by at least the amount the protocol defines, usually 30% in the
+longest dimension) of **39.6%** and 78% of responses lasting at least six months. A single-arm response rate, with everything the trials
 topic said about that.`,
     },
     {

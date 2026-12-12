@@ -60,7 +60,9 @@ and each is a multiplication.`,
 
 **1. Dose to amount in the body.** Only the fraction that survives the journey counts. **Bioavailability** $F$ is
 the fraction of an oral dose that reaches the bloodstream intact; the next two topics are about what sets it. It
-ranges from almost everything to almost nothing: imatinib 98%, propranolol 25%, atorvastatin about 14%.
+ranges from almost everything to almost nothing: imatinib (Level 8's leukaemia kinase inhibitor) 98%, propranolol
+(a beta-blocker for high blood pressure and tremor) 25%, atorvastatin (a statin, which lowers cholesterol) about
+14%.
 
 **2. Amount to concentration.** Divide by the **volume of distribution** $V_d$, the volume the drug behaves as
 though it were dissolved in:
@@ -68,8 +70,8 @@ though it were dissolved in:
 $$C = \\frac{F \\times \\text{dose}}{V_d}$$
 
 $V_d$ is not a real volume. It is defined as whatever volume makes the arithmetic work, and it is often far larger
-than a person: warfarin's is ${WARFARIN_VD_L} L, atorvastatin's about ${ATORVASTATIN_VD_L} L, against a blood volume
-of 5 to 6 L. A large $V_d$ means most of the drug is out of the blood, bound to tissue.
+than a person: warfarin's (a blood thinner) is ${WARFARIN_VD_L} L, atorvastatin's about ${ATORVASTATIN_VD_L} L,
+against a blood volume of 5 to 6 L. A large $V_d$ means most of the drug is out of the blood, bound to tissue.
 
 **3. Total to free.** Most drugs travel stuck to plasma proteins, mainly **albumin** (the most abundant protein in
 blood) for acidic and neutral drugs, and alpha-1-acid glycoprotein for basic ones. Bound drug is a passenger: only
@@ -170,8 +172,9 @@ $99K_d$. Going from 90% to 99% is an elevenfold increase in exposure, taken by e
     {
       kind: 'callout',
       tone: 'caution',
-      md: `"Potent" is a property of one of five factors. A picomolar compound with $F = 0$, or one that is 99.99%
-protein bound, or one whose target is inside a cell it cannot enter, delivers no occupancy at all. When a company
+      md: `Occupancy has five inputs: the dose, the bioavailability, the volume of distribution, the unbound
+fraction, and $K_d$. "Potent" is a statement about the last of them alone. A picomolar compound with $F = 0$, or one
+that is 99.99% protein bound, or one whose target is inside a cell it cannot enter, delivers no occupancy at all. When a company
 leads with potency, the question to ask is what free concentration the dose achieves and what multiple of $K_d$ that
 is.`,
     },
@@ -300,7 +303,9 @@ $\\dfrac{${fmt(to)}/${fmt(1 - to)}}{${fmt(from)}/${fmt(1 - from)}} = ${fmt(facto
     {
       id: 'vd-meaning',
       make(rng) {
-        const vd = rng.pick([8, 30, 381, 15000])
+        // 30 L (total body water, as for ethanol) fits neither option set: it is neither "held in the blood" nor
+        // "far larger than a body", so it is left out of the draw.
+        const vd = rng.pick([8, 381, 15000])
         const options = [
           'Most of the drug is outside the blood, bound to tissues or dissolved in fat; the volume is a bookkeeping number, not a real compartment.',
           'The drug is confined to the plasma.',

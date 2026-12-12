@@ -83,8 +83,8 @@ treat** is how many patients you must treat, for as long as the trial ran, to pr
 | Number needed to treat | ${fmt(nnt(SELECT_PLACEBO_RATE, SELECT_DRUG_RATE), 2)} for 3.3 years | ${fmt(nnt(ATTR_PLACEBO_RATE, ATTR_DRUG_RATE), 2)} for 2.5 years |
 
 The relative reductions are not far apart. The practical results are nothing alike: to prevent one cardiovascular
-event you treat about **67** people for three years; to prevent one death you treat about **7** people for two and a
-half. The difference is entirely the baseline risk, and relative measures hide it by construction.`,
+event you treat about **67** people for three years; to prevent one death you treat about **7.5** people for two and
+a half. The difference is entirely the baseline risk, and relative measures hide it by construction.`,
     },
     {
       kind: 'callout',
@@ -249,7 +249,7 @@ say how many events the trial would have needed to detect this with a hazard rat
       `Events required, from the previous topic: $E \\approx 31.4/(\\ln 0.75)^2 = 31.4/${fmt(Math.log(0.75) ** 2, 3)} = ${fmt(31.4 / Math.log(0.75) ** 2, 3)}$ events.`,
       `With a combined event rate of about 3.5% over two years, that needs roughly $${fmt(31.4 / Math.log(0.75) ** 2, 3)}/0.035 \\approx ${fmt(31.4 / Math.log(0.75) ** 2 / 0.035, 2)}$ patients.`,
     ],
-    answer: `ARR 1 percentage point, NNT 100 over two years, from a trial needing about ${fmt(31.4 / Math.log(0.75) ** 2, 2)} events in roughly ${fmt(31.4 / Math.log(0.75) ** 2 / 0.035, 2)} patients. "25% reduction" and "one event prevented per hundred patient-pairs of years" describe the same result.`,
+    answer: `ARR 1 percentage point, NNT 100 over two years, from a trial needing about ${fmt(31.4 / Math.log(0.75) ** 2, 2)} events in roughly ${fmt(31.4 / Math.log(0.75) ** 2 / 0.035, 2)} patients. "A 25% reduction in risk" and "one event prevented for every hundred patients treated for two years" describe the same result, and only the second tells a patient what to expect.`,
   },
   problems: [
     {

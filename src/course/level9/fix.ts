@@ -82,7 +82,7 @@ Take the chain from the first topic of this level, and list the places a therapy
 
 | Rung | What it does | Real example |
 |---|---|---|
-| **1. Correct the root** | change the gene, so the cell makes the right protein itself | a one-time AAV infusion of a working factor IX gene; ex vivo editing in sickle cell disease |
+| **1. Correct the root** | change the gene, so the cell makes the right protein itself | a one-time infusion of a working factor IX gene carried in an AAV (adeno-associated virus) shell; editing a patient's own stem cells outside the body in sickle cell disease |
 | **2. Replace the product** | supply the missing protein from outside | intravenous factor IX; insulin; enzyme replacement therapy |
 | **3. Repair the product** | make the faulty protein the cell does produce work better | CFTR correctors and potentiators |
 | **4. Block a downstream product** | stop the damage further along the chain | a statin lowering LDL; an antihypertensive |
@@ -149,9 +149,11 @@ statistic, which is rare.`,
       kind: 'text',
       md: `## What rung 2 cannot do
 
-Enzyme replacement therapy is the honest test of the "just supply the missing protein" idea. For several lysosomal
-storage diseases, the missing enzyme is manufactured and infused intravenously **every week or every two weeks**,
-for life, at over **\\$200,000 a year**.
+Enzyme replacement therapy is the honest test of the "just supply the missing protein" idea. In a **lysosomal
+storage disease** one of the enzymes inside the lysosome, the cell's digestive compartment, is missing, so its
+substrate piles up undigested and the cell swells with it. For several of these diseases the missing enzyme is
+manufactured and infused intravenously **every week or every two weeks**, for life, at over
+**\\$200,000 a year**.
 
 It helps. It is also limited in three ways that follow directly from earlier topics in this level:
 

@@ -61,7 +61,8 @@ The **Women's Health Initiative** then randomised **27,347** women to hormone th
 oestrogen plus a progestin, coronary heart disease came out at a **hazard ratio** of **1.24** (95% CI 1.00-1.54),
 and breast cancer at **1.24** (1.02-1.50), with stroke at **1.31** (1.02-1.68) against a real benefit for fractures
 (hip fracture 0.67). A **hazard ratio** is the ratio of the rate at which events happen in one arm to the rate in
-the other, so 1.24 means events arrived about a quarter faster on treatment; the next topic takes the measure apart.
+the other, so 1.24 means events arrived about a quarter faster on treatment, and the bracketed pair is the **95%
+confidence interval**, the range of hazard ratios compatible with the data; the next topic takes both apart.
 The trial was stopped in **July 2002** after a mean 5.2 years because the harms outweighed the benefits.
 
 The observational studies were not fraudulent or even badly done. Women who took hormone therapy were, on average,
@@ -184,8 +185,9 @@ eventually approved, with phase-to-phase transitions of about **66%** from phase
 Those two sets of numbers do not multiply to each other, and the discrepancy is instructive rather than an error:
 the overall figure is estimated path by path over whole development programmes, while the transitions are estimated
 pairwise, and a compound can enter a phase more than once, in more than one indication. Other compilations, counting
-differently, report phase 1 success near 52% and phase 2 success near 29%. When a success rate is quoted at you,
-the definition is doing much of the work.
+differently, report phase 1 success near 52% and phase 2 success near 29%; those two circulate widely without a
+citation attached, which is its own warning. When a success rate is quoted at you, the definition is doing much of
+the work, and sometimes nobody can tell you what the definition was.
 
 Two differences inside that average matter more than the average:
 
@@ -223,7 +225,7 @@ compress drug development, the question to ask is which of those intervals it sh
   effective treatment is unethical; then the comparator is active, and the claim becomes **non-inferiority**
   (no worse than the existing drug by a margin stated in advance) or superiority against it.
 - **Single-arm, response-rate.** Common for accelerated approval in cancer: give the drug to 50-150 patients with no
-  remaining options and count how many tumours shrink. Establishes that the drug does something to tumours.
+  remaining options and count how many tumours shrink by the amount the protocol defines. Establishes that the drug does something to tumours.
   Establishes nothing about survival, because there is no control group and the patients were selected.
 - **Open-label with an objective endpoint.** Acceptable when the endpoint cannot be influenced by belief: death, a
   laboratory value, a count of transfusions.
@@ -253,7 +255,7 @@ two-sided 5% significance, and what does the answer imply about the endpoint?`,
       `$n = 16 \\times 4.0 / ${fmt(0.45 ** 2, 3)} = ${fmt((16 * 4) / 0.45 ** 2, 3)}$ per arm, so about ${fmt((2 * 16 * 4) / 0.45 ** 2, 3)} patients in total.`,
       `The implication: an effect this small relative to the noise can only be seen in a trial of this size, and the trial is then powered to detect it but says nothing about whether 0.45 points matters to a patient. Size answers detectability; it does not answer importance.`,
     ],
-    answer: `About ${fmt((16 * 4) / 0.45 ** 2, 2)} patients per arm, roughly ${fmt((2 * 16 * 4) / 0.45 ** 2, 2)} in total. These are close to the real numbers for the Alzheimer's antibody trials later in this level, which is not a coincidence: the trial was sized for the effect the sponsors expected.`,
+    answer: `About ${fmt((16 * 4) / 0.45 ** 2, 3)} patients per arm, roughly ${fmt((2 * 16 * 4) / 0.45 ** 2, 3)} in total. The real Alzheimer's antibody trials later in this level are about three times that size, at roughly 900 per arm, and the gap is instructive: the formula assumes nobody drops out, one analysis at the end, one endpoint, and a standard deviation known in advance. The 17% dropout costs a factor of about 1.2, interim looks and several protected endpoints perhaps 1.1 each, and the rest is the standard deviation: assume 2.9 points instead of 2.0 and the requirement doubles, because $n$ goes as $\\sigma^2$. So the single most expensive assumption in sizing a trial is the one you know least about before running it. The formula gives the floor, not the enrolment.`,
   },
   problems: [
     {
@@ -463,7 +465,7 @@ before that.`,
       title: 'Wikipedia, "Phases of clinical research"',
       url: 'https://en.wikipedia.org/wiki/Phases_of_clinical_research',
       detail:
-        'Phase 1 20-100 participants, success about 52%, cost about $1.4-6.6M; phase 2 100-300 patients, success 28.9%, $7-20M; phase 3 300-3,000+, success 57.8%, $11-53M with a median of $19M across 59 approvals in 2015-16; whole process about 12-18 years and about $2 billion; about 90% of candidates fail across phases 1-3.',
+        'Phase 1 20-100 participants, cost about $1.4-6.6M; phase 2 100-300 patients, $7-20M; phase 3 300-3,000+, $11-53M with a median of $19M across the 59 approvals of 2015-16; whole process about 12-18 years and about $2 billion; about 90% of candidates fail across phases 1-3. The costs are cited on the page (Sertkaya et al. 2016; Moore et al. 2018), but the summary table\'s phase success rates (about 52%, 28.9%, 57.8%) carry no citation there and are tied to no study in the text; the likeliest origin is the BIO / Informa Pharma Intelligence / QLS Advisors report "New Clinical Development Success Rates 2011-2020" in its reference list, which has not been read here. This topic uses them only as the second of two sets of figures, labelled as counted differently.',
     },
     {
       title: 'Wouters, McKee & Luyten (2020), "Estimated research and development investment needed to bring a new medicine to market, 2009-2018", JAMA 323:844',

@@ -197,10 +197,11 @@ ROC1 and cereblon), and reshapes it so that IKZF1, IKZF3 and CK1α are recruited
 of those is a natural substrate. Lenalidomide's half-life is **3 hours**, and it was approved in 2005; the
 three-hour figure next to a durable effect is the event-driven idea in one line.
 
-As of 2026 the first purpose-built PROTAC is approved. **Vepdegestrant**, an oral degrader of the estrogen receptor,
-was approved by the FDA in **May 2026** for ER-positive, HER2-negative, **ESR1**-mutated advanced or metastatic
-breast cancer after at least one line of endocrine therapy. Its phase 3 trial, VERITAC-2, randomised **624** adults
-against fulvestrant, of whom **270** had ESR1-mutated tumours. In that group the median time before the cancer grew
+As of 2026 the first PROTAC to be approved for any cancer is on the market. **Vepdegestrant**, an oral degrader of
+the estrogen receptor, was approved by the FDA on **1 May 2026** for ER-positive, HER2-negative, **ESR1**-mutated
+advanced or metastatic breast cancer after at least one line of endocrine therapy. Its phase 3 trial, VERITAC-2,
+randomised **624** adults against **fulvestrant**, an older drug that also degrades the estrogen receptor but has to
+be injected into muscle every four weeks; **270** of the 624 had ESR1-mutated tumours. In that group the median time before the cancer grew
 again was **5.0 months** against **2.1** on fulvestrant (hazard ratio 0.58). Across everyone in the trial it was
 **3.8 against 3.6 months**, which did not reach significance. Read that carefully: the mechanism worked where the
 mechanism was the problem, which is both an endorsement and a limit.`,
@@ -529,6 +530,12 @@ what makes the pharmacology event-driven rather than occupancy-driven.`,
       url: 'https://synapse.mskcc.org/synapse/works/228141',
       detail:
         '624 randomised (313 vepdegestrant, 311 fulvestrant). Among the 270 with ESR1 mutations, median progression-free survival 5.0 months (95% CI 3.7-7.4) vs 2.1 (1.9-3.5), hazard ratio 0.58 (0.43-0.78), P<0.001. Among all patients, 3.8 (3.7-5.3) vs 3.6 (2.6-4.0), hazard ratio 0.83 (0.69-1.01), P=0.07.',
+    },
+    {
+      title: 'American Association for Cancer Research, "First-in-class protein degrader approved for ESR1-mutated breast cancer" (2026)',
+      url: 'https://www.aacr.org/patients-caregivers/progress-against-cancer/first-in-class-protein-degrader-approved-for-esr1-mutated-breast-cancer/',
+      detail:
+        'FDA decision 1 May 2026 for adults with ER-positive, HER2-negative, advanced or metastatic breast cancer carrying an ESR1 mutation that has progressed after at least one prior line of endocrine therapy, with Guardant360 CDx as the companion diagnostic; states that vepdegestrant is "the first PROTAC approved for any cancer indication" and "the first PROTAC to be approved by the FDA for any cancer type"; quotes VERITAC-2 in 270 adults randomised 1:1 to oral vepdegestrant 200 mg daily or intramuscular fulvestrant 500 mg every 28 days, median progression-free survival 5 against 2.1 months (patients on vepdegestrant 43% less likely to progress, consistent with the published hazard ratio of 0.58), objective response 19% against 4%, median follow-up 7.4 and 6 months.',
     },
     {
       title: 'Wikipedia, "Vepdegestrant"',

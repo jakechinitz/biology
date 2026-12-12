@@ -137,16 +137,17 @@ How long until the plateau? The approach is the same exponential, so the remaini
 | 5 | 96.875% |
 
 Hence the rule: **four to five half-lives to steady state**, whether you start a drug, stop it, or change the dose.
-It cuts both ways. Amiodarone's half-life is quoted at 14 to 107 days, so an amiodarone side effect persists for
-months after the last tablet.`,
+It cuts both ways. Amiodarone, a drug for dangerous heart rhythms, has a half-life quoted at 14 to 107 days, so one
+of its side effects persists for months after the last tablet.`,
     },
     {
       kind: 'callout',
       tone: 'number',
-      md: `**Half-lives span six orders of magnitude.** Adenosine, under 10 seconds. Noradrenaline, 2 minutes.
-Propranolol, about 4 hours. Imatinib, 18 hours. Donepezil, 70 hours. An IgG1 antibody, 21 days. Bedaquiline,
-165 days. Nusinersen in cerebrospinal fluid, 135 to 177 days. The dosing schedule of every one of these drugs is
-read off that column.`,
+      md: `**Half-lives span six orders of magnitude.** Adenosine (a signalling molecule also given to stop a
+racing heart), under 10 seconds. Noradrenaline, 2 minutes. Propranolol, about 4 hours. Imatinib, 18 hours.
+Donepezil (for Alzheimer's disease), 70 hours. An IgG1 antibody, 21 days. Bedaquiline (for tuberculosis), 165 days.
+Nusinersen, an antisense oligonucleotide injected into the cerebrospinal fluid for spinal muscular atrophy, 135 to
+177 days in that fluid. The dosing schedule of every one of these drugs is read off that column.`,
     },
     {
       kind: 'text',
@@ -157,7 +158,7 @@ The mechanisms are completely different, which is why the numbers are so far apa
 | | Small molecule | Antibody | Oligonucleotide |
 |---|---|---|---|
 | How it is removed | metabolised by P450s, then excreted | broken down like any protein, but rescued from the disposal route by FcRn | nuclease-resistant chemistry, taken up into tissue and released slowly |
-| Typical plasma half-life | minutes to days | about 21 days (IgG1, IgG2, IgG4; IgG3 is 7 days) | hours in plasma |
+| Typical plasma half-life | minutes to days | about 21 days (for the IgG1, IgG2 and IgG4 subclasses of antibody; IgG3 is 7 days) | hours in plasma |
 | What sets the dosing interval | plasma half-life | plasma half-life | how long the *effect* lasts in the tissue |
 
 The third column is the one that breaks the rule. Level 8's FcRn mechanism explains the antibody number: a receptor
@@ -166,8 +167,9 @@ instead of two days.
 
 For oligonucleotides, plasma concentration stops being the right variable. Nusinersen is given into the
 cerebrospinal fluid and has a terminal half-life there of **135 to 177 days** against **63 to 87 days** in plasma:
-the compartment that matters is not the blood. A GalNAc-conjugated siRNA goes further still; it is dosed every three
-to six months, and what persists is not the drug in the plasma but the silencing it set up inside liver cells.`,
+the compartment that matters is not the blood. A short interfering RNA carrying a cluster of the sugar **GalNAc**,
+which liver cells grab out of the blood through a receptor of their own, goes further still; it is dosed every three
+to six months, and what persists is not the drug in the plasma but the silencing it set up inside those cells.`,
     },
     {
       kind: 'callout',

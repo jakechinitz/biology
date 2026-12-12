@@ -111,7 +111,11 @@ makes.
 | Death from any cause by month 30 | 78/264 (**29.5%**) | 76/177 (**42.9%**) | HR 0.70 (0.51-0.96) |
 | Cardiovascular hospitalisations | 0.48 per patient-year | 0.70 per patient-year | RR 0.68 (0.56-0.81) |
 | 6-minute walk distance | decline reduced by 75.68 m | | P < 0.001 |
-| Quality of life (KCCQ-OS) | decline reduced by 13.65 points | | P < 0.001 |
+| Quality of life (KCCQ-OS, a questionnaire about symptoms and daily activities in heart failure) | decline reduced by 13.65 points | | P < 0.001 |
+
+The **HR** in the last column is the hazard ratio: the ratio of the rate at which events arrive in one arm to the
+rate in the other, with the range after it the 95% confidence interval, the set of hazard ratios the data are
+compatible with. A hazard ratio of 0.70 means deaths arrived at 70% of the placebo rate.
 
 Run the arithmetic on the mortality row. The absolute reduction is
 ${fmt((ATTR_PLACEBO_MORTALITY - ATTR_DRUG_MORTALITY) * 100, 3)} percentage points, so a number needed to treat of
@@ -193,9 +197,9 @@ durable after one dose. There is no clinical outcome result at all.`,
 
 | | Tafamidis | Patisiran | Vutrisiran | Eplontersen | Nex-z |
 |---|---|---|---|---|---|
-| Modality | small molecule | siRNA in LNP | siRNA-GalNAc | antisense-GalNAc | in vivo CRISPR |
+| Modality | small molecule | siRNA in a lipid nanoparticle | siRNA with a GalNAc sugar cluster | antisense with a GalNAc cluster | in vivo CRISPR |
 | Acts on | the tetramer | the mRNA | the mRNA | the mRNA | the gene |
-| Dosing | daily, oral | IV every 3 weeks | SC every 3 months | SC | single infusion |
+| Dosing | daily, oral | intravenous every 3 weeks | an injection under the skin every 3 months | under the skin | a single infusion |
 | TTR lowering | none (stabilises) | about 81% | 81-88% | lowers | about 89-90% |
 | Clinical outcome evidence | mortality and hospitalisation (ATTR-ACT) | neuropathy score (APOLLO) | death and CV events (HELIOS-B) | polyneuropathy; cardiomyopathy trials missed | none yet |
 | Reversible | stop the capsules | stop the infusions | stops within months | stops | no |

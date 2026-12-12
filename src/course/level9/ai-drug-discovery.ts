@@ -119,7 +119,7 @@ From Level 8, in order of how settled each is.
 
 | Step | State as of 2026 |
 |---|---|
-| Protein structure prediction | Transformed. Accurate structures from sequence, at a scale no experimental programme could match. |
+| Protein structure prediction (working out the folded shape of a protein from its amino-acid sequence alone, which until 2020 meant months to years of crystallography or cryo-electron microscopy per structure) | Transformed. Accurate structures from sequence in minutes, at a scale no experimental programme could match. |
 | Hit generation and optimisation | Substantially faster. Generative models propose molecules that fit a pocket and satisfy property constraints; one company reports synthesising about 60-200 molecules per project rather than thousands. |
 | Synthesis planning, property prediction, patent-space navigation | Routine, incremental, real. |
 | Target selection | Helped at the margins. Models rank hypotheses from omics and literature; the ranking cannot be validated except by the clinic. |
@@ -145,8 +145,9 @@ analysis.
 **The molecule.** Rentosertib (ISM001-055) came from a programme in which the target, a kinase called **TNIK**, was
 proposed by a generative model trained on **omics** data from the disease, meaning genome-wide measurements of gene
 expression, protein levels and the like, and the molecule was designed by generative chemistry. In a
-phase 2a trial published in *Nature Medicine* in June 2025, **71** patients with idiopathic pulmonary fibrosis at 22
-sites in China were randomised to placebo or one of three dose schedules for **12 weeks**. Forced vital capacity, the
+phase 2a trial published in *Nature Medicine* in June 2025, **71** patients with idiopathic pulmonary fibrosis, a
+progressive scarring of the lung with no known cause and a survival measured in a few years, at 22 sites in China
+were randomised to placebo or one of three dose schedules for **12 weeks**. Forced vital capacity, the
 volume a patient can exhale and the standard measure of progression in this disease, changed by
 **+${FVC_DRUG} mL** on the 60 mg once-daily arm against **${FVC_PLACEBO} mL** on placebo, a difference of about
 ${fmt(FVC_DRUG - FVC_PLACEBO, 3)} mL, with adverse event rates similar across groups.
@@ -165,8 +166,16 @@ averages, on a small sample.`,
       kind: 'callout',
       tone: 'number',
       md: `Phase 1: 80-90% for AI-discovered molecules against about 66% historically. Phase 2: about 40% against
-roughly 29-58% historically, depending on whose definition you use. The first is a big improvement in the cheap
-phase; the second is no improvement in the phase where programmes actually die.`,
+either 58.3% or 28.9% historically, depending on which compilation you take as the base
+rate. The gap between those two is not a disagreement about what happened; it is the definitional problem the trials
+topic set out. 58.3% is Wong and colleagues' phase-2-to-phase-3 *transition*, estimated pairwise over 2000-2015, in
+which a compound entering phase 2 again in a second indication counts again. 28.9% comes from a different
+compilation over a later period with its own rules for programmes whose fate is unknown or which stopped for reasons
+other than failure; it is also the weaker figure in another sense, appearing in an uncited table, so the report
+behind it has not been read here. Whichever you take, 40% is above one benchmark and below the other, which is why
+the authors call it comparable to historic averages rather than better or worse. The honest reading: a large
+improvement in the cheap phase, and nothing yet distinguishable from the base rate in the phase where programmes
+actually die.`,
     },
     {
       kind: 'text',
@@ -258,7 +267,7 @@ success to 80%.`,
       `Phase 1 to 90%: probability $0.9 \\times 0.58 \\times 0.59 = ${fmt(0.9 * 0.58 * 0.59, 4)}$, programme cost $5 + 0.9 \\times ${fmt(15 + 0.58 * 19, 3)} = ${fmt(5 + 0.9 * (15 + 0.58 * 19), 3)}$, cost per approval ${fmt((5 + 0.9 * (15 + 0.58 * 19)) / (0.9 * 0.58 * 0.59), 3)} million.`,
       `Phase 2 to 80%: probability $0.66 \\times 0.8 \\times 0.59 = ${fmt(0.66 * 0.8 * 0.59, 4)}$, programme cost $5 + 0.66(15 + 0.8 \\times 19) = ${fmt(5 + 0.66 * (15 + 0.8 * 19), 3)}$, cost per approval ${fmt((5 + 0.66 * (15 + 0.8 * 19)) / (0.66 * 0.8 * 0.59), 3)} million.`,
     ],
-    answer: `About \\$${fmt((5 + 0.66 * (15 + 0.58 * 19)) / (0.66 * 0.58 * 0.59), 3)} million of trial cost per approval at baseline, falling to about \\$${fmt((5 + 0.9 * (15 + 0.58 * 19)) / (0.9 * 0.58 * 0.59), 3)} million if phase 1 success rises to 90%, and to about \\$${fmt((5 + 0.66 * (15 + 0.8 * 19)) / (0.66 * 0.8 * 0.59), 3)} million if phase 2 success rises to 80%. Improving the cheap early phase helps less than improving the phase where programmes die, which is the observed pattern for AI-discovered molecules so far and the reason the economics have not yet moved.`,
+    answer: `About \\$${fmt((5 + 0.66 * (15 + 0.58 * 19)) / (0.66 * 0.58 * 0.59), 3)} million of trial cost per approval at baseline, falling to about \\$${fmt((5 + 0.9 * (15 + 0.58 * 19)) / (0.9 * 0.58 * 0.59), 3)} million if phase 1 success rises to 90%, and to about \\$${fmt((5 + 0.66 * (15 + 0.8 * 19)) / (0.66 * 0.8 * 0.59), 3)} million if phase 2 success rises to 80%. Both improvements raise the probability of approval by about the same proportion, so the difference between \\$92 million and \\$80 million is entirely in what each one does to spending: a better phase 1 pass rate pushes more programmes into the expensive later phases, while a better phase 2 pass rate converts money already spent into approvals. Phase 2 is the step AI-discovered molecules have not yet improved, which is why the economics have not moved.`,
   },
   problems: [
     {
@@ -296,8 +305,10 @@ in relative terms?`,
           solution: `Baseline $= ${fmt(P1, 3)} \\times ${fmt(P2, 3)} \\times ${fmt(P3, 3)} = ${fmt(baseline, 4)}$;
 improved $= ${fmt(newP1, 3)} \\times ${fmt(P2, 3)} \\times ${fmt(P3, 3)} = ${fmt(improved, 4)}$.
 Relative rise $= ${fmt(improved / baseline - 1, 3)}$, i.e. ${fmt(relative, 3)}%.
-Because the phases multiply, a given proportional improvement anywhere raises the overall probability by the same
-proportion; what differs is the cost of the phase you improved, and phase 1 is the cheapest.`,
+Because the phases multiply, the same proportional improvement anywhere raises the overall probability by the same
+proportion. What differs is the cost. Raising the phase 1 pass rate sends more programmes on to pay for phases 2 and
+3, so expected spending per programme rises steeply; raising the phase 2 pass rate turns spending that was already
+committed into approvals. The worked example on this page puts numbers to it.`,
         }
       },
     },
@@ -493,7 +504,7 @@ ask how the group was drawn and how many members it has before believing the num
       title: 'Wikipedia, "Phases of clinical research"',
       url: 'https://en.wikipedia.org/wiki/Phases_of_clinical_research',
       detail:
-        'Phase 1 cost about $1.4-6.6 million and success about 52%; phase 2 $7-20 million and 28.9%; phase 3 $11-53 million with a median of about $19 million across 59 approvals in 2015-16, and 57.8%; whole process about 12-18 years.',
+        'Phase 1 cost about $1.4-6.6 million, phase 2 $7-20 million and phase 3 $11-53 million (Sertkaya et al. 2016), with a median of about $19 million across the 59 approvals of 2015-16 (Moore et al. 2018); whole process about 12-18 years; about 90% of candidates fail across phases 1-3. Caution: the phase success rates in the page\'s summary table (about 52%, 28.9%, 57.8%) carry no citation on the page and are tied to no study in its text; the likeliest origin is the BIO / Informa Pharma Intelligence / QLS Advisors report "New Clinical Development Success Rates 2011-2020" in its reference list, which has not been read here. They are used in this level only as the second of two comparators, with that status stated.',
     },
     {
       title: 'EurekAlert news release (2025) for Huang et al., "A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: a randomized phase 2a trial", Nature Medicine, 3 June 2025 (doi 10.1038/s41591-025-03743-2)',

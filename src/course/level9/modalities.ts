@@ -41,7 +41,7 @@ const MODALITIES = [
   { name: 'an antibody', reach: 'anywhere outside cells except the brain, which it enters at well under 0.01% of its plasma concentration' },
   { name: 'a GalNAc-conjugated siRNA', reach: 'the liver, through a sugar receptor that cycles through the hepatocyte surface every 15 minutes' },
   { name: 'an intrathecal antisense oligonucleotide', reach: 'the central nervous system, because it is injected into the cerebrospinal fluid' },
-  { name: 'an AAV gene therapy', reach: 'whichever tissues the chosen capsid happens to enter, with the liver easiest' },
+  { name: 'an AAV gene therapy', reach: 'whichever tissues the chosen virus shell happens to enter, with the liver easiest' },
   { name: 'an autologous cell therapy', reach: 'wherever the infused cells go and survive, after being made one patient at a time' },
 ]
 
@@ -81,9 +81,10 @@ implement. This topic is about what separates them.`,
 
 A small molecule needs a pocket, so it reaches enzymes, receptors and channels, and historically struggles with
 flat protein-protein interfaces (Level 8's "undruggable"). An antibody needs a surface, so it reaches anything
-outside a cell and nothing inside one. An oligonucleotide needs a *sequence*, so it reaches any gene whose message
-it can match, pocket or no pocket, which is why it works on transcription factors and scaffolds. A gene therapy
-needs a gene small enough to package.
+outside a cell and nothing inside one. An **oligonucleotide** is a short synthetic strand of nucleic acid, twenty or
+so letters long, and it needs a *sequence* rather than a pocket, so it reaches any gene whose message it can match,
+which is why it works on transcription factors and scaffolds. A gene therapy needs a gene small enough to package
+into its delivery vehicle, which for the viruses used in practice means a few thousand bases.
 
 **2. Tissue reach.** Transport, from two topics ago. This is usually the binding constraint.
 
@@ -99,13 +100,19 @@ needs a gene small enough to package.
       kind: 'text',
       md: `## The table
 
+Three names in it need introducing first, since they do most of the work in the tissue-reach column. **AAV** is
+adeno-associated virus: a small harmless virus emptied of its own genes and used as a shell to carry one in, and the
+tissues it enters depend on which variety of shell is chosen. **GalNAc** is a sugar; hang a cluster of it on a drug
+and liver cells pull the drug in through a receptor they already use for sugar-marked proteins. **Intrathecal**
+means injected into the cerebrospinal fluid, on the brain's side of the barrier that keeps drugs out of it.
+
 | | Target space | Tissue reach | Durability | Dosing | Reversible? |
 |---|---|---|---|---|---|
-| **Small molecule** | pockets: enzymes, receptors, channels; intracellular fine | everywhere, brain if under ~400 Da and lipophilic | hours to days | usually a daily tablet | yes, within hours or days |
+| **Small molecule** | pockets: enzymes, receptors, channels; intracellular fine | everywhere, brain if under ~400 Da and fat-soluble | hours to days | usually a daily tablet | yes, within hours or days |
 | **Antibody** | surfaces of extracellular and cell-surface proteins | everywhere outside cells; essentially not the brain | ${IGG_HALF_LIFE_DAYS}-day half-life (IgG1) | injection every 2-4 weeks | slowly: months to clear |
-| **Oligonucleotide (siRNA, ASO)** | any sequence, so any gene product | liver via GalNAc; CNS via intrathecal injection; little else | months per dose | 2 to 6 times a year, or 3 times a year intrathecally | partly: stop dosing and expression returns |
+| **Oligonucleotide (siRNA, or ASO, antisense oligonucleotide)** | any sequence, so any gene product | liver via GalNAc; central nervous system via intrathecal injection; little else | months per dose | 2 to 6 times a year, or 3 times a year intrathecally | partly: stop dosing and expression returns |
 | **mRNA** | makes any protein you can encode, transiently | liver and muscle with current lipid nanoparticles | days | repeated as needed | yes, the message is degraded |
-| **Gene therapy (AAV)** | restores or adds a gene under ~5 kb | the capsid's tropism; liver easiest | years, possibly life | **once** | no |
+| **Gene therapy (AAV)** | restores or adds a gene under ~5 kb | whichever tissues the chosen shell enters; liver easiest | years, possibly life | **once** | no |
 | **Gene editing** | rewrites the sequence itself | ex vivo, or in vivo where the vector reaches | permanent | **once** | no |
 | **Cell therapy** | whatever the engineered cell can recognise | wherever the cells traffic and survive | as long as the cells persist | once, sometimes repeated | no, once infused |
 
@@ -132,8 +139,8 @@ The numbers are worth holding because they are the patient's actual experience a
 | a small-molecule tablet | once or twice daily, indefinitely |
 | an IgG1 antibody | injection every 2 to 4 weeks |
 | inclisiran (GalNAc-siRNA) | ${INCLISIRAN_MG} mg under the skin on day 1 and day 90, then every 6 months |
-| nusinersen (intrathecal ASO) | 12 mg: three doses 14 days apart, a fourth 30 days later, then every 4 months |
-| onasemnogene abeparvovec (AAV) | one intravenous infusion, ever |
+| nusinersen (an antisense oligonucleotide injected into the cerebrospinal fluid) | 12 mg: three doses 14 days apart, a fourth 30 days later, then every 4 months |
+| onasemnogene abeparvovec (AAV gene therapy) | one intravenous infusion, ever |
 | exagamglogene autotemcel (ex vivo editing) | one course: collect stem cells, edit, give chemotherapy, re-infuse |
 | tisagenlecleucel (CAR-T) | one infusion, after a 22-day manufacturing process for that patient |
 
@@ -158,12 +165,12 @@ one batch treats one patient, for ever.
 
 | Product | Price | For |
 |---|---|---|
-| etranacogene dezaparvovec (AAV, haemophilia B) | \\$3.5 million | one dose |
+| etranacogene dezaparvovec (AAV gene therapy, haemophilia B) | \\$3.5 million | one dose |
 | exagamglogene autotemcel (editing, sickle cell) | \\$2.2 million | one course |
-| onasemnogene abeparvovec (AAV, SMA) | \\$2.125 million | one dose |
+| onasemnogene abeparvovec (AAV gene therapy, spinal muscular atrophy) | \\$2.125 million | one dose |
 | tisagenlecleucel (CAR-T) | \\$475,000 | one course |
 | elexacaftor/tezacaftor/ivacaftor (small molecules, CF) | \\$322,000 | per year |
-| nusinersen (ASO, SMA) | \\$${NUSINERSEN_PRICE.toLocaleString('en-US')} | per injection |
+| nusinersen (antisense oligonucleotide, spinal muscular atrophy) | \\$${NUSINERSEN_PRICE.toLocaleString('en-US')} | per injection |
 | enzyme replacement therapy (various) | over \\$200,000 | per year |
 
 Note that the one-time therapies are priced against the lifetime cost of the chronic alternative, which is why the

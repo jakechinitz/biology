@@ -174,10 +174,11 @@ were randomised to semaglutide 2.4 mg weekly or placebo and followed a mean of 3
 | Weight change at week 104 | -9.39% | -0.88% | |
 | Stopped for adverse events | 16.6% | 8.2% | |
 
-Run the arithmetic from the statistics topic: an absolute reduction of
-${fmt((SELECT_PLACEBO_RATE - SELECT_DRUG_RATE) * 100, 2)} percentage points, a number needed to treat of
-${fmt(1 / (SELECT_PLACEBO_RATE - SELECT_DRUG_RATE), 2)} for about three and a half years, in a population at high
-risk to begin with. The composite was met; cardiovascular death alone was not significant on its own.
+Run the arithmetic the statistics topic sets out: an absolute reduction of
+${fmt((SELECT_PLACEBO_RATE - SELECT_DRUG_RATE) * 100, 2)} percentage points, so a **number needed to treat** (one
+divided by that absolute reduction: how many patients you must treat, for as long as the trial ran, to prevent one
+event) of ${fmt(1 / (SELECT_PLACEBO_RATE - SELECT_DRUG_RATE), 2)} for about three and a half years, in a population
+at high risk to begin with. The composite was met; cardiovascular death alone was not significant on its own.
 
 Note also the weight loss in SELECT: **-9.39%**, against -14.9% in STEP 1. Same drug, same dose, less weight lost,
 because this was an unselected cardiovascular population rather than people enrolled in a weight-loss programme.
@@ -229,8 +230,9 @@ and distribution as a pill.`,
   structured dose escalation and close follow-up. How many patients stay on the drug outside a trial is the gap
   between efficacy and effectiveness that phase 3 cannot measure.
 - **Where else the receptor matters.** The same mechanism is being approved for further indications: tirzepatide for
-  moderate-to-severe obstructive sleep apnoea in the US in December 2024, and semaglutide recommended for approval
-  in metabolic liver disease (MASH) by the European regulator's committee in March 2026. That is what happens when a
+  moderate-to-severe obstructive sleep apnoea in the US in December 2024, and semaglutide for metabolic liver
+  disease (MASH) with moderate to advanced fibrosis, approved in the US in August 2025 and recommended by the
+  European regulator's committee in March 2026. That is what happens when a
   mechanism turns out to sit upstream of several diseases at once.`,
     },
   ],
@@ -453,7 +455,7 @@ scale is demanding but was not the obstacle.`,
       title: 'Wikipedia, "Semaglutide"',
       url: 'https://en.wikipedia.org/wiki/Semaglutide',
       detail:
-        'Elimination half-life about 7 days (165-184 hours); C18 fatty diacid side chain on the lysine at GLP-1 position 26 binds albumin; 2-aminoisobutyric acid at position 2 blocks DPP-4; molar mass 4,113.641 g/mol; STEP 1 mean weight change -14.9% vs -2.4% at week 68 in 1,961 adults randomised 2:1; SELECT 17,604 participants with 569/8,803 (6.5%) vs 701/8,801 (8%) events; approvals: Ozempic US December 2017, Rybelsus US September 2019, Wegovy US June 2021, oral Wegovy US December 2025, CHMP recommendation for oral tablets of 1.5, 4, 9 and 25 mg in May 2026.',
+        'Elimination half-life about 7 days (165-184 hours); C18 fatty diacid side chain on the lysine at GLP-1 position 26 binds albumin; 2-aminoisobutyric acid at position 2 blocks DPP-4; molar mass 4,113.641 g/mol; STEP 1 mean weight change -14.9% vs -2.4% at week 68 in 1,961 adults randomised 2:1; SELECT 17,604 participants with 569/8,803 (6.5%) vs 701/8,801 (8%) events; approvals: Ozempic US December 2017, Rybelsus US September 2019 (EU April 2020), Wegovy US June 2021, Wegovy indication extended to non-cirrhotic MASH with stage F2-F3 fibrosis in the US in August 2025, oral Wegovy US December 2025, CHMP recommendation for oral tablets of 1.5, 4, 9 and 25 mg in May 2026 and for Kayshild in non-cirrhotic MASH with fibrosis in March 2026.',
     },
     {
       title: 'Wilding et al. (2021), "Once-weekly semaglutide in adults with overweight or obesity" (STEP 1), NEJM 384:989',

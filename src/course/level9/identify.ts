@@ -112,6 +112,10 @@ a compound inhibits every kinase in the panel equally, to 1, when it hits one an
 natural product used as a laboratory kinase poison, and its analogues sit at the bottom. The most single-target
 compound in the panel inhibited EGFR by over 94% and its next-best kinase by 22%.
 
+The authors of that panel note that the Gini score is strongly influenced by the concentration the screen was run at,
+which is the same point as the key callout below: raise the concentration and every compound looks less
+selective.
+
 That is the background reality. There are about 500 human protein kinases and they all bind ATP in a pocket of the
 same shape (Level 1), so a molecule that fits one ATP pocket is a candidate for many. Selectivity is achieved, not
 assumed.`,
@@ -439,7 +443,7 @@ number that actually governs the dose.`,
       title: 'Anastassiadis, Deacon, Devarajan, Ma & Peterson (2011), "Comprehensive assay of kinase catalytic activity reveals features of kinase inhibitor selectivity", Nature Biotechnology 29:1039-1045',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3230241/',
       detail:
-        '178 kinase inhibitors profiled in duplicate against a panel of 300 recombinant protein kinases, over 100,000 independent functional assays; the panel includes the intended targets of 87.6% of the compounds; only 14 kinases in the panel were not inhibited by any compound tested; Gini score on a scale of 0 (inhibition spread equally) to 1 (one kinase only); staurosporine and analogues had the lowest Gini scores; glycyl-H-1152 the most selective ROCK inhibitor at Gini 0.738; the most uni-specific compound inhibited EGFR by >94% and its next target by 22%; high affinity defined as Kd stronger than 100 nM, low affinity weaker than 1 µM.',
+        '178 kinase inhibitors profiled in duplicate against a panel of 300 recombinant protein kinases, over 100,000 independent functional assays; the panel includes the intended targets of 87.6% of the compounds; only 14 kinases in the panel were not inhibited by any compound tested; Gini score on a scale of 0 (inhibition spread equally) to 1 (one kinase only), needing no arbitrary hit threshold but strongly influenced by the screening concentration; staurosporine and analogues had the lowest Gini scores; glycyl-H-1152 the most selective ROCK inhibitor at Gini 0.738; the most uni-specific compound inhibited EGFR by >94% and its next target by 22%; high affinity defined as Kd stronger than 100 nM, low affinity weaker than 1 µM.',
     },
     {
       title: 'Davis et al. (2011), "Comprehensive analysis of kinase inhibitor selectivity", Nature Biotechnology 29:1046-1051',

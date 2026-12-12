@@ -6,7 +6,8 @@ import type { Topic } from '../types'
  *
  * Local constants with sources (full citations in `sources`):
  * - CTT 2010: 26 trials, about 170,000 participants; per 1.0 mmol/L LDL reduction, major vascular events
- *   RR 0.78 (95% CI 0.76-0.80), i.e. 22% (20-24); all-cause mortality RR 0.90; stroke about 16%.
+ *   RR 0.78 (95% CI 0.76-0.80), i.e. 22% (20-24); all-cause mortality RR 0.90 (10%); ischaemic stroke RR 0.79
+ *   (21%), against 16% for total first stroke, which is the figure the prose does NOT use.
  * - Cholesterol molar mass 386.664 g/mol, so 1 mmol/L = 38.7 mg/dL (Wikipedia, "Cholesterol").
  * - FOURIER: 27,564 patients, median LDL 92 -> 30 mg/dL (-59%); primary composite 11.3% -> 9.8%
  *   (reported as a 15% relative reduction); key secondary 7.4% -> 5.9% (20%); median follow-up 26 months.
@@ -231,8 +232,9 @@ the relation been checked for a drug that works a different way?`,
 
 Since **1992** the US FDA has been able to approve a drug for a serious disease on a surrogate endpoint judged
 reasonably likely to predict clinical benefit, with the sponsor required to run a confirmatory trial afterwards.
-It is how a large share of new cancer drugs reach the market: tumour shrinkage, or progression-free survival,
-instead of overall survival.
+It is how a large share of new cancer drugs reach the market: tumour shrinkage, or **progression-free survival**
+(the time until a scan shows the tumour growing, or the patient dies, whichever comes first), instead of overall
+survival.
 
 What happens to those promises is measurable. Of the **46 cancer indications granted accelerated approval between
 2013 and 2017**, and therefore with five years in which to confirm, **43% had demonstrated clinical benefit**
@@ -354,8 +356,8 @@ surrogate, because the drug had a second, larger arrow to death that bypassed th
           share === 0.43 ? 'demonstrated clinical benefit within five years' : share === 0.63 ? 'were converted to regular approval' : 'were withdrawn'
         return {
           kind: 'numeric',
-          prompt: `Of cancer indications granted accelerated approval, ${fmt(share * 100)}% ${label}. Out of
-${indications} such indications, how many is that?`,
+          prompt: `In one cohort of cancer indications granted accelerated approval, ${fmt(share * 100)}% ${label}.
+If the same share held across ${indications} such indications, how many would that be?`,
           answer: share * indications,
           unit: 'indications',
           tolerance: 0.03,

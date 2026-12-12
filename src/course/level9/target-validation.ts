@@ -115,7 +115,8 @@ In 2015 Nelson and colleagues compared drug mechanisms that had human genetic su
 found targets with genetic evidence roughly **twice** as likely to get from phase 1 to approval. A 2019 reanalysis
 confirmed more than twofold when the causal gene is clear.
 
-The most careful version, Minikel and colleagues in 2024, examined **29,476** target-indication pairs and found:
+The most careful version, Minikel and colleagues in 2024, assembled **29,476** target-indication pairs, used
+**13,022** of them in its main analysis, and found:
 
 | Evidence | Relative success |
 |---|---|
@@ -124,7 +125,7 @@ The most careful version, Minikel and colleagues in 2024, examined **29,476** ta
 | somatic mutation evidence in oncology | **2.3** |
 
 Separately, the odds of a programme advancing to a later stage were **82% higher** with genetic support
-($P = ${fmt(8.6e-73)}$). And only **${(SUPPORTED_SHARE * 100).toFixed(1)}%** of those 29,476 pairs had any genetic
+($P = ${fmt(8.6e-73)}$). And only **${(SUPPORTED_SHARE * 100).toFixed(1)}%** of the 29,476 pairs had any genetic
 support at all: **2,166** of them.
 
 Those are ratios, so turn them into absolute probabilities. If the overall phase-1-to-approval rate is

@@ -15,8 +15,11 @@ import type { Topic } from '../types'
  *   GATA1 site; mean allelic editing 80 +- 6% across 10 healthy donors; drug product editing 68.9% (thalassaemia
  *   patient) and 78.7-82.6% (sickle cell patient); bone marrow editing 61.9-81.4% at 6 and 12 months; sickle cell
  *   patient HbF 9.1% at baseline, 37.2% at month 3, 43.2% at month 15; HbS 74.1% to 52.3%; total haemoglobin
- *   7.2 to 12 g/dL; about 7 severe crises per year before, none in 16.6 months after; neutrophil and platelet
- *   engraftment on day 30; one patient had grade 3 veno-occlusive liver disease after busulfan.
+ *   7.2 to 12 g/dL; F cells 99.9% at month 5 and nearly 100% through month 15; Table 1 reports two numbers per
+ *   visit, nucleated peripheral-blood cells then bone marrow, so the sickle cell patient's bone-marrow editing was
+ *   81.4% (month 6) and 80.4% (month 12) and her blood-cell editing 69.4% and 61.9%; about 7 severe crises per year
+ *   before, none in 16.6 months after; neutrophil and platelet engraftment on day 30; one patient had grade 3
+ *   veno-occlusive liver disease after busulfan.
  * - CLIMB SCD-121 final results: 44 patients treated, median follow-up 19.3 months; of 30 evaluable, 29 (96.7%)
  *   free of severe vaso-occlusive crises for at least 12 consecutive months; the US prescribing information, which
  *   evaluated 31 patients, gives 93.5%; all treated patients engrafted with no graft failure or rejection.
@@ -139,7 +142,8 @@ The process is **ex vivo**, in the sense of the cell therapy topic:
 1. Mobilise the patient's blood stem cells out of the marrow into the bloodstream, and collect them by **apheresis**:
    blood is run through a machine that keeps the cells carrying **CD34**, a surface marker of blood stem cells, and
    returns the rest.
-2. Electroporate them with Cas9 protein and the guide RNA. Across healthy donors, mean allelic editing was
+2. **Electroporate** them with Cas9 protein and the guide RNA: a brief electric pulse opens transient holes in the
+   membrane, letting the protein and RNA in without a virus. Across healthy donors, mean allelic editing was
    **80 ± 6%**; the two drug products in the first published patients were edited at **68.9%** and **78.7-82.6%**.
 3. Destroy the patient's existing marrow with high-dose **busulfan** (myeloablative conditioning), to make room for
    the edited cells and to ensure they, not the old stem cells, repopulate the blood.
@@ -161,10 +165,17 @@ In the first published report, the patient with sickle cell disease had:
 | Total haemoglobin | ${HB_BASELINE} g/dL | ${HB_MONTH15} g/dL |
 | Severe crises | about 7 per year | none in 16.6 months |
 
-Essentially all of her red cells contained HbF, which is the point: an average HbF of 43% spread evenly across cells
-protects, while the same average concentrated in a third of the cells would leave two thirds unprotected. Editing in
-her bone marrow was still **62-81%** a year later, which is the evidence that the edit is in genuine long-lived stem
-cells rather than in short-lived progenitors.
+The measured number that matters most here is not the 43%. It is that **99.9%** of her red cells contained fetal
+haemoglobin by month 5, and nearly all of them still did at month 15. Reasoning from that, rather than quoting a
+published result: polymerisation happens inside one cell and depends steeply on how much HbS that cell contains, so
+an average HbF of 43% spread evenly across every cell protects every cell, while the same average concentrated in a
+third of them would leave two thirds with no extra HbF at all. That is why a therapy which turns the fetal programme
+back on in a stem cell, and so in all of its descendants, is expected to beat a drug that raises the average in some
+cells and not others.
+
+Editing in her bone-marrow cells was still **81.4%** at month 6 and **80.4%** at month 12 (in nucleated
+peripheral-blood cells, 69.4% and 61.9%), which is the evidence that the edit is in genuine long-lived stem cells
+rather than in short-lived progenitors.
 
 The pivotal trial, **CLIMB SCD-121**, counted **severe vaso-occlusive crises**, the clinical name for the pain
 episodes this topic opened with. It treated **44** patients, with a median follow-up of **19.3 months**. Of the 30
@@ -261,8 +272,9 @@ after. By what factor did it rise?`,
           unit: 'x',
           tolerance: 0.02,
           solution: `$${after}/${baseline} = ${fmt(fold, 3)}$.
-What protects the patient is not only the average: the first published patient had fetal haemoglobin in essentially
-all her red cells, and a given average spread unevenly would leave some cells unprotected.`,
+What protects the patient is not only the average. The first published patient had fetal haemoglobin in 99.9% of her
+red cells, and because polymerisation is a per-cell, concentration-dependent process, the same average spread
+unevenly would leave some cells unprotected.`,
         }
       },
     },
@@ -426,7 +438,7 @@ of severe crises for at least 12 months. Which conclusion is unsupported?`,
           options: [
             'That the therapy reduces mortality and prevents long-term organ damage.',
             'That the therapy abolishes severe crises in most treated patients over about a year.',
-            'That the edited cells persist in the marrow, since editing was still 62-81% at twelve months.',
+            'That the edited cells persist in the marrow, since bone-marrow editing was still about 80% at twelve months.',
             'That the mechanism works as designed, since fetal haemoglobin rose as predicted.',
           ],
           correct: 0,
@@ -448,7 +460,7 @@ percent, which is why follow-up is planned for 15 years.`,
       title: 'Frangoul et al. (2021), "CRISPR-Cas9 gene editing for sickle cell disease and beta-thalassemia", NEJM 384:252',
       url: 'https://moodle2.units.it/pluginfile.php/369413/mod_resource/content/0/nejmoa2031054.pdf',
       detail:
-        'Two patients (CLIMB THAL-111 and CLIMB SCD-121); single guide RNA directed to the erythroid-specific enhancer of BCL11A containing a GATA1 binding site; mean allelic editing 80 +- 6% across 10 healthy donors; drug product editing 68.9% and 78.7-82.6%; bone marrow editing 60.0-81.4% at months 6 and 12; sickle cell patient HbF 9.1% at baseline, 37.2% at month 3, 43.2% at month 15, HbS 74.1% to 52.3%, total haemoglobin 7.2 to 12 g/dL, F cells about 100%; about 7 severe crises per year in the two years before, none in 16.6 months after; pharmacokinetically adjusted single-agent busulfan myeloablation; neutrophil and platelet engraftment day 30; serious adverse events included grade 3 veno-occlusive liver disease in the thalassaemia patient and sepsis with neutropenia in the sickle cell patient.',
+        'Two patients (CLIMB THAL-111 and CLIMB SCD-121); single guide RNA directed to the erythroid-specific enhancer of BCL11A containing a GATA1 binding site; mean allelic editing 80 +- 6% across 10 healthy donors; drug product editing 68.9% (patient 1) and 78.7-82.6% (patient 2, two lots); Table 1 gives allelic editing per visit as nucleated peripheral-blood cells then bone marrow, so patient 2 was 69.4% / 81.4% at month 6 and 61.9% / 80.4% at month 12 (patient 1: 60.0% / 78.1% and 64.3% / 76.1%); sickle cell patient HbF 9.1% at baseline, 37.2% at month 3, 43.2% at month 15, HbS 74.1% to 52.3%, total haemoglobin 7.2 to 12 g/dL, F cells 99.9% at month 5 and nearly 100% through month 15; about 7 severe crises per year in the two years before, none in 16.6 months after; pharmacokinetically adjusted single-agent busulfan myeloablation; neutrophil and platelet engraftment day 30; serious adverse events included grade 3 veno-occlusive liver disease in the thalassaemia patient and sepsis with neutropenia in the sickle cell patient.',
     },
     {
       title: 'Children\'s Hospital of Philadelphia news release (2026) on the final results of CLIMB SCD-121 (Frangoul et al., NEJM 2024;390:1649)',

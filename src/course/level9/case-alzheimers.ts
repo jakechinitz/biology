@@ -13,9 +13,12 @@ import type { Topic } from '../types'
  *   0.6% vs 0.1%, infusion-related reactions 26.4% vs 7.4%; exploratory progression HR 0.69; no deaths attributed
  *   to lecanemab during the trial, at least two in the open-label extension possibly involving anticoagulants or
  *   thrombolytics.
- * - CDR-SB minimum clinically important difference: no established group-level threshold; Eli Lilly's
- *   retrospective estimates 0.98 (MCI due to AD) and 1.63 (mild AD); Roche's 1-2.5 points over a year;
- *   within-individual thresholds of 0.5-1.08 for a minimal noticeable change at 12 months.
+ * - CDR-SB minimum clinically important difference: no established group-level (between-arm) threshold. Andrews
+ *   et al. 2019, by Eli Lilly researchers, derived 0.98 (MCI due to AD) and 1.63 (mild AD) as mean CDR-SB changes
+ *   between consecutive NACC visits at which a clinician recorded meaningful decline, state their MCIDs as the
+ *   rounded 1 and 2 points, and caution that the estimates may not suit individual-level interpretation; Roche's
+ *   estimate is 1-2.5 points over a year; CDR-SB moves in 0.5-point steps early in disease and many AD specialists
+ *   regard about 0.5 points of slowing as likely tangible.
  * - TRAILBLAZER-ALZ 2 (Sims 2023): 1,736 randomised (860 donanemab, 876 placebo), 76 weeks; low/medium tau
  *   population 1,182; iADRS -6.02 vs -9.27, difference 3.25 (1.88-4.62), 35.1% slowing; CDR-SB 1.20 vs 1.88,
  *   difference -0.67 (-0.95 to -0.40), 37% slowing; combined population iADRS 22.3% and CDR-SB 28.9% slowing;
@@ -87,8 +90,9 @@ including a complex containing the **presenilins**. The fragment aggregates: fir
 (oligomers and protofibrils), later into the insoluble plaques seen in the brain at autopsy since Alzheimer described
 them in 1906.
 
-The hypothesis says that this aggregation is the first domino, and that tau tangles, inflammation, synapse loss and
-dementia follow from it.
+The hypothesis says that this aggregation is the first domino, and that everything else follows from it: **tau**
+(a protein that normally stabilises the internal scaffolding of a neuron) coming loose and knotting into tangles
+inside cells, then inflammation, synapse loss and dementia.
 
 **The strongest evidence for it is genetic**, which is the kind of evidence Level 9's target topic argued is worth
 most. The *APP* gene sits on chromosome 21; people with Down syndrome carry an extra copy of that chromosome, and
@@ -180,10 +184,15 @@ open-label extensions and the mechanistic argument are offered for the first rea
     {
       kind: 'callout',
       tone: 'number',
-      md: `0.45 points on CDR-SB over 18 months. Published estimates of a clinically important difference on that
-scale: ${MCID_LOW} for mild cognitive impairment due to Alzheimer's and ${MCID_HIGH} for mild Alzheimer's disease
-(sponsor's retrospective analysis), or 1 to 2.5 points over a year (another sponsor's estimate). There is no agreed
-group-level threshold, and that absence is itself part of the dispute.`,
+      md: `0.45 points on CDR-SB over 18 months, as a difference between two arms' *mean* changes. The figures it gets
+compared with are a different kind of quantity. The ${MCID_LOW} (mild cognitive impairment due to Alzheimer's) and
+${MCID_HIGH} (mild Alzheimer's) that critics quote are the average CDR-SB change *within one patient* between
+consecutive visits, in visits where a clinician had recorded meaningful decline, measured in an observational cohort
+by a sponsor's researchers; that paper's own stated thresholds are the rounded 1 and 2 points, and it cautions that
+its estimates may not suit individual-level interpretation either. Another sponsor's estimate is 1 to 2.5 points over
+a year. **No group-level, between-arm threshold has been established for CDR-SB**, and the review cited here says
+plainly that within-individual thresholds "are not intended to define clinical meaningfulness of between-group
+differences", in either direction. The absence of an agreed group-level number is itself part of the dispute.`,
     },
     {
       kind: 'text',
@@ -198,15 +207,22 @@ group-level threshold, and that absence is itself part of the dispute.`,
 - **This is the first time anything has moved the clinical course of this disease**, after decades of failures. If
   amyloid were a bystander, removing it ought to have done nothing.
 - **The mechanism is confirmed in the right currency.** Amyloid imaging shows the target is being cleared, so this is
-  not a drug whose engagement is in doubt.`,
+  not a drug whose engagement is in doubt.
+- **The magnitude is not agreed to be too small.** The same review that reports the absence of a group-level
+  threshold also records that many Alzheimer's specialists regard a slowing of about half a point on CDR-SB as likely
+  to be tangible, on the ground that 0.5 is the step size of the scale in early disease. And the interval around
+  lecanemab's estimate runs from 0.23 to 0.67, so the data are also compatible with donanemab's larger figure.`,
     },
     {
       kind: 'text',
       md: `## The case against treating it as a solved problem
 
 - **The magnitude is below the published estimates of clinical importance.** A 0.45-point group difference sits under
-  the 0.98-1.63 range the sponsors' own analyses produced for individual patients, and critics argue that an effect
-  this size would not be noticed by a patient or a carer.
+  the 0.98-1.63 range the sponsors' own analyses produced, and critics argue that an effect this size would not be
+  noticed by a patient or a carer. Hold two things about this comparison at once: those estimates are within-patient
+  change magnitudes rather than between-arm thresholds, so it is not a comparison of like with like; and nobody has
+  published a between-arm threshold to put in their place, so the critics' number is the only quantitative benchmark
+  on offer.
 - **The trials may have been partly unblinded.** A fifth to a third of treated patients had a visible MRI
   abnormality, and a quarter had infusion reactions. CDR-SB, iADRS and functional scales are built from interviews
   with patients and caregivers, which is exactly the kind of endpoint expectation can move. Censoring data after ARIA
@@ -219,7 +235,8 @@ group-level threshold, and that absence is itself part of the dispute.`,
   Alzheimer's disease, which is why European and UK labels exclude ApoE4 homozygotes (people with two copies) and
   recommend genotyping before treatment.
 - **Generalisability is unproven.** Enrolment was not representative of the patients who have the disease: in the
-  US portion of CLARITY-AD, 4.5% of randomised patients were Black and 22.5% Hispanic. Trial patients were also
+  US portion of CLARITY-AD, 4.5% of randomised patients were Black and 22.5% Hispanic, on the figures in the
+  commentary cited below. Trial patients were also
   managed in specialist centres with amyloid imaging or spinal fluid testing, repeated MRI and fortnightly
   infusions, and the commentary cited here argues that results obtained that way may not carry over to ordinary
   practice.
@@ -256,8 +273,9 @@ The honest summary, as of 2026, has three parts.
 3. **The commercial and clinical questions are different from the scientific one.** A drug can be mechanistically
    important and clinically marginal. Which it is here depends on a judgement about whether 0.45 points matters and
    whether the effect accumulates, and that judgement is where clinicians, regulators and payers have openly
-   diverged: the US approved both antibodies, the EU approved them with ApoE4 restrictions, and the English health
-   service declined to pay for lecanemab at about \\$26,500 a year.
+   diverged: the US approved both antibodies, the EU approved them with ApoE4
+   restrictions, and in England the National Institute for Health and Care Excellence (NICE), which decides what the
+   health service pays for, called the benefit too small to justify the cost, so the NHS does not fund lecanemab.
 
 The predecessor of these drugs is the cautionary note. Aducanumab was approved in 2021 on **amyloid plaque
 removal**, after ten of the eleven outside experts on the FDA's advisory committee had voted against approval, at
@@ -473,8 +491,8 @@ the depth of clearance, or parallel drivers such as tau, which tracks cognition 
 these trials distinguishes among those.
 
 Why "proves" is too strong: the effect sizes sit below published estimates of a clinically important difference
-(0.98 for mild cognitive impairment and 1.63 for mild Alzheimer's in one sponsor's analysis), there is no agreed
-group-level threshold at all, a 17.2% dropout and a sensitivity analysis giving 0.39 instead of 0.45 show the result
+(0.98 and 1.63 in one sponsor's analysis, which are within-patient change magnitudes rather than between-arm
+thresholds, so the comparison is indicative and not decisive), no group-level threshold has been established at all, a 17.2% dropout and a sensitivity analysis giving 0.39 instead of 0.45 show the result
 depends somewhat on handling of missing data, and ARIA in 12-37% of treated patients may have partly unblinded
 endpoints that are built from caregiver interviews.
 
@@ -498,16 +516,22 @@ demonstrated link on the causal path, and its quantitative importance is still b
   ],
   sources: [
     {
+      title: 'Andrews, Desai, Lai, Mostafa & Wang (2019), "Disease severity and minimal clinically important differences in clinical outcome assessments for Alzheimer\'s disease clinical trials", Alzheimer\'s & Dementia: TRCI 5:354',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6690415',
+      detail:
+        'The source of the 0.98 and 1.63 CDR-SB figures. Anchor-based analysis of the NACC Uniform Data Set, the anchor being whether a clinician recorded meaningful decline since the immediately preceding visit; 0.98 (MCI due to AD) and 1.63 (mild AD) are the mean CDR-SB changes between consecutive visits among visits so flagged, with distribution-based estimates used as a triangulation check and a global-CDR change as a sensitivity anchor. The paper states its MCIDs as the rounded +1 (MCI due to AD) and +2 (mild AD), says the estimates "might not be appropriate for interpretation of individual level findings", does not discuss between-arm group mean differences at all, and calls for validation against outcomes observed in contemporary trials.',
+    },
+    {
       title: 'Howard et al. (2023), commentary on lecanemab in CLARITY-AD, Nature Reviews Neurology',
       url: 'https://discovery.ucl.ac.uk/10169118/2/Howard_NRN_Lecanemab_MTRH.pdf',
       detail:
-        'CDR-SB difference 0.45 points on the 18-point scale at 18 months; sensitivity analysis imputing missing data from placebo means gave 0.39 (P < 0.001); about 1,800 participants with 17.2% dropout; discontinuation for adverse events 6.9% vs 2.9%; ARIA-E 12.6% vs 1.7%, symptomatic ARIA-E 2.8%, ARIA-H 17.3% vs 9.0%, macrohaemorrhage 0.6% vs 0.1%, infusion-related reactions 26.4% vs 7.4%; exploratory progression hazard ratio 0.69; no deaths attributed to lecanemab during the trial, at least two in the open-label extension possibly involving anticoagulant or thrombolytic use; minimum clinically important difference estimates of 0.98 (MCI due to AD) and 1.63 (mild AD) from Eli Lilly and 1-2.5 points over a year from Roche; argues the benefit is below those thresholds and that unblinding through ARIA and infusion reactions is not addressed by the sensitivity analyses.',
+        'CDR-SB difference 0.45 points on the 18-point scale at 18 months; sensitivity analysis imputing missing data from placebo means gave 0.39 (P < 0.001); about 1,800 participants with 17.2% dropout; discontinuation for adverse events 6.9% vs 2.9%; ARIA-E 12.6% vs 1.7%, symptomatic ARIA-E 2.8%, ARIA-H 17.3% vs 9.0%, macrohaemorrhage 0.6% vs 0.1%, infusion-related reactions 26.4% vs 7.4%; exploratory progression hazard ratio 0.69; no deaths attributed to lecanemab during the trial, at least two in the open-label extension possibly involving anticoagulant or thrombolytic use; minimum clinically important difference estimates of 0.98 (MCI due to AD) and 1.63 (mild AD) attributed to a retrospective analysis of the NACC Uniform Data Set by Eli Lilly researchers, and 1-2.5 points over a year from Roche, without saying whether either is a within-individual or a group-level quantity; in the US portion of CLARITY-AD 4.5% of randomised patients were Black and 22.5% Hispanic, with more than 20% non-White across North America, Europe and Asia; argues the benefit is well below those thresholds and that unblinding through ARIA and infusion reactions is not addressed by the sensitivity analyses, which censor data after ARIA-E and cover neither ARIA-H nor infusion reactions.',
     },
     {
       title: 'Review of lecanemab clinical meaningfulness, Alzheimer\'s Research & Therapy (2024) 16:s13195-024-01412-z',
       url: 'https://link.springer.com/article/10.1186/s13195-024-01412-z',
       detail:
-        'CLARITY-AD adjusted mean CDR-SB change 1.21 (lecanemab) vs 1.66 (placebo), difference -0.45 (95% CI -0.67 to -0.23), P < 0.001, reported as 27% slowing; states that group-level clinically important thresholds for CDR-SB have not been established, that CDR-SB moves in 0.5-point steps early in disease, and lists within-individual 12-month thresholds of 0.50-1.08 for a minimal noticeable change; donanemab TRAILBLAZER-ALZ 2 low/medium tau: 39% lower risk of progression on global CDR (HR 0.61, P < 0.001) and 47% vs 29% stable on CDR-SB at 12 months.',
+        'CLARITY-AD adjusted mean CDR-SB change 1.21 (lecanemab) vs 1.66 (placebo), difference -0.45 (95% CI -0.67 to -0.23), P < 0.001, reported as 27% slowing; states that thresholds for clinically meaningful group-level differences in the CLARITY-AD outcome measures have not been established and recommends developing stage-appropriate group-level ones; that individual-level thresholds "are not intended to define clinical meaningfulness of between-group differences" and that the reverse also holds; that CDR-SB moves in steps of at least 0.5 early in disease, so 0.5 points is the minimum for a noticeable change, and that many AD experts agree a 0.5-point slowing is likely tangible and clinically important; its table of within-individual thresholds covers other instruments, anchored on the Global Deterioration Scale and MCI-CGIC, not CDR-SB; donanemab TRAILBLAZER-ALZ 2 low/medium tau: 39% lower risk of progression on global CDR (HR 0.61, P < 0.001) and 47% vs 29% stable on CDR-SB at 12 months.',
     },
     {
       title: 'Sims et al. (2023), "Donanemab in early symptomatic Alzheimer disease: the TRAILBLAZER-ALZ 2 randomized clinical trial", JAMA 330:512',

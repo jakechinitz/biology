@@ -77,9 +77,9 @@ $$F = F_a \\times F_g \\times F_h$$
   the body; it goes down the portal vein straight into the liver, which is positioned exactly to intercept
   everything absorbed from food. The liver is the gatekeeper and it was not built with pharmacology in mind.
 
-Real numbers, from the drugs met already: imatinib 98%, erlotinib 59%, propranolol 25% with complete absorption,
-atorvastatin about 14%. The remdesivir case is the extreme: it cannot be given orally at all, because the dose
-would be trapped in the liver, so it is infused.
+Real numbers: imatinib 98%; erlotinib (another kinase inhibitor, used in lung cancer) 59%; propranolol 25% with
+complete absorption; atorvastatin about 14%. Remdesivir, an antiviral given for COVID-19, is the extreme: it cannot
+be given orally at all, because the dose would be trapped in the liver, so it is infused.
 
 Two consequences worth holding. A low $F$ is survivable if it is *reproducible*; it is lethal to a programme if it
 varies between patients, because then the same tablet gives one person a therapeutic exposure and another a toxic
@@ -144,7 +144,7 @@ further has gone nowhere.`,
       kind: 'media',
       id: 'clathrin-pits-fluorescence-cil10105',
       caption:
-        'A real fluorescence micrograph, not a drawing: each bright dot is a clathrin-coated pit on the surface of a human cell, the machinery that pulls a receptor and whatever it is holding into the cell. Receptor-mediated delivery — a GalNAc cluster on a siRNA, an antibody against the transferrin receptor — is a way of getting a drug into one of these dots.',
+        'A real fluorescence micrograph, not a drawing: human retinal pigment epithelial cells, with each green dot a clathrin-coated pit, the machinery that pulls a receptor and whatever it is holding into the cell. The red is a different protein at the points where the cell grips its surface and the blue is the nuclei; only the green dots matter here. Receptor-mediated delivery — a GalNAc cluster on an siRNA, an antibody against the transferrin receptor — is a way of getting a drug into one of those dots.',
     },
     {
       kind: 'text',
@@ -156,8 +156,9 @@ dose reaching the tumour was about **${fmt(TUMOUR_MEDIAN_ID * 100)}%**, and that
 preceding decade. Antibody-drug conjugates (Level 8) work despite this because the payload is potent enough that
 small fractions suffice.
 
-**The cell membrane, and then the endosome.** A small molecule under 500 daltons crosses a bilayer unaided. Nothing
-larger does. Antibodies, oligonucleotides, mRNA and gene-editing machinery all have to be taken in by
+**The cell membrane, and then the endosome.** A small, uncharged, reasonably greasy molecule of a few hundred
+daltons crosses a bilayer unaided; the blood-brain barrier's limit of about 400 daltons is the strict end of the same
+rule. Nothing much larger crosses anywhere. Antibodies, oligonucleotides, mRNA and gene-editing machinery all have to be taken in by
 **endocytosis**, the process of the membrane folding inwards to swallow something, and then escape from the
 resulting bubble before it is delivered to a lysosome and digested. Level 8 measured that escape, and it is a small
 percentage of what went in.
@@ -268,7 +269,9 @@ the same drug is ${Math.round(f * 100)}%. What oral dose gives the same exposure
       make(rng) {
         const plasma = rng.pick([20, 100, 200, 1000])
         const ratio = rng.pick([0.0001, 0.001, 0.003, 0.02])
-        const kd = rng.pick([0.1, 0.5, 2, 10])
+        // Kd values below 2 nM let a learner who forgets the brain/plasma ratio land inside the tolerance,
+        // because both occupancies saturate; 2-40 nM keeps the wrong method out at every parameter combination.
+        const kd = rng.pick([2, 10, 40])
         const brain = plasma * ratio
         const p = brain / (brain + kd)
         return {
@@ -310,8 +313,8 @@ iduronate-2-sulfatase went from 0.026 to 1.0 %ID/100 g, about a 38-fold gain.`,
         const delivered = dose * fraction
         return {
           kind: 'numeric',
-          prompt: `A nanoparticle formulation is infused at ${dose} mg, and ${fraction * 100}% of the injected dose
-reaches the tumour. How many **micrograms** arrive there?`,
+          prompt: `A nanoparticle formulation is infused at ${dose} mg, and ${fmt(fraction * 100)}% of the injected
+dose reaches the tumour. How many **micrograms** arrive there?`,
           answer: delivered * 1000,
           unit: 'µg',
           solution: `$${dose}\\text{ mg} \\times ${fraction} = ${fmt(delivered)}$ mg $= ${fmt(delivered * 1000)}$ µg.

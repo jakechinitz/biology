@@ -53,8 +53,8 @@ achieve, how durable it is, and what it cannot touch. The rest of Level 9 is the
     {
       kind: 'text',
       md: `A six-month-old has a sweat test. Two electrodes on the forearm coax a few drops onto a pad, and the chloride in
-them is measured. In a healthy baby it comes out near 20 millimoles per litre; in this one it is over 60, and the
-diagnosis is **cystic fibrosis**.
+them is measured. Below 30 millimoles per litre the diagnosis is unlikely; in this one it is over 60, which says
+the chloride channel is not working, and the diagnosis is **cystic fibrosis**.
 
 That one measurement sits five steps away from the baby's problem, which is lungs that will fill with mucus and get
 infected. Working out what joins the two is what this topic is about.`,
@@ -141,8 +141,9 @@ and the harder the intervention is to deliver; the lower down, the easier and th
 
 A practical consequence: the same chain explains why *CFTR* correctors do not help everyone. They were built around
 the commonest mutation, **F508del**, a three-nucleotide deletion that removes one phenylalanine and leaves a protein
-that folds badly. It accounts for ${Math.round(F508DEL_SHARE * 100)}% of CF alleles worldwide. A mutation that
-produces no protein at all gives the corrector nothing to correct.`,
+that folds badly. It accounts for ${Math.round(F508DEL_SHARE * 100)}% of CF *alleles* worldwide, which is a
+different statement from 70% of patients and is the one the next section's arithmetic uses. A mutation that produces
+no protein at all gives the corrector nothing to correct.`,
     },
     {
       kind: 'text',
@@ -196,8 +197,10 @@ compare with the figure quoted for the approval?`,
     answer: `About 49% of patients are F508del homozygotes and about 91% carry at least one copy, which matches the
 roughly 90% population coverage quoted for the triple combination. The agreement is the point: a frequency measured
 in a gene, squared, predicts the commercial and clinical reach of a drug built against one protein defect. Note what
-the arithmetic assumes (independent alleles, one worldwide pool) and that real populations differ: F508del is
-quoted at about 90% of *cases* in the United States.`,
+the arithmetic assumes (independent alleles, one worldwide pool) and that real populations differ: in the United
+States F508del is quoted at about 90% of *cases*, meaning patients with at least one copy, against the 70% quoted as
+an *allele* frequency worldwide. The two kinds of percentage are easy to mix up, and only the allele frequency can be
+squared.`,
   },
   problems: [
     {
@@ -379,7 +382,7 @@ the drug is built around, because a mutation-specific mechanism reaches only the
       title: 'Wikipedia, "Cystic fibrosis"',
       url: 'https://en.wikipedia.org/wiki/Cystic_fibrosis',
       detail:
-        'CFTR on chromosome 7q31.2, 1,480 amino acids, a chloride ion channel; F508del a three-nucleotide deletion removing phenylalanine 508, 66-70% of alleles worldwide (quoted as 70% of cases worldwide and 90% of cases in the United States); about 1 in 3,000 newborns affected; up to 1 in 25 people of Northern European ancestry a carrier; over 1,900 CF-causing variants described, about 700 recognised as causing CF, only 5 above 1% frequency; causal chain from reduced chloride transport to thin airway surface liquid, failed mucociliary clearance, biofilm infection and airway damage; US predicted median survival 65.4 years in 2024 against 40.1 in 2014.',
+        'CFTR on chromosome 7q31.2, 1,480 amino acids, a chloride ion channel; sweat chloride above 60 mmol/L indicates dysfunctional CFTR and below 30 mmol/L makes the diagnosis unlikely; F508del a three-nucleotide deletion removing phenylalanine 508, listed in the mutation table at 66-70% worldwide frequency, i.e. of alleles, while the prose says it "accounts for 70% of CF cases worldwide and 90% of cases in the United States" (the allele reading is the one that reproduces both the ~90% with at least one copy and the ~45% homozygous share reported in registries); about 1 in 3,000 newborns affected; up to 1 in 25 people of Northern European ancestry a carrier; over 1,900 CF-causing variants described, about 700 recognised as causing CF, only 5 above 1% frequency among patients; causal chain from reduced chloride transport to thin airway surface liquid, failed mucociliary clearance, biofilm infection and airway damage; US predicted median survival 65.4 years in 2024 against 40.1 in 2014.',
     },
     {
       title: 'Wikipedia, "Elexacaftor/tezacaftor/ivacaftor"',
