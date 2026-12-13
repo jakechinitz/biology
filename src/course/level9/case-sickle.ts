@@ -52,10 +52,9 @@ export const caseSickle: Topic = {
     'One wrong letter in beta-globin, and a cure that does not touch it: disrupt the switch that silences fetal haemoglobin, and read what a single-arm trial of 44 patients can and cannot prove.',
   prereqs: ['l8-base-prime-editing', 'l9-fix'],
   minutes: 24,
-  why: `Sickle cell disease is the simplest genetic disease there is, and it was the first to be addressed with an
-approved CRISPR therapy, so it shows exactly what gene editing buys and what it costs. The therapeutic logic is also
-the most instructive in this level: the best place to intervene turned out not to be the broken gene but a switch
-two steps away from it.`,
+  why: `A blood test gives a single percentage for a whole tube of blood. Sickle cell disease forces us to look
+inside each red cell. The difference between those two scales helps explain a surprising route to
+treatment.`,
   body: [
     {
       kind: 'text',
@@ -134,6 +133,13 @@ So there are two possible targets in this disease, and they are not equivalent:
 Casgevy, approved in 2023, took the second route.`,
     },
     {
+      kind: 'check',
+      prompt: `Two samples contain the same total amount of fetal haemoglobin. In one it is spread among nearly all red
+cells. In the other only some carry it. Why might the samples behave differently?`,
+      explanation: `The fibres that distort a red cell form inside that cell. A cell with little fetal haemoglobin cannot
+borrow protection from the cell next to it. The average hides which cells remain vulnerable.`,
+    },
+    {
       kind: 'text',
       md: `## What the therapy actually does
 
@@ -170,13 +176,13 @@ In the first published report, the patient with sickle cell disease had:
 | Total haemoglobin | ${HB_BASELINE} g/dL | ${HB_MONTH15} g/dL |
 | Severe crises | about 7 per year | none in 16.6 months |
 
-The measured number that matters most here is not the 43%. It is that **99.9%** of her red cells contained fetal
-haemoglobin by month 5, and nearly all of them still did at month 15. Reasoning from that, rather than quoting a
-published result: polymerisation happens inside one cell and depends steeply on how much HbS that cell contains, so
-an average HbF of 43% spread evenly across every cell protects every cell, while the same average concentrated in a
-third of them would leave two thirds with no extra HbF at all. That is why a therapy which turns the fetal programme
-back on in a stem cell, and so in all of its descendants, is expected to beat a drug that raises the average in some
-cells and not others.
+There are two different denominators here. The **${HBF_MONTH15}%** describes the share of total haemoglobin that was fetal
+at month 15. The **99.9%** describes the share of red cells with detectable fetal haemoglobin at month 5.
+Nearly all still had some at month 15.
+
+Why look at both? Imagine equal amounts of total haemoglobin in each cell. Half the cells at ${2 * HBF_MONTH15}% HbF and
+half at zero would also give a ${HBF_MONTH15}% average. That imaginary distribution leaves half the cells without HbF.
+The cell count rules it out for this patient, although it cannot tell us how much protection each cell had.
 
 Editing in her bone-marrow cells was still **81.4%** at month 6 and **80.4%** at month 12 (in nucleated
 peripheral-blood cells, 69.4% and 61.9%), which is the evidence that the edit is in genuine long-lived stem cells
@@ -341,6 +347,7 @@ percentage is that?`,
           answer: percent,
           unit: '%',
           tolerance: 0.02,
+          hint: `The denominator includes everyone whose outcome could be evaluated, including those who did not respond.`,
           solution: `$${responders}/${safeDenominator} = ${fmt(responders / safeDenominator, 4)}$, i.e. ${fmt(percent, 3)}%.
 The published report of CLIMB SCD-121 gives 29 of 30 (96.7%) and the US label gives 29 of 31 (93.5%): one extra
 patient in the denominator moves the headline by three points.`,

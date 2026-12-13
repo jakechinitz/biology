@@ -112,6 +112,14 @@ grows faster than the outward currents can respond, and the voltage escapes. All
 loop has won, the spike's size is set by the channels and the Nernst potentials, not by the stimulus.`,
     },
     {
+      kind: 'check',
+      prompt: `Sodium entry makes the voltage rise, which opens more sodium channels. If that loop acted alone, would it
+bring the voltage back down after a spike?`,
+      explanation: `The loop pushes the voltage up until the drive for sodium entry fades. It supplies no mechanism for a
+rapid return to rest. Look for a way to shut off the inward current and a current that carries positive
+charge out.`,
+    },
+    {
       kind: 'text',
       md: `**Two brakes.** A runaway would leave the axon stuck near $E_{Na}$. Two slower processes stop it:
 

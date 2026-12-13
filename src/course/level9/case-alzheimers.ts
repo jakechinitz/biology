@@ -62,10 +62,9 @@ export const caseAlzheimers: Topic = {
   prereqs: ['l9-biomarkers', 'l9-transport'],
   minutes: 26,
   confidence: 'contested',
-  why: `This is the hardest case in the level to read honestly, and the one where the habits of the evidence unit all
-come under load at once: a surrogate with a contested causal status, an effect size that is statistically solid and
-clinically arguable, a safety signal that may have partly unblinded the trials, and enormous commercial stakes. It is
-also the current test of whether the dominant theory of a disease is the right one.`,
+  why: `A family hears that a medicine slows decline. Does that mean a person regained an ability, stayed the
+same, or lost ground more slowly? Start by reading the direction of change in each group before comparing
+the groups.`,
   body: [
     {
       kind: 'text',
@@ -154,6 +153,15 @@ Both trials met their primary endpoints with small p-values, in populations of n
 decades of use. Nothing about the statistics is marginal.`,
     },
     {
+      kind: 'check',
+      prompt: `Read the two changes from baseline in CLARITY-AD. If higher scores mean greater difficulty, did either
+group improve on average? Which comparison produces the headline about slowing?`,
+      figure: { kind: 'decline', placebo: LECANEMAB_PLACEBO, treated: LECANEMAB_DRUG },
+      explanation: `Both changes point towards greater difficulty. The treated group worsened less on average. The headline
+divides the gap between those changes by the worsening in the placebo group. It cannot tell us how many
+individuals felt an improvement.`,
+    },
+    {
       kind: 'text',
       md: `## Reading "27% slowing"
 
@@ -165,8 +173,8 @@ $$\\frac{1.66 - 1.21}{1.66} = ${fmt((LECANEMAB_PLACEBO - LECANEMAB_DRUG) / LECAN
 
 The thing being reduced by a quarter is itself small, because 18 months is short compared with a disease that runs
 for a decade. In absolute terms the difference is **0.45 points on an 18-point scale**: ${fmt((0.45 / CDR_SB_MAX) * 100, 2)}% of
-the scale's range. The scale moves in half-point steps early in the disease, so the average patient-level difference
-is smaller than one step.
+the scale's range. The scale moves in half-point steps early in the disease, so the difference between group means is smaller than one scoring step.
+A mean difference does not tell us the change experienced by any one person.
 
 Three ways to express the same number, all accurate:
 
@@ -368,6 +376,7 @@ develop it (the number needed to harm)?`,
           answer: nnh,
           unit: 'patients',
           tolerance: 0.03,
+          hint: `Find the excess risk as a proportion. How many people would it take for that excess to add up to one expected case?`,
           solution: `Excess risk $= ${fmt(drugRate - safePlacebo, 4)}$, so NNH $= 1/${fmt(drugRate - safePlacebo, 4)} = ${fmt(nnh, 3)}$ patients.
 For lecanemab's ARIA-E (12.6% against 1.7%) that is about ${fmt(1 / (LECANEMAB_ARIA_E - LECANEMAB_ARIA_E_PLACEBO), 2)} patients
 treated per extra case; the benefit side of the same trial was a 0.45-point difference on an 18-point scale.`,
@@ -515,6 +524,11 @@ demonstrated link on the causal path, and its quantitative importance is still b
     },
   ],
   sources: [
+    {
+      title: 'van Dyck et al. (2023), Lecanemab in Early Alzheimer’s Disease, NEJM 388:9–21',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/36449413/',
+      detail: 'CLARITY-AD. Adjusted mean change in CDR-SB at 18 months of 1.21 on lecanemab and 1.66 on placebo, a difference of −0.45 points.',
+    },
     {
       title: 'Andrews, Desai, Lai, Mostafa & Wang (2019), "Disease severity and minimal clinically important differences in clinical outcome assessments for Alzheimer\'s disease clinical trials", Alzheimer\'s & Dementia: TRCI 5:354',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6690415',

@@ -83,6 +83,13 @@ break up the smooth advance of the actin sheet. Mogilner and Keren suggest this 
 different, a hypothesis rather than a settled fact.`,
     },
     {
+      kind: 'check',
+      prompt: `Imagine a crawling cell on a surface too slippery for its grip proteins to catch. It still builds actin at
+the front. What would you see if you marked a spot on that actin?`,
+      explanation: `The mark can slide back relative to the surface while the leading edge barely advances. Growth adds length
+at the tip. A grip on the ground determines how much of that length turns into forward motion.`,
+    },
+    {
       kind: 'text',
       md: `**How fast.** Speeds of crawling cells, from cell-biology measurements:
 
@@ -202,6 +209,7 @@ on each µm. What force, in pN, does each filament carry?`,
           prompt: `A bacterium swims at ${swim} µm/s; a crawling cell moves at ${crawl} µm/min. How many times faster is the bacterium?`,
           answer: ratio,
           unit: '×',
+          hint: `Put both speeds on a one-minute clock before dividing. Which speed must you multiply by 60?`,
           solution: `Put both in µm/min: $${swim} \\times 60 = ${swim * 60}$ µm/min. Ratio $${swim * 60} / ${crawl} =$ ${num(ratio)}.`,
         }
       },

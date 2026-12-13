@@ -96,7 +96,7 @@ function topicFaults(topic: Topic): string[] {
   add('summary', topic.summary)
   topic.body.forEach((block, i) => {
     const fields = block as unknown as Record<string, unknown>
-    for (const key of ['md', 'text', 'caption', 'title']) {
+    for (const key of ['md', 'text', 'caption', 'title', 'prompt', 'explanation']) {
       if (typeof fields[key] === 'string') add(`body[${i}].${key}`, fields[key] as string)
     }
   })

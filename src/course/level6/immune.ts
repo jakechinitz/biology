@@ -20,11 +20,8 @@ export const immune: Topic = {
     'No cell knows what the infection is. Each lymphocyte carries one randomly built receptor, and the few that happen to fit are amplified fifty-thousand-fold in a week: a search run by selection, inside the body, in days.',
   prereqs: ['l6-cell-communication', 'l1-binding'],
   minutes: 25,
-  why: `A body has to recognise things that have never existed before, and leave itself alone, with no central
-controller and no designer. The solution is the strangest piece of engineering in biology: build receptors at random,
-throw away the ones that fit yourself, and let whatever matches the intruder copy itself. It is the clearest case in
-this level of a collective computing something no member of it understands, and it sets up regulatory T cells,
-vaccines, antibody drugs and cell therapy.`,
+  why: `A white blood cell can recognise a target the body has never encountered. Where did the matching receptor
+come from? Follow the rare cell that happens to match, then count its descendants.`,
   body: [
     {
       kind: 'media',
@@ -103,6 +100,13 @@ This is **clonal selection**, Macfarlane Burnet's idea. The **antigen**, which i
 binds (a fragment of a virus protein, a bacterial sugar, a pollen grain's protein), does not instruct a cell what to
 make; it selects the cells that already make a receptor for it. The population, not the cell, does the recognising,
 and receptors built this way are called **antigen receptors**.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Suppose a rare cell already recognises a particular target. After an immune response, many cells recognise
+it. Must each have independently discovered a receptor that fits?`,
+      explanation: `A single matching cell can leave many descendants carrying the same receptor. This is why the frequency of
+a receptor after a response says little about how often it arose independently.`,
     },
     {
       kind: 'text',

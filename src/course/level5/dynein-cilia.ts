@@ -92,6 +92,13 @@ walk on the next. They are **axonemal dyneins**: relatives of cytoplasmic dynein
 their own heavy chains, each bridging two neighbouring doublets instead of carrying cargo.`,
     },
     {
+      kind: 'check',
+      prompt: `Hold two strips of paper together at one end and curve them around a finger. Why do the free tips slip out
+of line even though neither strip stretches?`,
+      explanation: `The outside strip has farther to go around the bend. More of its length goes into the arc, leaving less
+beyond it. A cilium uses the same geometry in reverse when motors try to slide neighbouring filaments.`,
+    },
+    {
       kind: 'text',
       md: `**Sliding becomes bending.** In 1971 Keith Summers and Ian Gibbons took sperm axonemes, briefly digested them with
 the protein-cutting enzyme trypsin, and added ATP. Instead of beating, the axonemes fell apart: the doublets **slid past

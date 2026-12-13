@@ -78,6 +78,13 @@ proteins are therefore transcription factors (Level 4): each one switches on and
 whole body part follows. That is how a single gene can act as a master switch for a leg or a wing.`,
     },
     {
+      kind: 'check',
+      prompt: `A fly has the usual number of segments, but one bears the wrong appendage. Which part of the construction
+process would you suspect first?`,
+      explanation: `The boundaries are in place. The clue is what the cells built inside a boundary. That points to the
+instructions giving a segment its identity, the job of the Hox genes.`,
+    },
+    {
       kind: 'callout',
       tone: 'key',
       md: `Hox genes do not make segments; they tell each segment **which one it is**. A cell reads its position along

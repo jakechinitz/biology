@@ -28,11 +28,8 @@ export const mrna: Topic = {
     'Inject the message, not the protein: a chemically modified mRNA that the innate immune system ignores, wrapped in a lipid nanoparticle, makes protein for a few days and leaves no trace in the genome.',
   prereqs: ['l1-translation', 'l8-gene-delivery', 'l6-immune'],
   minutes: 22,
-  why: `An mRNA drug is the most direct use of the central dogma in medicine: skip protein manufacturing entirely and
-hand the patient's own ribosomes the instructions. It took two decades to get there, and the obstacle was not
-chemistry but immunology: cells are built to detect foreign RNA. Understanding the fix (modified nucleosides) and
-the delivery (lipid nanoparticles) explains both the COVID vaccines and why the same platform is now being pointed
-at cancer, gene editing and cell therapy.`,
+  why: `A temporary message can leave a longer-lasting trace. To understand how, compare the lifetime of a message
+with those of the protein it produces and the immune response that follows.`,
   body: [
     {
       kind: 'text',
@@ -127,6 +124,13 @@ a message can hold several ribosomes at once. A 1,000-residue protein therefore 
 minutes ($1000 / 5 = 200$ s), so a single mRNA surviving a day could in principle be read hundreds of times. That
 amplification, from message to many proteins, is why $10^{13}$ molecules is enough and why the dose is micrograms
 rather than grams.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A graph of messenger RNA falls while a graph of the protein it encodes is still rising. Is one of the
+graphs necessarily wrong?`,
+      explanation: `Some messages remain and can still be read. As long as new protein appears faster than existing protein
+disappears, the total protein rises. The two curves need not peak together.`,
     },
     {
       kind: 'text',

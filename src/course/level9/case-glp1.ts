@@ -53,10 +53,8 @@ export const caseGlp1: Topic = {
     'A gut hormone that lasts two minutes, turned into a once-weekly drug by two chemical changes, and what its trials established about weight, about cardiovascular events, and about the difference between the two.',
   prereqs: ['l9-fix', 'l9-pk'],
   minutes: 24,
-  why: `This is the cleanest worked example in the level of pharmacokinetic engineering: a molecule whose biology was
-known for thirty years became a medicine only when its half-life was raised by a factor of about five thousand.
-It is also the cleanest example of the surrogate question, because weight and blood sugar are what the drugs were
-approved on and cardiovascular events are what a later trial actually measured.`,
+  why: `A signal released after a meal fades in minutes. How did it lead to a long-lasting medicine, and how did
+researchers find out what changed beyond the number on a scale?`,
   body: [
     {
       kind: 'text',
@@ -152,6 +150,14 @@ glucose. In **SURMOUNT-1**, at 72 weeks, mean weight change was **-15.0%** at 5 
 105.4 kg baseline would be ${fmt((STEP1_BASELINE_KG * STEP1_DRUG_PERCENT) / 100, 3)} kg, while the trial reported
 -15.3 kg, because the two means are taken over slightly different quantities and populations. Differences of this
 size between a percentage and an absolute figure are normal, and larger discrepancies are worth querying.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Suppose a trial measures a clear difference in weight. Can you calculate how many heart attacks were
+prevented from that difference alone?`,
+      explanation: `The weight data give no count of heart attacks in either group. To estimate a difference in cardiovascular
+events directly, define which events count and follow both groups. Watch for the change of outcome in the
+next trial.`,
     },
     {
       kind: 'text',
@@ -342,6 +348,7 @@ treated for that period to prevent one event?`,
           answer: 1 / (placebo - drug),
           unit: 'patients',
           tolerance: 0.03,
+          hint: `Subtract the two risks and convert percentage points to a proportion before taking the reciprocal.`,
           solution: `ARR $= ${fmt(placebo * 100, 3)}\\% - ${fmt(drug * 100, 3)}\\% = ${fmt((placebo - drug) * 100, 3)}$ points, so
 NNT $= ${fmt(1 / (placebo - drug), 3)}$.
 SELECT's own figures, 8.0% against 6.5%, give an NNT of ${fmt(1 / (SELECT_PLACEBO_RATE - SELECT_DRUG_RATE), 3)}.`,

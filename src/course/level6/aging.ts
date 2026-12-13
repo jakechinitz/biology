@@ -14,10 +14,8 @@ export const aging: Topic = {
   prereqs: ['l6-cancer', 'l4-epigenetics'],
   minutes: 25,
   confidence: 'contested',
-  why: `Cancer was a collective broken by one lineage defecting. Ageing is the other failure: nothing defects, and
-everything gradually loses coordination. It has one solid quantitative law, a catalogue of twelve processes, and a
-small number of experiments that move the outcome in mice, and the gap between those three is where most of the
-argument lives. This topic is also the best place in the course to practise telling a biomarker from a cause.`,
+  why: `Imagine two populations whose death rates differ at every age. Could the rates still rise equally fast in
+proportional terms? This distinction matters whenever someone claims to have slowed ageing.`,
   body: [
     {
       kind: 'text',
@@ -47,6 +45,13 @@ about 50% by age 109, which is the same curve followed to its end.`,
 Lowering $h_0$ shifts the whole curve down, which is worth a fixed number of years of age and does nothing to the rate
 of ageing. Lowering $\\beta$ bends the curve, and its benefit grows with every year lived. Almost everything claimed
 for an anti-ageing treatment, in humans, is at best evidence about $h_0$.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Two populations have different death rates at the same age. In each, the rate doubles over the same
+interval. How would their curves look if you plotted the logarithm of the rate against age?`,
+      explanation: `They would be parallel lines. Each doubling adds the same amount on a log scale. The height difference
+records the different starting rates, while the slope records how quickly the rates multiply.`,
     },
     {
       kind: 'text',

@@ -108,6 +108,13 @@ of an edge is a synapse count. In the adult fly, about ${Math.round(flyDegree)} 
 ${count(FLYWIRE.connected)} possible.`,
     },
     {
+      kind: 'check',
+      prompt: `You find a path from a taste neuron through two other neurons to a motor neuron. Can you conclude that
+tasting sugar will make the muscle contract?`,
+      explanation: `A path establishes a possible route. A connection along it might inhibit its target, or the input might be
+too weak to make the next cell fire. To predict movement you need to know what the connections do.`,
+    },
+    {
       kind: 'text',
       md: `**The maps so far (as of 2026).** Level 2's volume EM topic covered how these were imaged; here is
 what each contains.

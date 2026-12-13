@@ -37,9 +37,8 @@ export const pharmacology: Topic = {
     'A dose in milligrams becomes a free concentration in nanomolar becomes a fraction of target occupied; potency only matters through that chain, and the therapeutic window is where the chain has to land.',
   prereqs: ['l8-small-molecules', 'l1-binding'],
   minutes: 22,
-  why: `This is the arithmetic that connects the number on a prescription to the molecular event that does the work.
-Four steps take you from milligrams to occupancy, and every one of them can ruin a drug. Once you can run
-the chain, claims about potency stop being impressive on their own and start being checkable.`,
+  why: `A tablet label gives a mass. A target protein responds to the free concentration around it. How do you get
+from one to the other, and why might doubling the first barely change the fraction of targets occupied?`,
   body: [
     {
       kind: 'text',
@@ -92,6 +91,14 @@ compromise negotiated across all four, which is why the most potent molecule in 
 goes forward.`,
     },
     { kind: 'sim', sim: 'binding-curve', caption: 'Set Kd to the value in the worked example and read occupancy off at the free concentration it computes. Then notice how little occupancy changes when the concentration doubles, once you are well above Kd.' },
+    {
+      kind: 'check',
+      prompt: `Double the free concentration from a starting point equal to the binding constant. Does occupancy double
+from half to full?`,
+      explanation: `With two units of free drug for each unit of binding constant, the occupied fraction is two thirds. The
+extra drug appears in both numerator and denominator. As sites fill, equal increases in concentration buy
+smaller gains.`,
+    },
     {
       kind: 'text',
       md: `## Worked through once, with real molecules' properties

@@ -37,10 +37,8 @@ export const pk: Topic = {
     'Absorption, distribution, metabolism and excretion set one curve; its half-life sets the dosing interval, and four to five half-lives of dosing set the steady level.',
   prereqs: ['l9-pharmacology', 'l0-exponentials'],
   minutes: 22,
-  why: `The previous topic computed occupancy at one instant. A patient takes the drug for years, and the
-concentration goes up and down the whole time. Pharmacokinetics is the shape of that curve, and it decides the
-dosing schedule, the drug interactions, how long a side effect lasts after you stop, and whether a molecule can be a
-once-daily tablet at all.`,
+  why: `A blood sample captures one instant. To predict the next sample, ask how much drug is in the body and how
+fast the body removes it. Those questions give different meanings to a falling concentration.`,
   body: [
     {
       kind: 'text',
@@ -91,6 +89,14 @@ $$t_{1/2} = \\frac{\\ln 2 \\, V_d}{CL}$$
 
 A long half-life can come from slow clearance *or* from a big volume of distribution. Those have different
 consequences, which is why both are reported.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Two drugs have the same clearance. One has twice the apparent volume of distribution. In the simple
+one-compartment model, which has the longer half-life?`,
+      explanation: `The one with the larger apparent volume. At the same blood concentration both lose the same amount per
+unit time, but the larger volume implies twice as much drug in the body. The fractional loss rate is
+halved.`,
     },
     {
       kind: 'text',

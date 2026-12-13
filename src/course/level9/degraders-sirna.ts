@@ -55,10 +55,8 @@ export const degradersSirna: Topic = {
     'Destroy the message or destroy the protein instead of blocking it: catalytic mechanisms, dosing measured in months, and the cases where removing beats inhibiting.',
   prereqs: ['l4-protein-degradation', 'l4-rna-regulation', 'l9-modalities'],
   minutes: 24,
-  why: `Most of the proteins you would want to act on have no pocket, and inhibition is the wrong verb for a protein
-whose job is to sit somewhere rather than to catalyse something. Lowering the amount of protein is a different
-intervention with its own arithmetic, its own duration, and its own delivery problem. It is also where the newest
-approvals are.`,
+  why: `Turn off the tap and the water already in the bath still has to drain. The same delay separates a drop in
+a cell’s instructions for making a protein from a drop in the protein itself.`,
   body: [
     {
       kind: 'text',
@@ -98,6 +96,14 @@ half-life, slow for one that lasts days.
 It is also the second thing. When the drug stops, an inhibitor's effect disappears at the drug's clearance rate,
 while a knockdown's effect disappears at the rate the cell can rebuild the protein. Those two clocks have nothing
 to do with each other.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Imagine production of a protein stops instantly. Why might a measurement of the protein itself change very
+little at first?`,
+      explanation: `The pool already present still has to turn over. With slow removal, a sharp fall in new supply produces a
+gradual fall in the total. A measurement of the message and a measurement of the protein can therefore
+tell different stories.`,
     },
     {
       kind: 'callout',

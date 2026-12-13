@@ -12,10 +12,8 @@ export const kinesin: Topic = {
   summary: 'Kinesin-1 walks hand over hand toward the plus end of a microtubule: 8 nm per ATP, about 100 steps a second (0.8 µm/s), about 100 steps per run, stalling near 6 pN. It is how a nerve cell supplies an axon a metre long.',
   prereqs: ['l5-motor-principles', 'l5-cytoskeleton'],
   minutes: 22,
-  why: `Kinesin is the best-understood molecular machine that walks. Its step, its fuel use, its force and the way its two
-heads take turns have all been measured on single molecules, so it is the model for how any two-legged motor works. It
-also does a job the body cannot live without: carrying supplies down nerve fibres up to a metre long, where diffusion
-would take centuries.`,
+  why: `Think of a walker filmed from the waist up. You can measure how far they travel and still miss what their
+feet do. The same problem faced scientists watching kinesin carry cargo along a protein track.`,
   body: [
     {
       kind: 'text',
@@ -62,6 +60,14 @@ loads, and load slowed a transition just after ATP binds.`,
       md: `**Energy accounting.** At stall, each step does $6 \\times 8 = 48$ pN·nm of work. An ATP in a cell is worth about
 83 pN·nm (*How a molecular motor works*), so kinesin converts about 60% of it. The thermodynamic ceiling, $83/8 \\approx
 10$ pN, is not reached: pushed above about 7 pN, kinesin starts taking backward steps.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A camera follows only the cargo. The cargo advances by equal steps. Can that movie tell you whether the
+same motor head always leads? What would you track instead?`,
+      explanation: `Both gaits can move the midpoint equally far each time. Follow just one head. If it alternates between
+waiting and swinging past its partner, you should see a pause followed by a jump twice the size of a cargo
+step.`,
     },
     {
       kind: 'text',
@@ -178,6 +184,7 @@ does a typical run last, in seconds?`,
           prompt: `Fast axonal transport moves a vesicle at ${mmDay} mm per day. How many days does it take to cover an axon ${Lcm} cm long?`,
           answer: days,
           unit: 'days',
+          hint: `Mark off ten millimetres for every centimetre of the journey. Now the daily distance uses the same ruler.`,
           solution: `$${Lcm}$ cm $= ${Lcm * 10}$ mm; $${Lcm * 10}/${mmDay} =$ ${num(days)} days. (In µm/s, ${mmDay} mm/day is $${mmDay} \\times 10^3/86{,}400 \\approx ${fmt((mmDay * 1000) / 86400)}$ µm/s.)`,
         }
       },

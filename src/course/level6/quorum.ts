@@ -71,6 +71,14 @@ in flowing water (large $k$). The signal really measures "how much autoinducer a
 with confinement and flow.`,
     },
     {
+      kind: 'check',
+      prompt: `Imagine two equally crowded pools. Signal washes out of one twice as quickly. Would a cell using the
+steady signal level judge them equally crowded?`,
+      explanation: `With the same production per cell, twice the loss rate halves the steady concentration. A cell in the
+faster flow could read the pool as less crowded. Signal concentration reflects both neighbours and
+surroundings.`,
+    },
+    {
       kind: 'text',
       md: `**Why it is a switch: the signal makes more of itself.** In *V. fischeri* the light genes sit in an **operon**
 (a row of genes copied together from one promoter) called *luxICDABE*. The first gene, *luxI*, encodes the enzyme that

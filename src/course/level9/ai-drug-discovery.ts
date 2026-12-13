@@ -55,10 +55,8 @@ export const aiDrugDiscovery: Topic = {
   prereqs: ['l8-ai-scientists', 'l9-trials'],
   minutes: 24,
   confidence: 'mainstream',
-  why: `Level 8 showed what the models can do: predict structures, design proteins, read genomes, simulate cells. This
-topic asks the question that decides whether any of it matters for medicine, which is not "can a model design a
-molecule" but "which part of the cost of a drug does that remove". The arithmetic turns out to be unforgiving and
-clarifying at once.`,
+  why: `Suppose a computer cuts the time needed to find a promising molecule in half. What happens to the time and
+cost of getting a medicine to patients? Follow the candidates that fail as well as the ones that succeed.`,
   media: ['alphafold-making-of-deepmind'],
   body: [
     {
@@ -113,6 +111,13 @@ is the standard account of those reasons rather than a measured decomposition of
 
 That taxonomy predicts, in advance, which parts of the process a model trained on molecules and structures can
 improve.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Imagine a new method doubles the number of candidates that reach the first trial. Has it doubled the
+probability that any one of those candidates will succeed?`,
+      explanation: `More entrants can yield more successes even if each entrant’s chances stay fixed. Compare the proportion
+that pass each later stage, following both groups long enough for failures to appear.`,
     },
     {
       kind: 'text',

@@ -55,9 +55,8 @@ export const modalities: Topic = {
     'Seven ways to build a medicine, compared on what they can target, where they reach, how long they last, how they are dosed, what they cost to make, and whether you can stop them.',
   prereqs: ['l8-mrna', 'l8-antibodies-biologics', 'l8-small-molecules', 'l8-cell-therapy', 'l8-gene-delivery'],
   minutes: 22,
-  why: `Level 8 built each modality and showed how it works. The decision an investigator or an investor actually
-faces is which one to use against a given mechanism, and that decision is made on six axes, not one. Getting the
-axes in your head means you can look at a target and say in a minute which modalities are even candidates.`,
+  why: `Imagine two treatments that produce the same change on a blood test. One wears off quickly and the other
+lasts for months. What happens if the patient needs the effect to stop?`,
   body: [
     {
       kind: 'text',
@@ -128,6 +127,14 @@ because a sequence is easier to find than a pocket, and the narrowest tissue rea
 (antibody, weeks), the silencing it set up (oligonucleotide, months), the edited or added gene (gene therapy, years
 or life), or the engineered cell (cell therapy, as long as it survives). Dosing schedules follow directly, and so
 does the risk: the longer the persistence, the less you can change your mind.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A single treatment has an effect that lasts a long time. Why might that property look different before and
+after an unexpected side effect appears?`,
+      explanation: `Long persistence reduces the burden of repeated treatment. It can also mean that withholding the next dose
+does little to reverse an effect already under way. Duration and ease of reversal belong in the same
+comparison.`,
     },
     {
       kind: 'text',

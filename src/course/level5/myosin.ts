@@ -75,6 +75,13 @@ independently; at any moment a few percent are pulling, the rest are detached an
 fast (next topic), and how the **contractile ring** of myosin II and actin pinches a dividing animal cell in two.`,
     },
     {
+      kind: 'check',
+      prompt: `A muscle motor spends most of its cycle detached. Why would that be a bad design for a lone courier but
+workable in a muscle?`,
+      explanation: `The lone courier loses its connection to the track between strokes. In a muscle many heads share a
+filament. While one lets go to reset, others can still pull.`,
+    },
+    {
       kind: 'text',
       md: `**Myosin V: a walker.** Myosin V has six light chains on a neck about 23 nm long, three times myosin II's two. In 1999
 Mehta and colleagues showed that a single molecule moves cargo along actin processively, in steps of about **36 nm**. That
@@ -200,6 +207,7 @@ on the head itself ($x = 18.5$ nm) would alternate 74 and 0 nm.`,
 percentage?`,
           answer: r * 100,
           unit: '%',
+          hint: `Sketch one whole cycle and shade the attached interval. What share of the whole is shaded?`,
           solution: `$r = t_{on}/t_{cycle} = ${ton}/${cycle} =$ ${num(r * 100)}%. ${r < 0.5 ? 'Far below 50%: alone it would spend most of its time detached and drift off the filament.' : ''}`,
         }
       },

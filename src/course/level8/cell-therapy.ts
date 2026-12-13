@@ -44,11 +44,9 @@ export const cellTherapy: Topic = {
     'Take a patient\'s T cells, give them a synthetic receptor with a lentivirus, grow them and put them back: a drug that divides inside the patient, with 81% remissions, 77% cytokine release syndrome and a half-million-dollar price.',
   prereqs: ['l8-gene-delivery', 'l6-immune'],
   minutes: 22,
-  why: `A CAR-T treatment is the first drug that is alive. It divides after dosing, so one infusion can grow by orders
-of magnitude inside the patient, and it is manufactured one batch per person, so none of the usual economics of
-medicine apply. It is also the clearest case in the course of the immune system being reprogrammed rather than
-stimulated, and it is now being pointed at autoimmune disease, where the logic is different and the implications are
-larger.`,
+  why: `Imagine signing up for a treatment and then waiting while the treatment itself is made from your cells.
+What happens during the wait matters when you read the results. Follow the people in the trial as
+carefully as the cells.`,
   body: [
     {
       kind: 'text',
@@ -70,7 +68,7 @@ the cells are dividing and killing, and the signalling molecules they release ar
       kind: 'media',
       id: 'neutrophil-phagocytosis-mrsa-niaid',
       caption:
-        'Real microscopy footage of a human white blood cell (a neutrophil, part of the innate system, not a T cell) engulfing bacteria. It is the closest thing in this course\'s catalogue to watching an immune cell destroy a target; a T cell kills by touching a target and triggering it to die rather than by swallowing it.',
+        'Real microscopy footage of a human white blood cell (a neutrophil, part of the innate system, not a T cell) engulfing bacteria. Compare that with how a T cell kills by touching a target and triggering it to die rather than by swallowing it.',
     },
     {
       kind: 'text',
@@ -145,6 +143,14 @@ are different numbers, and the second one is the one that matters.`,
       md: `**ELIANA: 75 patients infused, 81% remission within 3 months, 50% event-free at 12 months. Cytokine release
 syndrome in 77% (47% grade 3-4), neurologic events in 40%.** The dose is about $3 \\times 10^6$ cells per kg, roughly
 $10^8$ cells for a small child.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A headline gives the fraction of treated patients who responded. Someone else divides the same response
+count by everyone enrolled. Why might the second number be smaller?`,
+      explanation: `Some enrolled patients may never have received the cells. The first fraction describes outcomes among
+recipients. The second includes the difficulty of getting from enrolment to treatment. Check who entered
+the denominator.`,
     },
     {
       kind: 'text',

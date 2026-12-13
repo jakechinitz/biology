@@ -47,10 +47,8 @@ export const reinforcement: Topic = {
     'Early vertebrates learned by trial and error. Dopamine neurons fire not for reward but for reward that is better than predicted, exactly the temporal-difference error δ = r + γV(s′) − V(s) that reinforcement-learning algorithms use, and the basal ganglia turn it into choices.',
   prereqs: ['l7-dopamine-valence', 'l7-plasticity'],
   minutes: 30,
-  why: `A worm can be tuned by its state, but it barely learns which of its own actions led to good outcomes. Vertebrates
-can, and one of the clearest links between brains and computers explains how: dopamine neurons broadcast a prediction
-error with the same form as the learning signal in reinforcement-learning algorithms. This is Max Bennett's second
-breakthrough, it is the mathematical core of this unit, and it returns in *Brains and artificial neural networks*.`,
+  why: `A monkey gets the same juice as yesterday, but the burst of neural activity has moved to the light that
+announces it. To explain that shift, keep track of what the monkey expects just before each event.`,
   body: [
     {
       kind: 'text',
@@ -96,6 +94,13 @@ $$V(s) \\leftarrow V(s) + \\alpha\\,\\delta.$$
 
 This is Sutton's TD learning (Sutton and Barto, *Reinforcement Learning*). It learns from each step as it happens,
 without waiting for the final outcome and without a model of how the world works.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Two identical drops of juice arrive at the end of separate trials. One was fully expected, the other a
+surprise. Which produces the larger positive prediction error?`,
+      explanation: `The surprise. At the end of the trial there is no future value left to add. Subtract the expected reward
+from the reward received and the fully predicted drop leaves zero.`,
     },
     {
       kind: 'text',
@@ -199,6 +204,7 @@ A dopamine neuron would fire a little above baseline at both moments, and the bu
 With $\\gamma = ${gamma}$, what is the TD error $\\delta = r + \\gamma V(s') - V(s)$?`,
           answer: delta,
           tolerance: 0.02,
+          hint: `Discount the value of the next state only. Add the immediate reward before comparing with the old prediction.`,
           solution: `$\\delta = ${r} + ${gamma} \\times ${fmt(vNext)} - ${v} =$ ${num(delta)}. ${delta > 0 ? 'Positive: better than predicted, a dopamine burst.' : 'Negative: worse than predicted, a dip below baseline.'}`,
         }
       },

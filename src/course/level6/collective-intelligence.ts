@@ -57,6 +57,14 @@ at 20 °C from above or below. Levin calls the biological version **anatomical h
 shape the way a body holds a target temperature.`,
     },
     {
+      kind: 'check',
+      prompt: `Two tadpoles end up with jaws in the usual position. One jaw began too far forward and one too far back.
+What would you want to see in the intervening frames?`,
+      explanation: `Measure each jaw relative to the rest of its growing face. Corrections in opposite directions would
+challenge a rule that just moves every jaw the same way. Even then, local feedback could produce the
+corrections without a mental picture of a face.`,
+    },
+    {
       kind: 'media',
       id: 'frog-electric-face-tufts',
       caption:

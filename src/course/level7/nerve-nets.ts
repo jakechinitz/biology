@@ -33,10 +33,8 @@ export const nerveNets: Topic = {
     'Sponges and placozoans coordinate without neurons. Cnidarians such as Hydra and jellyfish have a diffuse nerve net that fires in a few body-wide patterns. Comb jellies have a nerve net so strange that neurons may have evolved twice.',
   prereqs: ['l7-synapse', 'l6-multicellularity'],
   minutes: 22,
-  why: `Neurons did not appear in a brain. They first appeared as a loose mesh spread through soft-bodied animals with no
-head, and some animals still manage without any at all. Seeing what a nerve net can and cannot do explains why the
-next step, an animal with a front end and a brain, was such a change. This topic opens the unit that follows Max
-Bennett's five breakthroughs, from the first steering worm to human language.`,
+  why: `Touch one part of a small animal and the whole body can contract. How does the far side find out in time?
+The freshwater animal Hydra lets us ask what a network of neurons can do without a central brain.`,
   body: [
     {
       kind: 'text',
@@ -86,6 +84,13 @@ A nerve net carries the same message along wires. Electrical recordings put cond
 about ${HYDRA_SPEED_CM_S} cm/s, so 1 cm takes about ${fmt(1 / HYDRA_SPEED_CM_S, 2)} s, millions of times faster. That is the first thing neurons
 buy: a signal that reaches the far side of the body in time to matter, and lands on particular cells instead of
 everything nearby.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Imagine doubling the distance between a sensor and a muscle. Compare diffusion time with travel time for a
+signal moving at a fixed speed. Which pays the larger penalty?`,
+      explanation: `Diffusion takes four times as long because time scales with distance squared. At fixed speed the trip
+takes twice as long. The advantage of a travelling signal grows with body size.`,
     },
     {
       kind: 'callout',
@@ -193,6 +198,7 @@ faster. Over the length of an animal, only wiring is fast enough to coordinate a
 Using $t = L^2/2D$, about how long does that take, in ${askHours ? 'hours' : 'seconds'}?`,
           answer,
           unit: askHours ? 'h' : 's',
+          hint: `Convert the distance to micrometres before squaring. The diffusion coefficient then gives a time in seconds.`,
           solution: `$L = ${Lum}$ µm, so $t = ${Lum}^2 / (2 \\times ${D_PROTEIN}) = ${fmt(t)}$ s${askHours ? ` $= ${fmt(t)} / 3600 \\approx$ ${num(answer)} h` : ''}.
 Doubling the distance would quadruple the time, which is why chemical signalling alone cannot coordinate a body of any size quickly.`,
         }

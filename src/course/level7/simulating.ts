@@ -99,6 +99,14 @@ going left until enough empty visits wear the old value down. A model-based rat 
 model and chooses right on the very next trial, as the preplay experiment suggests rats are prepared to do.`,
     },
     {
+      kind: 'check',
+      prompt: `An animal learns two routes to food. From a distance it sees a barrier across the usual route. Why is its
+first choice after that discovery especially revealing?`,
+      explanation: `An internal map can support an immediate detour. A learner that only stores the past payoff of each
+starting action may need to encounter the blockage first. After repeated trips either strategy could find
+the open route.`,
+    },
+    {
       kind: 'text',
       md: `**Bennett's third breakthrough.** In *A Brief History of Intelligence*, Bennett calls this **simulating** and assigns
 it to the first mammals. He argues that the **neocortex**, the layered sheet of neurons covering the mammalian
@@ -170,6 +178,7 @@ arm instead of no food), learning only from real trials is costly: the advantage
 the replay compressed in time?`,
           answer: factor,
           unit: '×',
+          hint: `Time the real run first and put both durations in milliseconds. How many replays would fit into the run?`,
           solution: `Running time ${L}/${v} = ${fmt(L / v)} s; replay ${fmt(ms / 1000)} s; ratio ${num(factor)}.`,
         }
       },

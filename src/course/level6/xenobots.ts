@@ -11,10 +11,8 @@ export const xenobots: Topic = {
   prereqs: ['l6-collective-intelligence'],
   minutes: 24,
   confidence: 'mainstream',
-  why: `The previous topic asked whether a tissue behaves as though it had a target. This one removes the target. Take
-cells out of an embryo, give them no instructions and no genetic modification, and they build a small motile body that
-no animal has ever built. What they build tells you what the default behaviour of a cell collective is, which is the
-cleanest evidence in this level that an animal's form is one solution its cells can reach, not the only one.`,
+  why: `Watch a clump of cells travel across a dish. Is its path evidence of a plan, or could the shape of the
+clump explain it? The distinction matters when deciding what words like *robot* or *behaviour* mean here.`,
   body: [
     {
       kind: 'text',
@@ -69,6 +67,14 @@ construction.`,
       md: `The genome is unchanged. What changed is the **context**. Cells carrying the instructions for a frog, placed
 in a situation no frog embryo provides, build a stable, functional, self-repairing body that is not a frog and not a
 part of one. Form is underdetermined by the genome.`,
+    },
+    {
+      kind: 'check',
+      prompt: `The same kinds of cells can produce different paths of motion when arranged in different shapes. Does that
+observation alone show that the cells learned the paths?`,
+      explanation: `Changing the shape changes how the forces from many cells add up. A curved path can emerge that way even
+with fixed behaviour in every cell. A learning claim would need evidence that experience changed later
+behaviour.`,
     },
     {
       kind: 'text',
@@ -221,6 +227,7 @@ what ends kinematic replication.`,
           prompt: `An anthrobot ${size} µm across swims at ${speed} µm/s. What is its speed in body lengths per second?`,
           answer: rate,
           unit: 'body lengths/s',
+          hint: `How many copies of the body would fit end to end along the distance travelled in one second?`,
           solution: `${speed}/${size} = ${num(rate)} body lengths per second. For comparison, the bacterium of Level 5
 swims at tens of body lengths per second, and a swimming human manages about one.`,
         }

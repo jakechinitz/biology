@@ -67,6 +67,13 @@ grows; the inhibitor it makes spreads beyond the bump and stops new bumps nearby
 out and another bump can form. *Local activation, long-range inhibition*, Gierer and Meinhardt's later name for it.`,
     },
     {
+      kind: 'check',
+      prompt: `A small patch starts making more activator. For a pattern of separate peaks, which needs to reach farther
+in this model, the local boost or the brake?`,
+      explanation: `The brake. A local boost lets the patch grow stronger while inhibition spreads beyond it and suppresses
+nearby peaks. Farther away the brake weakens and another peak can form.`,
+    },
+    {
       kind: 'text',
       md: `**The mathematics: when does diffusion destabilise?** Let $u$ be the activator and $v$ the inhibitor, with
 reactions $f(u, v)$, $g(u, v)$ and diffusion coefficients $D_u$, $D_v$:
@@ -219,6 +226,7 @@ than the activator. Starting from a nearly uniform state with tiny random fluctu
 µm²/h. Using $q_m^2 = (D_v a + D_u d)/(2 D_u D_v)$, what is the most destabilised wavelength $2\\pi/q_m$, in µm?`,
           answer: wl,
           unit: 'µm',
+          hint: `Read the diagonal entries of the matrix. The formula gives the square of the wave number, so one step remains before finding the wavelength.`,
           solution: `$q_m^2 = (${fmt(Dv)} \\times ${J.a} + ${Du} \\times (${J.d}))/(2 \\times ${Du} \\times ${fmt(Dv)}) = ${fmt(q2)}$ µm⁻², $q_m = ${fmt(Math.sqrt(q2))}$ µm⁻¹,
 wavelength $= 2\\pi/q_m \\approx$ ${num(wl)} µm.`,
         }

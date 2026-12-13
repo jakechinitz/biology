@@ -58,6 +58,12 @@ $$F_{max} = \\frac{\\Delta G_{ATP}}{d}.$$
 The **efficiency** at a given load is the fraction of the free energy turned into work, $\\eta = Fd/\\Delta G_{ATP}$.`,
     },
     {
+      kind: 'check',
+      prompt: `Suppose a motor takes twice as long to finish each step against the same load. Its step length and fuel per step stay fixed. Which falls, efficiency or power?`,
+      explanation: `Each step still delivers the same work for the same fuel, so efficiency holds steady. The motor does half
+as many steps per second, so its mechanical power halves.`,
+    },
+    {
       kind: 'text',
       md: `Apply it to three motors. Their forces were measured in **optical traps**: a focused laser holds a micron-sized bead
 like a spring, a single motor attached to the bead walks along its track, and the bead's displacement gives the force

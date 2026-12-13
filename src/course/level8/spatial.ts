@@ -60,6 +60,14 @@ on and off across the rounds spells out which gene it is. Information grows as $
 with dyes.`,
     },
     {
+      kind: 'check',
+      prompt: `Imagine that every cell keeps its identity but the cells swap places. Which facts survive the shuffle, and
+which are lost from a list of cell types?`,
+      figure: 'neighbours',
+      explanation: `The counts of each type stay fixed. The neighbours can change completely. A list of cells alone cannot
+show whether two types meet along a narrow boundary or mingle throughout the tissue.`,
+    },
+    {
       kind: 'text',
       md: `**MERFISH** (Chen, Boettiger, Moffitt, Wang and Zhuang, 2015) is the method that made this work, and the
 design choices are worth following because they are an error-correcting code built for a physical measurement.

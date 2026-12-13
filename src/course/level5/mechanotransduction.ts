@@ -26,8 +26,7 @@ people think about tissues, scar and tumours.`,
       md: `**Poke a cell.** Press a fine glass pipette gently against a single cell grown in a dish, while recording the electric
 current across its membrane, and in many cell types a current flows: ions rush in through channels
 that open when the membrane is deformed. That simple experiment, poke and listen, is where the molecular story of touch
-began. (No clip in the course library shows it; picture a glass tip much finer than the cell pressing a small dimple into its
-surface while an electrode listens for current.)
+began.
 
 **Mechanotransduction** means converting a mechanical stimulus, a push, pull, stretch or stiffness, into a chemical or
 electrical signal the cell can act on. The scale of force that matters is set by thermal energy: $kT \\approx 4$ pN·nm, so a
@@ -59,6 +58,13 @@ The physics of why: if opening increases the channel's area in the membrane plan
 $\\sigma\\,\\Delta A$ on it. At 2.7 mN/m, an area change of 10 nm² is worth $2.7 \\times 10 = 27$ pN·nm, about $7\\,kT$, enough to
 shift the balance between closed and open strongly. Piezo's curved dome bends the surrounding membrane too, a "footprint"
 that MacKinnon's group calculated magnifies the effective area change and so the sensitivity.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Suppose opening a channel makes its footprint in the membrane smaller. Would stretching the membrane
+favour opening this channel?`,
+      explanation: `Stretch favours the shape that occupies more area. For this imaginary channel that is the closed shape.
+The sign of the area change decides which way the tension biases the switch.`,
     },
     {
       kind: 'text',

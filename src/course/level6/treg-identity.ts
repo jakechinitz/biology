@@ -15,11 +15,8 @@ export const tregIdentity: Topic = {
     'Foxp3 defines the immune system\'s brake cells, and losing the gene is fatal. Destroying the protein on command in adult mice changed almost nothing at rest, broke newly made cells completely, and shrank tumours: establishing an identity and maintaining it are different jobs.',
   prereqs: ['l6-immune', 'l4-cell-fate', 'l4-protein-degradation'],
   minutes: 25,
-  why: `Level 4 argued that a cell type is a valley in a landscape, held by network feedback and chromatin, and that the
-factor which pushes a cell into the valley may not be needed to keep it there. That is a claim about dynamics, and it
-can be tested: take a cell type whose defining factor is famous for being indispensable, destroy the protein in a
-living animal, and see what breaks. The answer turns out to depend on when you ask and what the cell is doing, which
-is both a lesson about cell identity and a possible way to attack tumours.`,
+  why: `Think of the difference between starting a swing and keeping it moving. A protein helps an immune cell
+develop the ability to restrain its neighbours. Must the protein stay present for the cell to keep doing that job?`,
   body: [
     {
       kind: 'text',
@@ -59,6 +56,14 @@ made. A knockout cannot tell the two apart.`,
       md: `Deleting a gene tests whether a factor is needed **somewhere in the history** of a cell. To ask whether it
 is needed **now**, you need to remove the protein that already exists, in an animal that is already healthy. That is
 what the degron tools of Level 4 are for.`,
+    },
+    {
+      kind: 'check',
+      prompt: `An immune cell never acquires its usual identity when a protein is absent from the start. What question
+about that protein is still unanswered?`,
+      explanation: `The protein could be needed to establish the identity, to maintain it, or both. To distinguish these
+possibilities you need evidence from cells that had already acquired their identity before losing the
+protein.`,
     },
     {
       kind: 'text',

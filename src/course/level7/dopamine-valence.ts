@@ -127,6 +127,13 @@ began here, as a worm's persistent "food nearby" or "danger" state, and that lat
 template. That evolutionary claim is his interpretation; the worm physiology is measured.`,
     },
     {
+      kind: 'check',
+      prompt: `A rat works harder to reach a sweet liquid but shows the same reactions when it tastes it. Which part of
+the reward has changed in this comparison?`,
+      explanation: `The extra work points to stronger motivation to obtain the liquid. The reactions during tasting give a
+separate measure of enjoyment. A change in pursuit alone cannot establish a change in pleasure.`,
+    },
+    {
       kind: 'text',
       md: `**Dopamine in mammals: wanting, not liking.** Mammals have far more dopamine neurons, about 20,000 in a rat, 200,000
 in a monkey and a million in a human, clustered in the midbrain and projecting widely. It became common to call dopamine
@@ -208,6 +215,7 @@ about ${on}. By what percentage does it slow down?`,
           prompt: `In a leaky-store model, a modulator state starts at $s_0 = ${s0}$ and decays as $s = s_0 e^{-t/\\tau}$ with $\\tau = ${tau}$ min.
 What is $s$ after ${t} min?`,
           answer: s,
+          hint: `Count the elapsed time in units of the decay time. The exponent should be negative and have no units.`,
           solution: `$s = ${s0} e^{-${t}/${tau}} = ${s0} \\times ${fmt(Math.exp(-t / tau))} \\approx$ ${num(s)}.`,
         }
       },

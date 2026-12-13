@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useLayoutEffect, useRef } from 'react'
 import { navigate, useRoute } from '@/shared/router'
 import { ErrorBoundary } from './ErrorBoundary'
 import { defaultSection, sections } from './sections'
@@ -6,6 +6,13 @@ import { defaultSection, sections } from './sections'
 export function App() {
   const [sectionId, ...path] = useRoute()
   const section = sections.find((candidate) => candidate.id === sectionId) ?? defaultSection
+  const main = useRef<HTMLElement>(null)
+  const reading = section.id === 'course' ? path[0] : section.id === 'study' && path[0] === 'lesson' ? path[1] : undefined
+
+  // The scroll container survives hash navigation, including a jump straight to a related topic.
+  useLayoutEffect(() => {
+    if (reading && main.current) main.current.scrollTop = 0
+  }, [section.id, reading])
 
   return (
     <div className="app">
@@ -26,7 +33,7 @@ export function App() {
         ))}
       </nav>
 
-      <main className="app__main">
+      <main className="app__main" ref={main}>
         {/* Keyed by section so one section crashing never takes down another. */}
         <ErrorBoundary key={section.id}>
           <Suspense fallback={<p className="muted">Loading…</p>}>

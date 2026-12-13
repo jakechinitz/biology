@@ -45,10 +45,9 @@ export const trials: Topic = {
     'Why randomisation and blinding exist, what each phase is actually testing, the arithmetic that fixes how many patients you need, and where the 86% of drugs that fail drop out.',
   prereqs: ['l9-biomarkers'],
   minutes: 24,
-  why: `A trial is not bureaucracy attached to a discovery; it is the only instrument anyone has for measuring whether
-a drug helps people. Its design decides which biases it keeps out and which it lets in, and its size decides what
-it can possibly detect. Knowing the arithmetic tells you in advance which results could never have been found by
-the trial that was run.`,
+  why: `Two groups of people take different treatments and one group fares better. How do you tell whether the
+treatment made the difference? Follow who entered each group, who knew the assignment and who was still
+counted at the end.`,
   body: [
     {
       kind: 'text',
@@ -102,6 +101,14 @@ The **primary endpoint** is declared, with its analysis, before the data are see
 is read as a hypothesis rather than a result. This is a convention, not a law of nature, and it is the single
 convention that most protects you as a reader: a trial that missed its primary endpoint and reports a triumphant
 secondary one has told you about a hypothesis.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A trial allocates treatment at random, but many participants who feel worse stop reporting their symptoms.
+What can go wrong if the analysis uses only complete diaries?`,
+      explanation: `Completing a diary now depends on the outcome. The people left in each group may differ systematically
+even though the starting groups were randomised. Check how much follow-up is missing in each group and
+why.`,
     },
     {
       kind: 'text',

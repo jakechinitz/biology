@@ -91,6 +91,14 @@ dominates early, an exporter later), so $E_{Cl}$ sits above rest and GABA depola
 opposite effect, set entirely by an ion gradient.`,
     },
     {
+      kind: 'check',
+      prompt: `Opening a channel barely moves the resting voltage. How could you tell from a second input whether the
+channel is doing anything?`,
+      explanation: `Compare the voltage rise from the same excitatory input with the channel open and closed. An open channel
+can provide a path for current to leak away, shrinking the rise even when it barely changes the starting
+voltage.`,
+    },
+    {
       kind: 'text',
       md: `**The main fast receptors.**
 
@@ -235,6 +243,7 @@ because the driving force toward 0 mV also shrinks as the cell depolarises.)`,
 is ${receptor.E} mV. What is the synaptic current in pA? Give the sign (negative means inward, depolarising).`,
           answer: I,
           unit: 'pA',
+          hint: `The driving voltage is the present voltage minus the reversal potential. Keep its sign when multiplying by conductance.`,
           solution: `$I = g(V - E_{\\text{rev}}) = ${g} \\times (${V} - (${receptor.E})) =$ ${num(I)} pA: ${I < 0 ? 'inward, pushing the cell toward threshold' : 'outward, holding the cell back'}.`,
         }
       },

@@ -66,6 +66,13 @@ planarians the cells are pluripotent neoblasts. The information turns out to be 
 without editing any gene, changes what the worm rebuilds.`,
     },
     {
+      kind: 'check',
+      prompt: `A wound closes and new cells fill the gap, but the wrong body part grows there. Which ability has the
+tissue demonstrated, and which is still in doubt?`,
+      explanation: `It can supply replacement cells. It has failed to give them the right positional instructions. Measuring
+new tissue alone would miss the error in the body plan.`,
+    },
+    {
       kind: 'text',
       md: `**The information: gap junctions and voltage.** A cut fragment must decide which wound grows a head and which a
 tail. Oviedo, Levin and colleagues (2010) found that this head-tail decision depends on signals from the nervous system
@@ -205,6 +212,7 @@ rest regenerate normally. If only the normal ones are cut again each round, what
 are still regenerating normally after ${k} rounds?`,
           answer: f,
           unit: '%',
+          hint: `Find the fraction still eligible after one round. Each new round acts only on the survivors of the previous one.`,
           solution: `Each round keeps ${fmt(1 - RECUT_DH)} of them: ${fmt(1 - RECUT_DH)}^${k} ≈ ${num(f / 100)}, or ${num(f)}%.`,
         }
       },

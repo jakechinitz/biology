@@ -79,6 +79,14 @@ and small molecules such as the messengers calcium and IP₃ (generally below ab
 the next topic and of bioelectricity.`,
     },
     {
+      kind: 'check',
+      prompt: `A dye outside a sheet of cells cannot leak between them. Yet a small dye placed inside one cell reaches
+its neighbour. Can both observations be right?`,
+      explanation: `Trace each route. The first dye would have to pass the seal of a tight junction. The second can cross
+through a gap junction, a channel linking the two interiors. A sheet can be sealed to the outside while
+its cells share signals.`,
+    },
+    {
       kind: 'text',
       md: `**The extracellular matrix** (ECM) is the material cells build around themselves: fibres of collagen, the
 adhesive proteins fibronectin and vitronectin, and laminin, which forms the thin *basement membrane* sheet under every

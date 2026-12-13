@@ -109,6 +109,13 @@ steps themselves cannot keep up. Swimming cells run their motors close to the kn
 greatest.`,
     },
     {
+      kind: 'check',
+      prompt: `A motor is turning freely. A second motor twists hard against a clamp that keeps it still. Which delivers
+zero mechanical power to its load?`,
+      explanation: `The clamped motor. Torque measures the twist it exerts, but work also requires an angle turned. No angle
+means no work on the clamp, however large the torque.`,
+    },
+    {
       kind: 'callout',
       tone: 'number',
       md: `*E. coli* motor: **45 nm** across, **~11 stators**, stall torque **~1260 pN·nm**, zero-load speed **~300 Hz**,

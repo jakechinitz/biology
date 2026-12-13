@@ -18,10 +18,8 @@ export const cytoskeleton: Topic = {
   summary: 'Three filament systems built from small subunits: actin (7 nm), microtubules (25 nm hollow tubes of 13 protofilaments) and intermediate filaments (10 nm ropes). Two are polar tracks for motors; actin alone can reach 100 µM, enough for half a metre of filament in one cell.',
   prereqs: ['l5-polymer-mechanics', 'l1-protein-structure'],
   minutes: 18,
-  why: `A cell is not a bag of soup: it holds its shape, pushes out protrusions, splits in two and hauls cargo along
-roads. All of that is done by three kinds of protein filament, assembled from small subunits that the cell can add and
-remove in seconds. Knowing their sizes, stiffnesses, polarity and amounts is the starting point for every topic about
-movement that follows, from muscle to a crawling white blood cell.`,
+  why: `A parcel moving down a nerve cell can pass another heading back towards the cell body. How can a motor
+tell which way to go? Start with the shape of the pieces that build its track.`,
   body: [
     {
       kind: 'text',
@@ -78,6 +76,13 @@ rather than one protein: keratins in skin and hair, vimentin in fibroblasts (the
 and the **lamins** that line the inside of the nucleus. Their building blocks pair up antiparallel, so the filament has no
 polarity, binds no nucleotide and serves as no motor track. They are ropes: they can stretch to several times their
 length before breaking, unfolding helices as they go, so they protect cells from being torn.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Imagine cutting a microtubule across the middle. Would the two freshly exposed ends have the same
+polarity? Trace the orientation of the building blocks on either side.`,
+      explanation: `The cut exposes opposite faces of the same repeating arrangement. One fragment gains a new plus end and
+the other a new minus end. The orientation of the track survives the cut.`,
     },
     {
       kind: 'callout',

@@ -94,6 +94,13 @@ It is the right first approximation, and the basis of artificial networks. The r
 a first approximation.`,
     },
     {
+      kind: 'check',
+      prompt: `A point neuron receives the same inputs at the same times in two trials. Keep the input weights fixed.
+Only the branches receiving the inputs change. Can the point model tell the trials apart?`,
+      explanation: `With the weights fixed, the model adds the same numbers in both trials. It has no place to enter a branch
+address. A difference in real responses would be evidence that the geography of the inputs matters.`,
+    },
+    {
       kind: 'text',
       md: `**Dendrites are cables, and cables fade.** The cable topic showed that passive voltage falls as $e^{-x/\\lambda}$
 with a length constant of tenths of a millimetre for thin processes, and a pyramidal neuron's apical dendrite can be that
@@ -255,6 +262,7 @@ Treat each EPSP as an instant jump of ${a} mV that then decays as $e^{-t/\\tau}$
 after the second arrives, in mV?`,
           answer: peak,
           unit: 'mV',
+          hint: `Only the first input has had time to fade when the second one arrives. Add what remains to a fresh jump.`,
           solution: `The first has decayed to $${a} \\times e^{-${dt}/${tau}} = ${fmt(a * Math.exp(-dt / tau))}$ mV; add ${a}: ${num(peak)} mV. Inputs
 within about one time constant add up; inputs much further apart barely do.`,
         }

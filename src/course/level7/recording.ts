@@ -129,6 +129,13 @@ by half. A calcium trace is a blurred, delayed copy of the spike train: excellen
 poor for asking *exactly when*.`,
     },
     {
+      kind: 'check',
+      prompt: `An electrode resolves two spikes close together. The calcium movie shows a single bright flash. Must one
+of the recordings be wrong?`,
+      explanation: `A calcium signal can outlast the spike that triggered it. The second spike can arrive while the first
+signal is still fading, so two electrical events can merge into one optical response.`,
+    },
+    {
       kind: 'text',
       md: `**A whole brain at once.** A **larval zebrafish**, a fish a few days old, is nearly transparent and has about ${count(ZEBRAFISH.neurons)} neurons. That makes it small and clear enough for its entire brain to
 be watched cell by cell. Ahrens and colleagues (2013) did it with a **light-sheet microscope**, which lights the sample from

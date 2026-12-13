@@ -24,7 +24,10 @@ function check(md: string, where: string, errors: string[]) {
 test('all topic markdown renders', { timeout: 600_000 }, () => {
   const errors: string[] = []
   for (const t of topics) {
-    const texts = [t.why, ...t.body.flatMap((b) => ('md' in b ? [b.md] : [])), t.worked.problem, ...t.worked.steps, t.worked.answer]
+    const body = t.body.flatMap((b) =>
+      b.kind === 'check' ? [b.prompt, b.explanation] : 'md' in b ? [b.md] : [],
+    )
+    const texts = [t.why, ...body, t.worked.problem, ...t.worked.steps, t.worked.answer]
     texts.forEach((md) => check(md, t.id, errors))
     for (const g of t.problems) for (let s = 1; s <= 30; s++) {
       const p = g.make(createRng(s)) as unknown as Record<string, unknown>

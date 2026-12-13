@@ -50,10 +50,8 @@ export const caseOncology: Topic = {
     'Imatinib turned a fatal leukaemia into a managed condition; everything since has had to fight evolution. The arithmetic of pre-existing resistant clones, why combinations work, and who actually responds to checkpoint inhibitors.',
   prereqs: ['l6-cancer', 'l9-statistics'],
   minutes: 26,
-  why: `Cancer is the field where targeted medicine first worked spectacularly and then had to learn that a tumour is a
-population under selection. The arithmetic in this topic, how many resistant cells a tumour already contains before
-the first dose, explains both why single agents fail on a predictable schedule and why the successful strategies look
-the way they do.`,
+  why: `A scan can show a shrinking tumour while the cells most likely to survive treatment become more common
+within it. To understand how both can happen, follow two populations through the same treatment.`,
   body: [
     {
       kind: 'text',
@@ -126,6 +124,14 @@ $10^{-7}$, moves the estimate only from about 7.7 to about 10.7 months, because 
 $\\log_2 10 = 3.3$ doublings, or about seven weeks. So the agreement is not the lucky hit of an order-of-magnitude
 guess: almost any defensible choice of $f$ lands in the range that is observed. What the arithmetic cannot do is
 predict *which* tumours relapse, or distinguish a pre-existing clone from one that arose under treatment.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A tumour shrinks while the fraction of resistant cells rises. Could the number of resistant cells also
+have fallen?`,
+      explanation: `Yes. If sensitive cells disappear faster, the resistant cells can become a larger share of a much smaller
+total. You need both the size of the tumour cell population and the fraction resistant to track their
+number.`,
     },
     {
       kind: 'callout',

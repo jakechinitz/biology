@@ -55,10 +55,9 @@ export const aiScientists: Topic = {
   prereqs: ['l8-virtual-cell'],
   minutes: 26,
   confidence: 'contested',
-  why: `Between 2025 and 2026 every large AI laboratory shipped something aimed at biology, and the gap between what the
-announcements claim and what the evaluations measured is wider here than anywhere else in this level. The work of reading
-them is mostly bookkeeping: separate the models of biological data from the systems that do research tasks, find the
-baseline, find who measured it, and find out whether anything was tested at a bench.`,
+  why: `Suppose a computer wins a biology exam and a headline calls it a scientist. What evidence would persuade
+you that it had discovered something? Read each result with an eye on who set the test and what counted as
+success.`,
   body: [
     {
       kind: 'text',
@@ -132,6 +131,13 @@ of real work.`,
       tone: 'number',
       md: `**Best open-answer accuracy on BixBench: about 17%. Multiple-choice: no better than random.** When somebody
 says a model does computational biology, this is the number the field has for it.`,
+    },
+    {
+      kind: 'check',
+      prompt: `One system wins a multiple-choice exam. Another suggests an explanation that makes a successful prediction
+about new data. Which result bears more directly on discovery, and what might still be missing?`,
+      explanation: `The prediction tests an idea against evidence beyond the question set. Check whether the data really were
+unseen, whether a simpler explanation predicted the same thing, and how many other guesses failed.`,
     },
     {
       kind: 'text',

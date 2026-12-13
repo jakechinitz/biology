@@ -44,23 +44,25 @@ export const statistics: Topic = {
     'Absolute against relative risk, number needed to treat, hazard ratios and survival curves, what a confidence interval and a p-value each mean, and the two traps that catch careful people: subgroups and base rates.',
   prereqs: ['l9-trials'],
   minutes: 24,
-  why: `Every result in the rest of this level, and every press release you will ever read about a drug, is reported in
-the language of this topic. The same trial can honestly be described as a 19% reduction or as 15 fewer events per
-thousand patients over three years, and the two descriptions support completely different decisions. This is the
-arithmetic that lets you reconstruct one from the other.`,
+  why: `A headline says a treatment cuts risk by a fifth. Does that mean two fewer events or twenty fewer in a
+thousand people? You need the starting risk and the length of follow-up to make sense of the claim.`,
   body: [
     {
       kind: 'text',
       md: `Two trials, both positive, both in this level.
 
-In **SELECT**, 17,604 people with obesity and established cardiovascular disease took weekly semaglutide or placebo
-for a mean of 39.8 months. The primary composite of cardiovascular death, heart attack or stroke occurred in
-**6.5%** of the drug arm and **8.0%** of placebo.
+**SELECT** followed 17,604 people with overweight or obesity and existing cardiovascular disease for an
+average of 39.8 months. One group received weekly semaglutide and the other a placebo. The trial counted
+anyone who experienced at least one of three events, cardiovascular death, a nonfatal heart attack or a
+nonfatal stroke. That combined outcome occurred in **6.5%** of the treatment group and **8.0%** of the
+placebo group.
 
-In **ATTR-ACT**, 441 people with transthyretin amyloid cardiomyopathy took tafamidis or placebo for 30 months.
+**ATTR-ACT** studied 441 people with transthyretin amyloid cardiomyopathy, a disease in which protein
+deposits interfere with the heart’s pumping. They received tafamidis or placebo for 30 months.
 Death from any cause occurred in **29.5%** of the drug arm and **42.9%** of placebo.
 
-Both are reported as roughly a fifth to a third reduction in risk. Work out what each means for a patient.`,
+Imagine each group had a thousand people. How many fewer people would have had the outcome in the
+treatment group in each trial?`,
     },
     {
       kind: 'text',
@@ -72,7 +74,8 @@ $$\\text{ARR} = p_c - p_t, \\qquad \\text{RRR} = \\frac{p_c - p_t}{p_c}, \\qquad
 
 where $p_c$ is the control-arm event rate and $p_t$ the treated-arm rate. The **absolute risk reduction** is in
 percentage points, the **relative risk reduction** is a fraction of the baseline risk, and the **number needed to
-treat** is how many patients you must treat, for as long as the trial ran, to prevent one event.
+treat** estimates how many people would need treatment for the study period for one fewer person to experience
+the outcome, on average. Use proportions in the formula. A difference of 1.5 percentage points means 0.015.
 
 | | SELECT | ATTR-ACT |
 |---|---|---|
@@ -82,23 +85,35 @@ treat** is how many patients you must treat, for as long as the trial ran, to pr
 | Relative reduction | ${fmt(rrr(SELECT_PLACEBO_RATE, SELECT_DRUG_RATE) * 100, 3)}% | ${fmt(rrr(ATTR_PLACEBO_RATE, ATTR_DRUG_RATE) * 100, 3)}% |
 | Number needed to treat | ${fmt(nnt(SELECT_PLACEBO_RATE, SELECT_DRUG_RATE), 2)} for 3.3 years | ${fmt(nnt(ATTR_PLACEBO_RATE, ATTR_DRUG_RATE), 2)} for 2.5 years |
 
-The relative reductions are not far apart. The practical results are nothing alike: to prevent one cardiovascular
-event you treat about **67** people for three years; to prevent one death you treat about **7.5** people for two and
-a half. The difference is entirely the baseline risk, and relative measures hide it by construction.`,
+Read down each column first. In SELECT, 80 people per thousand in the placebo group had an event, compared
+with 65 per thousand in the treatment group. That leaves 15 fewer per thousand, or roughly one fewer per 67
+people over the study period. The relative reduction uses a different denominator, the 80 who had an event per
+thousand on placebo. Dividing 15 by 80 gives about 19%.
+
+The other trial has both a higher starting risk and a larger relative reduction. It also counts a different
+outcome in a different population over a different time. These columns illustrate the arithmetic. They cannot
+rank the two treatments against each other.`,
     },
     {
       kind: 'callout',
       tone: 'key',
-      md: `A relative reduction is a property of the drug and the biology. An absolute reduction is a property of the
-drug *and the patient's risk*. The same drug, honestly reported, can have a number needed to treat of 7 in the
-sickest population and 700 in a nearly healthy one. Always ask what the control-arm rate was.`,
+      md: `**Absolute reduction = starting risk × relative reduction.** To isolate the role of starting risk,
+hold the relative reduction fixed. That is an assumption in the example below. In real trials both can change.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Hold the relative reduction fixed in this hypothetical comparison. If the untreated risk doubles, what
+happens to the number of events prevented per thousand over the same period?`,
+      figure: 'risk',
+      explanation: `It doubles. The same fraction is removed from twice as many expected events. The number needed to treat
+therefore halves. This comparison assumes the relative effect stays fixed across groups.`,
     },
     {
       kind: 'callout',
       tone: 'caution',
       md: `An NNT is meaningless without its time horizon. "67" above means 67 patients treated for 3.3 years, because
-that is how long SELECT ran. Treating for twice as long is not the same experiment, and extrapolating the NNT to ten
-years assumes a constant event rate that the trial never measured.`,
+that is the average follow-up in SELECT. If we watched for twice as long, the event curves could move closer
+together or farther apart.`,
     },
     {
       kind: 'text',
@@ -492,6 +507,11 @@ accordingly.`,
     },
   ],
   sources: [
+    {
+      title: 'Cochrane Handbook, chapter 15, Interpreting results and drawing conclusions',
+      url: 'https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15',
+      detail: 'Converting relative effects to absolute effects for different baseline risks, and interpreting numbers needed to treat.',
+    },
     {
       title: 'Lincoff et al. (2023), "Semaglutide and cardiovascular outcomes in obesity without diabetes" (SELECT), NEJM 389:2221',
       url: 'https://gwern.net/doc/longevity/glp/semaglutide/2023-lincoff.pdf',

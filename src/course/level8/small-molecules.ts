@@ -35,11 +35,8 @@ export const smallMolecules: Topic = {
     'A 500-dalton molecule that dissolves in water, crosses a bilayer and still fits one pocket: the rule of five, potency and occupancy, imatinib as the model, and what "undruggable" really means.',
   prereqs: ['l1-enzyme-regulation', 'l1-binding'],
   minutes: 20,
-  why: `Most medicines are still small molecules, because only a small molecule can be swallowed, reach every tissue
-and get inside cells. Everything about them follows from a conflict: to travel they must slip through oily membranes,
-and to work they must bind one site out of tens of thousands with water-like specificity. The numbers in this topic
-(potency, occupancy, selectivity ratios, the rule of five) are the ones used to judge every such drug, and Level 9
-builds its pharmacology directly on them.`,
+  why: `A medicine can grip a purified protein tightly and have little effect on a cell containing that protein.
+Where can the argument break down between the binding measurement and the cell’s response?`,
   body: [
     {
       kind: 'text',
@@ -117,6 +114,13 @@ bioavailability better than mass alone.
 These are not laws. They are the shape of the region in chemical space where oral drugs have historically been
 found, and plenty of approved drugs sit outside it. Their value is as a cost: a project that leaves this region
 should know it is paying for something.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A molecule binds tightly to an isolated target. What part of a claim about its effect inside a cell is
+still missing?`,
+      explanation: `Binding describes what happens when the partners meet. It leaves open whether enough free molecule reaches
+the target inside the cell, and whether binding there changes what the cell does.`,
     },
     {
       kind: 'callout',

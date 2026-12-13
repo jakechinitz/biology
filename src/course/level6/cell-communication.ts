@@ -59,6 +59,13 @@ widen the reach, a cell can make the signal diffuse faster or last longer; to na
 receptors, acting as **sinks**.`,
     },
     {
+      kind: 'check',
+      prompt: `In the range formula, suppose molecules diffuse twice as fast but are also removed twice as fast. Does the
+signal reach twice as far?`,
+      explanation: `The ratio of diffusion coefficient to removal rate stays fixed, so the decay length stays fixed too.
+Molecules spread faster but have less time to travel. The concentration at the source could still change.`,
+    },
+    {
       kind: 'callout',
       tone: 'number',
       md: `**Measured ranges.** Müller and colleagues (2012) measured, in zebrafish embryos, the signalling protein Nodal
@@ -172,6 +179,7 @@ signalling range $\\lambda = \\sqrt{D/k}$, in µm?`,
 what half-life must it have, in minutes? (Half-life $= \\ln 2 / k$.)`,
           answer: halfLifeMin,
           unit: 'min',
+          hint: `Square the range first to isolate the removal rate. Check whether the resulting half-life is in seconds or minutes.`,
           solution: `$k = D/\\lambda^2 = ${D}/${lambda * lambda} = ${fmt(k)}$ per s. Half-life $= 0.693/${fmt(k)} = ${fmt(Math.log(2) / k)}$ s $\\approx$ ${num(halfLifeMin)} min.`,
         }
       },

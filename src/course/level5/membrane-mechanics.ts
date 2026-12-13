@@ -90,6 +90,13 @@ vesicles would pay a hundred times more. Tension favours small vesicles and make
 taut.`,
     },
     {
+      kind: 'check',
+      prompt: `Compare two spherical buds. One has twice the radius of the other. In this model, which part of the energy
+bill rises fourfold?`,
+      explanation: `The tension cost follows area, so it quadruples. In the bending term the extra area cancels the smaller
+squared curvature. This comparison leaves out the final pinching off of the bud.`,
+    },
+    {
       kind: 'text',
       md: `**The machine: clathrin-mediated endocytosis.** The best-studied route into the cell uses **clathrin**, a protein shaped
 like a three-legged star (a *triskelion*: three heavy chains of about 190 kDa, each with a light chain of about 25 kDa).

@@ -56,6 +56,24 @@
 .callout--caution { border-color: color-mix(in srgb, var(--warn) 55%, var(--border)); }
 .callout--caution .callout__label { color: var(--warn); }
 
+.reading-check {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.reading-check h3 { color: var(--teal); }
+.reading-check summary { color: var(--accent); cursor: pointer; padding: 6px 0; width: fit-content; }
+.reading-check details[open] summary { margin-bottom: 4px; }
+.reading-check figure { margin: 4px 0; padding: 12px; background: var(--bg); border-radius: var(--radius-small); }
+.reading-check svg { display: block; width: 100%; max-width: 480px; margin: auto; font-size: 12px; fill: var(--text); }
+.reading-check figcaption { max-width: 480px; margin: 6px auto 0; font-size: 0.9rem; }
+.reading-check label { display: grid; gap: 4px; }
+.reading-check input { width: 100%; height: 28px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+
 .worked { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 .worked ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
 .sources { color: var(--text-muted); font-size: 0.86rem; }

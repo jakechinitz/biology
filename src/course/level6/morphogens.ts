@@ -23,7 +23,7 @@ with real molecule counts, down to how precisely a cell can know where it is.`,
       kind: 'text',
       md: `**The question.** The clip above is a real time-lapse microscope recording of a fruit fly (*Drosophila*) embryo developing:
 an oval about half a millimetre long that turns into a segmented larva. At first it is a single giant cell whose nuclei
-divide again and again, every nine to twelve minutes, without cell walls between them, until thousands of nuclei line its
+divide again and again, every nine to twelve minutes, without separate cell membranes around each nucleus, until thousands of nuclei line its
 surface. Then each nucleus must choose which part of the body it will help build. How does a nucleus know whether it is near the head end or the tail?`,
     },
     {
@@ -50,6 +50,14 @@ $$c(x) = c_0\\,e^{-x/\\lambda}, \\qquad \\lambda = \\sqrt{D/k}.$$
 If the source pushes in $j$ molecules per unit area per second at $x = 0$, Fick's law at the boundary, $j = -D\\,c'(0) = D c_0/\\lambda$,
 fixes the amplitude: $c_0 = j\\lambda/D$. The **decay length** $\\lambda$ is the distance over which the concentration falls
 by a factor $e \\approx 2.7$; it falls tenfold every $\\lambda \\ln 10 \\approx 2.3\\lambda$.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Raise the source concentration in this model. Which boundary moves farther, the one near the source or the
+one farther away? Watch the width of the white stripe.`,
+      figure: 'gradient',
+      explanation: `Both boundaries move the same distance. Multiplying an exponential by a constant shifts it sideways. The
+distance between fixed thresholds stays the same as long as both crossings remain inside the tissue.`,
     },
     {
       kind: 'callout',
@@ -211,6 +219,7 @@ $\\sigma_x = \\lambda\\,\\sigma_c/c$, what is the position error as a percentage
 what is the decay length, in µm?`,
           answer: fit,
           unit: 'µm',
+          hint: `Divide the high reading by the low one to cancel the unknown source strength. The natural log of that ratio counts decay lengths.`,
           solution: `$c_1/c_2 = e^{\\Delta x/\\lambda}$, so $\\lambda = \\Delta x / \\ln(c_1/c_2) = ${dx} / \\ln(${c1}/${fmt(c2)}) \\approx$ ${num(fit)} µm.`,
         }
       },

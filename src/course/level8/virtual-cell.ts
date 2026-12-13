@@ -39,10 +39,8 @@ export const virtualCell: Topic = {
   prereqs: ['l8-perturb-seq', 'l8-dna-models'],
   minutes: 26,
   confidence: 'contested',
-  why: `If a model could tell you what a cell does when you knock down a gene or add a drug, a large part of biology would
-become a calculation. Hundreds of millions of measured cells now exist to train on, serious models have been built, and a
-public competition has scored thousands of attempts, so for once there is enough evidence to say where the field actually
-is. The answer is a lesson in benchmarking that transfers to every other claim in this level.`,
+  why: `Imagine a model that ignores every question and always replies with the average cell. How could it earn an
+impressive score? Understanding that puzzle gives you a way to judge claims about virtual cells.`,
   body: [
     {
       kind: 'text',
@@ -94,6 +92,14 @@ rate**, meaning the procedure was tuned so that about 5% of the findings it repo
       tone: 'key',
       md: `A virtual-cell result is meaningless without the baseline it beat and the metric it beat it on. "90%
 correlation with the measured profile" can be worse than predicting no change at all.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A forecaster always predicts yesterday’s weather. It looks excellent in a place where the weather rarely
+changes. What is the equivalent trap when scoring a virtual cell?`,
+      explanation: `Predicting the starting profile can look impressive if most genes barely change. Compare the predicted
+changes with the observed changes and ask how much the model gains over a simple prediction on the same
+cases.`,
     },
     {
       kind: 'text',

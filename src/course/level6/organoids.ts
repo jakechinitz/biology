@@ -27,10 +27,9 @@ export const organoids: Topic = {
     'Given a gel and a few signals, a single gut stem cell builds a crypt-and-villus structure with every cell type of the gut lining. Human stem cells make brain-like tissue and embryo-like bodies; patients\' organoids now help test drugs, within clear limits.',
   prereqs: ['l6-stem-cells'],
   minutes: 22,
-  why: `If a tissue's shape were imposed from outside, cells taken out of the body would just pile up. Instead, given the
-right signals, stem cells rebuild much of their tissue's architecture on their own. Organoids show how much of
-development is self-organisation, they let biologists grow human tissue that animals cannot model, and they are starting
-to replace some animal tests in drug development.`,
+  why: `A gut lining has pockets where new cells are born. If you start with a single cell, where do the
+instructions for a pocket come from? A small model of the lining lets you watch the distinction between an
+organ and one part of it.`,
   body: [
     {
       kind: 'text',
@@ -50,16 +49,22 @@ the gut lining was present, and the buds split to make new crypts (*crypt fissio
     },
     {
       kind: 'text',
-      md: `No picture of an organoid is in the course library yet. Imagine a translucent hollow ball with knobbly buds poking
-out of it: the buds are crypts, and the lining faces inward, onto a central cavity where the gut's contents would be.
+      md: `Picture a hollow ball with small pockets budding from its surface. In this model, the buds are crypts, and the lining faces inward, onto a central cavity where the gut's contents would be.
 
 What was surprising was what was **absent**. In the body, crypts sit on connective tissue that supplies signals; the
 dish contained none, only epithelial cells (the cells that line surfaces). Sato and colleagues concluded that the
-crypt-villus unit is **self-organising**: it can be built from a single stem cell with no outside niche.
+crypt-villus unit is **self-organising**: the cells of the lining can build it without the usual supporting tissue, given the signals supplied in the dish.
 
 Two years later
 the same lab found why. The stem cells' own daughters, the Paneth cells, make the niche signals; adding Paneth cells to
 sorted stem cells greatly improved organoid formation, and a pulse of Wnt could stand in for them.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A single stem cell gives rise to a gut lining with folds. Why would it be a mistake to conclude that each
+cell works alone?`,
+      explanation: `A single founder soon becomes a community. Some daughters provide signals that sustain neighbouring stem
+cells. The resulting tissue can organise itself even though each cell still depends on its neighbours.`,
     },
     {
       kind: 'callout',

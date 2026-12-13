@@ -102,6 +102,14 @@ brain about 1,800 (if filled at 150 mM) to 3,600 (measured). One quantum at the 
 2,000 receptors.`,
     },
     {
+      kind: 'check',
+      prompt: `Suppose the average response doubles. How could you tell whether each packet now has twice the effect or
+twice as many packets arrive on average?`,
+      explanation: `Compare the tiny responses to individual packets. If their size stays the same and responses add linearly,
+a larger mean points to more packets. If the tiny responses themselves grow, the effect per packet has
+changed.`,
+    },
+    {
       kind: 'callout',
       tone: 'number',
       md: `Cleft **20-40 nm**; vesicle about **40 nm** across holding **a few thousand** transmitter molecules; one

@@ -84,6 +84,15 @@ $R_m \\approx 2500$ Ω·cm² and $R_i \\approx 70$ Ω·cm, give about the same.)
 not carry a signal from one end of a fingertip to the other.`,
     },
     {
+      kind: 'check',
+      prompt: `Move the probe one length constant along this passive cable, then another.
+Does the voltage change fall by the same number of percentage points on both stretches?`,
+      figure: 'cable',
+      explanation: `No. The first stretch takes us from 100% to about 37%, a drop of 63 percentage points. The next takes us
+to about 14%, a drop of only 23 points. Each equal stretch of passive cable loses the same fraction of the
+remaining signal. This is why a long axon needs a way to regenerate a spike.`,
+    },
+    {
       kind: 'text',
       md: `**Adding time: the cable equation.** The membrane is also a capacitor, so a voltage does not appear
 instantly. Including the capacitor's current gives the **cable equation**, first worked out by Lord Kelvin in the 1850s

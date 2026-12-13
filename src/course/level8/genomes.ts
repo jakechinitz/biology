@@ -86,6 +86,13 @@ everything that differs between you and the reference also differs in millions o
 million came overwhelmingly from the rare tail), and rare ones are where the large effects live.`,
     },
     {
+      kind: 'check',
+      prompt: `In a class, everyone shares one spelling difference from a reference text. Each person also has a
+different private typo. Which kind dominates the list of distinct changes? What does one person see?`,
+      explanation: `The class list contains many private typos and just one shared difference. Each person sees one of each.
+Counting distinct changes and counting their appearances answer different questions.`,
+    },
+    {
       kind: 'text',
       md: `**Looking for causes: the two ends of the frequency spectrum.**
 

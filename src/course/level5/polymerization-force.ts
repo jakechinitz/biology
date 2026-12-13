@@ -56,6 +56,13 @@ and reaches zero at the **stall force**:
 
 $$F_s = \\frac{kT}{\\delta}\\ln\\frac{k_{on}c}{k_{off}} = \\frac{kT}{\\delta}\\ln\\frac{c}{c_c}.$$`,
     },
+    {
+      kind: 'check',
+      prompt: `A load presses a barrier harder against a growing tip. Does the model need the free subunits to arrive
+more slowly to explain slower growth?`,
+      explanation: `No. Just as many subunits can arrive, but fewer find a gap wide enough to fit. The load changes the
+fraction of useful encounters.`,
+    },
     { kind: 'sim', sim: 'boltzmann', caption: 'The gap that lets a subunit in is a higher-energy state: opening it against force F costs Fδ. Raise the energy gap and watch its population fall exponentially; that fraction is the factor by which the load slows growth.' },
     {
       kind: 'callout',

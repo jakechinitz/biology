@@ -51,10 +51,8 @@ export const caseTtr: Topic = {
     'One protein, four modalities attacking it at different points: a stabiliser, an siRNA, an antisense oligo and a single-shot gene editor, with the evidence each has and what it costs to take.',
   prereqs: ['l9-degraders-sirna', 'l8-gene-delivery'],
   minutes: 24,
-  why: `This is the one disease where every modality in the level has been tried against the same target, so it is the
-natural place to compare them on evidence rather than on promise. It is also where the gap between a
-pharmacodynamic number (how much protein you removed) and a clinical number (how many patients died) is most
-visible.`,
+  why: `A protein comes apart and its pieces accumulate in tissue. Would you try to hold it together or reduce how
+much is made? The two approaches make very different predictions for a blood test.`,
   media: ['lindquist-protein-folding-disease'],
   body: [
     {
@@ -93,6 +91,14 @@ $$\\text{TTR gene} \\to \\text{mRNA} \\to \\text{tetramer} \\to \\text{monomer} 
 - Clear the **fibrils** already deposited: antibodies against amyloid, in trials.
 
 All four have been tried, three are approved, and the comparison is the subject of the rest of this topic.`,
+    },
+    {
+      kind: 'check',
+      prompt: `One treatment keeps a protein assembled. Another reduces the amount made. Would a ranking by the fall in
+blood protein alone be a fair comparison?`,
+      explanation: `That measurement favours a treatment whose job is to lower the amount. The other could stabilise the
+protein without lowering its concentration. A fair comparison needs a common clinical outcome in
+comparable patients over comparable periods.`,
     },
     {
       kind: 'text',

@@ -50,11 +50,8 @@ export const geneDelivery: Topic = {
     'Editing is solved on the bench; delivery is not. AAV carries 4.7 kb and goes to the liver, lipid nanoparticles leak a percent or two of their cargo out of the endosome, and a sugar handle gets a single RNA into a hepatocyte.',
   prereqs: ['l8-crispr', 'l1-bilayer'],
   minutes: 20,
-  why: `A guide RNA and a nuclease that cut the right sequence in a test tube are worth nothing until they are inside
-the right cells in a person. Every modality in the rest of this level and the next, from mRNA vaccines to in-body gene
-editing, is limited by the same step, and the numbers of that step (how many kilobases fit, which organ the carrier
-lands in, what fraction of the cargo escapes the compartment that swallowed it) decide which diseases are reachable
-at all.`,
+  why: `Imagine a parcel tracked as far as the right city. You still do not know whether it reached the right
+doorstep. A measurement of where a medicine went has the same problem of scale.`,
   body: [
     {
       kind: 'text',
@@ -101,6 +98,14 @@ So a carrier has to do five things in order.
       tone: 'key',
       md: `Cutting DNA is a solved problem; getting the scissors into a particular cell in a particular organ is not.
 Essentially every number below is about step 2 (which organ) and step 4 (what fraction escapes).`,
+    },
+    {
+      kind: 'check',
+      prompt: `A measurement finds much of a treatment in the intended organ. Can it establish that the intended cells
+received it?`,
+      explanation: `An organ contains many kinds of cells and spaces between them. A total for the whole organ can be high
+even if most of the material is outside the cells of interest. Match the scale of the evidence to
+the claim.`,
     },
     {
       kind: 'text',

@@ -95,6 +95,14 @@ coral then gets rid of the algae much as it would deal with an infection: by exp
 that hold them, or by those host cells killing themselves.`,
     },
     {
+      kind: 'check',
+      prompt: `A bleached coral looks white, but some animal tissue is still alive. What has changed immediately, and
+what problem might follow later?`,
+      explanation: `Loss of algae or their pigments lets the white skeleton show through. With less food coming from
+photosynthesis, the animal may run short of energy. The colour change alone cannot tell you whether the
+animal will recover.`,
+    },
+    {
       kind: 'text',
       md: `**Measuring heat stress.** The US National Oceanic and Atmospheric Administration's Coral Reef Watch (NOAA CRW)
 tracks it from satellite sea-surface temperatures (SST) on a 5 km grid:
@@ -181,6 +189,7 @@ adds HotSpot/7.)`,
           // Tight: counting the sub-threshold days as well changes the total by only 2.8% in the
           // closest case, so a 5% tolerance would accept the mistake the question is testing.
           tolerance: 0.02,
+          hint: `Cross out intervals below the threshold. For each remaining interval, count weeks and multiply by the full HotSpot.`,
           solution: blocks
             .map((b) => (b.hot >= 1 ? `${b.days} × ${b.hot}/7 = ${fmt((b.days * b.hot) / 7)}` : `${b.hot} °C is below 1 °C: 0`))
             .join('; ') + `. Total $\\approx$ ${num(dhw)} °C-weeks.`,

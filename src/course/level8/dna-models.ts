@@ -35,11 +35,9 @@ export const dnaModels: Topic = {
   prereqs: ['l8-protein-language-models'],
   minutes: 24,
   confidence: 'mainstream',
-  why: `A protein language model can score a change that alters a protein, and almost none of your genetic variants do:
-of the four to five million places where your genome differs from the reference, only ten to twelve thousand change a
-peptide. Everything else is regulatory, structural or unknown, and interpreting it is the central unsolved problem in
-human genetics. These two models are the two serious attacks on it, and they are built on opposite principles, which
-makes them a good pair for learning to read a benchmark honestly.`,
+  why: `Two people can make identical copies of a protein yet make different amounts of it. How could a change
+outside the protein’s instructions matter? Follow what each model predicts and what evidence would count
+as a correct prediction.`,
   body: [
     {
       kind: 'text',
@@ -126,6 +124,12 @@ the headline capability of a genome language model.`,
       md: `A sequence likelihood is a measure of evolutionary plausibility, not of medical harm. The two correlate
 because natural selection removes damaging variants, which is why the method works at all, and why it fails exactly
 where selection is weak or where the sequence is unusual for reasons that have nothing to do with function.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A model rates a DNA spelling as unusual. Does that tell you which tissue, if any, will behave differently?`,
+      explanation: `A rarity score describes patterns in the sequences the model has seen. It gives no tissue measurement by
+itself. A claim about a particular tissue needs a link to an observable change there.`,
     },
     {
       kind: 'text',

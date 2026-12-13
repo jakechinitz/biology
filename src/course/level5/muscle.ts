@@ -15,10 +15,8 @@ export const muscle: Topic = {
   summary: 'A muscle is myosin teams in sarcomeres about 2 µm long, stacked in series for speed and in parallel for force. Calcium unlocks the actin; filaments slide without changing length; Hill’s hyperbola trades force for speed, with peak power near a third of both maxima. Heart drugs now tune the number of working heads.',
   prereqs: ['l5-myosin'],
   minutes: 25,
-  why: `Muscle is where molecular motors become something you can feel: the same myosin strokes of a few nanometres and a few
-piconewtons, multiplied by billions, lift your body. It was also the first molecular machine to be understood, from the
-sliding filament discovery of 1954 to the force-velocity law of 1938 explained by a model of attaching and detaching heads.
-And it is now a drug target: since 2022, medicines that slow myosin treat an inherited heart disease.`,
+  why: `Bend your elbow. A muscle shortens, but what happens to the protein filaments inside it? The stripes in a
+microscope image let you distinguish two explanations for the same movement.`,
   body: [
     {
       kind: 'text',
@@ -30,8 +28,7 @@ joined end to end along the whole length of the fibre.`,
     },
     {
       kind: 'text',
-      md: `**Inside a sarcomere.** Picture it along its length (no picture of a sarcomere is in the course library yet, so here
-it is in words):
+      md: `**Inside a sarcomere.** Read the drawing below from the ends towards the middle.
 
 - At each end is a **Z disc**, a plate that anchors the **thin filaments**: actin filaments about 7 nm wide, decorated with
   the control proteins tropomyosin and troponin, pointing toward the centre from both sides.
@@ -42,6 +39,14 @@ it is in words):
 The bands under the microscope are this structure seen side-on: the dark **A band** is the length of the thick filaments, the
 light **I band** holds thin filaments only, and the paler **H zone** in the middle of the A band holds thick filaments only. A
 sarcomere is about **2 µm** long at normal body length (about 2.3 µm measured in relaxed heart muscle).`,
+    },
+    {
+      kind: 'check',
+      prompt: `Shorten the sarcomere in the drawing. If the filaments simply slide, which should keep its width, the A
+band or the H zone?`,
+      figure: 'sarcomere',
+      explanation: `The A band spans the whole thick filament. Its width stays fixed. The H zone is the part left uncovered by
+actin, so it narrows as the thin filaments slide in from both ends.`,
     },
     {
       kind: 'text',
@@ -180,6 +185,7 @@ fast does it shorten, in the same units, when the load is ${Math.round(f * 100)}
 ${f}$F_0$?`,
           answer: p,
           unit: '× F₀v₀',
+          hint: `Find the speed at this particular load from the Hill curve. Power needs both the load fraction and the speed fraction.`,
           solution: `$V = 0.25(1-${f})/(0.25+${f}) = ${fmt(V)}$. Power $= fV = ${f} \\times ${fmt(V)} \\approx$ ${num(p)} $F_0v_0$ (the maximum is 0.095, at $f \\approx 0.31$).`,
         }
       },

@@ -32,11 +32,8 @@ export const alphafold: Topic = {
     'Evolution has already run the experiment: a family of related sequences records which residue pairs must stay in contact, and a network trained to read that record plus the structures we have measured now predicts most single proteins to about the width of an atom.',
   prereqs: ['l1-protein-folding', 'l2-crystallography'],
   minutes: 28,
-  why: `Anfinsen said the sequence specifies the fold. For fifty years nobody could do the specifying. Then at the end
-of November 2020 a blind competition turned a research problem into a lookup, and by 2022 there was a free
-database of predicted structures for essentially every protein sequence anyone had recorded. Knowing exactly what that
-system is given, what it outputs, and which of the questions you actually want answered it leaves untouched is the
-difference between using it and believing advertising about it.`,
+  why: `A protein prediction and a laboratory measurement can look almost identical when drawn on top of each
+other. Where could a consequential error still hide? Start with how the comparison is scored.`,
   body: [
     {
       kind: 'text',
@@ -109,6 +106,14 @@ problem of computing atomic-accuracy structures from sequence is solved.`,
       md: `**CASP14, 2020: median GDT_TS 92.4; median backbone r.m.s.d.95 0.96 Å against 2.8 Å for the next best
 method.** This is not an incremental result. It is a threefold cut in error over a field that had been grinding out a
 few points a round for twenty-five years.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A predicted protein matches almost all of a measured structure, but a small loop sits in the wrong place.
+Could the overall score look excellent even if that loop is the part you care about?`,
+      explanation: `Yes. A score that summarises agreement across the whole chain gives a small region little weight. A
+question about the loop needs evidence about the loop itself. That is one reason to look for local
+confidence later in the lesson.`,
     },
     {
       kind: 'media',

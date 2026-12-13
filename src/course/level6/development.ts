@@ -78,6 +78,14 @@ rounds does a membrane form around each nucleus. That is why a transcription fac
 (previous topic), can spread directly from nucleus to nucleus.`,
     },
     {
+      kind: 'check',
+      prompt: `Imagine an egg dividing repeatedly while its total volume stays fixed. After each cell divides once, what
+happens to the average volume of a cell? What else would you have to measure to establish growth?`,
+      explanation: `Twice as many cells share the same volume, so the average halves. Count cells to follow division and
+measure the whole embryo to follow growth in size. During cleavage those measurements can tell very
+different stories.`,
+    },
+    {
       kind: 'text',
       md: `**Stage 2: gastrulation.** Next, sheets of cells move inside the embryo and fold it into layers. This
 rearrangement, **gastrulation**, makes the three **germ layers** from which every tissue descends:
@@ -189,6 +197,7 @@ after ${n} complete rounds?`,
           answer: count,
           unit: 'nuclei',
           tolerance: 0.001,
+          hint: `Write down the count after each of the first three rounds. Each nucleus from the last round contributes two.`,
           solution: `Each round doubles the number: $2^{${n}} = ${count.toLocaleString('en-US')}$.`,
         }
       },

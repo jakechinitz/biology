@@ -41,10 +41,9 @@ export const brainsAndAi: Topic = {
   prereqs: ['l7-neural-codes', 'l7-reinforcement'],
   minutes: 30,
   confidence: 'mainstream',
-  why: `Artificial neural networks began as a cartoon of the neuron and are now the most capable learning machines ever built.
-They have also become some of neuroscience's best quantitative models of some brain areas. Seeing exactly what was borrowed, what
-matches, what differs and what is still unknown keeps two easy mistakes in check: "AI is just a brain" and "AI has nothing
-to do with brains".`,
+  why: `A computer can predict how a monkey’s nerve cells will respond to a new picture. How much does that
+success tell us about what happens inside the monkey’s brain? Separate the response, the computation and
+the way it was learned.`,
   body: [
     {
       kind: 'text',
@@ -122,6 +121,13 @@ weights come to align with the random feedback. And in a 2020 review Lillicrap, 
 connections could make neurons' activities change, and that the *differences* in activity could stand in for the error
 signals, computed locally. That is a hypothesis, not an observation: whether cortex does anything like backpropagation is
 one of the open questions of the field.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Two networks learn by different rules. Once trained, both predict the same responses to unfamiliar
+pictures. Can those predictions tell you which learning rule the brain used?`,
+      explanation: `The predictions constrain what the networks ended up computing. To distinguish the rules you would want a
+case where they predict different changes during learning, then observations of the brain as it learns.`,
     },
     {
       kind: 'text',
@@ -343,6 +349,7 @@ errors are $\\delta = (${deltas.join(', ')})$. ${
           } What is its error signal $\\delta_j$?`,
           answer: delta,
           tolerance: 0.01,
+          hint: `Choose the weights that carry errors backwards for this rule. Multiply each by its matching error before adding.`,
           solution: `$\\delta_j = f'(h_j)\\sum_k ${useRandom ? 'B' : 'W'}_{k}\\delta_k = ${weights[0]} \\times (${deltas[0]}) + ${weights[1]} \\times (${deltas[1]}) = ${fmt(delta, 4)}$.${useRandom ? ' The random weights need not match the forward ones; learning still works because the forward weights come to align with them.' : ' This needs the backward path to know the forward weights exactly: the weight-transport problem.'}`,
         }
       },

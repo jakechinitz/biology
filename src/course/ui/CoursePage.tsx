@@ -21,7 +21,7 @@ export default function CoursePage(props: { path: string[] }) {
   if (topicId && metaById(topicId))
     return (
       <Suspense fallback={<Loading what="this topic" />}>
-        <TopicPage id={topicId} />
+        <TopicPage key={topicId} id={topicId} />
       </Suspense>
     )
   return <CourseMap />

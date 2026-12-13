@@ -64,6 +64,13 @@ and tried again. Today the enzyme **Aurora B**, a kinase (an enzyme that adds ph
 incorrect attachments, favouring bi-oriented ones.`,
     },
     {
+      kind: 'check',
+      prompt: `Two sister chromosomes both attach to the same pole. Why is counting attached sisters a poor way to check
+that each daughter will get a copy?`,
+      explanation: `The count can be perfect while the geometry is wrong. Pulls from opposite poles stretch the link between
+sisters. Pulls towards the same pole usually leave it slack, making those attachments easier to release.`,
+    },
+    {
       kind: 'text',
       md: `**The checkpoint waits for the last one.** Anaphase (the separation) must not start until every chromosome is
 attached. The **spindle assembly checkpoint** enforces this: a single unattached kinetochore can hold the whole cell in
@@ -125,11 +132,13 @@ constant rate even as it shrinks because myosin piles up in it.`,
     {
       kind: 'text',
       md: `**Drugs that jam the spindle.** Because cancer cells divide often, poisons of the spindle are cancer drugs.
-**Paclitaxel** (taxol), first purified from the bark of the Pacific yew tree, binds tubulin and **stabilises** microtubules,
-so they can no longer shrink: dynamic instability stops, chromosomes cannot be pulled, and mitosis is blocked. It was
-approved in the US at the end of 1992 and is used against ovarian, breast, lung and pancreatic cancers among others.
-Drugs such as vincristine and colchicine do the opposite, blocking microtubule assembly, with the same final effect: no
-working spindle.`,
+**Paclitaxel** (taxol), first purified from the bark of the Pacific yew tree, binds tubulin and **stabilises** microtubules.
+That can arrest mitosis, but a cell can also finish dividing and get the division wrong. In a study of breast cancer,
+Zasadil and colleagues saw spindles with extra poles. Imagine pulling the two copies of each chromosome towards
+three destinations. Daughter cells can inherit the wrong number of copies and die.
+
+Paclitaxel was approved in the US at the end of 1992 and is used against ovarian, breast, lung and pancreatic cancers
+among others. Vincristine and colchicine can disrupt the spindle from the other direction by blocking assembly.`,
     },
     {
       kind: 'callout',
@@ -194,6 +203,7 @@ still takes about 8 minutes to reach its pole: the speed is limited by how fast 
 normal speed. By what factor does the available force exceed the force needed?`,
           answer: ratio,
           unit: '×',
+          hint: `A factor tells you how many copies of the required force would fit inside the maximum.`,
           solution: `$${max} / ${drag} =$ ${num(ratio)}.${max === 7 ? ' Even the low optical-trap estimates leave a large reserve.' : ''}`,
         }
       },
@@ -271,15 +281,15 @@ Even in a very viscous medium, slow motion needs little force.`,
       make() {
         return {
           kind: 'choice',
-          prompt: 'How does paclitaxel (taxol) stop cancer cells from dividing?',
+          prompt: 'How can paclitaxel (taxol) disrupt chromosome separation?',
           options: [
-            'It stabilises microtubules so they cannot shrink, which stops the spindle from working.',
+            'It stabilises microtubules, interfering with the changes the spindle needs.',
             'It prevents tubulin from assembling into microtubules at all.',
             'It cuts cohesin early, so chromosomes separate before they are attached.',
             'It blocks the actin-myosin ring so the cell cannot pinch in two.',
           ],
           correct: 0,
-          solution: 'Taxanes lock microtubules in place. Colchicine and vinca drugs do the opposite (block assembly); either way the spindle fails.',
+          solution: 'Taxanes stabilise microtubules. A disrupted spindle may stall or it may send chromosomes to the wrong poles.',
         }
       },
     },
@@ -323,6 +333,11 @@ know where the poles are.`,
     },
   ],
   sources: [
+    {
+      title: 'Zasadil et al. (2014), Cytotoxicity of paclitaxel in breast cancer is due to chromosome missegregation on multipolar spindles',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4176609/',
+      detail: 'Breast tumour samples and cell lines. At clinically relevant concentrations, cells could divide on multipolar spindles and missegregate chromosomes.',
+    },
     {
       title: 'Nicklas, "Measurements of the force produced by the mitotic spindle in anaphase", J. Cell Biol. 97:542 (1983)',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2112533',

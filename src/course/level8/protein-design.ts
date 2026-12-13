@@ -30,11 +30,8 @@ export const proteinDesign: Topic = {
     'Run structure prediction backwards: draw a shape, find a sequence that folds into it, and check the sequence by predicting its structure. The step that changed was generating the shape, and the honest measure of the field is designs ordered per design that works.',
   prereqs: ['l8-alphafold'],
   minutes: 28,
-  why: `A protein that works is a machine evolution happened to find. Design asks for machines evolution never tried: a
-binder for a target with no natural partner, an enzyme for a reaction no organism performs, a scaffold that holds a
-chosen set of atoms in a chosen arrangement. The field went from one landmark protein in 2003 to nanomolar binders
-designed in batches of 95, and the number that tells you where it actually is, which is how many designs you must make
-and test per one that works, is also the number least often quoted.`,
+  why: `A picture of a successful protein tells you remarkably little about how often a prediction works. To read
+a design paper, keep track of which candidates appear in each count and what the authors mean by success.`,
   body: [
     {
       kind: 'text',
@@ -172,6 +169,13 @@ optimisation, several at tens of nanomolar.** Against 0-5.5% per target for the 
 and tens of thousands of designs per hit for the unfiltered Rosetta era. The right way to state progress in this field
 is designs ordered per design that works, and on the authors' own comparison it fell by about a hundredfold between
 2020 and 2023.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A headline reports a success rate among a short list chosen from a much larger set. Can you apply that
+rate to the original set?`,
+      explanation: `The short list has already passed a selection step. The untested candidates may differ systematically from
+those selected. Report the fraction tested and the fraction successful among those tested separately.`,
     },
     {
       kind: 'text',

@@ -4,6 +4,7 @@ import { mediaForTopic } from '@/media/catalog'
 import { MediaById, MediaCard } from '@/media/MediaCard'
 import { Markdown } from '@/shared/markdown/Markdown'
 import { SimById } from '@/sims/registry'
+import { CheckDiagram } from './CheckDiagram'
 import './course.css'
 
 const CALLOUT_LABEL = { key: 'Key idea', number: 'Number to know', caution: 'Common mistake' }
@@ -66,6 +67,18 @@ function BlockView(props: { block: Block }) {
   switch (block.kind) {
     case 'text':
       return <Markdown>{block.md}</Markdown>
+    case 'check':
+      return (
+        <section className="reading-check">
+          <h3>Pause and predict</h3>
+          <Markdown>{block.prompt}</Markdown>
+          {block.figure && <CheckDiagram figure={block.figure} />}
+          <details>
+            <summary>Check your reasoning</summary>
+            <Markdown>{block.explanation}</Markdown>
+          </details>
+        </section>
+      )
     case 'callout':
       return (
         <div className={`callout callout--${block.tone}`}>

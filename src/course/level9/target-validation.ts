@@ -50,10 +50,9 @@ export const targetValidation: Topic = {
     'A person born with a broken copy of a gene is a completed human experiment; mechanisms with that evidence reach approval about 2.6 times as often as those without.',
   prereqs: ['l9-disease-mechanism'],
   minutes: 22,
-  why: `Picking the wrong target is the most expensive mistake in the industry, because it is only discovered in phase
-2 or phase 3 after most of the money is spent. Human genetics is the one source of evidence that tests a target in
-the right species, over a lifetime, before anyone spends anything. This topic is the quantitative case for that, and
-the honest limits of it.`,
+  why: `A person can carry a natural change that turns down a protein from birth. If that person stays healthier,
+would a medicine that turns down the same protein later in life help too? The comparison has real power
+and a built-in limit.`,
   body: [
     {
       kind: 'text',
@@ -88,6 +87,14 @@ carriers being ordinary healthy people.`,
       tone: 'key',
       md: `A human loss-of-function carrier gives you four things at once: **target, direction, effect size on a real
 outcome, and a safety read on permanent inhibition**. No animal model gives any of the four with confidence.`,
+    },
+    {
+      kind: 'check',
+      prompt: `An inherited change reduces the activity of a protein throughout life. A medicine affects the same protein
+starting in adulthood. What assumption would you make by expecting identical effects?`,
+      explanation: `You would be assuming that timing and duration make no difference. A lifelong change can affect
+development or prevent damage that has already occurred by adulthood. Genetics can support a target while
+leaving the treatment effect uncertain.`,
     },
     {
       kind: 'text',

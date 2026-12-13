@@ -34,11 +34,9 @@ export const crispr: Topic = {
     'Bacteria keep a file of virus sequences and use RNA copies of it to aim a nuclease; swap the RNA and the nuclease cuts whatever 20-letter address you choose, after which the cell\'s own repair of the break does the editing.',
   prereqs: ['l1-binding', 'l8-pcr-cloning'],
   minutes: 25,
-  why: `Until 2012, changing one chosen letter of a mammalian genome was a research project. Afterwards it was a
-week's work, because the targeting was moved out of the protein and into a piece of RNA that anyone can order by post.
-Understanding what CRISPR does means understanding three separate things: how the aiming works, why a 20-letter address
-is nearly but not quite unique in a genome of six billion letters, and the fact that CRISPR itself does not edit
-anything. It cuts. The cell's repair machinery does the editing, and which repair pathway acts decides what you get.`,
+  why: `Finding a misprint in a long book and correcting it are different achievements. The distinction explains
+why a discovery about bacterial immunity became so useful, and why the word *editing* can make the outcome
+sound more certain than it is.`,
   body: [
     {
       kind: 'text',
@@ -98,6 +96,14 @@ with the target DNA. Write the spacer to match whatever 20 letters you want cut.
       md: `Cas9 does not recognise a sequence. It recognises a *shape* (the guide RNA scaffold) and then tests DNA for
 pairing with whatever 20 letters the guide carries. The targeting information is in the RNA, not in the protein, which
 is why one protein serves every target.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A newspaper calls a molecular recognition system an editor. What extra evidence would you need before
+saying that a particular spelling error had been corrected?`,
+      explanation: `Recognising a location establishes where a molecule can act. To claim a correction you need evidence of
+the final text at that location. Reaching the right address and leaving the intended result are separate
+claims.`,
     },
     {
       kind: 'text',

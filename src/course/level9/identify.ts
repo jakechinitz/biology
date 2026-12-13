@@ -61,10 +61,9 @@ export const identify: Topic = {
     'Selectivity is a ratio, it only bites through occupancy, and it is a statement about a concentration; change the exposure and a safe drug becomes a lethal one.',
   prereqs: ['l9-pharmacology'],
   minutes: 22,
-  why: `The second of the level's three tests. A drug has the whole human proteome to be wrong about, and the one
-protein it binds by accident decides the dose you are allowed to give. Learning to read selectivity as a ratio of
-occupancies, and then as a ratio that moves when exposure moves, is what turns a safety claim into something you can
-check.`,
+  why: `Imagine two locks that accept the same key, one reluctantly. How much protection does that reluctance
+offer when keys are everywhere? A binding curve turns this question into a comparison at a specific
+concentration.`,
   body: [
     {
       kind: 'text',
@@ -85,14 +84,22 @@ selectivity ratio, and at 20 nM free concentration occupies 91% of the target an
 
 The point to internalise is that the ratio is not the safety margin. **What matters is the pair of occupancies at
 the exposure the patient actually gets**, and occupancy saturates on the target while it keeps climbing on the
-off-target. Push from 90% to 99% target block, an elevenfold exposure increase, and the off-target goes up
-elevenfold too, from a region where it is harmless to one where it may not be.
+off-target. For the example above, moving from 90% to 99% target occupancy takes free concentration
+from 18 to 198 nM. The off-target occupancy rises from $18/(18+500)$ to $198/(198+500)$, about **3.5% to 28%**.
+Its rise is less than elevenfold because the second protein also begins to saturate.
 
 So a selectivity ratio should always be read with two further questions: what free concentration does the dose
 reach, and how much occupancy of the off-target is tolerable? Some off-targets tolerate 50%; the hERG channel below
 tolerates very little.`,
     },
     { kind: 'sim', sim: 'michaelis-menten', caption: 'Switch the competitive inhibitor on and off. The apparent IC50 of a competitive inhibitor shifts with substrate concentration, so a selectivity ratio measured at one substrate level is not the ratio inside a cell. Selectivity is a property of a measurement as much as of a molecule.' },
+    {
+      kind: 'check',
+      prompt: `A drug binds its intended target much more tightly than a second protein. At very high free concentration,
+can both proteins end up mostly occupied?`,
+      explanation: `Yes. In the simple binding model, concentrations far above both binding constants bring both occupancies
+close to full. The ratio of binding constants stays the same even as the difference in occupancy shrinks.`,
+    },
     {
       kind: 'text',
       md: `## How promiscuous molecules really are

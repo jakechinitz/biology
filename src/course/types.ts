@@ -44,9 +44,15 @@ export interface Topic extends TopicMeta {
 
 export type Confidence = 'settled' | 'mainstream' | 'contested'
 
+export type CheckFigure =
+  | 'sarcomere' | 'treadmill' | 'gradient' | 'cable' | 'spikes' | 'counts' | 'neighbours' | 'risk'
+  | { kind: 'decline'; placebo: number; treated: number }
+
 export type Block =
   /** Markdown with $inline$ and $$display$$ math. */
   | { kind: 'text'; md: string }
+  /** An optional, unscored prediction before reading on. Both text fields are Markdown. */
+  | { kind: 'check'; prompt: string; explanation: string; figure?: CheckFigure }
   /** A highlighted box. `key`: the idea to keep. `number`: a number worth remembering. `caution`: a common mistake. */
   | { kind: 'callout'; tone: 'key' | 'number' | 'caution'; md: string }
   /** An interactive simulation from `src/sims/registry.ts`. */

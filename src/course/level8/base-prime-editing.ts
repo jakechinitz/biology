@@ -22,10 +22,9 @@ export const basePrimeEditing: Topic = {
     'Fuse a deaminase to a disabled Cas9 and it changes one letter chemically, no break required: C to T or A to G, which covers the four transitions. Fuse a reverse transcriptase instead and a guide that carries the new sequence writes any change in.',
   prereqs: ['l8-crispr'],
   minutes: 25,
-  why: `Most inherited disease is one wrong letter, and cutting both strands of DNA is a poor way to fix a letter: the
-cell's repair of the break gives a distribution of outcomes, mostly small deletions. The editors in this topic were
-built to stop cutting and start writing. They are also the clearest example in biology of a tool designed backwards
-from the needed outcome: no natural enzyme changed adenine in DNA, so one was evolved in the laboratory to do it.`,
+  why: `A correction to a sentence can introduce a second typo. When researchers report that they corrected a DNA
+letter, how do you tell what happened to the rest of the text? Start by distinguishing the intended change
+from the complete outcome.`,
   body: [
     {
       kind: 'text',
@@ -157,6 +156,13 @@ is largely a matter of placing the window to make them harmless.
 There are also off-target activities that are not about aiming at all: both deaminases can act on RNA as well as DNA,
 and on single-stranded DNA exposed elsewhere in the genome. These are measured separately from Cas9-dependent
 off-targets.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A report says the intended letter changed in a large fraction of the DNA copies examined. Does that
+fraction tell you how many copies had only the intended change?`,
+      explanation: `It gives an upper bound. A copy with both the intended change and another change still counts towards the
+headline figure. The stricter outcome counts only copies meeting both conditions.`,
     },
     {
       kind: 'text',

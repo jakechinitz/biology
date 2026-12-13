@@ -57,10 +57,9 @@ export const biomarkers: Topic = {
     'Why trials measure cholesterol instead of heart attacks, what a surrogate has to satisfy to be trusted, and four cases where the marker moved and the patients did not benefit.',
   prereqs: ['l9-fix'],
   minutes: 22,
-  why: `Almost every number you will ever read about a drug is a measurement of something other than the thing you
-care about: a blood level, a scan, a scale score. Knowing which of those stand in reliably for "the patient lives
-longer and better", and which have fooled an entire field, is the difference between reading a result and being
-sold one. The next two topics build the machinery of trials on top of this distinction.`,
+  why: `Imagine a heart monitor showing a steadier rhythm while more patients die. How could a measurement improve
+while the outcome gets worse? That puzzle is why the choice of what to count can decide what a trial
+teaches us.`,
   body: [
     {
       kind: 'text',
@@ -107,6 +106,14 @@ The same drug changes the cholesterol in the blood within six weeks, measurably,
 That is the whole appeal. A surrogate converts a question about rare future events into a question about a
 quantity you can measure now, in few people, with small error bars. The price is that you have to be right about
 the link.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A blood measurement predicts who will become ill. What would you need to see before trusting a change in
+that measurement as evidence that a treatment helps?`,
+      explanation: `The prediction compares people. The treatment claim compares outcomes under different interventions. Look
+for trials in the relevant setting where effects on the measurement reliably predict effects on outcomes
+patients experience.`,
     },
     {
       kind: 'text',
@@ -304,6 +311,7 @@ ${placeboDeaths} of ${CAST_PLACEBO} patients on placebo died of an arrhythmia. W
 divided by placebo risk)?`,
           answer: ratio,
           tolerance: 0.02,
+          hint: `Compute each risk using its own group size. Dividing the death counts alone ignores unequal group sizes.`,
           solution: `Drug risk $= ${drugDeaths}/${CAST_DRUG} = ${fmt(drugDeaths / CAST_DRUG, 3)}$; placebo risk
 $= ${placeboDeaths}/${CAST_PLACEBO} = ${fmt(placeboDeaths / CAST_PLACEBO, 3)}$.
 Ratio $= ${fmt((drugDeaths / CAST_DRUG) / (placeboDeaths / CAST_PLACEBO), 3)}$. A ratio above 1 means the drug killed

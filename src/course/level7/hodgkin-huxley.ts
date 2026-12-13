@@ -51,11 +51,9 @@ export const hodgkinHuxley: Topic = {
     'A capacitor in parallel with three voltage-dependent resistors and batteries, plus three gating variables that relax toward voltage-dependent targets, reproduces the action potential and predicted its speed to within 12%.',
   prereqs: ['l7-action-potential'],
   minutes: 25,
-  why: `In 1952 Hodgkin and Huxley turned the story of the previous topic into four differential equations, fitted to
-currents measured at fixed voltages, and the equations then produced the spike, its threshold, its refractory period and
-its travelling speed on their own. It remains the template for models of excitable cells, from heart muscle to the
-cortical neurons that the last topic of this unit compares with deep networks. It is also a clean lesson in how to turn a
-mechanism into a model.`,
+  why: `A voltage trace shows a nerve cell firing, but a rising voltage both opens channels and results from
+channels opening. How do you separate cause and effect? Hold the voltage still and watch the current
+instead.`,
   body: [
     {
       kind: 'text',
@@ -96,6 +94,13 @@ $$C\\,\\frac{dV}{dt} = I - g_{Na}(V - E_{Na}) - g_K(V - E_K) - g_L(V - E_L).$$
 
 With constant conductances this is just an RC circuit relaxing toward a weighted average of the batteries, the Goldman
 picture in electrical form. Everything interesting is in how $g_{Na}$ and $g_K$ change with voltage and time.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Hold the voltage exactly at the sodium reversal potential. If more sodium channels open, what happens to
+the net sodium current?`,
+      explanation: `It stays zero. Each open channel contributes conductance, but the driving voltage is zero. A trace showing
+no current at this voltage cannot tell you whether the gates are closed.`,
     },
     {
       kind: 'text',
@@ -240,6 +245,7 @@ $m = ${m}$ and $h = ${h}$, what is the sodium current $I_{Na} = \\bar g_{Na} m^3
 (negative means inward).`,
           answer: iNa,
           unit: 'µA/cm²',
+          hint: `Work out the sign of the driving voltage first. Only the activation factor is cubed.`,
           solution: `$g_{Na} = 120 \\times ${m}^3 \\times ${h} = ${fmt(HH.gNa * m ** 3 * h)}$ mS/cm². $I_{Na} = ${fmt(HH.gNa * m ** 3 * h)}
 \\times (${v} - 50) =$ ${num(iNa)} µA/cm². (mS/cm² times mV gives µA/cm².)`,
         }

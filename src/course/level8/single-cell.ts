@@ -22,10 +22,8 @@ export const singleCell: Topic = {
     'Barcode every cell in its own droplet and the sequencer reports each cell separately: thousands of genes per cell, mostly zeros, which is sampling noise rather than biology, and tens of millions of cells now sit in public atlases.',
   prereqs: ['l8-sequencing', 'l4-cell-fate'],
   minutes: 22,
-  why: `Grinding up a tissue and sequencing its RNA gives the average of everything in it, which is the average of a
-smoothie: it tells you what went in but not what any piece was. Measuring one cell at a time turns that average into a
-population, and populations are what the cell-fate topic said cell types are. This is also the measurement that the
-spatial methods, the CRISPR screens and the virtual-cell models later in this level are all built on.`,
+  why: `A tissue sample contains messages from a particular gene. Are all cells making a little, or are a few
+making a lot? That distinction is invisible in the average and central to identifying cell types.`,
   body: [
     {
       kind: 'text',
@@ -37,6 +35,15 @@ molecules.
 So the central difficulty of single-cell measurement is not the sequencing. It is keeping track of which molecule came
 from which cell while turning picograms into something a machine can read, which means amplification, which means
 mixing everything together. The answer is to label every molecule with its cell of origin *before* mixing.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Change how the messages are shared between cells. Which measurement would let you distinguish these
+tissues if their totals match?`,
+      figure: 'counts',
+      explanation: `The pooled measurement loses the cell of origin. A separate count for each cell reveals whether the
+messages are spread evenly or concentrated in a few cells. With real data, a zero count can also mean a
+message went undetected.`,
     },
     {
       kind: 'text',

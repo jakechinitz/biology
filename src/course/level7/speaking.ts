@@ -67,6 +67,13 @@ not by any one language.`,
 Oldest *Homo sapiens* fossils: about **315,000 years** (Jebel Irhoud, Morocco).`,
     },
     {
+      kind: 'check',
+      prompt: `One speaker produces twice as many syllables per second, with half as much information per syllable. Who
+transmits more information in the same time?`,
+      explanation: `They tie. Multiply syllables per second by bits per syllable and the syllables cancel. A rapid stream of
+predictable syllables can carry as much information as a slower stream of surprising ones.`,
+    },
+    {
       kind: 'text',
       md: `**What is special in humans? First, the voice.** Many animals call, but few control their calls as precisely and
 flexibly as humans control speech. The **larynx** (voice box) is driven by motor neurons in the brainstem. In humans,
@@ -239,6 +246,7 @@ so $S_{n+1} = pS_n + k$. What stock of skills $S^*$ does the population settle a
           answer: s,
           unit: 'skills',
           tolerance: 0.02,
+          hint: `At a steady stock, the number of skills lost each generation must equal the number invented.`,
           solution: `At steady state $S^* = pS^* + k$, so $S^* = k/(1-p) = ${k}/${fmt(1 - p)} =$ ${num(s)}. Fidelity close to 1 is what lets culture pile up.`,
         }
       },

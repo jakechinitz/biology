@@ -100,6 +100,13 @@ itself. Yet a group of all cooperators earns $b - c$ each, far more than a group
 a **public goods game**: selection *within* groups favours cheaters, selection *between* groups favours cooperators.`,
     },
     {
+      kind: 'check',
+      prompt: `A group can form when daughters stay together or when unrelated cells gather. If a cell gives up
+reproduction to help its neighbours, in which group are copies of its genes more likely to benefit?`,
+      explanation: `Among daughters that stayed together. Close relatives are more likely to carry the same inherited
+variants. That gives a costly act a way to increase the number of copies of the variant behind it.`,
+    },
+    {
       kind: 'text',
       md: `**Relatedness tips the balance.** Hamilton (1964) showed that a costly act spreads if $rb > c$, where $r$ is the
 **relatedness** between helper and helped: the probability that they share the gene in question by descent (0.5 for
@@ -169,6 +176,7 @@ exploit anyone, so selection between colonies removes them.`,
 cells of the group. The group has ${k} cooperator${k === 1 ? '' : 's'} and ${N - k} cheater${N - k === 1 ? '' : 's'}. What is the payoff of one ${askCheat ? 'cheater' : 'cooperator'}?`,
           answer,
           tolerance: 0.02,
+          hint: `First split the total benefit among everyone. Then ask whether the particular cell you are following paid a cost.`,
           solution: `Shared benefit per cell: $bk/N = ${b} \\times ${k}/${N} = ${fmt(cheat)}$. ${askCheat ? 'A cheater pays nothing, so its payoff is' : `A cooperator also pays $c = ${c}$, so its payoff is ${fmt(cheat)} − ${c} =`} ${num(answer)}.`,
         }
       },

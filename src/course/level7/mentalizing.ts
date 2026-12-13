@@ -56,6 +56,12 @@ complicated that last finding (some autistic children pass, and the test's link 
 itself became a standard probe of mentalizing.`,
     },
     {
+      kind: 'check',
+      prompt: `Imagine Sally watched the object being moved. Would a child predicting that Sally will look in the correct place still give us good evidence that the child was tracking her belief?`,
+      explanation: `Now the child’s knowledge and Sally’s belief point to the same place. Keeping Sally out of the room made
+the original task informative because the two answers could disagree.`,
+    },
+    {
       kind: 'text',
       md: `**Do apes do it?** Apes fail versions of the test that require them to point or choose. Krupenye and colleagues
 (2016) instead tracked their eyes. Forty-one chimpanzees, bonobos and orangutans watched films in which a human saw an
@@ -185,6 +191,7 @@ for neocortex ratio $C_R = ${cr}$?`,
           kind: 'numeric',
           prompt: `Using $\\log_{10} N = ${DUNBAR_A} + ${DUNBAR_B}\\log_{10} C_R$, what neocortex ratio $C_R$ would predict a mean group size of ${n}?`,
           answer: cr,
+          hint: `Isolate the logarithm of the ratio first. Undo a base-ten logarithm by raising ten to that power.`,
           solution: `$\\log_{10} C_R = (\\log_{10} ${n} - ${DUNBAR_A}) / ${DUNBAR_B} = (${fmt(Math.log10(n), 4)} - ${DUNBAR_A}) / ${DUNBAR_B} = ${fmt(Math.log10(cr), 4)}$, so $C_R \\approx$ ${num(cr)}.`,
         }
       },

@@ -30,10 +30,8 @@ export const perturbSeq: Topic = {
     'Knock down every gene in a pool of cells and read each cell\'s whole transcriptome: 2.5 million cells, 9,866 genes, and a phenotype rich enough to group genes by what they do.',
   prereqs: ['l8-single-cell', 'l8-crispr'],
   minutes: 20,
-  why: `Most of biology's knowledge of what genes do came one gene at a time. Pooling CRISPR perturbations and reading
-each cell's transcriptome turns that into a single experiment covering the genome, and the result is both a functional
-map and the training data that virtual-cell models are built on. It is also a clean lesson in experimental design: the
-cost is set by cells, the power by cells per perturbation, and the interpretation by what the readout cannot see.`,
+  why: `Two cells can grow at the same rate while doing very different things inside. How much can a single
+measurement hide? Compare a verdict on growth with a record of the messages present in each cell.`,
   body: [
     {
       kind: 'text',
@@ -87,6 +85,14 @@ record of which guide that cell carried.
 Now each gene has a **signature** rather than a score: the pattern of everything that changed when it was knocked
 down. Two genes acting in the same pathway produce similar signatures, so unknown genes can be assigned to processes
 by similarity, without knowing in advance what to look for.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Two groups of cells grow equally well. Can you infer that they are using the same genes to the same
+extent?`,
+      explanation: `Growth is a single summary of many processes. Different patterns of gene activity can yield the same
+growth. A measurement of many RNA levels can distinguish some of those patterns, though it still misses
+changes confined to proteins.`,
     },
     {
       kind: 'text',

@@ -24,10 +24,9 @@ export const treadmilling: Topic = {
   summary: 'A filament end grows when the free subunit concentration exceeds koff/kon. Because actin and tubulin spend ATP and GTP after joining, the two ends differ: actin can treadmill, and microtubules switch abruptly between growing at about 1-4 µm/min and collapsing at about 30 µm/min.',
   prereqs: ['l5-cytoskeleton', 'l3-atp-currency'],
   minutes: 22,
-  why: `A cell rebuilds its skeleton constantly: microtubules in a dividing cell last under a minute, and the actin at
-the front of a crawling cell turns over in seconds. Two rate constants per filament end explain most of it, and one
-subtle point, that each subunit carries an ATP or GTP it burns after joining, explains the rest: why actin can flow
-through a filament like a conveyor belt and why microtubules grow and then suddenly collapse.`,
+  why: `Two microscope frames show a filament of identical length. Could every one of its original pieces have
+been replaced in between? Counting arrivals and departures separately explains how cells rebuild a
+structure while they use it.`,
   body: [
     {
       kind: 'text',
@@ -48,7 +47,7 @@ The end grows when $c$ is above the **critical concentration**
 $$c_c = \\frac{k_{off}}{k_{on}},$$
 
 and shrinks when it is below. Start with plenty of subunits and filaments grow until the free pool has dropped to $c_c$,
-then stop: $c_c$ is the level the free monomer settles to.`,
+then stop growing on average. This argument assumes equivalent ends. What happens when each end has its own balance point?`,
     },
     {
       kind: 'callout',
@@ -78,6 +77,14 @@ both ends. The rates could differ, but their ratio could not. Different critical
 energy is being spent: actin arrives carrying ATP, and once inside the filament it hydrolyses it (half-time about 2 s)
 and slowly releases the phosphate (half-time about 6 min). The two ends are made of chemically different subunits. ADP-actin
 binds far less well: its critical concentration is about 1.7-1.9 µM.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Mark one subunit in the middle of a filament. Add a subunit at the plus end and lose one at the minus end.
+Has the mark moved relative to its neighbours? How about relative to the minus end?`,
+      figure: 'treadmill',
+      explanation: `Its neighbours stay the same, but the minus end is now one place closer. Repeat the exchange and the mark
+eventually leaves a filament that has kept exactly the same length.`,
     },
     {
       kind: 'text',
@@ -129,8 +136,7 @@ extract, cytoplasm squeezed out of frog eggs and used as a test-tube cell). Typi
       kind: 'text',
       md: `Why build with something so unstable? Because it lets a cell explore. Microtubules growing in random directions
 and collapsing when they find nothing amount to a search: one that touches a chromosome's attachment site during cell division is stabilised
-and kept. Drugs exploit the same dynamics: the cancer drug taxol (paclitaxel) freezes microtubules and stops cell division, which is why
-it treats cancer, and phalloidin, a mushroom toxin, freezes actin filaments.`,
+and kept. Paclitaxel (taxol) stabilises microtubules, while phalloidin, a mushroom toxin, stabilises actin filaments. The mitosis topic shows how disrupting turnover can lead to errors in chromosome movement.`,
     },
     {
       kind: 'callout',

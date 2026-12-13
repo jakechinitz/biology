@@ -117,6 +117,15 @@ as a fractional change in strength after the 60 pairings. A presynaptic spike 10
 about +${fmt(stdp(10) * 100, 2)}%; 10 ms after gives about −${fmt(-stdp(-10) * 100, 2)}%.`,
     },
     {
+      kind: 'check',
+      prompt: `Two cells fire equally often in two recordings. In the first the sending cell consistently fires just
+before the receiving cell. In the second the order reverses. What would the timing rule predict for close
+pairs?`,
+      explanation: `In the experiment above, sender first favoured strengthening and receiver first favoured weakening. The
+same spike counts can therefore point to opposite changes. This rule describes the particular connections
+tested.`,
+    },
+    {
       kind: 'callout',
       tone: 'key',
       md: `**STDP is Hebb made causal.** A synapse that fires just *before* its target, and so could have helped cause the
@@ -178,7 +187,7 @@ its window is wider.`,
           kind: 'numeric',
           prompt: `Using the STDP fit $\\Delta W = +${A_PLUS}e^{-\\Delta t/${TAU_PLUS}}$ for $\\Delta t > 0$ and
 $\\Delta W = -${-A_MINUS}e^{\\Delta t/${TAU_MINUS}}$ for $\\Delta t < 0$ (ms, $\\Delta t = t_{\\text{post}} - t_{\\text{pre}}$), what is
-the fractional change in strength when the postsynaptic spike comes ${Math.abs(dt)} ms ${dt > 0 ? 'after' : 'before'} the
+the fractional change in strength after 60 pairings when the postsynaptic spike comes ${Math.abs(dt)} ms ${dt > 0 ? 'after' : 'before'} the
 presynaptic one? Give the sign.`,
           answer: w,
           solution: `$\\Delta t = ${dt}$ ms. ${dt > 0 ? `$\\Delta W = ${A_PLUS} \\times e^{-${dt}/${TAU_PLUS}}$` : `$\\Delta W = -${-A_MINUS} \\times e^{${dt}/${TAU_MINUS}}$`} $=$ ${num(w)}
@@ -194,11 +203,13 @@ presynaptic one? Give the sign.`,
         const total = stdp(a) + stdp(-b)
         return {
           kind: 'numeric',
-          prompt: `A synapse experiences one pairing where the presynaptic spike leads by ${a} ms and one where it lags by ${b} ms.
+          prompt: `Compare two synapses of equal initial strength. Each receives 60 pairings. The presynaptic spike
+leads by ${a} ms at the first synapse and lags by ${b} ms at the second.
 Using $\\Delta W = +${A_PLUS}e^{-\\Delta t/${TAU_PLUS}}$ ($\\Delta t > 0$) and $-${-A_MINUS}e^{\\Delta t/${TAU_MINUS}}$ ($\\Delta t < 0$), and adding
-the two changes, what is the net fractional change? Give the sign.`,
+the two changes, what is the change in their combined strength in units of **one** synapse’s initial strength? Give the sign.`,
           answer: total,
           tolerance: 0.06,
+          hint: `Give the lead and lag opposite signs. Both exponentials must decay with separation, even on the negative side.`,
           solution: `Lead: $${A_PLUS}e^{-${a}/${TAU_PLUS}} = ${fmt(stdp(a))}$. Lag: $-${-A_MINUS}e^{-${b}/${TAU_MINUS}} = ${fmt(stdp(-b))}$. Net ${num(total)}.`,
         }
       },

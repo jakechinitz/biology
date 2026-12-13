@@ -76,6 +76,14 @@ regulating vesicle traffic".`,
 carriers up to **2.7 µm/s**. One SNARE complex: about **65 kT** released, about **15 pN** of pull.`,
     },
     {
+      kind: 'check',
+      prompt: `A fluorescent pulse marks a batch of cargo. Half has left a compartment after one interval. If each
+remaining parcel has the same constant chance per minute of leaving, how much is left after another equal
+interval?`,
+      explanation: `Half of the remaining half, or a quarter of the original pulse. A constant chance of exit removes a fixed
+fraction of what is still there. The second interval starts with fewer parcels.`,
+    },
+    {
       kind: 'text',
       md: `**The nuclear border crossing.** The nucleus is wrapped in a double membrane pierced by **nuclear pore complexes**
 (NPCs), huge channels about **120 nm** across, made in mammals of about 1000 protein molecules of about 30 kinds, with a
@@ -180,6 +188,7 @@ What percentage of a pulse of it is still in the ${which} after ${t} minutes? (F
           answer: remaining,
           unit: '%',
           tolerance: 0.03,
+          hint: `Start with a fraction of 1. Apply the exponential decay, then convert the remaining fraction to a percentage.`,
           solution: `$e^{-${k} \\times ${t}} = e^{-${fmt(k * t)}} \\approx ${fmt(remaining / 100)}$, so ${num(remaining)}% remains. The mean time spent there is $1/k \\approx ${fmt(1 / k)}$ min.`,
         }
       },

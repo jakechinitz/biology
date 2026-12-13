@@ -91,6 +91,14 @@ lengths of about 18 µm and 5.2 mm. Later measurements on microtubules range fro
 they were grown and stabilised.`,
     },
     {
+      kind: 'check',
+      prompt: `Cut a long flexible chain into pieces much shorter than its persistence length. Has each piece become a
+stiffer material? How will it look?`,
+      explanation: `The material retains its bending stiffness. A short piece looks straight because there is too little
+length for many small changes of direction to build up. Compare the length you observe with the
+persistence length.`,
+    },
+    {
       kind: 'text',
       md: `**Why the huge range?** For a solid rod of radius $r$ made of material with stiffness (Young's modulus) $Y$, the
 bending stiffness is $\\kappa = Y\\pi r^4/4$. The fourth power is the point: a microtubule is 25 nm across and hollow, an

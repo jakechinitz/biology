@@ -58,6 +58,13 @@ Simulated worms using only one strategy did worse than real ones: the two act in
     },
     { kind: 'sim', sim: 'chemotaxis', caption: 'For comparison: bacteria cannot steer. Each run starts in a random direction and only its length is biased. A worm adds a second trick, curving its path toward the attractant as it goes.' },
     {
+      kind: 'check',
+      prompt: `A worm ends up near food. What feature of its track would help you distinguish steering during a run from
+changing how often it turns?`,
+      explanation: `Look within each uninterrupted run. A consistent bend towards the source suggests steering. Straight runs
+that persist longer when conditions improve can also bring the worm to food, by a different route.`,
+    },
+    {
       kind: 'text',
       md: `**Why a front end matters.** A bilaterian (an animal with a left and right side that mirror each other, a head end and
 a tail end) moves mostly forward. That makes a front-mounted sense organ worth having: it samples what lies ahead, and a
@@ -226,6 +233,7 @@ worse and less when they get better is the same biased random walk a bacterium u
           prompt: `A worm ${length} mm long crawls at ${speed} mm/s. How many body lengths per second is that?`,
           answer: bl,
           unit: 'body lengths/s',
+          hint: `Imagine marking a ruler at intervals of one worm length. How many intervals does the worm cover in a second?`,
           solution: `${speed} / ${length} ≈ ${num(bl)} body lengths per second, far fewer than a swimming *E. coli* (more than ten), yet the worm gets to food sooner because it steers.`,
         }
       },

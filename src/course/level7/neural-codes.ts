@@ -86,9 +86,8 @@ export const neuralCodes: Topic = {
   // Rate versus timing is still argued over, and the rotation reading of motor cortex is mainstream but debated.
   confidence: 'mainstream',
   minutes: 28,
-  why: `Recording gives you spikes from hundreds or thousands of neurons; this topic is about what those spikes mean. The same
-ideas, rates, populations and low-dimensional dynamics, are what brain-computer interfaces decode to restore speech, and
-they are the vocabulary for comparing brains with artificial networks in the next topic.`,
+  why: `Imagine hearing a click and seeing a row of electrical spikes on a screen. Could you tell how loud the
+click was, or when it happened? The answer depends on which features of the recording you keep.`,
   body: [
     {
       kind: 'text',
@@ -123,6 +122,15 @@ two trains 000111000111 and 001100110011 (1 = a spike in a 1 ms bin) have the sa
 patterns, and a downstream neuron that sums inputs over a few milliseconds can tell them apart. Very brief events, such
 as the arrival-time difference that tells you which side a sound came from, seem to need timing. How much the cortex
 relies on precise timing, beyond rates, is still argued over.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Suppose a burst of spikes marks the start of a sound. The rows show equal time windows.
+Could you tell which sound started later if you kept only the spike counts?`,
+      figure: 'spikes',
+      explanation: `Both trains contain the same number of spikes, so they give the same average rate. Moving the burst
+changes when it happens. Once the decoder throws away the spike times it cannot recover that onset from
+the count.`,
     },
     {
       kind: 'text',

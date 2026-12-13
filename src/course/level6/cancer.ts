@@ -15,11 +15,9 @@ export const cancer: Topic = {
   // The cancer biology is settled; the bioelectric reading of it, which this topic carries, is not.
   confidence: 'mainstream',
   minutes: 25,
-  why: `A body is a society of cells that have agreed not to reproduce on their own account, and cancer is what happens
-when one lineage stops keeping the agreement. That makes it the inevitable failure mode of multicellular life, and it
-also makes it a quantitative subject: the age curve, the number of hits, the mutation supply and the selective
-advantage per driver all connect. Everything in this level, from stem cells to apoptosis to tissue-level signalling,
-appears here as a defence that has been got round.`,
+  why: `A tiny advantage in leaving descendants can be invisible during one cell division. Follow the descendants
+for many generations and the balance in an entire tissue can shift. That is where evolution enters the
+story of cancer.`,
   body: [
     {
       kind: 'text',
@@ -63,6 +61,13 @@ metastasis, the spread to other organs, happens only a few years before death.`,
       md: `Each driver mutation is estimated to give a clone a selective growth advantage of about **0.4%** per
 division. That is tiny, and it is why cancer takes decades: a 0.4% edge needs about 170 divisions to double a clone's
 share of a tissue, and then it needs to do it again, and again.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A family of cells leaves slightly more surviving daughters per generation than its neighbours. Would its
+share keep rising by the same number of percentage points each generation?`,
+      explanation: `The advantage multiplies the ratio of that family to its neighbours. Early on it applies to very few
+cells. Later it applies to many, and eventually there are few neighbours left to displace.`,
     },
     {
       kind: 'text',

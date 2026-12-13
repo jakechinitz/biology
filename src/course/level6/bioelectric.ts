@@ -95,6 +95,13 @@ depolarised.
 So voltage is not only a readout of state. Clamp it, and cell behaviour follows.`,
     },
     {
+      kind: 'check',
+      prompt: `A patch of voltage appears before a feature of the face develops. Can the timing alone tell you that
+voltage helps specify the feature?`,
+      explanation: `An earlier signal could cause both the voltage patch and the later feature. The map gives you a
+prediction. Evidence for a causal role has to go further and show what changes when the voltage changes.`,
+    },
+    {
       kind: 'callout',
       tone: 'number',
       md: `**Changing the voltage is cheap.** A membrane stores about 1 µF/cm², or 0.01 pF per µm². Moving it by 30 mV

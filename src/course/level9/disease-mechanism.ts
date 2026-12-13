@@ -46,9 +46,8 @@ export const diseaseMechanism: Topic = {
     'A disease is a causal chain from a gene or an exposure down to a symptom, and a drug acts on exactly one link of it; naming that link is the whole of drug design.',
   prereqs: ['l4-signalling', 'l8-genomes'],
   minutes: 20,
-  why: `Every argument in this level starts from one question: what is the chain of cause and effect between the thing
-that went wrong and the thing the patient complains about? Where a drug attaches to that chain decides what it can
-achieve, how durable it is, and what it cannot touch. The rest of Level 9 is the engineering of acting on one link.`,
+  why: `A genetic test, a salty sweat sample and a persistent cough can all point to the same illness. How can
+one change in a protein explain both symptoms? A useful explanation also suggests where the path might be interrupted.`,
   body: [
     {
       kind: 'text',
@@ -87,6 +86,13 @@ the chain two rows down, in a gland where the same channel does the same job but
       tone: 'key',
       md: `A disease mechanism is a **chain of causes**, not a cause. Naming the gene is not naming the mechanism; the
 mechanism is the whole path, and a drug has to pick one link of it.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Two people have the same change in a gene but experience different symptoms. Does that observation rule
+out a causal role for the gene?`,
+      explanation: `No. A shared starting change can lead to different outcomes if another step also depends on the
+environment or on other genes. The observation challenges the claim that the gene alone fixes the outcome.`,
     },
     {
       kind: 'text',

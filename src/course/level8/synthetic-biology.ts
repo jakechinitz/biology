@@ -30,11 +30,8 @@ export const syntheticBiology: Topic = {
     'Two papers in 2000 built a memory switch and a clock out of ordinary repressors; since then yeast has been rewired to make an antimalarial at 25 g/L and a bacterium reduced to 473 genes, 149 of which nobody understands.',
   prereqs: ['l4-motifs', 'l8-crispr'],
   minutes: 20,
-  why: `Level 4 showed that cells compute with gene circuits, and that the motifs can be analysed with a few rate
-equations. Synthetic biology tests whether that understanding is real by building circuits to specification, and then
-puts them to work: a drug precursor made in a tank, a genome written from scratch, a receptor designed into a T cell.
-It is also where the limits of our understanding show up most honestly, in parts that misbehave in a new context and
-in a minimal cell full of genes nobody can explain.`,
+  why: `A graph of a whole population can hide a rhythm in every cell. How would you recognise a biological clock
+in the data? Revisit the switches and oscillations from Level 4, this time as claims about real cells.`,
   body: [
     {
       kind: 'text',
@@ -83,6 +80,13 @@ Play with both in the simulation: the toggle switch holds a state, the repressil
       md: `What made those two papers found a field was not the devices but the method: predict the behaviour from a
 few rate equations, build it from non-specialised parts, and measure whether the prediction held. That is
 engineering, and it was new in biology.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A graph shows the average signal across a population staying flat. Can you rule out rhythmic changes
+inside individual cells?`,
+      explanation: `Imagine cells at different points in the same cycle. As some signals rise, others fall, so the average can
+be steady. The individual histories distinguish a quiet population from one whose rhythms are out of step.`,
     },
     {
       kind: 'text',
@@ -256,6 +260,7 @@ percentage of the genome codes for protein?`,
           answer: fraction,
           unit: '%',
           tolerance: 0.03,
+          hint: `Estimate the total length of all coding sequences before comparing with the full length.`,
           solution: `Coding: $${genes} \\times ${codingPerGene} = ${fmt(genes * codingPerGene)}$ bp.
 Fraction: $${genes * codingPerGene}/${bp} = ${fmt(fraction / 100)}$, i.e. ${num(fraction)}%.`,
         }

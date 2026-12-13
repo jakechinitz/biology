@@ -89,6 +89,13 @@ lasts and who else joins in.**`,
 half-life and whether immune cells are recruited to kill whatever the arms grabbed.`,
     },
     {
+      kind: 'check',
+      prompt: `Two antibodies recognise the same surface feature equally well. One stays in circulation longer. Is that a
+contradiction?`,
+      explanation: `Recognising a target and being cleared from the blood are different processes. The binding tips could be
+identical while the rest of the antibody interacts differently with the cells that recycle it.`,
+    },
+    {
       kind: 'text',
       md: `## Grip: why picomolar matters
 

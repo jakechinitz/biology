@@ -26,11 +26,9 @@ export const pcrCloning: Topic = {
     'Two short primers and a heat-proof polymerase double a chosen stretch of DNA every cycle, so 30 cycles turn one molecule into a billion; restriction enzymes and plasmids put a chosen gene into a bacterium that will make its protein.',
   prereqs: ['l1-dna-replication', 'l1-enzymes'],
   minutes: 20,
-  why: `Everything in this level needs more DNA than a sample contains, and most of it needs the DNA to be a chosen
-piece rather than the whole genome. The polymerase chain reaction supplies both, by running the copying machinery of
-Level 1 in a test tube with a timer. Cloning a gene into a plasmid is the other half: it is how a bacterium was first
-made to produce human insulin, and it is still how a guide RNA, an editing enzyme or a reporter gene gets built before
-anyone puts it into a cell.`,
+  why: `A tiny trace of DNA can become easy to detect. But what exactly does a large pile of identical copies tell
+you about the original sample? The distinction will matter again when the course counts messages in single
+cells.`,
   body: [
     {
       kind: 'text',
@@ -111,6 +109,13 @@ the primers and nucleotides run short, and the curve flattens. Exponential growt
 floating into today's tube is amplified exactly as faithfully as the sample, so it appears as a real result. This is why
 PCR laboratories keep pre- and post-amplification work in separate rooms, and why the first question about any
 surprising PCR positive is whether it is contamination.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A final sample contains many copies of one DNA fragment. Is that strong evidence that many independent
+original molecules carried it?`,
+      explanation: `Copies share ancestry. A large family of identical copies could descend from one original. The number of
+observations can grow without a corresponding gain in independent evidence.`,
     },
     {
       kind: 'text',

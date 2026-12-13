@@ -78,6 +78,13 @@ over minutes the bias adds up: a millimetre in about ten minutes.`,
         'Each cell swims at 25 µm/s and tumbles about once a second into a random new direction. With chemotaxis on, a cell compares the attractant level now with its memory of about a second ago and tumbles less while things improve. No cell ever turns toward the attractant, yet the population drifts up the gradient. Turn chemotaxis off and the cloud just spreads.',
     },
     {
+      kind: 'check',
+      prompt: `Track only the instant just after each tumble. Must the new headings point towards food more often for the
+population to drift that way?`,
+      explanation: `No. Even with equally likely headings, a cell spends longer on the runs that take it uphill. Sample at
+random times instead and those long runs are overrepresented.`,
+    },
+    {
       kind: 'text',
       md: `**Why in time, not in space?** The cell is about 2 µm long. In a gradient, the difference in concentration between its
 front and back is tiny, and the receptors at each end can only count the molecules that happen to hit them, which carries
@@ -211,6 +218,7 @@ On top of that, a temporal comparison can use all the cell's receptors at once.`
 does it spend tumbling?`,
           answer: pct,
           unit: '%',
+          hint: `Draw one complete run and tumble. Both intervals belong in the total time.`,
           solution: `$${tumble} / (${run} + ${tumble}) \\approx$ ${num(pct)}%.`,
         }
       },

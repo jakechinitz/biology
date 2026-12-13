@@ -56,10 +56,8 @@ export const fix: Topic = {
     'Six rungs between the gene and the symptom, each with real medicines on it; how far up you go decides durability, cost and whether you can change your mind.',
   prereqs: ['l9-disease-mechanism', 'l9-modalities'],
   minutes: 24,
-  why: `This is the third of the level's three tests, and the one that decides what a therapy is worth rather than
-whether it works. The same disease can be attacked at the gene, at the protein, at a downstream product or at the
-symptom, and those are different products with different durations, prices and risks. The comparison is the central
-judgement in the industry.`,
+  why: `Two people lack the same protein activity. One makes a protein that folds poorly and the other makes none
+at all. The same diagnosis can hide a difference that matters when choosing where to intervene.`,
   body: [
     {
       kind: 'text',
@@ -101,6 +99,14 @@ addressed*, and that is what sets durability, not what sets value.`,
       md: `Higher up the chain means **more of the disease addressed per intervention and fewer interventions**;
 lower down means **easier delivery, cheaper goods, and the ability to stop**. There is no general answer: the right
 rung depends on how far the chain's damage has already gone, how reachable the tissue is, and how confident you are.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Suppose a cell makes none of a required protein. Which has a clearer starting point, supplying the missing
+protein or helping the existing protein fold?`,
+      explanation: `A folding aid needs something to act on. Replacement supplies the missing product. This tells us which
+mechanism is plausible, leaving open whether the replacement can reach the right place and last long
+enough.`,
     },
     {
       kind: 'text',

@@ -50,10 +50,9 @@ export const transport: Topic = {
     'Barriers multiply: gut wall, liver, capillary endothelium, cell membrane, endosome. Each is a fraction, and the product is why most good molecules never become drugs.',
   prereqs: ['l9-pk', 'l8-gene-delivery'],
   minutes: 22,
-  why: `This is the first of the level's three tests, and the one most often lost. A molecule with perfect affinity
-and perfect selectivity does nothing if it cannot get to where the target is, and the barriers in the body are
-multiplicative, so three modest losses make a hopeless one. Knowing which barriers a modality faces tells you which
-diseases it can address at all.`,
+  why: `Follow a swallowed drug from the gut to the blood and then to the tissue where it acts. At each crossing,
+ask what fraction of the amount that arrived makes it through. The answer can change dramatically over a
+short journey.`,
   body: [
     {
       kind: 'text',
@@ -91,6 +90,13 @@ because the blood under the tongue does not drain into the portal vein.`,
       tone: 'number',
       md: `**Barriers multiply.** $0.9 \\times 0.8 \\times 0.35 = 0.25$. Three gates that each look acceptable give an
 oral bioavailability of 25%, and the dose has to be four times the dose an injection would need.`,
+    },
+    {
+      kind: 'check',
+      prompt: `Half the starting amount survives a first barrier. Half of what arrives survives a second. Why would
+adding the two losses give the wrong answer?`,
+      explanation: `The second loss applies to the half that arrived. Half of a half survives, leaving a quarter of the
+starting amount. Label the denominator at each crossing before multiplying the fractions.`,
     },
     {
       kind: 'text',

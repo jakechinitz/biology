@@ -127,6 +127,14 @@ labelled one has about a one-in-six chance of taking over its crypt. Crypts in m
 months.`,
     },
     {
+      kind: 'check',
+      prompt: `Each stem cell in a small pocket starts with a different heritable colour. Much later, every cell in the
+pocket has the same colour. Does that prove the winning lineage divided faster?`,
+      explanation: `No. Even equally likely replacements can eliminate colours by chance. Once a colour disappears it cannot
+win a later round. A consistent advantage across many independent pockets would be stronger evidence for
+selection.`,
+    },
+    {
       kind: 'text',
       md: `**The niche.** A stem cell is partly a matter of where it sits. The **niche** is the local environment that keeps
 a cell a stem cell.

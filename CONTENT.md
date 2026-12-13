@@ -11,7 +11,7 @@ One idea, learnable in 10-20 minutes, defined by `Topic` in `src/course/types.ts
 | `id` | `l<level>-<slug>`, permanent (progress is stored against it) |
 | `prereqs` | Direct prerequisites only. The graph supplies the rest |
 | `why` | 2-3 sentences: why this matters and what it unlocks later |
-| `body` | Blocks: `text`, `callout` (`key` / `number` / `caution`), `sim`, `media` |
+| `body` | Blocks include `text`, `callout` (`key` / `number` / `caution`), `check`, `sim` and `media` |
 | `worked` | One problem solved step by step, with real numbers |
 | `problems` | At least 5 generators (the course test requires 4) |
 | `sources` | Every source the content and its numbers rest on |
@@ -82,6 +82,23 @@ Each generator's `make(rng)` returns one problem. The `rng` (`src/course/rng.ts`
 - **explain**: a short free-response question with `modelAnswer` and a 2-4 point `rubric`. At most one per topic.
 - Aim for at least 3 numeric problems per quantitative topic, at least 1 choice, and vary what is asked
   (compute it, invert it, scale it, compare two cases, spot the error), not the same formula five times.
+
+## Reading checks
+
+Levels 5–9 include an unscored prediction inside each lesson. Place it after the learner has the ingredients
+to reason with, just before the result or a new application. Give the learner a specific change to consider
+and explain the mechanism when they reveal the answer. Both fields support Markdown.
+
+```ts
+{
+  kind: 'check',
+  prompt: 'A filament gains a subunit at one end and loses one at the other. What happens to its length?',
+  explanation: 'The two changes cancel. The length stays fixed even as the parts turn over.',
+}
+```
+
+The optional `figure` field selects a diagram in `src/course/ui/CheckDiagram.tsx`. Label illustrative values
+clearly, and give the same comparison in the caption for anyone who cannot see the diagram.
 
 ## Simulations
 

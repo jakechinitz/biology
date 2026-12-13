@@ -120,6 +120,14 @@ one, and you also have about 30 independent observations of every base, which is
 heterozygous site (half the reads disagree) from a sequencing error (one read in a thousand disagrees).`,
     },
     {
+      kind: 'check',
+      prompt: `A book has been copied in overlapping fragments. The average page appears many times. Does that guarantee
+that every page is present?`,
+      explanation: `An average hides gaps. Extra copies of one page can compensate numerically for a missing page without
+telling us anything about the missing text. This is the distinction between average depth and the fraction
+covered.`,
+    },
+    {
       kind: 'callout',
       tone: 'caution',
       md: `Coverage protects against *random* gaps, not systematic ones. A stretch that cannot be amplified, cannot be

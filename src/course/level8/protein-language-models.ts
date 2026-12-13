@@ -25,12 +25,9 @@ export const proteinLanguageModels: Topic = {
     'Hide letters of a protein sequence and train a network to guess them. Do that over a hundred million sequences and contacts, folds and the fitness cost of a mutation fall out of a model that was never shown a structure or an experiment.',
   prereqs: ['l8-alphafold', 'l8-genomes'],
   minutes: 26,
-  why: `AlphaFold needs an alignment: you search for a protein's relatives and read the pattern of co-variation between
-them. A protein language model is given no alignment, no structure and no experiment, only raw sequences with letters
-hidden. It turns out that predicting the hidden letter well requires learning what makes a protein work, which is why
-these models now sit underneath variant interpretation, enzyme engineering and antibody design. It also sets the
-ceiling: the signal is still evolutionary statistics, so what the model knows is what evolution has already written
-down somewhere.`,
+  why: `Cover a word in a sentence and the surrounding words give you clues. Cover a letter in a protein sequence
+and some of the best clues may be far away along the chain. What could those distant clues reveal about a
+folded protein?`,
   body: [
     {
       kind: 'text',
@@ -100,6 +97,13 @@ And the two track each other almost perfectly across model sizes. Over the ESM-2
 correlates with structural accuracy at about $-0.99$ to $-1.00$, and contact precision read off the attention maps
 correlates with structural accuracy at 0.96 to 0.99. Lower perplexity is not merely associated with better structure
 prediction; over this range it is the same quantity measured twice.`,
+    },
+    {
+      kind: 'check',
+      prompt: `A model guesses missing letters well. Does its score tell you whether it learned the three-dimensional
+shape of the chain?`,
+      explanation: `Local sequence patterns can help a model guess letters too. To support a claim about shape, compare its
+predictions about which parts lie close together with independently measured structures.`,
     },
     {
       kind: 'callout',
