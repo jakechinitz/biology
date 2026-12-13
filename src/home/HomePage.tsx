@@ -38,8 +38,7 @@ export default function HomePage() {
             )}
             {!started && (
               <p className="muted">
-                Already know some of this? Each unit in the Course has a <strong>Test out</strong> button: one problem per
-                topic, and whatever you get right is skipped.
+                Already know some of this? Each unit in the Course has a <strong>Test out</strong> button. Pass both questions for a topic to skip its lesson and review it tomorrow.
               </p>
             )}
           </Stack>

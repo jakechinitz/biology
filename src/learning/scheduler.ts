@@ -1,28 +1,17 @@
-import { ancestors } from '@/course/graph'
 import type { TopicMeta } from '@/course/types'
 
-/**
- * Spaced review with implicit credit, after Math Academy's design.
- *
- * - A topic is learned in a lesson and must be passed (mastered) before the topics built on it are offered.
- * - Each mastered topic comes back for review at growing intervals.
- * - Passing a topic quietly reviews what it is built on: each prerequisite earns a share of a
- *   review ("credit"), halving with each step down the graph. A full unit of credit counts as a
- *   passed review, so advanced work keeps the basics fresh without separate drills.
- * - Failing a review brings its direct prerequisites forward, because the gap is often below.
- *
- * Everything here is a pure function of the progress record and the date, so it is easy to test.
- */
-
-export type TopicStatus = 'new' | 'learning' | 'mastered'
+// A first pass unlocks further study. Only a due review demonstrates retention.
+export type TopicStatus = 'pending' | 'new' | 'learning' | 'mastered'
 
 export interface TopicProgress {
   status: TopicStatus
-  /** Passed reviews since mastering, explicit or implicit. Sets the next interval. */
+  missed?: string[]
+  recent?: string[]
+  /** Successful scheduled reviews. Sets the next interval. */
   reps: number
-  /** Day the next review is due, "YYYY-MM-DD". Null until mastered. */
+  /** Day the next review is due, "YYYY-MM-DD". Null until the first pass. */
   due: string | null
-  /** Implicit review credit earned since the last review, 0..1. */
+  /** Legacy saves include this field. New reviews always use direct recall. */
   credit: number
   /** Problems answered and answered right, for the topic's history. */
   answered: number
@@ -35,11 +24,6 @@ export type Progress = Record<string, TopicProgress>
 
 /** Days until the next review after `reps` passed reviews. */
 export const INTERVALS = [1, 3, 7, 16, 35, 75, 150, 300]
-
-/** How much a pass credits a prerequisite `distance` steps below. */
-export function creditFor(distance: number): number {
-  return distance > 4 ? 0 : 0.5 ** distance
-}
 
 export function emptyProgress(): TopicProgress {
   return { status: 'new', reps: 0, due: null, credit: 0, answered: 0, right: 0 }
@@ -59,22 +43,24 @@ function interval(reps: number): number {
   return INTERVALS[Math.min(reps, INTERVALS.length - 1)]
 }
 
-/** True when every prerequisite of `topic` is mastered. */
+export function learned(entry?: TopicProgress): boolean {
+  return entry?.status === 'mastered' || entry?.status === 'pending'
+}
 export function isUnlocked(topic: TopicMeta, progress: Progress): boolean {
-  return topic.prereqs.every((id) => progressOf(progress, id).status === 'mastered')
+  return topic.prereqs.every((id) => learned(progress[id]))
 }
 
-/** Topics ready to learn: not yet mastered, every prerequisite mastered. In course order. */
+/** Topics ready to learn: not yet passed, every prerequisite passed. In course order. */
 export function frontier<T extends TopicMeta>(topics: readonly T[], progress: Progress): T[] {
-  return topics.filter((topic) => progressOf(progress, topic.id).status !== 'mastered' && isUnlocked(topic, progress))
+  return topics.filter((topic) => !learned(progress[topic.id]) && isUnlocked(topic, progress))
 }
 
-/** Mastered topics due for review on `today`, most overdue first, then lowest level first. */
+/** Topics due for review on `today`, most overdue first, then lowest level first. */
 export function dueReviews<T extends TopicMeta>(topics: readonly T[], progress: Progress, today: string): T[] {
   return topics
     .filter((topic) => {
       const entry = progressOf(progress, topic.id)
-      return entry.status === 'mastered' && entry.due !== null && entry.due <= today
+      return learned(entry) && entry.due !== null && entry.due <= today
     })
     .sort((a, b) => {
       const dueA = progress[a.id].due!
@@ -87,86 +73,55 @@ export interface Outcome {
   answered: number
   right: number
   passed: boolean
+  attempts?: { id: string; correct: boolean }[]
 }
 
-/** Records a lesson. A pass masters the topic and credits everything beneath it. */
+/** Store generator ids only, never free text. Keep oldest unresolved mistakes first. */
+function counted(before: TopicProgress, outcome: Outcome, today: string): TopicProgress {
+  const recent = new Set(before.recent)
+  const missed = new Set(before.missed)
+  for (const attempt of outcome.attempts ?? []) {
+    recent.delete(attempt.id)
+    recent.add(attempt.id)
+    missed.delete(attempt.id)
+    if (!attempt.correct) missed.add(attempt.id)
+  }
+  return { ...before, recent: [...recent], missed: [...missed], lastStudied: today,
+    answered: before.answered + outcome.answered, right: before.right + outcome.right }
+}
+
 export function recordLesson(
-  topics: readonly TopicMeta[],
-  progress: Progress,
-  id: string,
-  outcome: Outcome,
-  today: string,
+  progress: Progress, id: string, outcome: Outcome, today: string,
 ): Progress {
-  const before = progressOf(progress, id)
-  const entry: TopicProgress = {
-    ...before,
-    answered: before.answered + outcome.answered,
-    right: before.right + outcome.right,
-    lastStudied: today,
+  const entry = counted(progressOf(progress, id), outcome, today)
+  if (!learned(entry)) {
+    entry.status = outcome.passed ? 'pending' : 'learning'
+    if (outcome.passed) entry.due = addDays(today, 1)
   }
-  if (!outcome.passed) return { ...progress, [id]: { ...entry, status: before.status === 'mastered' ? 'mastered' : 'learning' } }
-  const next = { ...progress, [id]: { ...entry, status: 'mastered' as const, reps: 0, credit: 0, due: addDays(today, interval(0)) } }
-  return creditAncestors(topics, next, id, today)
+  return { ...progress, [id]: entry }
 }
 
-/** Records a review. A pass pushes the next review further out and credits what lies beneath. */
 export function recordReview(
-  topics: readonly TopicMeta[],
-  progress: Progress,
-  id: string,
-  outcome: Outcome,
-  today: string,
+  topics: readonly TopicMeta[], progress: Progress, id: string, outcome: Outcome, today: string,
 ): Progress {
-  const before = progressOf(progress, id)
-  const counted = { answered: before.answered + outcome.answered, right: before.right + outcome.right, lastStudied: today }
+  const entry = counted(progressOf(progress, id), outcome, today)
+  const next = { ...progress, [id]: entry }
+  // Extra practice cannot satisfy a future review or bypass the lesson via a direct URL.
+  if (!learned(entry) || !entry.due || entry.due > today) return next
+  entry.credit = 0
   if (outcome.passed) {
-    const reps = before.reps + 1
-    const next = { ...progress, [id]: { ...before, ...counted, reps, credit: 0, due: addDays(today, interval(reps)) } }
-    return creditAncestors(topics, next, id, today)
+    entry.status = 'mastered'
+    entry.reps++
+    entry.due = addDays(today, interval(entry.reps))
+    return next
   }
-  // Failed: see it again tomorrow, step its interval back, and bring its direct prerequisites forward.
-  const next: Progress = {
-    ...progress,
-    [id]: { ...before, ...counted, reps: Math.max(0, before.reps - 1), credit: 0, due: addDays(today, 1) },
-  }
-  const topic = topics.find((candidate) => candidate.id === id)
-  for (const prereq of topic?.prereqs ?? []) {
-    const entry = next[prereq]
-    if (entry?.status !== 'mastered' || entry.due === null) continue
+  entry.status = 'pending'
+  entry.reps = Math.max(0, entry.reps - 1)
+  entry.due = addDays(today, 1)
+  for (const prereq of topics.find(t => t.id === id)?.prereqs ?? []) {
+    const prior = next[prereq]
     const soon = addDays(today, 2)
-    if (entry.due > soon) next[prereq] = { ...entry, due: soon, credit: 0 }
-  }
-  return next
-}
-
-/**
- * Marks topics as already known (from a test-out or placement). They start one step into the review
- * cycle, so they are checked again within a few days rather than trusted forever.
- */
-export function recordTestOut(progress: Progress, ids: readonly string[], today: string): Progress {
-  const next = { ...progress }
-  for (const id of ids) {
-    const before = progressOf(progress, id)
-    if (before.status === 'mastered') continue
-    next[id] = { ...before, status: 'mastered', reps: 1, credit: 0, due: addDays(today, interval(1)), lastStudied: today }
-  }
-  return next
-}
-
-function creditAncestors(topics: readonly TopicMeta[], progress: Progress, id: string, today: string): Progress {
-  const next = { ...progress }
-  for (const [ancestor, distance] of ancestors(id, topics)) {
-    const entry = next[ancestor]
-    if (entry?.status !== 'mastered') continue
-    let credit = entry.credit + creditFor(distance)
-    let { reps, due } = entry
-    // A full review's worth of credit counts as a passed review.
-    while (credit >= 1) {
-      credit -= 1
-      reps += 1
-      due = addDays(today, interval(reps))
-    }
-    next[ancestor] = { ...entry, credit, reps, due }
+    if (prior?.due && prior.due > soon) next[prereq] = { ...prior, due: soon }
   }
   return next
 }

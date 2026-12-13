@@ -8,6 +8,7 @@ import { layoutGraph, NODE_HEIGHT, NODE_WIDTH, shortTitle } from './graphLayout'
 const FILL: Record<DisplayStatus, string> = {
   ahead: 'var(--surface)',
   available: 'color-mix(in srgb, var(--status-available) 18%, var(--surface))',
+  pending: 'color-mix(in srgb, var(--status-learning) 18%, var(--surface))',
   learning: 'color-mix(in srgb, var(--status-learning) 18%, var(--surface))',
   mastered: 'color-mix(in srgb, var(--status-mastered) 18%, var(--surface))',
   due: 'color-mix(in srgb, var(--status-due) 22%, var(--surface))',
@@ -15,6 +16,7 @@ const FILL: Record<DisplayStatus, string> = {
 const STROKE: Record<DisplayStatus, string> = {
   ahead: 'var(--border)',
   available: 'var(--status-available)',
+  pending: 'var(--status-learning)',
   learning: 'var(--status-learning)',
   mastered: 'var(--status-mastered)',
   due: 'var(--status-due)',

@@ -19,7 +19,7 @@ export const singleCell: Topic = {
   unit: 'reading',
   title: 'Single-cell RNA sequencing',
   summary:
-    'Barcode every cell in its own droplet and the sequencer reports each cell separately: thousands of genes per cell, mostly zeros, which is sampling noise rather than biology, and tens of millions of cells now sit in public atlases.',
+    'Cell barcodes help assign RNA counts to individual cells. A zero can mean a message was absent or missed during sampling.',
   prereqs: ['l8-sequencing', 'l4-cell-fate'],
   minutes: 22,
   why: `A tissue sample contains messages from a particular gene. Are all cells making a little, or are a few

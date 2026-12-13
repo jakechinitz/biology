@@ -1,3 +1,4 @@
+import { readingGuides } from './readingGuides'
 import { Suspense } from 'react'
 import type { Block, Topic } from '@/course/types'
 import { mediaForTopic } from '@/media/catalog'
@@ -12,11 +13,17 @@ const CALLOUT_LABEL = { key: 'Key idea', number: 'Number to know', caution: 'Com
 /** The explanation part of a topic: why, body blocks, worked example. Shared by the topic page and lessons. */
 export function TopicContent(props: { topic: Topic; showWorked?: boolean }) {
   const { topic } = props
+  const guide = readingGuides[topic.id]
   return (
     <>
       <div className="topic-page__why">
         <Markdown>{topic.why}</Markdown>
       </div>
+      {guide && <aside className="worked">
+        <strong>First pass</strong>
+        <p>{guide[0]}</p>
+        <details key={topic.id}><summary>Check your reasoning</summary><p>{guide[1]}</p></details>
+      </aside>}
       {topic.body.map((block, i) => (
         <BlockView key={i} block={block} />
       ))}

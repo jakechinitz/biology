@@ -1,3 +1,4 @@
+import { learned } from '@/learning/scheduler'
 import { Suspense, useState } from 'react'
 import { levels } from '@/course/levels'
 import { comingTopics as coming, metaById, topicMetas } from '@/course/meta'
@@ -39,7 +40,7 @@ function CourseMap() {
       actions={<Tabs value={view} tabs={[{ value: 'list', label: 'List' }, { value: 'graph', label: 'Graph' }]} onChange={setView} />}
     >
       <div className="legend" style={{ marginBottom: 18 }}>
-        {(['available', 'learning', 'mastered', 'due', 'ahead'] as DisplayStatus[]).map((status) => (
+        {(['available', 'learning', 'pending', 'mastered', 'due', 'ahead'] as DisplayStatus[]).map((status) => (
           <span key={status}>
             <StatusDot status={status} /> {STATUS_LABEL[status]}
           </span>
@@ -78,7 +79,7 @@ function CourseMap() {
                 const unitTopics = levelTopics.filter((topic) => topic.unit === unit.id)
                 const unitComing = comingTopics.filter((planned) => planned.unit === unit.id)
                 if (unitTopics.length + unitComing.length === 0) return null
-                const unknown = unitTopics.filter((topic) => state.topics[topic.id]?.status !== 'mastered')
+                const unknown = unitTopics.filter((topic) => !learned(state.topics[topic.id]))
                 return (
                   <div key={unit.id}>
                     <div className="course-unit">

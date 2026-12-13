@@ -1,3 +1,4 @@
+import { learned } from '@/learning/scheduler'
 import { levels } from '@/course/levels'
 import { dependents } from '@/course/graph'
 import { metaById, topicMetas } from '@/course/meta'
@@ -18,7 +19,7 @@ export default function TopicPage(props: { id: string }) {
   const status = displayStatus(topic, state.topics, today())
   const level = levels.find((candidate) => candidate.number === topic.level)!
   const unit = level.units.find((candidate) => candidate.id === topic.unit)
-  const missing = topic.prereqs.filter((id) => state.topics[id]?.status !== 'mastered')
+  const missing = topic.prereqs.filter((id) => !learned(state.topics[id]))
   const leadsTo = dependents(topic.id, topicMetas)
   const entry = state.topics[topic.id]
 
@@ -54,11 +55,11 @@ export default function TopicPage(props: { id: string }) {
             {status === 'learning' ? 'Continue lesson' : 'Start lesson'}
           </Button>
         )}
-        {status === 'mastered' && <Button onClick={() => navigate(`study/review/${topic.id}`)}>Practise again</Button>}
+        {(status === 'mastered' || status === 'pending') && <Button onClick={() => navigate(`study/review/${topic.id}`)}>Practise again</Button>}
         {entry && entry.answered > 0 && (
           <span className="muted" style={{ fontSize: '0.85rem' }}>
             {entry.right} of {entry.answered} answered right
-            {entry.due && entry.status === 'mastered' ? ` · next review ${entry.due}` : ''}
+            {entry.due ? ` · next review ${entry.due}` : ''}
           </span>
         )}
       </Row>

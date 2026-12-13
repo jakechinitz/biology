@@ -10,13 +10,13 @@ export const exponentials: Topic = {
   prereqs: [],
   minutes: 18,
   why: `Bacteria double, drugs and proteins decay, signals amplify: whenever a rate is proportional to the amount
-present, the result is an exponential. You already use this mathematics to discount cash flows. This lesson
-connects it to biology and makes logarithms and log plots second nature, since nearly every later quantitative
-argument needs them.`,
+present, the result is an exponential. A quick way to recognise it is to ask whether equal time steps add the same amount or multiply by the same factor.`,
   body: [
     {
       kind: 'text',
-      md: `Start with growth. A bacterium divides into two, each of those into two, and so on. If the **doubling
+      md: `**Try this before the formulas.** Start with 5. Adding 5 each hour gives 5, 10, 15, 20. Doubling each hour gives 5, 10, 20, 40. In the second list, 40 divided by 5 is 8. How many doublings made that factor of 8? Count the jumps, starting at zero. Three jumps means $2^3=8$. A logarithm asks the question backwards: $\\log_2 8=3$. If your calculator has only a natural log key, use $\\ln(8)/\\ln(2)$. Check yourself by halving 40 three times.
+
+Start with growth. A bacterium divides into two, each of those into two, and so on. If the **doubling
 time** is $T_d$, then after time $t$ the population is
 
 $$N(t) = N_0 \\, 2^{t/T_d}$$

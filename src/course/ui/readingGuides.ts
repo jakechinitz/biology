@@ -1,0 +1,23 @@
+/** One conceptual anchor before each technical Level 8 lesson. */
+export const readingGuides: Record<string, [string, string]> = {
+  'l8-genomes': ['Two people differ at one DNA position. Does the difference explain a symptom?', 'A difference is an observation. Many variants have no detectable effect. Look for evidence linking the variant to function and the symptom.'],
+  'l8-pcr-cloning': ['Do a million copies mean a million independent observations?', 'Copies can share a single source. A mistake early in copying can appear in many descendants.'],
+  'l8-sequencing': ['Imagine reading a book in short fragments. Why are repeated sentences hard to place?', 'A fragment can match several positions equally well. Confidence in the letters and confidence in their location are separate questions.'],
+  'l8-single-cell': ['Can an average of two messages per cell describe both 2,2,2 and 0,0,6?', 'Both total six. The average loses the distribution. A measured zero also leaves open whether a message was missed.'],
+  'l8-spatial': ['What disappears when a tissue map becomes a list of cells?', 'Cell identities may survive while neighbourhoods disappear. Nearby cells might interact or simply share the same environment.'],
+  'l8-perturb-seq': ['If thousands of cells came from two donors, how many people does the comparison represent?', 'Two. More cells improve detail within each person. Generalising across people depends on independent donors.'],
+  'l8-crispr': ['Why distinguish a change in DNA from a change in symptoms?', 'A molecular result answers one question. Clinical benefit also depends on which cells matter, how function changes and what happens to the patient.'],
+  'l8-base-prime-editing': ['A headline says “precise”. What denominator would you ask for?', 'The fraction of changes that match an intention and the fraction of all cells with that change answer different questions.'],
+  'l8-gene-delivery': ['Does a signal somewhere in an organ tell you which cells received it?', 'An organ contains many cell types. A total can hide uneven distribution across them.'],
+  'l8-mrna': ['If a message disappears today, must the protein disappear today too?', 'Production can stop while existing proteins persist. Track the two lifetimes separately.'],
+  'l8-small-molecules': ['What is missing between binding a target and helping a patient?', 'Binding alone leaves exposure, downstream effects, safety and symptoms unresolved.'],
+  'l8-antibodies-biologics': ['Can two molecules bind equally tightly but have different effects?', 'Yes. Where they bind and what follows binding can differ. Affinity measures just one part of the interaction.'],
+  'l8-cell-therapy': ['Why might two equal starting counts give different effects a month later?', 'Living cells can expand, change state or disappear. Initial count and later function are separate measurements.'],
+  'l8-synthetic-biology': ['If the parts work separately, what remains uncertain?', 'Parts can compete for shared resources. A prediction about the whole system needs assumptions about those interactions.'],
+  'l8-alphafold': ['Does a confident shape prediction tell you how fast a protein works?', 'Shape constrains possible behaviour. A rate also depends on motion, partners and conditions.'],
+  'l8-protein-language-models': ['A model says a sequence looks familiar. What did it learn to recognise?', 'Patterns in training examples. Familiarity can correlate with function, but a model score alone cannot establish function.'],
+  'l8-protein-design': ['A report shows three successes. What would make that number interpretable?', 'Ask how many candidates were considered, how success was defined and whether failures were reported.'],
+  'l8-dna-models': ['Why might a prediction succeed in one cell type and fail in another?', 'The same DNA can be read in different cellular contexts. Check which contexts the evaluation actually covered.'],
+  'l8-virtual-cell': ['Can a model predict the average well while missing a rare cell state?', 'A common state can dominate the average. Look for errors broken down by state and by unfamiliar conditions.'],
+  'l8-ai-scientists': ['Who checks whether a proposed explanation is true?', 'A plausible proposal needs independent evidence. Inspect the original measurements and whether the evaluation was independent of the data used to form the claim.'],
+}

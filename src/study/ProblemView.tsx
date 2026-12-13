@@ -208,20 +208,20 @@ function ExplainInput(props: { problem: ExplainProblem; answered: boolean; onAns
       <textarea
         rows={5}
         value={text}
-        disabled={props.answered}
+        disabled={props.answered || revealed || grading}
         placeholder="Write your answer in your own words."
         onChange={(event) => setText(event.target.value)}
       />
       {error && <Notice tone="bad">{error}</Notice>}
       {!props.answered && (
         <Row>
-          {isAssistantReady(settings) && (
+          {!revealed && isAssistantReady(settings) && (
             <Button variant="primary" disabled={text.trim().length < 15 || grading} onClick={askClaude}>
               {grading ? 'Checking…' : 'Check with Claude'}
             </Button>
           )}
           {!revealed && (
-            <Button variant={isAssistantReady(settings) ? 'default' : 'primary'} disabled={text.trim().length < 15} onClick={() => setRevealed(true)}>
+            <Button variant={isAssistantReady(settings) ? 'default' : 'primary'} disabled={grading || text.trim().length < 15} onClick={() => setRevealed(true)}>
               Compare with the model answer
             </Button>
           )}

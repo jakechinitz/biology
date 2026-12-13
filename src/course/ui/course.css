@@ -7,7 +7,7 @@
   background: var(--status-ahead);
 }
 .status-dot--available { background: var(--status-available); }
-.status-dot--learning { background: var(--status-learning); }
+.status-dot--pending, .status-dot--learning { background: var(--status-learning); }
 .status-dot--mastered { background: var(--status-mastered); }
 .status-dot--due { background: var(--status-due); box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-due) 30%, transparent); }
 

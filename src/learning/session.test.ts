@@ -1,40 +1,33 @@
-import { describe, expect, it } from 'vitest'
-import type { Topic } from '@/course/types'
-import { lessonOrder, lessonState, reviewSet } from './session'
+import { expect, test, describe, it } from 'vitest'
+import { topics } from '@/course/registry'
+import { questionSet, requirements, score } from './session'
+import { emptyProgress } from './scheduler'
 import { streak } from './store'
+import { createRng } from '@/course/rng'
 
-const generator = (id: string, kind: 'numeric' | 'explain' = 'numeric') => ({
-  id,
-  make: () =>
-    kind === 'numeric'
-      ? { kind: 'numeric' as const, prompt: 'p', solution: 's', answer: 1 }
-      : { kind: 'explain' as const, prompt: 'p', solution: 's', modelAnswer: 'm', rubric: ['r'] },
-})
+test('every course topic has reachable, varied assessments', () => {
+  for (const topic of topics) {
+    const written = topic.problems.filter(g => g.make(createRng(1)).kind === 'explain')
+    for (const mode of ['lesson', 'review', 'testout'] as const) {
+      const set = questionSet(topic, mode, undefined, 11)
+      expect(new Set(set.map(q => q.generatorId)).size, topic.id).toBe(requirements[mode].length)
+      expect(score(mode, set, set.map(() => true)).passed, topic.id).toBe(true)
+      expect(score(mode, set, set.map(q => q.problem.kind === 'numeric')).passed).toBe(false)
+      expect(score(mode, set, set.map(q => q.problem.kind !== 'numeric')).passed).toBe(false)
+      if (mode !== 'review' && written.length) {
+        expect(set.some(q => q.generatorId === written[0].id), topic.id).toBe(true)
+        expect(score(mode, set, set.map(q => q.problem.kind !== 'explain')).passed).toBe(false)
+      }
+    }
+  }
+}, 30000)
 
-const topic = {
-  id: 't',
-  problems: [generator('a'), generator('b'), generator('c'), generator('why', 'explain')],
-} as unknown as Topic
-
-describe('lessons', () => {
-  it('passes at three right and fails at three wrong', () => {
-    expect(lessonState(2, 2)).toBe('practising')
-    expect(lessonState(3, 2)).toBe('passed')
-    expect(lessonState(1, 3)).toBe('failed')
-  })
-
-  it('puts the free-response question last', () => {
-    expect(lessonOrder(topic, 42).at(-1)!.id).toBe('why')
-  })
-})
-
-describe('reviews', () => {
-  it('uses three different auto-graded generators', () => {
-    const set = reviewSet(topic, 7)
-    expect(set).toHaveLength(3)
-    expect(new Set(set.map((asked) => asked.generatorId)).size).toBe(3)
-    expect(set.every((asked) => asked.problem.kind !== 'explain')).toBe(true)
-  })
+test('an unresolved calculation returns even with a different seed', () => {
+  const topic = topics[0]
+  const id = questionSet(topic, 'lesson').find(q => q.problem.kind === 'numeric')!.generatorId
+  const progress = { ...emptyProgress(), missed: [id], recent: [id] }
+  for (let seed = 1; seed <= 20; seed++)
+    expect(questionSet(topic, 'review', progress, seed).some(q => q.generatorId === id)).toBe(true)
 })
 
 describe('streak', () => {

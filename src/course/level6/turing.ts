@@ -75,7 +75,13 @@ nearby peaks. Farther away the brake weakens and another peak can form.`,
     },
     {
       kind: 'text',
-      md: `**The mathematics: when does diffusion destabilise?** Let $u$ be the activator and $v$ the inhibitor, with
+      md: `**Read the symbols as a prediction.** Imagine a flat sheet with a faint stripe. Will the stripe fade or grow? A steady state means production balances removal. To linearise, zoom in so closely that a curved response looks straight. Its slope gives the change in production rate for a small change in concentration.
+
+A matrix is a table of slopes. Read across its first row to predict how the activator rate changes, then across its second for the inhibitor. With rows $(1,-1)$ and $(2,-1.5)$, a tiny activator increase of 0.01 alone raises the two rates by 0.01 and 0.02. The inhibitor will push back. The trace (sum of the diagonal) is $1-1.5=-0.5$. The determinant (diagonal product minus the other product) is $-1.5-(-2)=0.5$. Together those signs tell us that small uniform disturbances die away in this two-variable system.
+
+Now compare stripes of different widths. Each has a fastest growth rate, the largest real part of its eigenvalues. A positive rate amplifies a faint stripe. A negative one erases it. Look below for where diffusion changes that sign.
+
+**The mathematics: when does diffusion destabilise?** Let $u$ be the activator and $v$ the inhibitor, with
 reactions $f(u, v)$, $g(u, v)$ and diffusion coefficients $D_u$, $D_v$:
 
 $$\\partial_t u = f(u,v) + D_u\\,\\partial_x^2 u, \\qquad \\partial_t v = g(u,v) + D_v\\,\\partial_x^2 v.$$

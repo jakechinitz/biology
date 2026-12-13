@@ -81,7 +81,7 @@ of large molecule, each with a job:
 | **DNA** | a very long chain written in four chemical "letters" | stores the instructions, as genes | about 3% |
 | Everything else | sugars, salts, building blocks, energy carriers | fuel, raw materials, signals | the remainder |
 
-A **gene** is a stretch of DNA that spells out one protein. The cell copies the gene into RNA, and a
+A **gene** is a stretch of DNA with instructions for a functional product. Some genes make RNA that does a job itself, like the RNA in a ribosome. For a protein-coding gene, the cell makes an RNA copy. Different ways of processing that copy can give several protein versions from one gene. A
 **ribosome**, itself a big machine made of RNA and protein, reads that copy and strings amino acids together in
 the order it specifies. That chain then folds up into a working protein. Levels 1 and 4 tell this story in detail.`,
     },
@@ -255,6 +255,11 @@ across ${gap} mm?`,
     },
   ],
   sources: [
+    {
+      title: 'NHGRI, Gene',
+      url: 'https://www.genome.gov/genetics-glossary/Gene',
+      detail: 'Genes can encode proteins or functional RNA.',
+    },
     {
       title: 'Sender, Fuchs & Milo (2016), "Revised estimates for the number of human and bacterial cells in the body", PLoS Biology 14:e1002533',
       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/',
